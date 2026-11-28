@@ -240,7 +240,7 @@ QUOTE_URL_STATIC = {
     "Métaux Profusion": "https://www.metauxprofusion.com/contactez-nous",
     "Multi-Plis": "https://www.multiplis.qc.ca/obtenir-un-prix/",
     "North York Iron": "https://northyorkiron.com/contact-nyi/",
-    "GTA Steel": "https://gtasteel.com/contact-us/",
+    "GTA Steel": "https://gtasteel.com/",
 }
 SHIP_LBL = {"oui": ("Livre au Québec", "Ships to Quebec"), "cueillette": ("Cueillette au Québec", "Pickup in Quebec"),
             "indicatif": ("Prix indicatif", "Indicative price"), "a_confirmer": ("Livraison à confirmer", "Shipping TBC"),

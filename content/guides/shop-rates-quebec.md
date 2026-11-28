@@ -98,7 +98,6 @@ Ce sont des données d’enquête par profession et par région : un bon repère
 
 - [Guichet-Emplois — Salaires, machinistes et vérificateurs d’usinage et d’outillage (CNP 72100), Québec](https://www.guichetemplois.gc.ca/rapportmarche/salaire-profession/16851/QC), consulté le 26 novembre 2026.
 - [Gouvernement du Québec — Machinistes et vérificateurs d’usinage et d’outillage (CNP 72100)](https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/72100-machinistes-et-verificateurs-verificatrices-dusinage-et-doutillage), consulté le 26 novembre 2026.
-- [Revenu Québec — Retenues et cotisations de l’employeur](https://www.revenuquebec.ca/fr/entreprises/retenues-et-cotisations/), consulté le 26 novembre 2026.
 === en
 “What’s a normal hourly rate for a machining or cutting shop in Quebec?” Honest answer: **there is no reliable public source** of rates billed by Quebec shops. Figures that circulate come from private surveys, forums or other markets. What is public and reliable is **wages**; the rest you must calculate from **your** costs. Here’s the method.
 
@@ -182,4 +181,3 @@ They’re survey data by occupation and region: a good benchmark, not a pay scal
 
 - [Job Bank — Wages, machinists and machining and tooling inspectors (NOC 72100), Quebec (French page)](https://www.guichetemplois.gc.ca/rapportmarche/salaire-profession/16851/QC), consulted November 26, 2026.
 - [Government of Quebec — Machinists and machining and tooling inspectors (NOC 72100) (French)](https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/72100-machinistes-et-verificateurs-verificatrices-dusinage-et-doutillage), consulted November 26, 2026.
-- [Revenu Québec — Source deductions and employer contributions (French)](https://www.revenuquebec.ca/fr/entreprises/retenues-et-cotisations/), consulted November 26, 2026.

@@ -89,7 +89,6 @@ Sur la plupart des têtes de coupe, l’opérateur n’intervient que sur la **f
 
 ## Sources
 
-- [TRUMPF — Découpe laser : principes et gaz de coupe](https://www.trumpf.com/fr_CA/solutions/applications/decoupe-laser/), consulté le 26 novembre 2026.
 - [IPG Photonics — Laser cutting](https://www.ipgphotonics.com/en/applications/materials-processing/cutting), consulté le 26 novembre 2026.
 - [Precitec — Têtes de découpe laser (entretien de la fenêtre de protection)](https://www.precitec.com/laser-cutting/), consulté le 26 novembre 2026.
 - [CNESST — Sécurité des machines](https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/securite-machines), consulté le 26 novembre 2026.
