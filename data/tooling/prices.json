@@ -8,7 +8,7 @@
   "source": "Banque du Canada — taux de change quotidien (Valet FXUSDCAD)",
   "url": "https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/"
  },
- "count": 12363,
+ "count": 11948,
  "status": [
   {
    "id": "airtek",
@@ -50,7 +50,7 @@
    "id": "accusize",
    "ok": true,
    "error": null,
-   "rows": 2186
+   "rows": 2185
   },
   {
    "id": "busybee",
@@ -80,7 +80,7 @@
    "id": "machinists-vault",
    "ok": true,
    "error": null,
-   "rows": 1057
+   "rows": 643
   },
   {
    "id": "canadian-woodworker",
