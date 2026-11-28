@@ -25,7 +25,9 @@ SOURCES = [
                     2020: 3, 2021: 2, 1964: 1, 1963: 1, 1912: 3, 2031: 2, 1803: 2, 1804: 2, 1805: 1,
                     1880: 1, 1898: 1, 2015: 1, 1997: 1, 2026: 1}},
     {"id": "accusize", "name": "Accusize Industrial Tools", "platform": "shopify", "host": "accusizetools.com",
-     "city": "Markham", "province": "ON", "country": "CA", "currency": "CAD", "max_pages": 8},
+     "city": "Markham", "province": "ON", "country": "CA", "currency": "CAD", "max_pages": 8,
+     # variant whose ?variant= link redirects to the home page (checked in a browser 2026-11-28)
+     "skip_variants": ["48815634415814"]},
     {"id": "busybee", "name": "Busy Bee Tools", "platform": "shopify", "host": "www.busybeetools.com",
      "city": "Concord", "province": "ON", "country": "CA", "currency": "CAD", "max_pages": 20},
     {"id": "wiseline", "name": "Wise Line Tools", "platform": "shopify", "host": "wiselinetools.ca",
@@ -35,7 +37,10 @@ SOURCES = [
     {"id": "superior-tool", "name": "Superior Tool Supply", "platform": "shopify", "host": "superiortoolsupply.ca",
      "city": "Cambridge", "province": "ON", "country": "CA", "currency": "CAD", "max_pages": 2},
     {"id": "machinists-vault", "name": "Machinist’s Vault", "platform": "shopify", "host": "machinistsvault.com",
-     "city": "", "province": "ON", "country": "CA", "currency": "CAD", "max_pages": 6},
+     "city": "", "province": "ON", "country": "CA", "currency": "CAD", "max_pages": 6,
+     # press-brake tooling pages only say "Request a Quote" (no price) and the Bodor (RISE_TEK_VIP) pages show
+     # a generic "Contact us": the feed price is not shown on the page, so never publish those rows
+     "exclude_tags": ["Press Brake Toolings", "RISE_TEK_VIP"]},
     {"id": "canadian-woodworker", "name": "Canadian Woodworker", "platform": "woo", "host": "www.canadianwoodworker.com",
      "city": "Winnipeg", "province": "MB", "country": "CA", "currency": "CAD",
      "categories": {392: 1, 323: 1, 304: 1, 169: 1}},

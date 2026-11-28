@@ -53,7 +53,8 @@ HEADERS = {"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,applicat
            "Accept-Language": "fr-CA,fr;q=0.9,en;q=0.8"}
 SKIP_HOSTS = re.compile(r"^(www\.)?(coupefab\.ca|coupefab\.vercel\.app|schema\.org|w3\.org|sitemaps\.org|"
                         r"vercel\.com|localhost)$|^(www\.)?(w3|sitemaps)\.org$", re.I)
-URL_RE = re.compile(r"https?://[^\s\"'<>\\)\]}]+")
+# balanced (...) groups are part of the URL (southernfabsales image names, Wikipedia-style paths); a lone ")" ends it
+URL_RE = re.compile(r"https?://(?:[^\s\"'<>\\()\]}]|\([^\s\"'<>\\()]*\))+")
 # Data files whose URLs are product / buy links (the thing a visitor clicks to buy or see a price).
 BUY_FILES = {"prix/donnees.json", "prix/donnees-toles.json", "outillage/donnees.json",
              "pieces/donnees.json", "occasions/donnees.json"}
@@ -130,6 +131,15 @@ def collect(root: Path, include_data: bool = True):
             if data is not None:
                 _structured(rel, data, add)
                 continue
+        if p.suffix == ".csv":
+            # CSV downloads repeat the data files' links: read real cells, never regex across commas
+            import csv, io
+            kind = "buy" if rel.startswith(("prix/", "outillage/", "pieces/", "occasions/")) else "ref"
+            for row in csv.reader(io.StringIO(text)):
+                for cell in row:
+                    if cell.startswith(("http://", "https://")) and " " not in cell:
+                        add(cell, kind, rel)
+            continue
         for u in set(URL_RE.findall(text)):
             add(u, "ref", rel)
     return out
@@ -383,6 +393,28 @@ def shopify_confirm(url: str):
     return "ok", "product exists (.js)"
 
 
+def variant_sku_matches(url: str, names):
+    """True when ?variant=ID is the variant whose SKU appears in the item's name (the page may not print
+    the SKU, but the variant is the right one); False when it is a different SKU; None when unknown."""
+    import requests
+    sp = _shopify_parts(url)
+    v = parse_qs(urlsplit(url).query).get("variant", [""])[0]
+    if not sp or not v or not names:
+        return None
+    m, lang, handle = sp
+    try:
+        j = requests.get(f"{m.scheme}://{m.netloc}{lang}/products/{handle}.js", headers=HEADERS, timeout=25).json()
+    except Exception:
+        return None
+    for x in j.get("variants", []):
+        if str(x.get("id")) == v:
+            sku = (x.get("sku") or "").strip().lower()
+            if not sku:
+                return None
+            return sku in " ".join(names).lower()
+    return False
+
+
 def shopify_feed(host: str, max_pages=150):
     """{handle: set(variant ids)} from the public /products.json feed (1 request / 0.6 s)."""
     import requests
@@ -461,7 +493,14 @@ def _render_chunk(items):
                 res[url] = ("soft404", f"browser: {title[:60]}")
             elif mode in ("search", "product"):
                 nm = name_match(names, title, "", body)
-                res[url] = ("pointless", "rendered page shows no matching product: " + nm) if nm else ("ok", "")
+                if nm and mode == "product" and variant_sku_matches(url, names):
+                    nm = None  # the variant's SKU is the item's SKU: right product even if the page hides the SKU
+                if not nm and mode == "product" and not re.search(r"\$\s?\d|\d\s?\$", body) and re.search(
+                        r"request a quote|demander une soumission|login to view price|contact (us|machinist)", body, re.I):
+                    nm = None
+                    res[url] = ("pointless", "page shows no price (quote-only / contact page) although we publish one")
+                else:
+                    res[url] = ("pointless", "rendered page shows no matching product: " + nm) if nm else ("ok", "")
             else:
                 res[url] = ("ok", "browser OK")
             if res[url][0] == "ok":

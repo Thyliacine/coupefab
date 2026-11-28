@@ -132,8 +132,12 @@ def shopify_items(F, src):
             # (the page is a 404): never publish a link to those. ~0.4 s per product, weekly run only.
             if src.get("verify_pages") and not page_exists(f"https://{host}{src.get('lang_path','')}/products/{p.get('handle')}"):
                 continue
+            if src.get("exclude_tags") and {clean(t) for t in (p.get("tags") or [])} & set(src["exclude_tags"]):
+                continue
             opts = [o.get("name", "") for o in p.get("options") or []]
             for v in p.get("variants") or []:
+                if str(v.get("id")) in src.get("skip_variants", ()):
+                    continue
                 vt = v.get("title") or ""
                 if vt.lower() == "default title":
                     vt = ""

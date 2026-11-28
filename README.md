@@ -84,6 +84,12 @@ Cas appris : la recherche de Metal Pros (`quote.metalpros.com/?search=`) ne cher
 (tous les mots), jamais dans le code interne : les liens se font donc avec la description complète, et une ligne
 dont la recherche ramène plus de 25 articles n’a pas de lien. Un produit présent dans `/products.json` n’est pas
 forcément en vitrine (Airtek) : `tooling/fetch_tooling.py` vérifie la page avant de garder la ligne.
+Machinist’s Vault : les pages d’outillage de presse-plieuse (étiquette `Press Brake Toolings`) n’affichent que
+« Request a Quote » et celles de Bodor (`RISE_TEK_VIP`) qu’un « Contact us » : le prix du flux n’y est pas visible, donc
+`exclude_tags` dans `tooling/sources.py` écarte ces lignes. Un lien dont le chemin contient des parenthèses
+(`/(6151)%20…jpg`) est un seul lien : l’extraction garde les groupes `(...)` équilibrés. Un site dont le certificat HTTPS
+est expiré affiche une page d’erreur au visiteur : on retire son lien dans `data/suppliers/checks.json` (`"site": ""`).
+Un échec « connexion fermée » depuis la boîte n’est pas une preuve : vérifier depuis un autre réseau avant de retirer.
 
 ## Domaines (plus tard)
 
