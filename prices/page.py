@@ -237,6 +237,7 @@ QUOTE_URL_STATIC = {
     "Acier Picard": "https://groupepicard.ca/contactez-acier-picard/",
     "Marmen": "https://marmeninc.com/contact",
     "Acier Lachine": "https://www.acierlachine.com/demande-de-soumission/",
+    "Métaux Profusion": "https://www.metauxprofusion.com/contactez-nous",
     "Multi-Plis": "https://www.multiplis.qc.ca/obtenir-un-prix/",
     "North York Iron": "https://northyorkiron.com/contact-nyi/",
     "GTA Steel": "https://gtasteel.com/contact-us/",
