@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Masso G3 : la commande CNC sans PC pour routeur, plasma, laser et petits tours — CoupeFab</title>
+<meta name="description" content="Ce que fait la commande autonome Masso G3 et G3 Touch : écran tactile 15 po, chargement par clé USB, 24 V c.c., fraiseuse et routeur jusqu’à 5 axes, tour X/Z, plasma avec DTHC et laser ; démarche de mise en service.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/guides/masso-g3-commande-sans-pc/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/masso-g3-commande-sans-pc/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/masso-g3-pc-less-controller/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/masso-g3-commande-sans-pc/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Masso G3 : la commande CNC sans PC pour routeur, plasma, laser et petits tours — CoupeFab">
+<meta property="og:description" content="Ce que fait la commande autonome Masso G3 et G3 Touch : écran tactile 15 po, chargement par clé USB, 24 V c.c., fraiseuse et routeur jusqu’à 5 axes, tour X/Z, plasma avec DTHC et laser ; démarche de mise en service.">
+<meta property="og:url" content="https://coupefab.ca/guides/masso-g3-commande-sans-pc/">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — guides CNC et prix des tôles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-fr.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="fr" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/" aria-label="CoupeFab — Accueil"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Navigation principale">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/guides/logiciels/">Par logiciel</a></p>
+            <ul class="mega-list two"><li><a href="/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/guides/debuter-sheetcam/">SheetCam</a></li><li><a href="/guides/solidworks-tolerie-dxf/">SOLIDWORKS tôlerie</a></li><li><a href="/guides/autocad-nettoyer-dxf/">AutoCAD (DXF)</a></li><li><a href="/guides/fusion-fao-debuter/">Fusion (FAO)</a></li><li><a href="/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/guides/bricscad-dxf/">BricsCAD → DXF</a></li><li><a href="/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/guides/inventor-tolerie-cam/">Inventor</a></li><li><a href="/guides/mastercam-parcours-2d-dynamic/">Mastercam 2D</a></li><li><a href="/guides/mastercam-post-tour/">Mastercam post et tour</a></li><li><a href="/guides/camworks-fao-solidworks/">CAMWorks</a></li><li><a href="/guides/fusion-plasma-post-par-table/">Fusion plasma : posts par table</a></li><li><a href="/guides/esprit-cam-multitache/">ESPRIT CAM</a></li><li><a href="/guides/onshape-tolerie-cam/">Onshape</a></li><li><a href="/guides/solidworks-mises-en-plan-cam/">SOLIDWORKS CAM et mises en plan</a></li><li><a href="/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/guides/gibbscam-fao/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/guides/logiciels/">Tous les logiciels →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/guides/procedes/">Par procédé</a></p>
+            <ul class="mega-list"><li><a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a></li><li><a href="/guides/laser-fibre/">Laser fibre</a></li><li><a href="/guides/jet-d-eau/">Jet d’eau</a></li><li><a href="/guides/routeur-cnc/">Routeur CNC</a></li><li><a href="/guides/fraiseuse-cnc/">Fraiseuse CNC</a></li><li><a href="/guides/tour-cnc/">Tour CNC</a></li><li><a href="/guides/presse-plieuse/">Presse plieuse</a></li><li><a href="/guides/fraiseuse-tour-conventionnels/">Fraiseuse et tour conventionnels</a></li><li><a href="/guides/plasma-biseau-chanfrein/">Plasma biseau (chanfrein)</a></li><li><a href="/guides/oxycoupage/">Oxycoupage</a></li><li><a href="/guides/electroerosion-fil-enfoncage/">Électroérosion (fil et enfonçage)</a></li><li><a href="/guides/usinage-5-axes/">Usinage 5 axes</a></li><li><a href="/guides/tour-fraiseur-decolleteuse-suisse/">Tour-fraiseur et décolleteuse suisse</a></li><li><a href="/guides/preparation-soudure-chanfrein/">Préparation de soudure</a></li><li><a href="/guides/ebavurage-finition/">Ébavurage et finition</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/guides/fondamentaux/">Par sujet</a></p>
+            <ul class="mega-list"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li><li><a href="/guides/avances-vitesses/">Avances et vitesses</a></li><li><a href="/guides/kerf-qualite-coupe/">Kerf et qualité de coupe</a></li><li><a href="/guides/pliage-k-factor/">Pliage : K-factor et déduction</a></li><li><a href="/guides/nuances-metaux/">Grades de métaux</a></li><li><a href="/guides/dxf-bonnes-pratiques/">DXF : bonnes pratiques</a></li><li class="more"><a href="/guides/fondamentaux/">Fondamentaux CNC →</a></li><li class="more"><a href="/guides/materiaux/">Matériaux, grades et alliages →</a></li><li class="more"><a href="/guides/depannage/">Dépannage →</a></li><li class="more"><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation →</a></li><li class="more"><a href="/codes-erreur/">Codes d’erreur et alarmes →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/prix/">
+              <span class="feature-k">Outil</span>
+              <strong>Prix des tôles</strong>
+              <span>Tôle, plaque, barre et tube : prix publiés chez les fournisseurs qui livrent au Québec, mis à jour chaque jour ouvrable.</span>
+            </a>
+            <a class="feature-card" href="/outils/calculateur-liquide-de-coupe/">
+              <span class="feature-k">Outil</span>
+              <strong>Calculateur de liquide de coupe</strong>
+              <span>Concentré, eau et réfractomètre pour votre machine</span>
+            </a>
+            <a class="mega-allguides" href="/guides/">Tous les guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/prix/"><span class="nav-short">Prix des métaux</span><span class="nav-full">Prix des métaux</span></a></li>
+    <li><a class="nav-link" href="/occasions/"><span class="nav-short">Occasions</span><span class="nav-full">Occasions</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/pieces/">Pièces</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outillage/">Outillage</a></li>
+    <li><a class="nav-link" href="/fournisseurs/">Fournisseurs</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outils/">Outils</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">Plus<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/pieces/">Pièces</a></li>
+          <li><a href="/outillage/">Outillage</a></li>
+          <li><a href="/outils/">Outils</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Rechercher</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Langue">
+        <a href="/guides/masso-g3-commande-sans-pc/" hreflang="fr-CA" lang="fr-CA" aria-current="true">FR</a><a href="/en/guides/masso-g3-pc-less-controller/" hreflang="en-CA" lang="en-CA">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/infolettre/">Infolettre</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Rechercher">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Rechercher un guide (ex. SheetCam, K-factor, scories)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Fermer</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>Aucun guide trouvé. Essayez un autre mot (logiciel, procédé, matériau).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="masso" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/logiciels/">Logiciels CAO / FAO et commandes</a></li><li aria-current="page">Masso G3</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://coupefab.ca/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/guides/"}, {"@type": "ListItem", "position": 3, "name": "Logiciels CAO / FAO et commandes", "item": "https://coupefab.ca/guides/logiciels/"}, {"@type": "ListItem", "position": 4, "name": "Masso G3"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/guides/logiciels/">Logiciels CAO / FAO et commandes</a></p>
+        <p class="kicker">Commande autonome · Masso</p>
+        <h1>Masso G3 : la commande CNC sans PC pour routeur, plasma, laser et petits tours</h1>
+        <p class="guide-lede">Ce que fait la commande autonome Masso G3 et G3 Touch : écran tactile 15 po, chargement par clé USB, 24 V c.c., fraiseuse et routeur jusqu’à 5 axes, tour X/Z, plasma avec DTHC et laser ; démarche de mise en service.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Débutant</li><li>9 min</li><li>7 modules</li><li>Quiz · 5</li><li>Point de vue : mécanicien d’atelier</li></ul>
+        <p class="c-rev">Révisé le <time datetime="2026-11-28">28 novembre 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="Ce que vous allez apprendre">
+        <p class="c-card-h">Ce que vous allez apprendre</p>
+        <ul class="c-learn"><li>Module 1 — Le matériel (selon Masso)</li><li>Module 2 — Les niveaux logiciels</li><li>Module 3 — Mise en service, dans l’ordre</li><li>Module 4 — Calibrer un axe</li><li>Module 5 — Plasma et laser</li></ul>
+        <p class="c-card-h">Compétences</p>
+        <ul class="c-skills"><li>masso</li><li>g3</li><li>g3 touch</li><li>pc-less</li><li>sans pc</li><li>standalone</li></ul>
+        <p class="c-card-h">Préalables</p>
+        <ul class="c-pre"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="Sur cette page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">Sur cette page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % lu · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-le-materiel-selon-masso" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Le matériel (selon Masso)</span></a></li><li><a href="#module-2-les-niveaux-logiciels" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Les niveaux logiciels</span></a></li><li><a href="#module-3-mise-en-service-dans-l-ordre" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Mise en service, dans l’ordre</span></a></li><li><a href="#module-4-calibrer-un-axe" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Calibrer un axe</span></a></li><li><a href="#module-5-plasma-et-laser" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Plasma et laser</span></a></li><li><a href="#erreurs-frequentes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Erreurs fréquentes</span></a></li><li><a href="#liste-de-verification" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Liste de vérification</span></a></li></ol><p class="c-toc-app">Annexes</p><ol class="c-toc-apps"><li><a href="#a-retenir"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À retenir</span></a></li><li><a href="#verifiez-vos-acquis"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Vérifiez vos acquis</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#a-valider-en-atelier-michael"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À valider en atelier (Michaël)</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="Le mot du mécanicien"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>Le mot du mécanicien</p><p class="c-voice-t">La Masso est une commande autonome, sans PC : alimentée en 24 V, programmes par clé USB ou Wi-Fi. Pour un routeur ou une table plasma de petit atelier, ça enlève les soucis de Windows et de pilotes. Le reste, c’est l’ordre de mise en service : arrêt d’urgence, axes, limites, référencement.</p><div class="c-floor"><p class="c-floor-h">Sur le plancher</p><ul><li>Suivez le guide de démarrage propre à votre type de machine.</li><li>Gardez une clé USB dédiée aux programmes et une autre pour la sauvegarde des réglages.</li></ul></div></section>
+<p>La <strong>Masso G3</strong> est une commande CNC <strong>autonome</strong> : matériel et logiciel intégrés, sans PC à maintenir, sans pilotes ni carte de mouvement. Le modèle actuel, la <strong>G3 Touch</strong>, ajoute un écran tactile industriel de 15 pouces, un arrêt d’urgence et deux boutons. Elle vise les routeurs, tables plasma, lasers de gravure, fraiseuses et petits tours d’atelier, souvent en rétrofit. Ce guide couvre le matériel, les niveaux logiciels, la mise en service dans l’ordre recommandé par Masso et le calibrage des axes.</p>
+<h2 id="module-1-le-materiel-selon-masso" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Le matériel (selon Masso)</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Élément</th><th>Masso G3 Touch (modèle actuel)</th><th>Masso G3 VGA (obsolète, toujours supporté)</th></tr></thead><tbody>
+<tr><td>Écran</td><td>15 po tactile capacitif, 1024 × 768</td><td>Sortie VGA vers un écran externe</td></tr>
+<tr><td>Commandes</td><td>Tactile, arrêt d’urgence intégré, boutons marche et arrêt de cycle</td><td>Clavier et souris USB</td></tr>
+<tr><td>Alimentation</td><td>24 V c.c. (23 à 25 V), au moins 1,5 A</td><td>12 à 25 V c.c., au moins 1,5 A</td></tr>
+<tr><td>Montage</td><td>Trous VESA à l’arrière</td><td>Rail DIN 35 mm</td></tr>
+</tbody></table></div>
+<p>Communs à tous les modèles :</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody>
+<tr><td>Axes</td><td>Fraiseuse/routeur : 5 axes ; tour : X et Z</td></tr>
+<tr><td>Entrées</td><td>24, isolées optiquement, 5 à 24 V</td></tr>
+<tr><td>Sorties</td><td>18 sorties TTL, 5 V à 5 mA (source seulement)</td></tr>
+<tr><td>Signaux moteurs</td><td>Pas et direction, vers variateurs pas à pas ou servo externes</td></tr>
+<tr><td>USB</td><td>4 ports USB-A</td></tr>
+<tr><td>Connectivité</td><td>Wi-Fi de série (MASSO Link, myWorkshop, application mobile)</td></tr>
+<tr><td>Refroidissement</td><td>Sans ventilateur ni filtre</td></tr>
+</tbody></table></div>
+<aside class="callout callout-warn"><p class="callout-label">Attention</p><p>Les sorties TTL fournissent 5 mA : assez pour un relais statique ou le module relais Masso, jamais pour une charge directe (bobine de contacteur, solénoïde, torche).</p></aside>
+<h2 id="module-2-les-niveaux-logiciels" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Les niveaux logiciels</h2>
+<p>Les trois niveaux tournent sur le même matériel ; on monte de niveau par simple mise à niveau dans myWorkshop.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Fonction</th><th>Core</th><th>Advanced</th><th>Professional</th></tr></thead><tbody>
+<tr><td>3 et 5 axes, origines, palpage, conversationnel</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Contrôle de broche (VFD, PWM, STEP), laser de gravure</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>Plasma avec DTHC (multi-tête plasma seulement)</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td><strong>Compensation de rayon d’outil</strong></td><td>–</td><td>✓</td><td>✓</td></tr>
+<tr><td>Changeur d’outils automatique, arrosage, lubrification</td><td>–</td><td>✓</td><td>✓</td></tr>
+<tr><td>Marche à vide, saut à la ligne, multi-tête complet</td><td>–</td><td>✓</td><td>✓</td></tr>
+<tr><td>Scripts Lua</td><td>–</td><td>–</td><td>✓</td></tr>
+</tbody></table></div>
+<aside class="callout callout-note"><p class="callout-label">À savoir</p><p>La compensation de rayon (<code>G41</code>/<code>G42</code>) n’est pas dans le niveau Core. Si votre FAO sort des parcours compensés à la commande, il faut le niveau Advanced, ou sortir les parcours compensés dans la FAO. Voir <a href="/guides/post-processeurs/">Post-processeurs</a>.</p></aside>
+<h2 id="module-3-mise-en-service-dans-l-ordre" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Mise en service, dans l’ordre</h2>
+<p>Le guide de démarrage Masso insiste sur l’ordre : certains réglages dépendent des précédents.</p>
+<ol class="steps"><li><strong>Alimentation</strong> avec un fusible de 1 A sur l’alimentation de la Masso (un court-circuit sur les bornes auxiliaires peut détruire la carte).</li><li><strong>Logiciel</strong> téléchargé depuis myWorkshop, chargé au démarrage. <strong>Changez le mot de passe par défaut.</strong></li><li><strong>Arrêt d’urgence</strong> : obligatoire, la Masso ne fonctionne pas sans. Le circuit d’arrêt doit couper lui-même les variateurs et la source plasma ; l’entrée Masso ne fait que signaler l’arrêt.</li><li><strong>Câblage et réglage des axes</strong> (distance par tour, impulsions par tour, vitesse maximale, accélération, limites, jeu jusqu’à 10 mm).</li><li><strong>Limites logicielles</strong> : la Masso ne bouge pas un axe dont les limites mini et maxi sont à zéro ; c’est l’erreur la plus fréquente.</li><li><strong>Référencement</strong> : un capteur par axe, y compris les axes asservis d’un portique.</li><li><strong>Palpage</strong> (plaque, palpeur ou mesureur d’outil) et origines pièce.</li><li><strong>Post Masso</strong> dans la FAO, essai à vide.</li></ol>
+<aside class="callout callout-warn"><p class="callout-label">Attention</p><p>À l’arrêt d’urgence, les axes décélèrent au lieu de s’arrêter net. Pour un arrêt immédiat, faites passer l’activation des variateurs par un relais d’arrêt d’urgence.</p></aside>
+<h2 id="module-4-calibrer-un-axe" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Calibrer un axe</h2>
+<p>Deux valeurs par axe : <strong>distance par tour</strong> de moteur et <strong>impulsions par tour</strong> (réglées sur le variateur).</p>
+<aside class="callout callout-example"><p class="callout-label">Exemple résolu</p><p><strong>Calcul et correction</strong> (valeurs illustratives).</p>
+<ul><li><strong>Vis à billes au pas de 5 mm</strong>, en direct, variateur à 1 600 impulsions par tour : distance par tour = 5 mm, soit 320 impulsions par mm.</li><li><strong>Crémaillère module 1,5, pignon de 20 dents</strong>, réduction 3:1 par courroie : diamètre primitif 30 mm, π × 30 ≈ 94,25 mm par tour de pignon, ÷ 3 ≈ <strong>31,42 mm</strong> par tour de moteur.</li><li><strong>Correction après mesure</strong> : on commande 500 mm, on mesure 497,5 mm au ruban étalonné ou à la règle. Nouvelle distance par tour = 5 × 497,5 ÷ 500 = <strong>4,975 mm</strong>.</li></ul>
+<p>Mesurez sur la plus grande distance possible : l’erreur de lecture pèse moins.</p></aside>
+<h2 id="module-5-plasma-et-laser" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Plasma et laser</h2>
+<ul><li>Masso <strong>n’a pas de contrôle de hauteur intégré</strong> : le module <strong>DTHC</strong> (option) lit la tension d’arc et maintient la hauteur ; la tension de coupe se règle dans le G-code et dans l’onglet Plasma.</li><li>Avec le logiciel version 5 et <code>G200</code>, chaque <code>M3</code> fait automatiquement le palpage, la montée à la hauteur de perçage, le perçage et la descente à la hauteur de coupe.</li><li>Le <strong>saut à la ligne</strong> en plasma revient au dernier <code>M5</code> pour toujours repartir avec un perçage complet.</li><li>Plasma On/Off sur une sortie TTL, <strong>par le module relais</strong>. Masso publie un exemple de câblage pour les Hypertherm Powermax 45, 65 et 85.</li></ul>
+<p>Pour les réglages de coupe, voir <a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a> et <a href="/guides/depannage-thc-oscille-plonge/">THC qui oscille ou plonge</a>.</p>
+<h2 id="erreurs-frequentes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Erreurs fréquentes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Erreur</th><th>Conséquence</th><th>Correction</th></tr></thead><tbody>
+<tr><td>Limites logicielles laissées à zéro</td><td>L’axe ne bouge pas</td><td>Grandes valeurs temporaires, puis vraies limites</td></tr>
+<tr><td>Arrêt d’urgence seulement sur l’entrée Masso</td><td>Variateurs et torche toujours alimentés</td><td>Circuit d’arrêt qui coupe les variateurs et la source</td></tr>
+<tr><td>Post générique</td><td>Codes de torche ou d’outil faux</td><td>Post Masso</td></tr>
+<tr><td>Compensation de rayon en niveau Core</td><td>Fonction refusée</td><td>Niveau Advanced ou parcours compensé en FAO</td></tr>
+<tr><td>Sortie TTL sur une charge directe</td><td>Sortie détruite</td><td>Module relais</td></tr>
+<tr><td>Pas de sauvegarde avant mise à jour</td><td>Réglages perdus</td><td>Save &amp; Load Settings</td></tr>
+<tr><td>Pendentif tiers</td><td>Comportement erratique</td><td>Pendentif MPG Masso seulement (pas d’USB)</td></tr>
+</tbody></table></div>
+<h2 id="liste-de-verification" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Liste de vérification</h2>
+<ul class="checklist"><li>Fusible de 1 A sur l’alimentation</li><li>Niveau logiciel adapté (compensation, changeur, Lua)</li><li>Mot de passe par défaut changé</li><li>Arrêt d’urgence câblé pour couper variateurs et source plasma, testé</li><li>Limites logicielles et référencement réglés</li><li>Axes calibrés sur une distance mesurée</li><li>Post Masso sélectionné ; codes M de torche ou de laser vérifiés</li><li>Sauvegarde des réglages faite</li></ul>
+<section class="c-key" aria-labelledby="a-retenir"><h2 id="a-retenir">À retenir</h2><ul><li>Commande autonome, sans ordinateur ; G3 Touch avec écran tactile de 15 po (le modèle VGA est obsolète mais supporté).</li><li>Alimentation 24 V c.c. avec fusible de 1 A ; signaux moteurs pas et direction ; sorties TTL de 5 mA à passer par un relais.</li><li>Niveaux Core, Advanced, Professional : la compensation de rayon demande Advanced, les scripts Lua Professional.</li><li>Limites logicielles à zéro = axe immobile ; l’arrêt d’urgence doit couper les variateurs lui-même.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="verifiez-vos-acquis"><h2 id="verifiez-vos-acquis">Vérifiez vos acquis</h2><p class="c-quiz-d">5 questions · corrigé instantané, rien n’est envoyé</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>La Masso a-t-elle besoin d’un PC ?</legend><label class="c-opt"><input type="radio" name="masso-q1" value="1" data-ok><span>Non, elle est autonome</span></label><label class="c-opt"><input type="radio" name="masso-q1" value="2"><span>Seulement pour le plasma</span></label><label class="c-opt"><input type="radio" name="masso-q1" value="0"><span>Oui</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Non, elle est autonome</strong> Les programmes arrivent par clé USB ou par le Wi-Fi intégré.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Quels signaux envoie-t-elle aux moteurs ?</legend><label class="c-opt"><input type="radio" name="masso-q2" value="2"><span>EtherCAT</span></label><label class="c-opt"><input type="radio" name="masso-q2" value="0" data-ok><span>Pas et direction</span></label><label class="c-opt"><input type="radio" name="masso-q2" value="1"><span>Analogique ±10 V seulement</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Pas et direction</strong> Selon la fiche Masso.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Comment personnaliser son comportement ?</legend><label class="c-opt"><input type="radio" name="masso-q3" value="2"><span>Impossible</span></label><label class="c-opt"><input type="radio" name="masso-q3" value="1"><span>En modifiant Windows</span></label><label class="c-opt"><input type="radio" name="masso-q3" value="0" data-ok><span>Par scripts Lua</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Par scripts Lua</strong> Les scripts Lua sont inclus au niveau Professional.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>On commande 500 mm, l’axe fait 497,5 mm avec une distance par tour de 5 mm. Nouvelle valeur ?</legend><label class="c-opt"><input type="radio" name="masso-q4" value="2"><span>5,000 mm</span></label><label class="c-opt"><input type="radio" name="masso-q4" value="1"><span>5,025 mm</span></label><label class="c-opt"><input type="radio" name="masso-q4" value="0" data-ok><span>4,975 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>4,975 mm</strong> 5 × 497,5 ÷ 500 = 4,975 mm : l’axe parcourt réellement moins par tour.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>Quel niveau logiciel faut-il pour la compensation de rayon G41/G42 ?</legend><label class="c-opt"><input type="radio" name="masso-q5" value="0"><span>Core</span></label><label class="c-opt"><input type="radio" name="masso-q5" value="1" data-ok><span>Advanced (ou Professional)</span></label><label class="c-opt"><input type="radio" name="masso-q5" value="2"><span>Aucun, impossible sur Masso</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Advanced (ou Professional)</strong> La compensation de rayon n’est pas dans Core.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Vérifier mes réponses</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Recommencer</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="pourquoi-une-commande-sans-pc">Pourquoi une commande sans PC ?</h3>
+<p>Moins de pannes liées au PC (mises à jour, pilotes, virus) et une mise en service plus simple. En contrepartie, l’écosystème (pendentif, modules, post) est propre à Masso.</p>
+<h3 id="masso-ou-acorn">Masso ou Acorn ?</h3>
+<p>Masso est autonome ; <a href="/guides/centroid-acorn-cnc12/">Centroid Acorn</a> utilise un PC avec CNC12. Pour une carte PC très flexible, voir aussi <a href="/guides/planetcnc-tng-mk3/">PlanetCNC TNG</a>.</p>
+<h3 id="masso-convient-elle-a-une-table-plasma">Masso convient-elle à une table plasma ?</h3>
+<p>Oui, avec le module DTHC ; le plasma avec DTHC est inclus dès le niveau Core.</p>
+<section class="review-box"><h2 id="a-valider-en-atelier-michael">À valider en atelier (Michaël)</h2>
+<ul><li>Retour d’expérience sur une Masso en plasma ou routeur.</li><li>Niveau logiciel conseillé par procédé.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://www.masso.com.au/masso-controllers/" class="ext" rel="noopener">MASSO — G3 et G3 Touch</a> : écran 15 po, clé USB, 24 V c.c., sans ventilateur, autonome. Consulté le 28 novembre 2026.</li><li><a href="https://docs.masso.com.au/MASSO_FAQ/masso_g3_series" class="ext" rel="noopener">MASSO Documentation — G3 Series, modèles</a> : G3 Touch et G3 VGA (obsolète), alimentation, 5 axes, entrées et sorties, Wi-Fi, consulté le 28 novembre 2026.</li><li><a href="https://docs.masso.com.au/controller-portfolio-specifications" class="ext" rel="noopener">MASSO Documentation — Controller Portfolio, Specifications</a> : niveaux Core, Advanced et Professional, consulté le 28 novembre 2026.</li><li><a href="https://docs.masso.com.au/quick-start-guides/setup-masso-plasma" class="ext" rel="noopener">MASSO Documentation — Plasma Quick Start</a> : ordre de mise en service, fusible, arrêt d’urgence, limites logicielles, <code>G200</code>, DTHC, saut à la ligne, consulté le 28 novembre 2026.</li><li><a href="https://buildyourcnc.com/products/masso-g3-touch" class="ext" rel="noopener">BuildYourCNC (revendeur) — Masso G3 Touch</a> : autonome sans PC, écran 15 po, 24 entrées isolées, 18 sorties. Consulté le 28 novembre 2026.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Parcours"><a class="c-pn c-prev" href="/guides/centroid-acorn-cnc12/" rel="prev"><span>← Leçon précédente</span><strong>Centroid Acorn</strong></a><a class="c-pn c-next" href="/guides/planetcnc-tng-mk3/" rel="next"><span>Leçon suivante →</span><strong>PlanetCNC TNG</strong></a></nav>
+      <p class="report"><a href="/a-propos/#contact">Une erreur, un ajout ? Écrivez-nous →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Guides connexes</h2><div class="gcards" data-pager="24"><a class="gcard" href="/guides/centroid-acorn-cnc12/" data-hub="software"><span class="card-meta">Commande PC · Centroid · Débutant · 5 min de lecture</span><strong>Centroid Acorn et CNC12 : choisir la licence, câbler et démarrer sans se tromper</strong><span class="card-desc">La carte Acorn de Centroid avec le logiciel CNC12 : niveaux Free, Pro et Ultimate, licence liée au numéro de série, Intercon, démarche de mise en service et pièges d’une rétrofit.</span></a><a class="gcard" href="/guides/planetcnc-tng-mk3/" data-hub="software"><span class="card-meta">Commande PC · PlanetCNC · Intermédiaire · 5 min de lecture</span><strong>PlanetCNC TNG et contrôleurs Mk3 : remplacer le port parallèle et piloter jusqu’à 9 axes</strong><span class="card-desc">Le contrôleur PlanetCNC Mk3/9 (USB ou Ethernet, 9 axes pas/direction) et le logiciel TNG : licence obligatoire, limite de 25 mouvements sans licence, démarche de mise en service et pièges.</span></a><a class="gcard" href="/guides/routeur-cnc/" data-hub="process"><span class="card-meta">Procédé · usinage · Débutant · 5 min de lecture</span><strong>Routeur CNC : bois, plastiques et aluminium, de la fixation au premier fichier</strong><span class="card-desc">Comment fonctionne un routeur CNC, choisir les fraises, fixer la pièce (table à vide, martyr, brides), régler l’origine, calculer la charge de copeau et éviter les brûlures et les pièces qui bougent.</span></a><a class="gcard" href="/guides/decoupe-plasma-cnc/" data-hub="process"><span class="card-meta">Procédé · découpe thermique · Débutant · 8 min de lecture</span><strong>Découpe plasma CNC : comment ça marche et comment bien démarrer</strong><span class="card-desc">Principe de l’arc plasma, plasma à l’air ou haute définition, contrôle de hauteur (THC), table à eau ou aspirante, chaîne logicielle et réglages : la vue d’ensemble pour choisir et réussir ses premières coupes.</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">Un guide par semaine, en français d’abord</p><p>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</p></div>
+    <p><a class="btn" href="/infolettre/">Infolettre →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Masso G3 : la commande CNC sans PC pour routeur, plasma, laser et petits tours", "description": "Ce que fait la commande autonome Masso G3 et G3 Touch : écran tactile 15 po, chargement par clé USB, 24 V c.c., fraiseuse et routeur jusqu’à 5 axes, tour X/Z, plasma avec DTHC et laser ; démarche de mise en service.", "inLanguage": "fr-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/guides/masso-g3-commande-sans-pc/", "mainEntityOfPage": "https://coupefab.ca/guides/masso-g3-commande-sans-pc/", "proficiencyLevel": "Beginner", "educationalLevel": "Débutant", "learningResourceType": "Lesson", "timeRequired": "PT9M", "teaches": ["Module 1 — Le matériel (selon Masso)", "Module 2 — Les niveaux logiciels", "Module 3 — Mise en service, dans l’ordre", "Module 4 — Calibrer un axe", "Module 5 — Plasma et laser"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["masso", "g3", "g3 touch", "pc-less", "sans pc", "standalone", "routeur", "plasma", "dthc", "laser", "lightburn", "lathe", "mill", "lua", "wifi", "usb"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Masso G3 : la commande CNC sans PC pour routeur, plasma, laser et petits tours", "description": "Ce que fait la commande autonome Masso G3 et G3 Touch : écran tactile 15 po, chargement par clé USB, 24 V c.c., fraiseuse et routeur jusqu’à 5 axes, tour X/Z, plasma avec DTHC et laser ; démarche de mise en service.", "inLanguage": "fr-CA", "step": [{"@type": "HowToStep", "name": "Alimentation avec un fusible de 1 A sur l’alimentation de la Masso (un court-circuit sur les bornes auxiliaire", "text": "Alimentation avec un fusible de 1 A sur l’alimentation de la Masso (un court-circuit sur les bornes auxiliaires peut détruire la carte)."}, {"@type": "HowToStep", "name": "Logiciel téléchargé depuis myWorkshop, chargé au démarrage", "text": "Logiciel téléchargé depuis myWorkshop, chargé au démarrage. Changez le mot de passe par défaut."}, {"@type": "HowToStep", "name": "Arrêt d’urgence ", "text": "Arrêt d’urgence : obligatoire, la Masso ne fonctionne pas sans. Le circuit d’arrêt doit couper lui-même les variateurs et la source plasma ; l’entrée Masso ne fait que signaler l’arrêt."}, {"@type": "HowToStep", "name": "Câblage et réglage des axes (distance par tour, impulsions par tour, vitesse maximale, accélération, limites, ", "text": "Câblage et réglage des axes (distance par tour, impulsions par tour, vitesse maximale, accélération, limites, jeu jusqu’à 10 mm)."}, {"@type": "HowToStep", "name": "Limites logicielles ", "text": "Limites logicielles : la Masso ne bouge pas un axe dont les limites mini et maxi sont à zéro ; c’est l’erreur la plus fréquente."}, {"@type": "HowToStep", "name": "Référencement ", "text": "Référencement : un capteur par axe, y compris les axes asservis d’un portique."}, {"@type": "HowToStep", "name": "Palpage (plaque, palpeur ou mesureur d’outil) et origines pièce", "text": "Palpage (plaque, palpeur ou mesureur d’outil) et origines pièce."}, {"@type": "HowToStep", "name": "Post Masso dans la FAO, essai à vide", "text": "Post Masso dans la FAO, essai à vide."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pourquoi une commande sans PC ?", "acceptedAnswer": {"@type": "Answer", "text": "Moins de pannes liées au PC (mises à jour, pilotes, virus) et une mise en service plus simple. En contrepartie, l’écosystème (pendentif, modules, post) est propre à Masso."}}, {"@type": "Question", "name": "Masso ou Acorn ?", "acceptedAnswer": {"@type": "Answer", "text": "Masso est autonome ; Centroid Acorn utilise un PC avec CNC12. Pour une carte PC très flexible, voir aussi PlanetCNC TNG ."}}, {"@type": "Question", "name": "Masso convient-elle à une table plasma ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, avec le module DTHC ; le plasma avec DTHC est inclus dès le niveau Core."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>La référence francophone de la découpe CNC et de la fabrication métallique : guides vérifiés, prix des tôles comparés, occasions au Québec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/guides/logiciels/">Logiciels CAO / FAO et commandes</a></li>
+        <li><a href="/guides/procedes/">Procédés de coupe et d’usinage</a></li>
+        <li><a href="/guides/fondamentaux/">Fondamentaux CNC</a></li>
+        <li><a href="/guides/materiaux/">Matériaux, grades et alliages</a></li>
+        <li><a href="/guides/depannage/">Dépannage</a></li>
+        <li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li>
+        <li><a href="/codes-erreur/">Codes d’erreur</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explorer</p>
+      <ul>
+        <li><a href="/prix/">Prix des métaux</a></li>
+        <li><a href="/occasions/">Occasions</a></li>
+        <li><a href="/pieces/">Pièces</a></li>
+        <li><a href="/outillage/">Outillage</a></li>
+        <li><a href="/outils/calculateur-liquide-de-coupe/">Calculateur de liquide de coupe</a></li>
+        <li><a href="/fournisseurs/">Fournisseurs</a></li>
+        <li><a href="/outils/">Outils</a></li>
+        <li><a href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        <li><a href="/nouvelles/">Nouvelles</a></li>
+        <li><a href="/infolettre/">Infolettre</a></li>
+        <li><a href="/annoncer/">Annoncer</a></li>
+        <li><a href="/a-propos/">À propos</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Mentions</p>
+      <ul>
+        <li><a href="/divulgation/">Divulgation (aucune affiliation)</a></li>
+        <li><a href="/confidentialite/">Confidentialité (Loi 25)</a></li>
+        <li><a href="/conditions/">Conditions d’utilisation</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Québec, Canada. Aucun lien d’affiliation ni publicité payante. Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre descriptif. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="Navigation de l’app"><a class="cf-tab" href="/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Accueil</span></a><a class="cf-tab" href="/fournisseurs/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Fournisseurs</span></a><a class="cf-tab" href="/prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Prix des métaux</span></a><a class="cf-tab" href="/outils/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Outils</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">Plus</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">Plus</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/ajouter-vos-prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Ajouter vos prix</b><small>Fournisseurs : publiez vos prix gratuitement</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAO/FAO, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/occasions/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Occasions<small>Machines au Québec</small></span></a></li><li><a class="cf-tile" href="/pieces/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Pièces<small>Consommables, pièces</small></span></a></li><li><a class="cf-tile" href="/outillage/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Outillage<small>Fraises, forets, inserts</small></span></a></li><li><a class="cf-tile" href="/nouvelles/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>Nouvelles<small>CNC dans le monde</small></span></a></li><li><a class="cf-tile" href="/codes-erreur/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Codes d’erreur<small>Alarmes Fanuc, Haas…</small></span></a></li><li><a class="cf-tile" href="/outils/calculateur-liquide-de-coupe/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Liquide de coupe<small>Calculateur</small></span></a></li><li><a class="cf-tile" href="/annoncer/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Annoncer<small>Visibilité fournisseurs</small></span></a></li><li><a class="cf-tile" href="/a-propos/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>À propos<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Rechercher<small>Guides et machines</small></span></button></li></ul>
+    <a class="cf-news" href="/infolettre/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Infolettre</b><small>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Langue"><a href="/guides/masso-g3-commande-sans-pc/" hreflang="fr-CA" lang="fr-CA" aria-current="true">Français</a><a href="/en/guides/masso-g3-pc-less-controller/" hreflang="en-CA" lang="en-CA">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Installer l’app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Installer l’app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Installer l’app</b><span>Plein écran, depuis l’écran d’accueil</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Installer</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Plus tard"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Ajouter CoupeFab à l’écran d’accueil</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Touchez <b>Partager</b> dans la barre de Safari.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choisissez <b>Sur l’écran d’accueil</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Touchez <b>Ajouter</b> : CoupeFab s’ouvre ensuite en plein écran, comme une app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
