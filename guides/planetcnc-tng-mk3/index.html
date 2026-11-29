@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PlanetCNC TNG et contrôleurs Mk3 : remplacer le port parallèle et piloter jusqu’à 9 axes — CoupeFab</title>
+<meta name="description" content="Le contrôleur PlanetCNC Mk3/9 (USB ou Ethernet, 9 axes pas/direction) et le logiciel TNG : licence obligatoire, limite de 25 mouvements sans licence, démarche de mise en service et pièges.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/guides/planetcnc-tng-mk3/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/planetcnc-tng-mk3/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/planetcnc-tng-mk3/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/planetcnc-tng-mk3/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PlanetCNC TNG et contrôleurs Mk3 : remplacer le port parallèle et piloter jusqu’à 9 axes — CoupeFab">
+<meta property="og:description" content="Le contrôleur PlanetCNC Mk3/9 (USB ou Ethernet, 9 axes pas/direction) et le logiciel TNG : licence obligatoire, limite de 25 mouvements sans licence, démarche de mise en service et pièges.">
+<meta property="og:url" content="https://coupefab.ca/guides/planetcnc-tng-mk3/">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — guides CNC et prix des tôles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-fr.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="fr" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/" aria-label="CoupeFab — Accueil"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Navigation principale">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/guides/logiciels/">Par logiciel</a></p>
+            <ul class="mega-list two"><li><a href="/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/guides/debuter-sheetcam/">SheetCam</a></li><li><a href="/guides/solidworks-tolerie-dxf/">SOLIDWORKS tôlerie</a></li><li><a href="/guides/autocad-nettoyer-dxf/">AutoCAD (DXF)</a></li><li><a href="/guides/fusion-fao-debuter/">Fusion (FAO)</a></li><li><a href="/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/guides/bricscad-dxf/">BricsCAD → DXF</a></li><li><a href="/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/guides/inventor-tolerie-cam/">Inventor</a></li><li><a href="/guides/mastercam-parcours-2d-dynamic/">Mastercam 2D</a></li><li><a href="/guides/mastercam-post-tour/">Mastercam post et tour</a></li><li><a href="/guides/camworks-fao-solidworks/">CAMWorks</a></li><li><a href="/guides/fusion-plasma-post-par-table/">Fusion plasma : posts par table</a></li><li><a href="/guides/esprit-cam-multitache/">ESPRIT CAM</a></li><li><a href="/guides/onshape-tolerie-cam/">Onshape</a></li><li><a href="/guides/solidworks-mises-en-plan-cam/">SOLIDWORKS CAM et mises en plan</a></li><li><a href="/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/guides/gibbscam-fao/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/guides/logiciels/">Tous les logiciels →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/guides/procedes/">Par procédé</a></p>
+            <ul class="mega-list"><li><a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a></li><li><a href="/guides/laser-fibre/">Laser fibre</a></li><li><a href="/guides/jet-d-eau/">Jet d’eau</a></li><li><a href="/guides/routeur-cnc/">Routeur CNC</a></li><li><a href="/guides/fraiseuse-cnc/">Fraiseuse CNC</a></li><li><a href="/guides/tour-cnc/">Tour CNC</a></li><li><a href="/guides/presse-plieuse/">Presse plieuse</a></li><li><a href="/guides/fraiseuse-tour-conventionnels/">Fraiseuse et tour conventionnels</a></li><li><a href="/guides/plasma-biseau-chanfrein/">Plasma biseau (chanfrein)</a></li><li><a href="/guides/oxycoupage/">Oxycoupage</a></li><li><a href="/guides/electroerosion-fil-enfoncage/">Électroérosion (fil et enfonçage)</a></li><li><a href="/guides/usinage-5-axes/">Usinage 5 axes</a></li><li><a href="/guides/tour-fraiseur-decolleteuse-suisse/">Tour-fraiseur et décolleteuse suisse</a></li><li><a href="/guides/preparation-soudure-chanfrein/">Préparation de soudure</a></li><li><a href="/guides/ebavurage-finition/">Ébavurage et finition</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/guides/fondamentaux/">Par sujet</a></p>
+            <ul class="mega-list"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li><li><a href="/guides/avances-vitesses/">Avances et vitesses</a></li><li><a href="/guides/kerf-qualite-coupe/">Kerf et qualité de coupe</a></li><li><a href="/guides/pliage-k-factor/">Pliage : K-factor et déduction</a></li><li><a href="/guides/nuances-metaux/">Grades de métaux</a></li><li><a href="/guides/dxf-bonnes-pratiques/">DXF : bonnes pratiques</a></li><li class="more"><a href="/guides/fondamentaux/">Fondamentaux CNC →</a></li><li class="more"><a href="/guides/materiaux/">Matériaux, grades et alliages →</a></li><li class="more"><a href="/guides/depannage/">Dépannage →</a></li><li class="more"><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation →</a></li><li class="more"><a href="/codes-erreur/">Codes d’erreur et alarmes →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/prix/">
+              <span class="feature-k">Outil</span>
+              <strong>Prix des tôles</strong>
+              <span>Tôle, plaque, barre et tube : prix publiés chez les fournisseurs qui livrent au Québec, mis à jour chaque jour ouvrable.</span>
+            </a>
+            <a class="feature-card" href="/outils/calculateur-liquide-de-coupe/">
+              <span class="feature-k">Outil</span>
+              <strong>Calculateur de liquide de coupe</strong>
+              <span>Concentré, eau et réfractomètre pour votre machine</span>
+            </a>
+            <a class="mega-allguides" href="/guides/">Tous les guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/prix/"><span class="nav-short">Prix des métaux</span><span class="nav-full">Prix des métaux</span></a></li>
+    <li><a class="nav-link" href="/occasions/"><span class="nav-short">Occasions</span><span class="nav-full">Occasions</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/pieces/">Pièces</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outillage/">Outillage</a></li>
+    <li><a class="nav-link" href="/fournisseurs/">Fournisseurs</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outils/">Outils</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">Plus<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/pieces/">Pièces</a></li>
+          <li><a href="/outillage/">Outillage</a></li>
+          <li><a href="/outils/">Outils</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Rechercher</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Langue">
+        <a href="/guides/planetcnc-tng-mk3/" hreflang="fr-CA" lang="fr-CA" aria-current="true">FR</a><a href="/en/guides/planetcnc-tng-mk3/" hreflang="en-CA" lang="en-CA">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/infolettre/">Infolettre</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Rechercher">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Rechercher un guide (ex. SheetCam, K-factor, scories)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Fermer</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>Aucun guide trouvé. Essayez un autre mot (logiciel, procédé, matériau).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="planetcnc" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/logiciels/">Logiciels CAO / FAO et commandes</a></li><li aria-current="page">PlanetCNC TNG</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://coupefab.ca/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/guides/"}, {"@type": "ListItem", "position": 3, "name": "Logiciels CAO / FAO et commandes", "item": "https://coupefab.ca/guides/logiciels/"}, {"@type": "ListItem", "position": 4, "name": "PlanetCNC TNG"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/guides/logiciels/">Logiciels CAO / FAO et commandes</a></p>
+        <p class="kicker">Commande PC · PlanetCNC</p>
+        <h1>PlanetCNC TNG et contrôleurs Mk3 : remplacer le port parallèle et piloter jusqu’à 9 axes</h1>
+        <p class="guide-lede">Le contrôleur PlanetCNC Mk3/9 (USB ou Ethernet, 9 axes pas/direction) et le logiciel TNG : licence obligatoire, limite de 25 mouvements sans licence, démarche de mise en service et pièges.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermédiaire</li><li>7 min</li><li>6 modules</li><li>Quiz · 4</li><li>Point de vue : mécanicien d’atelier</li></ul>
+        <p class="c-rev">Révisé le <time datetime="2026-11-28">28 novembre 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="Ce que vous allez apprendre">
+        <p class="c-card-h">Ce que vous allez apprendre</p>
+        <ul class="c-learn"><li>Module 1 — Le matériel (contrôleur Mk3, selon PlanetCNC)</li><li>Module 2 — Mise en service</li><li>Module 3 — Pas par unité et vitesse maximale</li><li>Module 4 — Plasma, routeur, fraiseuse</li><li>Erreurs fréquentes</li></ul>
+        <p class="c-card-h">Compétences</p>
+        <ul class="c-skills"><li>planetcnc</li><li>tng</li><li>mk3</li><li>mk3/9</li><li>mk3/4</li><li>usb</li></ul>
+        <p class="c-card-h">Préalables</p>
+        <ul class="c-pre"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="Sur cette page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">Sur cette page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % lu · 6 modules</p><ol class="c-toc-mods"><li><a href="#module-1-le-materiel-controleur-mk3-selon-planetcnc" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Le matériel (contrôleur Mk3, selon PlanetCNC)</span></a></li><li><a href="#module-2-mise-en-service" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Mise en service</span></a></li><li><a href="#module-3-pas-par-unite-et-vitesse-maximale" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Pas par unité et vitesse maximale</span></a></li><li><a href="#module-4-plasma-routeur-fraiseuse" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Plasma, routeur, fraiseuse</span></a></li><li><a href="#erreurs-frequentes" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Erreurs fréquentes</span></a></li><li><a href="#liste-de-verification" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Liste de vérification</span></a></li></ol><p class="c-toc-app">Annexes</p><ol class="c-toc-apps"><li><a href="#a-retenir"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À retenir</span></a></li><li><a href="#verifiez-vos-acquis"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Vérifiez vos acquis</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#a-valider-en-atelier-michael"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À valider en atelier (Michaël)</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="Le mot du mécanicien"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>Le mot du mécanicien</p><p class="c-voice-t">Le contrôleur PlanetCNC est compact et capable : jusqu’à 9 axes, en USB ou Ethernet. Deux choses à savoir avant d’acheter : le logiciel TNG ne fonctionne qu’avec ses propres contrôleurs, et sans licence la machine est limitée à 25 mouvements.</p><div class="c-floor"><p class="c-floor-h">Sur le plancher</p><ul><li>Prévoyez le coût de la licence dans le budget du contrôleur.</li><li>Testez chaque entrée de fin de course dans TNG avant le premier homing.</li></ul></div></section>
+<p><strong>PlanetCNC</strong> fabrique des contrôleurs de mouvement qui relient un PC aux variateurs pas/direction par <strong>USB ou Ethernet</strong>, et le logiciel <strong>TNG</strong> qui les pilote. Le contrôleur génère lui-même les impulsions : le PC ne fait qu’envoyer le programme et afficher l’état. C’est un remplacement courant pour une vieille carte à port parallèle sur un routeur, une fraiseuse ou une table plasma. Ce guide présente le matériel, la mise en service pas à pas, le calcul des pas par unité et des vitesses maximales, et les pièges classiques.</p>
+<h2 id="module-1-le-materiel-controleur-mk3-selon-planetcnc" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Le matériel (contrôleur Mk3, selon PlanetCNC)</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Élément</th><th>Contrôleur Mk3 (9 axes)</th></tr></thead><tbody>
+<tr><td>Liaison au PC</td><td>USB ou Ethernet</td></tr>
+<tr><td>Axes</td><td>Jusqu’à 9, pas à pas ou servos (pas/direction)</td></tr>
+<tr><td>Fréquence de pas max</td><td>110 kHz (impulsion 25 µs)</td></tr>
+<tr><td>Sorties</td><td>8 sorties numériques, dont 3 PWM (10 Hz à 500 kHz) et 3 pour servos RC ; cartes d’extension</td></tr>
+<tr><td>Entrées</td><td>8 entrées de fins de course, 8 entrées numériques filtrées, 2 analogiques</td></tr>
+<tr><td>Fonctions</td><td>Prise d’origine, changement d’outil, capteur de longueur d’outil, palpeur, limites logicielles, axes esclaves, compensation de jeu, codeur de broche, manivelle (MPG)</td></tr>
+<tr><td>Licence</td><td><strong>Obligatoire</strong> : sans licence, limité à 25 mouvements</td></tr>
+</tbody></table></div>
+<p>La gamme compte aussi des versions 4 axes et des variantes avec variateurs intégrés ; vérifiez le modèle exact avant d’acheter.</p>
+<aside class="callout callout-note"><p class="callout-label">À savoir</p><p>TNG ne fonctionne qu’avec des contrôleurs PlanetCNC, et le contrôleur demande une <strong>licence</strong> pour usiner de vraies pièces. Prévoyez-la dans le budget, et ne cherchez pas une panne quand la machine s’arrête après 25 mouvements.</p></aside>
+<h2 id="module-2-mise-en-service" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Mise en service</h2>
+<ol class="steps"><li><strong>Installer TNG</strong> (Windows, Linux 64 bits, Mac Intel, Raspberry Pi 3 et 4 selon PlanetCNC) et brancher le contrôleur en USB ou Ethernet.</li><li><strong>Activer la licence</strong> sur le contrôleur.</li><li><strong>Câbler l’arrêt d’urgence</strong> en premier, puis les fins de course et les variateurs.</li><li><strong>Régler chaque axe</strong> : pas par unité, sens, vitesse et accélération maximales.</li><li><strong>Prise d’origine</strong> et <strong>limites logicielles</strong>.</li><li><strong>Broche</strong> : sortie PWM vers le variateur (0–10 V via un convertisseur) ou relais marche/arrêt ; Modbus selon la configuration.</li><li><strong>Post FAO</strong> : post PlanetCNC s’il existe dans votre FAO, sinon un post de type Fanuc vérifié ligne par ligne.</li><li><strong>Essai à vide</strong>, puis première coupe.</li></ol>
+<aside class="callout callout-tip"><p class="callout-label">Astuce d’atelier</p><p>En USB, branchez le contrôleur sur un port racine du PC, ou sur un concentrateur où il est seul : PlanetCNC indique qu’un autre appareil sur le même concentrateur peut perturber la communication. Un PC dédié, sans mises à jour en arrière-plan, évite bien des arrêts.</p></aside>
+<aside class="callout callout-warn"><p class="callout-label">Attention</p><p>Une sortie numérique de contrôleur ne pilote pas directement un contacteur, une électrovanne ou une torche. Passez par un relais ou une carte d’extension adaptée, et protégez les bobines (diode ou varistance).</p></aside>
+<h2 id="module-3-pas-par-unite-et-vitesse-maximale" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Pas par unité et vitesse maximale</h2>
+<aside class="callout callout-formula"><p class="callout-label">Formule</p><p>pas/mm = (pas moteur par tour × micro-pas) ÷ avance par tour (mm)  ·  vitesse max (mm/s) ≈ fréquence de pas max ÷ pas/mm</p></aside>
+<aside class="callout callout-example"><p class="callout-label">Exemple résolu</p><p><strong>Vis à billes au pas de 5 mm, moteur 200 pas/tour, variateur à 10 micro-pas.</strong></p>
+<ul><li>Pas par tour = 200 × 10 = 2 000. Pas/mm = 2 000 ÷ 5 = <strong>400</strong>.</li><li>Limite du contrôleur : 110 000 ÷ 400 = 275 mm/s, soit <strong>16 500 mm/min</strong>.</li><li>Avec une crémaillère qui avance de 40 mm par tour : 2 000 ÷ 40 = 50 pas/mm ; la limite du contrôleur devient 2 200 mm/s, bien au-delà de ce que le moteur peut suivre.</li></ul>
+<p>Sur une vis fine, c’est la fréquence de pas qui limite la vitesse ; sur une crémaillère, c’est le couple du moteur à haute vitesse. Réduisez les micro-pas si la fréquence limite la vitesse voulue.</p></aside>
+<aside class="callout callout-tip"><p class="callout-label">Astuce d’atelier</p><p>Vérifiez les pas par unité sur la plus longue distance possible, au comparateur ou à la règle : commander 300 mm et mesurer. Nouvelle valeur = ancienne × commandé ÷ mesuré.</p></aside>
+<h2 id="module-4-plasma-routeur-fraiseuse" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Plasma, routeur, fraiseuse</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Machine</th><th>Ce qui compte</th></tr></thead><tbody>
+<tr><td>Routeur</td><td>Broche PWM, capteur de longueur d’outil, palpeur de surface</td></tr>
+<tr><td>Fraiseuse</td><td>Changement d’outil, compensation de jeu, codeur de broche pour le taraudage synchronisé</td></tr>
+<tr><td>Plasma</td><td>Contrôle de hauteur : prévoir un THC externe compatible ou une autre commande dédiée ; voir <a href="/guides/firecontrol-langmuir/">FireControl (Langmuir)</a> et <a href="/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></td></tr>
+</tbody></table></div>
+<h2 id="erreurs-frequentes" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Erreurs fréquentes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Erreur</th><th>Conséquence</th><th>Correction</th></tr></thead><tbody>
+<tr><td>Licence non activée</td><td>Arrêt après 25 mouvements</td><td>Activer la licence</td></tr>
+<tr><td>Charge branchée sur une sortie numérique</td><td>Sortie grillée</td><td>Relais ou carte d’extension</td></tr>
+<tr><td>Micro-pas trop élevés</td><td>Vitesse plafonnée par la fréquence de pas</td><td>Calculer, réduire les micro-pas</td></tr>
+<tr><td>Unités différentes entre FAO et TNG</td><td>Pièce à l’échelle 25,4</td><td>Unités vérifiées, essai à vide</td></tr>
+<tr><td>Arrêt d’urgence câblé en dernier</td><td>Premiers essais sans protection</td><td>Câbler l’arrêt d’urgence d’abord</td></tr>
+<tr><td>Post non vérifié</td><td>Codes non reconnus</td><td>Programme court de test</td></tr>
+</tbody></table></div>
+<h2 id="liste-de-verification" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Liste de vérification</h2>
+<ul class="checklist"><li>Licence active</li><li>Arrêt d’urgence testé avant tout mouvement</li><li>Pas par unité calculés puis vérifiés sur une distance mesurée</li><li>Vitesse max compatible avec la fréquence de pas</li><li>Prise d’origine et limites logicielles actives</li><li>Sorties de puissance passées par relais</li><li>Post vérifié sur un programme court</li></ul>
+<section class="c-key" aria-labelledby="a-retenir"><h2 id="a-retenir">À retenir</h2><ul><li>Contrôleur Mk3/9 : USB ou Ethernet, jusqu’à 9 axes en pas et direction.</li><li>PlanetCNC TNG ne fonctionne qu’avec les contrôleurs PlanetCNC.</li><li>Licence obligatoire : sans elle, limité à 25 mouvements.</li><li>Pas/mm = pas par tour × micro-pas ÷ avance par tour ; vitesse max ≈ 110 kHz ÷ pas/mm.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="verifiez-vos-acquis"><h2 id="verifiez-vos-acquis">Vérifiez vos acquis</h2><p class="c-quiz-d">4 questions · corrigé instantané, rien n’est envoyé</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>TNG fonctionne-t-il avec un autre contrôleur ?</legend><label class="c-opt"><input type="radio" name="planetcnc-q1" value="1" data-ok><span>Non, seulement avec les contrôleurs PlanetCNC</span></label><label class="c-opt"><input type="radio" name="planetcnc-q1" value="2"><span>Seulement grbl</span></label><label class="c-opt"><input type="radio" name="planetcnc-q1" value="0"><span>Oui</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Non, seulement avec les contrôleurs PlanetCNC</strong> Le logiciel est lié au matériel.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Que se passe-t-il sans licence ?</legend><label class="c-opt"><input type="radio" name="planetcnc-q2" value="0" data-ok><span>La machine est limitée à 25 mouvements</span></label><label class="c-opt"><input type="radio" name="planetcnc-q2" value="2"><span>Elle ne s’allume pas</span></label><label class="c-opt"><input type="radio" name="planetcnc-q2" value="1"><span>Rien</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>La machine est limitée à 25 mouvements</strong> La licence est nécessaire pour usiner de vraies pièces.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Combien d’axes au maximum sur le Mk3/9 ?</legend><label class="c-opt"><input type="radio" name="planetcnc-q3" value="1"><span>6</span></label><label class="c-opt"><input type="radio" name="planetcnc-q3" value="0"><span>4</span></label><label class="c-opt"><input type="radio" name="planetcnc-q3" value="2" data-ok><span>9</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>9</strong> Jusqu’à 9 axes.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Vis au pas de 5 mm, 2 000 pas par tour. Vitesse maximale permise par 110 kHz ?</legend><label class="c-opt"><input type="radio" name="planetcnc-q4" value="0"><span>2 200 mm/min</span></label><label class="c-opt"><input type="radio" name="planetcnc-q4" value="2"><span>110 000 mm/min</span></label><label class="c-opt"><input type="radio" name="planetcnc-q4" value="1" data-ok><span>16 500 mm/min</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>16 500 mm/min</strong> 400 pas/mm ; 110 000 ÷ 400 = 275 mm/s = 16 500 mm/min.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Vérifier mes réponses</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Recommencer</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="pourquoi-remplacer-un-port-parallele">Pourquoi remplacer un port parallèle ?</h3>
+<p>Les PC récents n’en ont plus, et avec un port parallèle la régularité des impulsions dépend du PC. Un contrôleur externe génère les impulsions lui-même.</p>
+<h3 id="planetcnc-acorn-ou-masso">PlanetCNC, Acorn ou Masso ?</h3>
+<p>PlanetCNC et <a href="/guides/centroid-acorn-cnc12/">Centroid Acorn</a> utilisent un PC ; <a href="/guides/masso-g3-commande-sans-pc/">Masso G3</a> est autonome. PlanetCNC se distingue par le nombre d’axes (jusqu’à 9) et la liaison USB ou Ethernet.</p>
+<h3 id="puis-je-garder-mach3">Puis-je garder Mach3 ?</h3>
+<p>Non : TNG est le logiciel de ces contrôleurs. Voir <a href="/guides/mach3-mach4/">Mach3 / Mach4</a> pour l’écosystème Mach.</p>
+<section class="review-box"><h2 id="a-valider-en-atelier-michael">À valider en atelier (Michaël)</h2>
+<ul><li>Expérience avec un contrôleur PlanetCNC et post FAO utilisé.</li><li>Câblage de la broche recommandé (PWM ou VFD Modbus).</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://shop.planet-cnc.com/product/cnc-controller-mk39/" class="ext" rel="noopener">PlanetCNC — Contrôleur Mk3 (9 axes)</a> : USB/Ethernet, 9 axes, 110 kHz, sorties et entrées, licence requise, limite de 25 mouvements. Consulté le 28 novembre 2026.</li><li><a href="https://cnc.zone/tng/introduction" class="ext" rel="noopener">PlanetCNC TNG — Introduction</a>, consulté le 28 novembre 2026.</li><li><a href="https://shop.planet-cnc.com/product/planetcnc-controller-license/" class="ext" rel="noopener">PlanetCNC — Licence du contrôleur</a>, consulté le 28 novembre 2026.</li><li><a href="https://linuxcnc.org/docs/stable/html/config/stepconf.html" class="ext" rel="noopener">LinuxCNC — StepConf et test de latence</a> : calcul des pas par unité ; avec un port parallèle, la cadence des pas dépend de la latence du PC. Consulté le 28 novembre 2026.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Parcours"><a class="c-pn c-prev" href="/guides/masso-g3-commande-sans-pc/" rel="prev"><span>← Leçon précédente</span><strong>Masso G3</strong></a><a class="c-pn c-next" href="/guides/vectric-vcarve-aspire/" rel="next"><span>Leçon suivante →</span><strong>Vectric VCarve / Aspire</strong></a></nav>
+      <p class="report"><a href="/a-propos/#contact">Une erreur, un ajout ? Écrivez-nous →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Guides connexes</h2><div class="gcards" data-pager="24"><a class="gcard" href="/guides/centroid-acorn-cnc12/" data-hub="software"><span class="card-meta">Commande PC · Centroid · Débutant · 5 min de lecture</span><strong>Centroid Acorn et CNC12 : choisir la licence, câbler et démarrer sans se tromper</strong><span class="card-desc">La carte Acorn de Centroid avec le logiciel CNC12 : niveaux Free, Pro et Ultimate, licence liée au numéro de série, Intercon, démarche de mise en service et pièges d’une rétrofit.</span></a><a class="gcard" href="/guides/masso-g3-commande-sans-pc/" data-hub="software"><span class="card-meta">Commande autonome · Masso · Débutant · 6 min de lecture</span><strong>Masso G3 : la commande CNC sans PC pour routeur, plasma, laser et petits tours</strong><span class="card-desc">Ce que fait la commande autonome Masso G3 et G3 Touch : écran tactile 15 po, chargement par clé USB, 24 V c.c., fraiseuse et routeur jusqu’à 5 axes, tour X/Z, plasma avec DTHC et laser ; démarche de mise en service.</span></a><a class="gcard" href="/guides/mach3-mach4/" data-hub="software"><span class="card-meta">Logiciel · commande · Intermédiaire · 6 min de lecture</span><strong>Mach3, Mach4 et MachPro : où en est le logiciel de commande CNC sur PC</strong><span class="card-desc">Statut actuel de Mach3 (plus mis à jour), Mach4 Hobby et Industrial (maintenance) et MachPro, rôle du contrôleur de mouvement, et ce qu’il faut vérifier avant de moderniser une vieille machine sous Mach3.</span></a><a class="gcard" href="/guides/linuxcnc-qtplasmac/" data-hub="software"><span class="card-meta">Logiciel libre · commande · Avancé · 6 min de lecture</span><strong>LinuxCNC et QtPlasmaC : commande libre pour table plasma, avec contrôle de hauteur</strong><span class="card-desc">Ce qu’est LinuxCNC, le matériel habituel (cartes Mesa), l’interface QtPlasmaC pour le plasma, son contrôle de hauteur (THC), le seuil anti-plongée VAD et la démarche de mise en service.</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">Un guide par semaine, en français d’abord</p><p>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</p></div>
+    <p><a class="btn" href="/infolettre/">Infolettre →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "PlanetCNC TNG et contrôleurs Mk3 : remplacer le port parallèle et piloter jusqu’à 9 axes", "description": "Le contrôleur PlanetCNC Mk3/9 (USB ou Ethernet, 9 axes pas/direction) et le logiciel TNG : licence obligatoire, limite de 25 mouvements sans licence, démarche de mise en service et pièges.", "inLanguage": "fr-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/guides/planetcnc-tng-mk3/", "mainEntityOfPage": "https://coupefab.ca/guides/planetcnc-tng-mk3/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermédiaire", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — Le matériel (contrôleur Mk3, selon PlanetCNC)", "Module 2 — Mise en service", "Module 3 — Pas par unité et vitesse maximale", "Module 4 — Plasma, routeur, fraiseuse", "Erreurs fréquentes"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["planetcnc", "tng", "mk3", "mk3/9", "mk3/4", "usb", "ethernet", "step dir", "licence", "license", "breakout board", "parallel port", "routeur", "mill", "lathe", "plasma"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "PlanetCNC TNG et contrôleurs Mk3 : remplacer le port parallèle et piloter jusqu’à 9 axes", "description": "Le contrôleur PlanetCNC Mk3/9 (USB ou Ethernet, 9 axes pas/direction) et le logiciel TNG : licence obligatoire, limite de 25 mouvements sans licence, démarche de mise en service et pièges.", "inLanguage": "fr-CA", "step": [{"@type": "HowToStep", "name": "Installer TNG (Windows, Linux 64 bits, Mac Intel, Raspberry Pi 3 et 4 selon PlanetCNC) et brancher le contrôle", "text": "Installer TNG (Windows, Linux 64 bits, Mac Intel, Raspberry Pi 3 et 4 selon PlanetCNC) et brancher le contrôleur en USB ou Ethernet."}, {"@type": "HowToStep", "name": "Activer la licence sur le contrôleur", "text": "Activer la licence sur le contrôleur."}, {"@type": "HowToStep", "name": "Câbler l’arrêt d’urgence en premier, puis les fins de course et les variateurs", "text": "Câbler l’arrêt d’urgence en premier, puis les fins de course et les variateurs."}, {"@type": "HowToStep", "name": "Régler chaque axe ", "text": "Régler chaque axe : pas par unité, sens, vitesse et accélération maximales."}, {"@type": "HowToStep", "name": "Prise d’origine et limites logicielles ", "text": "Prise d’origine et limites logicielles ."}, {"@type": "HowToStep", "name": "Broche ", "text": "Broche : sortie PWM vers le variateur (0–10 V via un convertisseur) ou relais marche/arrêt ; Modbus selon la configuration."}, {"@type": "HowToStep", "name": "Post FAO ", "text": "Post FAO : post PlanetCNC s’il existe dans votre FAO, sinon un post de type Fanuc vérifié ligne par ligne."}, {"@type": "HowToStep", "name": "Essai à vide , puis première coupe", "text": "Essai à vide , puis première coupe."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pourquoi remplacer un port parallèle ?", "acceptedAnswer": {"@type": "Answer", "text": "Les PC récents n’en ont plus, et avec un port parallèle la régularité des impulsions dépend du PC. Un contrôleur externe génère les impulsions lui-même."}}, {"@type": "Question", "name": "PlanetCNC, Acorn ou Masso ?", "acceptedAnswer": {"@type": "Answer", "text": "PlanetCNC et Centroid Acorn utilisent un PC ; Masso G3 est autonome. PlanetCNC se distingue par le nombre d’axes (jusqu’à 9) et la liaison USB ou Ethernet."}}, {"@type": "Question", "name": "Puis-je garder Mach3 ?", "acceptedAnswer": {"@type": "Answer", "text": "Non : TNG est le logiciel de ces contrôleurs. Voir Mach3 / Mach4 pour l’écosystème Mach."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>La référence francophone de la découpe CNC et de la fabrication métallique : guides vérifiés, prix des tôles comparés, occasions au Québec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/guides/logiciels/">Logiciels CAO / FAO et commandes</a></li>
+        <li><a href="/guides/procedes/">Procédés de coupe et d’usinage</a></li>
+        <li><a href="/guides/fondamentaux/">Fondamentaux CNC</a></li>
+        <li><a href="/guides/materiaux/">Matériaux, grades et alliages</a></li>
+        <li><a href="/guides/depannage/">Dépannage</a></li>
+        <li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li>
+        <li><a href="/codes-erreur/">Codes d’erreur</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explorer</p>
+      <ul>
+        <li><a href="/prix/">Prix des métaux</a></li>
+        <li><a href="/occasions/">Occasions</a></li>
+        <li><a href="/pieces/">Pièces</a></li>
+        <li><a href="/outillage/">Outillage</a></li>
+        <li><a href="/outils/calculateur-liquide-de-coupe/">Calculateur de liquide de coupe</a></li>
+        <li><a href="/fournisseurs/">Fournisseurs</a></li>
+        <li><a href="/outils/">Outils</a></li>
+        <li><a href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        <li><a href="/nouvelles/">Nouvelles</a></li>
+        <li><a href="/infolettre/">Infolettre</a></li>
+        <li><a href="/annoncer/">Annoncer</a></li>
+        <li><a href="/a-propos/">À propos</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Mentions</p>
+      <ul>
+        <li><a href="/divulgation/">Divulgation (aucune affiliation)</a></li>
+        <li><a href="/confidentialite/">Confidentialité (Loi 25)</a></li>
+        <li><a href="/conditions/">Conditions d’utilisation</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Québec, Canada. Aucun lien d’affiliation ni publicité payante. Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre descriptif. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="Navigation de l’app"><a class="cf-tab" href="/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Accueil</span></a><a class="cf-tab" href="/fournisseurs/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Fournisseurs</span></a><a class="cf-tab" href="/prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Prix des métaux</span></a><a class="cf-tab" href="/outils/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Outils</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">Plus</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">Plus</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/ajouter-vos-prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Ajouter vos prix</b><small>Fournisseurs : publiez vos prix gratuitement</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAO/FAO, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/occasions/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Occasions<small>Machines au Québec</small></span></a></li><li><a class="cf-tile" href="/pieces/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Pièces<small>Consommables, pièces</small></span></a></li><li><a class="cf-tile" href="/outillage/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Outillage<small>Fraises, forets, inserts</small></span></a></li><li><a class="cf-tile" href="/nouvelles/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>Nouvelles<small>CNC dans le monde</small></span></a></li><li><a class="cf-tile" href="/codes-erreur/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Codes d’erreur<small>Alarmes Fanuc, Haas…</small></span></a></li><li><a class="cf-tile" href="/outils/calculateur-liquide-de-coupe/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Liquide de coupe<small>Calculateur</small></span></a></li><li><a class="cf-tile" href="/annoncer/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Annoncer<small>Visibilité fournisseurs</small></span></a></li><li><a class="cf-tile" href="/a-propos/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>À propos<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Rechercher<small>Guides et machines</small></span></button></li></ul>
+    <a class="cf-news" href="/infolettre/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Infolettre</b><small>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Langue"><a href="/guides/planetcnc-tng-mk3/" hreflang="fr-CA" lang="fr-CA" aria-current="true">Français</a><a href="/en/guides/planetcnc-tng-mk3/" hreflang="en-CA" lang="en-CA">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Installer l’app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Installer l’app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Installer l’app</b><span>Plein écran, depuis l’écran d’accueil</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Installer</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Plus tard"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Ajouter CoupeFab à l’écran d’accueil</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Touchez <b>Partager</b> dans la barre de Safari.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choisissez <b>Sur l’écran d’accueil</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Touchez <b>Ajouter</b> : CoupeFab s’ouvre ensuite en plein écran, comme une app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
