@@ -15,11 +15,12 @@ fr_title: Kerf et qualité de coupe : lire une charte, mesurer, compenser
 en_title: Kerf and cut quality: read a chart, measure, compensate
 fr_desc: Ce qu’est le kerf, comment lire une charte de coupe de fabricant sans mélanger les manuels, et comment mesurer puis compenser le kerf réel de votre table.
 en_desc: What kerf is, how to read a manufacturer cut chart without mixing manuals, and how to measure and compensate your table’s real kerf.
+reviewed: 2026-11-28
 ---
 === fr
-Le **kerf** est la largeur de matière enlevée par le jet (plasma, laser, jet d’eau) ou par l’outil. Si le parcours ne le compense pas, les contours extérieurs sortent trop petits et les trous trop grands — d’environ un kerf au diamètre. La qualité de coupe (scories, biseau, fini) dépend de la vitesse, de la hauteur, de l’usure des consommables et de l’état de la table.
+Le **kerf** est la largeur de matière enlevée par le jet (plasma, laser, jet d’eau) ou par l’outil. Si le parcours ne le compense pas, les contours extérieurs sortent trop petits et les trous trop grands — d’environ un kerf au diamètre. La qualité de coupe (scories, biseau, fini) dépend de la vitesse, de la hauteur, de l’usure des consommables et de l’état de la table. Ce guide montre comment lire une charte, un exemple de kerfs publiés, la mesure du kerf réel avec un coupon chiffré et la compensation.
 
-## Lire une charte de coupe
+## Module 1 — Lire une charte de coupe
 
 Hypertherm, dans ses chartes et dans « How to use the cut charts », présente les valeurs comme un **point de départ**. On y trouve typiquement :
 
@@ -34,9 +35,9 @@ Hypertherm, dans ses chartes et dans « How to use the cut charts », présente 
 
 La tension d’arc monte à mesure que les consommables s’usent ; certaines commandes ajustent la hauteur automatiquement (THC). Hypertherm précise aussi que les largeurs de kerf publiées sont **de référence**, mesurées aux réglages « best quality », et que l’installation et la composition de la matière changent le résultat réel.
 
-> [!WARN] **Ne mélangez pas les manuels.** Deux documents officiels pour la même famille de source peuvent donner des kerfs différents, parce que la torche, le jeu de consommables ou la révision du manuel diffèrent. Prenez la charte de *votre* source, *votre* torche et *vos* consommables.
+> [!WARN] **Ne mélangez pas les manuels.** Deux documents officiels pour la même famille de source peuvent donner des kerfs différents, parce que la torche, le jeu de consommables ou la révision du manuel diffèrent. La bonne charte est celle de la source, de la torche et des consommables réellement installés.
 
-## Un exemple cité — une charte, une configuration
+## Module 2 — Un exemple cité : une charte, une configuration
 
 Le tableau reprend les kerfs publiés dans la charte officielle [Mild steel — 125 A — air](https://xnet.hypertherm.com/docs/en/Powermax125_retrofit_torch_OM/vkl1065237733940.html) du manuel de la torche de rattrapage Powermax125 (acier doux, air, 125 A, consommables blindés). Ce n’est **pas** une table universelle.
 
@@ -50,27 +51,37 @@ Le tableau reprend les kerfs publiés dans la charte officielle [Mild steel — 
 
 À titre d’avertissement : le manuel d’opération Powermax125 808080 publie un tableau distinct de « compensation estimée de largeur de kerf » pour une configuration « 125 A shielded », par exemple 2,2 mm à 6 mm — un autre chiffre, dans un autre contexte documentaire.
 
-## Mesurer le kerf réel de votre table
+## Module 3 — Mesurer le kerf réel de la table
 
-1. **Dessinez un coupon** : un carré de 50 mm (ou 2 po) avec un trou de 25 mm (1 po) au centre.
-2. **Coupez-le sans compensation** (parcours sur la ligne), avec les réglages de la charte pour cette épaisseur.
-3. **Mesurez au pied à coulisse** la largeur du carré et le diamètre du trou, sur la face supérieure.
-4. **Calculez** : kerf ≈ (cote dessinée − cote mesurée du carré), ou (diamètre mesuré du trou − diamètre dessiné). Les deux doivent concorder à peu près.
-5. **Saisissez ce kerf** dans l’outil du FAO (SheetCam : Tools → kerf width), puis recoupez le coupon **avec** compensation.
-6. **Notez la valeur** avec l’épaisseur, l’ampérage, les consommables et la date. Refaites l’essai quand les consommables, l’air ou le grade changent.
+1. **Dessiner un coupon** : un carré de 50 mm (ou 2 po) avec un trou de 25 mm (1 po) au centre.
+2. **Le couper sans compensation** (parcours sur la ligne), avec les réglages de la charte pour cette épaisseur.
+3. **Mesurer au pied à coulisse** la largeur du carré et le diamètre du trou, sur la face supérieure.
+4. **Calculer** : kerf ≈ (cote dessinée − cote mesurée du carré), ou (diamètre mesuré du trou − diamètre dessiné). Les deux doivent concorder à peu près.
+5. **Saisir ce kerf** dans l’outil du FAO (SheetCam : Tools → kerf width), puis recouper le coupon **avec** compensation.
+6. **Noter la valeur** avec l’épaisseur, l’ampérage, les consommables et la date. Refaire l’essai quand les consommables, l’air ou le grade changent.
 
-> [!TIP] Mesurez en haut et en bas de la coupe : l’écart vous donne le biseau. Un kerf plus large en haut qu’en bas indique souvent une torche trop haute ou une vitesse trop lente — voir [Dépannage plasma](/guides/depannage-plasma-scories-biseau/).
+> [!TIP] Mesurer en haut et en bas de la coupe : l’écart donne le biseau. Hypertherm associe un angle positif (plus de matière enlevée en haut qu’en bas) à une torche trop haute — voir [[plasma-troubleshooting]].
 
-## Kerf et compensation dans le FAO ou la commande
+## Module 4 — Exemple : du coupon au réglage
 
-Deux façons de compenser : le **FAO** décale le parcours d’un demi-kerf (le plus courant en plasma), ou la **commande** le fait avec G41/G42 et une valeur d’outil. N’activez jamais les deux en même temps. Voir [Référence G-code](/guides/reference-g-code-m-code/).
+> [!EXAMPLE] **Acier doux de 12 mm, Powermax125 à 125 A, coupon carré de 50 mm avec trou de Ø25 mm, coupé sans compensation.** Les mesures sont illustratives.
+> - Kerf de la charte : 1,3 mm → attendu : carré ≈ 50 − 1,3 = **48,7 mm**, trou ≈ 25 + 1,3 = **Ø26,3 mm**.
+> - Mesuré : carré **48,5 mm**, trou **Ø26,5 mm** → kerf réel ≈ 50 − 48,5 = 1,5 mm, et 26,5 − 25 = 1,5 mm : les deux concordent.
+> - Saisir **1,5 mm** dans l’outil du FAO : le parcours se décale de 0,75 mm de chaque côté.
+> - Recoupe avec compensation : si le carré mesure 50,4 mm, le kerf saisi est trop grand de 0,4 mm → le ramener à 1,1 mm et recouper.
+
+## Module 5 — Kerf et compensation dans le FAO ou la commande
+
+Deux façons de compenser : le **FAO** décale le parcours d’un demi-kerf (le plus courant en plasma), ou la **commande** le fait avec G41/G42 et une valeur d’outil. Jamais les deux en même temps : le décalage serait doublé. Voir [[gcode]].
 
 ## Erreurs fréquentes
 
-- Utiliser un kerf « standard » trouvé en ligne au lieu de la charte de votre torche.
-- Mesurer un coupon coupé avec compensation pour calculer le kerf (on mesure alors l’erreur, pas le kerf).
-- Garder la même valeur après un changement de consommables ou d’ampérage.
-- Compenser dans le FAO **et** dans la commande.
+| Erreur | Conséquence | Correction |
+|---|---|---|
+| Kerf « standard » trouvé en ligne | Cotes fausses dès la première pièce | Kerf de la charte de la torche, puis coupon |
+| Calculer le kerf sur un coupon coupé avec compensation | On mesure l’erreur résiduelle, pas le kerf | Coupon sans compensation pour la mesure |
+| Même valeur après un changement de consommables ou d’ampérage | Dérive des cotes | Nouveau coupon à chaque changement |
+| Compensation dans le FAO **et** dans la commande | Pièces trop grandes, trous trop petits d’environ un kerf | Un seul endroit |
 
 ## FAQ
 
@@ -78,23 +89,25 @@ Deux façons de compenser : le **FAO** décale le parcours d’un demi-kerf (le 
 Oui. La tension d’arc et le jet changent avec l’usure de la buse et de l’électrode ; la largeur de saignée suit. Remesurez périodiquement.
 
 ### Le kerf est-il le même pour les trous et les contours ?
-La largeur du jet est la même, mais les petits trous plasma ont souvent un fini et un biseau différents. Les fabricants publient des recommandations pour les trous ; suivez celles de votre système.
+La largeur du jet est la même, mais les petits trous plasma ont souvent un fini et un biseau différents. Les fabricants publient des recommandations pour les trous ; suivre celles du système utilisé.
 
 ## À valider en atelier (Michaël)
 
 - Les sources et torches les plus courantes chez les ateliers visés, pour citer les bonnes chartes.
-- Votre méthode réelle de mesure du kerf et de mise à jour dans SheetCam.
+- La méthode réelle de mesure du kerf et de mise à jour dans SheetCam.
+- Les mesures du coupon de l’exemple (48,5 mm / Ø26,5 mm) sont illustratives.
 - Toute formulation trop générale sur les scories ou le biseau.
 
 ## Sources
 
-- [Hypertherm — Mild steel, 125 A, air (torche de rattrapage Powermax125)](https://xnet.hypertherm.com/docs/en/Powermax125_retrofit_torch_OM/vkl1065237733940.html), consulté le 26 novembre 2026.
-- [Hypertherm — How to use the cut charts](https://xnet.hypertherm.com/docs/en/Powermax125_retrofit_torch_OM/bzv0315406918125.html).
-- Manuel d’opération Powermax125 808080 (tableau de compensation estimée de kerf, contexte distinct).
+- [Hypertherm — Mild steel, 125 A, air (torche de rattrapage Powermax125)](https://xnet.hypertherm.com/docs/en/Powermax125_retrofit_torch_OM/vkl1065237733940.html), consulté le 28 novembre 2026.
+- [Hypertherm — How to use the cut charts](https://xnet.hypertherm.com/docs/en/Powermax125_retrofit_torch_OM/bzv0315406918125.html), consulté le 28 novembre 2026.
+- [Hypertherm — Powermax125, compensation estimée de largeur de kerf (manuel 808070, p. 78, reproduction ManualsDir)](https://www.manualsdir.com/manuals/772331/hypertherm-powermax125-service-manua.html?page=78) ; même tableau dans le manuel d’opération 808080. Consulté le 28 novembre 2026.
+- [Hypertherm — How to improve plasma cut quality (HYP105860, PDF)](https://xnet.hypertherm.com/Xnet/library/download/?file=HYP105860), consulté le 28 novembre 2026.
 === en
-**Kerf** is the width of material removed by the jet (plasma, laser, waterjet) or the tool. If the toolpath does not compensate for it, outside profiles come out small and holes come out large — by about one kerf on the diameter. Cut quality (dross, bevel, finish) depends on speed, height, consumable wear and the state of the table.
+**Kerf** is the width of material removed by the jet (plasma, laser, waterjet) or the tool. If the toolpath does not compensate for it, outside profiles come out small and holes come out large — by about one kerf on the diameter. Cut quality (dross, bevel, finish) depends on speed, height, consumable wear and the state of the table. This guide shows how to read a chart, an example of published kerfs, measuring real kerf with a worked coupon, and compensation.
 
-## Reading a cut chart
+## Module 1 — Reading a cut chart
 
 Hypertherm, in its charts and in “How to use the cut charts,” presents the values as a **starting point**. You typically get:
 
@@ -109,9 +122,9 @@ Hypertherm, in its charts and in “How to use the cut charts,” presents the v
 
 Arc voltage rises as consumables wear; some controls adjust height automatically (THC). Hypertherm also states published kerf widths are **for reference**, taken at Best Quality settings, and that installation and material composition change the real result.
 
-> [!WARN] **Do not mix manuals.** Two official documents for the same source family can list different kerfs, because the torch, consumable set or manual revision differs. Use the chart for *your* source, *your* torch and *your* consumables.
+> [!WARN] **Do not mix manuals.** Two official documents for the same source family can list different kerfs, because the torch, consumable set or manual revision differs. The right chart is the one for the power supply, torch and consumables actually installed.
 
-## A cited example — one chart, one setup
+## Module 2 — A cited example: one chart, one setup
 
 The table copies kerfs published in the official [Mild steel — 125 A — air](https://xnet.hypertherm.com/docs/en/Powermax125_retrofit_torch_OM/vkl1065237733940.html) chart from the Powermax125 retrofit-torch manual (mild steel, air, 125 A, shielded consumables). It is **not** a universal table.
 
@@ -125,7 +138,7 @@ The table copies kerfs published in the official [Mild steel — 125 A — air](
 
 As a warning: Powermax125 Operator Manual 808080 publishes a separate “estimated kerf-width compensation” table for a “125 A shielded” setup, for example 2.2 mm at 6 mm — a different number in a different documentary context.
 
-## Measuring your table’s real kerf
+## Module 3 — Measuring the table’s real kerf
 
 1. **Draw a coupon**: a 50 mm (or 2 in) square with a 25 mm (1 in) hole in the middle.
 2. **Cut it without compensation** (path on the line), with the chart settings for that thickness.
@@ -134,18 +147,28 @@ As a warning: Powermax125 Operator Manual 808080 publishes a separate “estimat
 5. **Enter that kerf** in the CAM tool (SheetCam: Tools → kerf width), then recut the coupon **with** compensation.
 6. **Record the value** with thickness, amperage, consumables and date. Redo the test when consumables, air or grade change.
 
-> [!TIP] Measure top and bottom of the cut: the difference is your bevel. A kerf wider at the top than the bottom often means torch too high or speed too slow — see [Plasma troubleshooting](/en/guides/plasma-troubleshooting-dross-bevel/).
+> [!TIP] Measure top and bottom of the cut: the difference is the bevel. Hypertherm links a positive cut angle (more material removed at the top than at the bottom) to a torch that is too high — see [[plasma-troubleshooting]].
 
-## Kerf compensation in CAM or in the control
+## Module 4 — Example: from coupon to setting
 
-Two ways to compensate: the **CAM** offsets the path by half a kerf (most common in plasma), or the **control** does it with G41/G42 and a tool value. Never enable both. See [G-code reference](/en/guides/g-code-m-code-reference/).
+> [!EXAMPLE] **1/2 in mild steel, Powermax125 at 125 A, 2 in square coupon with a Ø1 in hole, cut without compensation.** The measurements are illustrative.
+> - Chart kerf: 0.051 in → expected: square ≈ 2 − 0.051 = **1.949 in**, hole ≈ 1 + 0.051 = **Ø1.051 in**.
+> - Measured: square **1.940 in**, hole **Ø1.060 in** → real kerf ≈ 2 − 1.940 = 0.060 in, and 1.060 − 1 = 0.060 in: both agree.
+> - Enter **0.060 in** in the CAM tool: the path shifts 0.030 in on each side.
+> - Recut with compensation: if the square measures 2.016 in, the kerf entered is 0.016 in too large → bring it down to 0.044 in and recut.
+
+## Module 5 — Kerf compensation in CAM or in the control
+
+Two ways to compensate: the **CAM** offsets the path by half a kerf (most common in plasma), or the **control** does it with G41/G42 and a tool value. Never both at once: the offset would be doubled. See [[gcode]].
 
 ## Common mistakes
 
-- Using a “standard” kerf found online instead of your torch’s chart.
-- Measuring a coupon cut with compensation to compute kerf (you then measure the error, not the kerf).
-- Keeping the same value after changing consumables or amperage.
-- Compensating in CAM **and** in the control.
+| Mistake | Consequence | Fix |
+|---|---|---|
+| “Standard” kerf found online | Wrong sizes from the first part | The torch chart kerf, then a coupon |
+| Computing kerf from a coupon cut with compensation | You measure the residual error, not the kerf | Uncompensated coupon for the measurement |
+| Same value after changing consumables or amperage | Size drift | New coupon at each change |
+| Compensation in CAM **and** in the control | Parts too big, holes too small by about one kerf | One place only |
 
 ## FAQ
 
@@ -153,16 +176,18 @@ Two ways to compensate: the **CAM** offsets the path by half a kerf (most common
 Yes. Arc voltage and jet shape change as nozzle and electrode wear; kerf width follows. Re-measure periodically.
 
 ### Is kerf the same for holes and outsides?
-The jet width is the same, but small plasma holes often have a different finish and bevel. Manufacturers publish hole-cutting guidance; follow your system’s.
+The jet width is the same, but small plasma holes often have a different finish and bevel. Manufacturers publish hole-cutting guidance; follow those for the system in use.
 
 ## For Michaël to review
 
-- Which sources and torches are most common among the target shops, so we cite the right charts.
-- Your real method for measuring kerf and updating SheetCam.
+- Which sources and torches are most common among the target shops, so the right charts get cited.
+- The real method for measuring kerf and updating SheetCam.
+- The coupon measurements in the example (1.940 in / Ø1.060 in) are illustrative.
 - Any wording on dross or bevel that is too sweeping.
 
 ## Sources
 
-- [Hypertherm — Mild steel, 125 A, air (Powermax125 retrofit torch)](https://xnet.hypertherm.com/docs/en/Powermax125_retrofit_torch_OM/vkl1065237733940.html), consulted November 26, 2026.
-- [Hypertherm — How to use the cut charts](https://xnet.hypertherm.com/docs/en/Powermax125_retrofit_torch_OM/bzv0315406918125.html).
-- Powermax125 Operator Manual 808080 (estimated kerf-width compensation table, distinct context).
+- [Hypertherm — Mild steel, 125 A, air (Powermax125 retrofit torch)](https://xnet.hypertherm.com/docs/en/Powermax125_retrofit_torch_OM/vkl1065237733940.html), consulted November 28, 2026.
+- [Hypertherm — How to use the cut charts](https://xnet.hypertherm.com/docs/en/Powermax125_retrofit_torch_OM/bzv0315406918125.html), consulted November 28, 2026.
+- [Hypertherm — Powermax125 estimated kerf-width compensation (manual 808070, p. 78, ManualsDir copy)](https://www.manualsdir.com/manuals/772331/hypertherm-powermax125-service-manua.html?page=78); same table in Operator Manual 808080. Accessed November 28, 2026.
+- [Hypertherm — How to improve plasma cut quality (HYP105860, PDF)](https://xnet.hypertherm.com/Xnet/library/download/?file=HYP105860), accessed November 28, 2026.

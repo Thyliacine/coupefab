@@ -15,11 +15,12 @@ fr_title: Presse plieuse : choisir le V, calculer le tonnage, prévoir le rayon
 en_title: Press brake: choose the V-die, compute tonnage, predict the radius
 fr_desc: Pliage en l’air, règle des 8 fois l’épaisseur, règle des 20 % pour le rayon intérieur, formule de tonnage par pied, retour élastique et séquence de pliage — avec les formules de Steve Benson (The Fabricator).
 en_desc: Air bending, the 8× thickness rule, the 20 percent rule for inside radius, tonnage per foot formula, springback and bend sequence — with Steve Benson’s formulas (The Fabricator).
+reviewed: 2026-11-28
 ---
 === fr
-La presse plieuse forme la tôle entre un poinçon et une matrice en V. En **pliage en l’air** (le plus courant), l’angle dépend de la profondeur de pénétration du poinçon et le rayon intérieur dépend surtout de l’**ouverture du V**. Bien choisir le V, c’est donc choisir le rayon, le tonnage et la stabilité de l’angle.
+La presse plieuse forme la tôle entre un poinçon et une matrice en V. En **pliage en l’air** (le plus courant), l’angle dépend de la profondeur de pénétration du poinçon et le rayon intérieur dépend surtout de l’**ouverture du V**. Bien choisir le V, c’est donc choisir le rayon, le tonnage et la stabilité de l’angle. Ce guide couvre les règles de Benson, deux exemples chiffrés, le retour élastique, la sécurité et les erreurs courantes.
 
-## Trois règles et une formule
+## Module 1 — Trois règles et une formule
 
 Steve Benson, ancien président du Precision Sheet Metal Technology Council de la FMA, les résume dans *The Fabricator* :
 
@@ -35,35 +36,45 @@ tonnes/pi = [ (575 × T²) / V ] × facteur matière
 
 avec T et V en pouces. Le facteur matière = résistance à la traction ÷ 60 000 psi (par exemple 85 000 psi → 1,4). Multipliez par la longueur de pli en pieds et comparez à la capacité de la presse **et** de l’outillage.
 
-## Démarche pas à pas
+## Module 2 — Démarche pas à pas
 
 1. **Vérifier le rayon demandé** : il doit être supérieur au rayon de pli vif, sinon il est physiquement impossible en l’air.
 2. **Choisir l’ouverture du V** : point de départ 8 × T, puis ajuster pour approcher le rayon voulu avec la règle des 20 %.
 3. **Calculer le tonnage** avec la formule et la longueur de pli ; vérifier presse et outils.
 4. **Calculer le rayon réel** avec le V disponible (règle des 20 %, valeur médiane).
-5. **Calculer la déduction de pli** avec ce rayon — voir [Pliage : K-factor](/guides/pliage-k-factor/).
+5. **Calculer la déduction de pli** avec ce rayon — voir [[bend-allowance]].
 6. **Vérifier l’aile minimale** : l’aile doit reposer sur les deux épaules du V pendant tout le pli.
 7. **Planifier la séquence** pour éviter les collisions avec le poinçon et le bâti.
 8. **Pli d’essai**, mesure de l’angle et des ailes, correction.
 
-### Exemple de calcul (d’après l’article de Benson)
-Inox 304, T = 0,075 po, V = 0,551 po, traction 85 000 psi (facteur 1,4) :
-tonnage = [(575 × 0,075²) / 0,551] × 1,4 ≈ 8,2 tonnes par pied ; rayon intérieur ≈ 0,551 × 21 % ≈ 0,116 po.
+## Module 3 — Exemples chiffrés
 
-## Retour élastique
+> [!EXAMPLE] **Inox 304, T = 0,075 po, V = 0,551 po, traction 85 000 psi (facteur 1,4)** (exemple de l’article de Benson).
+> - Tonnage = [(575 × 0,075²) ÷ 0,551] × 1,4 ≈ **8,2 tonnes par pied**.
+> - Rayon intérieur ≈ 0,551 × 21 % ≈ **0,116 po**.
+
+> [!EXAMPLE] **Acier laminé à froid de 3 mm (0,118 po), pli de 1 200 mm (3,94 pi)** (application des règles de Benson ; longueur de pli illustrative).
+> - V de départ : 8 × 3 = **24 mm** (0,945 po).
+> - Rayon intérieur attendu : 24 × 15–17 % ≈ **3,6 à 4,1 mm**. Rayon de pli vif : 0,63 × 3 ≈ 1,9 mm, donc le pli en l’air reste possible.
+> - Tonnage : (575 × 0,118²) ÷ 0,945 ≈ **8,5 tonnes/pi** ; × 3,94 pi ≈ **33 tonnes** (tonnes courtes américaines, ≈ 30 t métriques).
+> - On compare ce chiffre à la capacité de la presse **et** à la charge admissible de l’outillage par pied (ou par mètre).
+
+## Module 4 — Retour élastique
 
 Après le pli, la tôle se relâche un peu. Il augmente avec la résistance de la matière et le rapport rayon/épaisseur. On compense en pliant au-delà de l’angle (commande CNC avec correction d’angle, ou essais).
 
-## Sécurité
+## Module 5 — Sécurité
 
-Le point de pincement entre poinçon et matrice est l’un des plus dangereux de l’atelier. Protecteurs, rideaux lumineux ou dispositifs de protection conformes, pédale protégée, formation. Au Québec, voir les exigences de la CNESST sur les protecteurs de machines (RSST). Voir [Sécurité](/guides/securite-cnc-cnesst/).
+Le point de pincement entre poinçon et matrice est l’un des plus dangereux de l’atelier. Protecteurs, rideaux lumineux ou dispositifs de protection conformes, pédale protégée, formation. Au Québec, voir les exigences de la CNESST sur les protecteurs de machines (RSST). Voir [[safety]].
 
 ## Erreurs fréquentes
 
-- Plier avec un V trop étroit pour « faire un petit rayon » : surcharge de l’outil ou de la presse.
-- Rayon dans la CAO différent du rayon réel : déplié faux.
-- Aile trop courte qui tombe dans le V.
-- Plier perpendiculairement au laminage sans vérifier le rayon minimal (fissures, surtout aluminium traité).
+| Erreur | Conséquence | Correction |
+|---|---|---|
+| V trop étroit pour « faire un petit rayon » | Surcharge de l’outil ou de la presse | Recalculer le tonnage ; accepter le rayon du V ou changer de procédé |
+| Rayon de la CAO différent du rayon réel | Déplié faux | Rayon de la CAO = rayon obtenu avec le V réel |
+| Aile trop courte | L’aile tombe dans le V | Aile minimale vérifiée avant de couper |
+| Pli parallèle au laminage sur aluminium traité, sans vérifier le rayon minimal | Fissures | Orienter la pièce ou augmenter le rayon |
 
 ## Liste de vérification
 
@@ -84,17 +95,20 @@ En l’air : un jeu d’outils pour plusieurs angles, peu de tonnage, angle sens
 
 ## À valider en atelier (Michaël)
 
-- Vos ouvertures de V disponibles et la capacité de vos presses.
+- Les ouvertures de V disponibles, la capacité des presses et la charge admissible de l’outillage.
+- La longueur de pli de 1 200 mm de l’exemple (illustrative).
 - Une séquence de pliage type à illustrer.
 
 ## Sources
 
-- [The Fabricator — Six steps for selecting the right die for press brakes (S. Benson)](https://www.thefabricator.com/thefabricator/article/bending/six-steps-for-selecting-the-right-die-for-press-brakes), consulté le 26 novembre 2026.
-- [CNESST — Règlement sur la santé et la sécurité du travail (RSST)](https://www.legisquebec.gouv.qc.ca/fr/document/rc/S-2.1,%20r.%2013).
+- [The Fabricator — Six steps for selecting the right die for press brakes (S. Benson)](https://www.thefabricator.com/thefabricator/article/bending/six-steps-for-selecting-the-right-die-for-press-brakes), consulté le 28 novembre 2026.
+- [WILA — V-opening (règle de 6 à 8 × l’épaisseur, rayon naturel en % de l’ouverture)](https://www.wilatooling.com/en-us/knowledge-innovation/knowledge-articles/v-opening/), consulté le 28 novembre 2026.
+- [KD Machinery — Press brakes buying guide (formule 575 × T² ÷ V)](https://www.kdmachinery.com/buying-guide/fabrication-buying-guide/press-brakes/), consulté le 28 novembre 2026.
+- [CNESST — Règlement sur la santé et la sécurité du travail (RSST)](https://www.legisquebec.gouv.qc.ca/fr/document/rc/S-2.1,%20r.%2013), consulté le 28 novembre 2026.
 === en
-A press brake forms sheet between a punch and a V-die. In **air bending** (the most common), the angle depends on punch penetration depth and the inside radius depends mostly on the **V opening**. Choosing the V means choosing the radius, the tonnage and angle stability.
+A press brake forms sheet between a punch and a V-die. In **air bending** (the most common), the angle depends on punch penetration depth and the inside radius depends mostly on the **V opening**. Choosing the V means choosing the radius, the tonnage and angle stability. This guide covers Benson’s rules, two worked examples, springback, safety and common mistakes.
 
-## Three rules and a formula
+## Module 1 — Three rules and a formula
 
 Steve Benson, former chair of the FMA’s Precision Sheet Metal Technology Council, sums them up in *The Fabricator*:
 
@@ -110,35 +124,45 @@ tons/ft = [ (575 × T²) / V ] × material factor
 
 with T and V in inches. Material factor = tensile strength ÷ 60,000 psi (e.g. 85,000 psi → 1.4). Multiply by bend length in feet and compare with the capacity of the press **and** the tooling.
 
-## Step by step
+## Module 2 — Step by step
 
 1. **Check the specified radius**: it must exceed the sharp-bend radius, or it is physically impossible in air bending.
 2. **Choose the V opening**: start at 8 × T, then adjust toward the target radius with the 20 percent rule.
 3. **Compute tonnage** with the formula and bend length; check press and tooling.
 4. **Compute the real radius** with the available V (20 percent rule, median value).
-5. **Compute bend deduction** with that radius — see [Bending: K-factor](/en/guides/bend-allowance-k-factor/).
+5. **Compute bend deduction** with that radius — see [[bend-allowance]].
 6. **Check minimum flange**: the flange must rest on both die shoulders throughout the bend.
 7. **Plan the sequence** to avoid collisions with the punch and frame.
 8. **Test bend**, measure angle and flanges, correct.
 
-### Worked example (from Benson’s article)
-304 stainless, T = 0.075 in, V = 0.551 in, tensile 85,000 psi (factor 1.4):
-tonnage = [(575 × 0.075²) / 0.551] × 1.4 ≈ 8.2 tons per foot; inside radius ≈ 0.551 × 21% ≈ 0.116 in.
+## Module 3 — Worked examples
 
-## Springback
+> [!EXAMPLE] **304 stainless, T = 0.075 in, V = 0.551 in, tensile 85,000 psi (factor 1.4)** (example from Benson’s article).
+> - Tonnage = [(575 × 0.075²) ÷ 0.551] × 1.4 ≈ **8.2 tons per foot**.
+> - Inside radius ≈ 0.551 × 21% ≈ **0.116 in**.
+
+> [!EXAMPLE] **3 mm (0.118 in) cold-rolled steel, 1,200 mm (3.94 ft) bend** (applying Benson’s rules; bend length is illustrative).
+> - Starting V: 8 × 3 = **24 mm** (0.945 in).
+> - Expected inside radius: 24 × 15–17% ≈ **3.6 to 4.1 mm**. Sharp-bend radius: 0.63 × 3 ≈ 1.9 mm, so air bending is still possible.
+> - Tonnage: (575 × 0.118²) ÷ 0.945 ≈ **8.5 tons/ft**; × 3.94 ft ≈ **33 tons** (US short tons, ≈ 30 metric tonnes).
+> - Compare that figure with the press capacity **and** the tooling’s rated load per foot (or per metre).
+
+## Module 4 — Springback
 
 After bending, the sheet relaxes slightly. It grows with material strength and radius-to-thickness ratio. Compensate by overbending (CNC control with angle correction, or trials).
 
-## Safety
+## Module 5 — Safety
 
-The pinch point between punch and die is one of the most dangerous in the shop. Guards, light curtains or compliant safeguarding devices, guarded foot pedal, training. In Quebec, see CNESST machine-guarding requirements (RSST). See [Safety](/en/guides/cnc-shop-safety/).
+The pinch point between punch and die is one of the most dangerous in the shop. Guards, light curtains or compliant safeguarding devices, guarded foot pedal, training. In Quebec, see CNESST machine-guarding requirements (RSST). See [[safety]].
 
 ## Common mistakes
 
-- Bending in too narrow a V “to get a small radius”: overloaded tooling or press.
-- CAD radius different from the real radius: wrong flat.
-- Flange too short, falls into the V.
-- Bending across the grain without checking minimum radius (cracks, especially heat-treated aluminum).
+| Mistake | Consequence | Fix |
+|---|---|---|
+| V too narrow “to get a small radius” | Overloaded tooling or press | Recompute tonnage; accept the V’s radius or change process |
+| CAD radius different from the real radius | Wrong flat | CAD radius = radius from the real V |
+| Flange too short | Flange falls into the V | Check minimum flange before cutting |
+| Bend parallel to the grain on heat-treated aluminum, without checking minimum radius | Cracks | Reorient the part or increase the radius |
 
 ## Checklist
 
@@ -159,10 +183,13 @@ Air: one tool set for many angles, low tonnage, angle sensitive to variation. Bo
 
 ## For Michaël to review
 
-- Your available V openings and press capacities.
+- Available V openings, press capacities and tooling load ratings.
+- The 1,200 mm bend length in the example (illustrative).
 - A typical bend sequence to illustrate.
 
 ## Sources
 
-- [The Fabricator — Six steps for selecting the right die for press brakes (S. Benson)](https://www.thefabricator.com/thefabricator/article/bending/six-steps-for-selecting-the-right-die-for-press-brakes), consulted November 26, 2026.
-- [CNESST — Regulation respecting occupational health and safety (RSST)](https://www.legisquebec.gouv.qc.ca/en/document/cr/S-2.1,%20r.%2013).
+- [The Fabricator — Six steps for selecting the right die for press brakes (S. Benson)](https://www.thefabricator.com/thefabricator/article/bending/six-steps-for-selecting-the-right-die-for-press-brakes), consulted November 28, 2026.
+- [WILA — V-opening (6–8 × thickness rule, natural radius as % of the opening)](https://www.wilatooling.com/en-us/knowledge-innovation/knowledge-articles/v-opening/), consulted November 28, 2026.
+- [KD Machinery — Press brakes buying guide (575 × T² ÷ V formula)](https://www.kdmachinery.com/buying-guide/fabrication-buying-guide/press-brakes/), consulted November 28, 2026.
+- [CNESST — Regulation respecting occupational health and safety (RSST)](https://www.legisquebec.gouv.qc.ca/en/document/cr/S-2.1,%20r.%2013), consulted November 28, 2026.

@@ -16,55 +16,65 @@ fr_title: Débuter en FAO avec Autodesk Fusion : fraisage 2D, découpe plasma et
 en_title: Getting started with Autodesk Fusion CAM: 2D milling, plasma cutting and posting
 fr_desc: Configuration (setup), opérations 2D, Adaptive, profil de découpe plasma ou laser, simulation et post-processeur dans l’espace Fabrication de Fusion, plus les limites réelles de la licence Usage personnel.
 en_desc: Setup, 2D operations, Adaptive, plasma or laser profiling, simulation and post processing in Fusion’s Manufacture workspace, plus the real limits of the Personal Use licence.
+reviewed: 2026-11-28
 ---
 === fr
-Autodesk Fusion réunit CAO et FAO dans un même fichier : la pièce modélisée est usinée dans l’espace **Fabrication** (Manufacture), et toute modification du modèle se propage aux parcours après régénération. C’est souvent le premier logiciel de FAO d’un petit atelier.
+Autodesk Fusion réunit CAO et FAO dans un même fichier : la pièce modélisée est usinée dans l’espace **Fabrication** (*Manufacture*), et toute modification du modèle se propage aux parcours après régénération. Autodesk l’offre en licence gratuite limitée (Usage personnel) et en abonnement commercial. Ce guide couvre les limites de la licence Usage personnel, la démarche de fraisage 2D, le profilage plasma, laser et jet d’eau avec un exemple de compensation du kerf, et les posts.
 
-## Licences : ce que la version Usage personnel ne fait pas
+## Module 1 — Licences : ce que l’Usage personnel ne fait pas
 
 | Fonction | Usage personnel | Commercial |
 |---|---|---|
-| Fraisage 2 / 2,5 / 3 axes, tournage, profilage plasma, laser, jet d’eau | Oui | Oui |
-| Déplacements rapides (G0) | **Sortis à la vitesse d’avance de coupe** | Oui |
-| Changement d’outil automatique (un seul outil par fichier posté) | Non | Oui |
-| Palpage, 3+2, multiaxe | Non | Selon l’extension |
+| Fraisage 2,5 et 3 axes, tournage, fabrication (profilage) | Oui | Oui |
+| Déplacements rapides (G0) | **Liaisons à l’avance de coupe au maximum** | Oui |
+| Changement d’outil automatique | Non (un post par outil) | Oui |
+| Palpage, 3+2, 4 et 5 axes | Non | Selon l’abonnement et les extensions |
 | Documents modifiables actifs | 10 | Illimité |
-| Usage | Non commercial, revenus sous 1 000 $ US/an | Commercial |
+| Usage | Non commercial, revenus de moins de 1 000 $ US par an | Commercial |
 
-> [!WARN] Autodesk précise que la licence Usage personnel est réservée à un usage non commercial. Un atelier qui facture des pièces a besoin d’un abonnement commercial. Le statut « Basic Access » se comporte comme l’Usage personnel.
+> [!WARN] Autodesk réserve l’Usage personnel aux projets non commerciaux faits à domicile, par des personnes qui génèrent moins de 1 000 $ US par an, et l’exclut de l’emploi principal et des entreprises. Un atelier qui facture des pièces a besoin d’un abonnement commercial.
 
-## Démarche de fraisage 2D
+> [!EXAMPLE] **Un travail à trois outils en Usage personnel.**
+> - Surfaçage (T1), évidement (T2), perçage (T3) : le post refuse plusieurs outils dans un même fichier.
+> - Résultat : **trois fichiers** à charger l’un après l’autre, avec changement d’outil et remise à zéro de la longueur à la main entre chacun.
+
+## Module 2 — Démarche de fraisage 2D
 
 1. Ouvrir l’espace **Fabrication**, onglet Fraisage.
-2. Créer une **configuration** (Setup) : orientation du SCU de travail (WCS), origine (coin ou centre du brut, voir [Décalages d’origine](/guides/decalages-origine-g54/)), type et taille du brut.
-3. Choisir ou créer les outils dans la **bibliothèque d’outils** ; renseigner diamètre, longueur de sortie, nombre de dents et vitesses.
+2. Créer une **configuration** (*Setup*) : orientation du système de coordonnées de travail (WCS), origine (coin ou centre du brut, voir [[work-offsets]]), type et taille du brut.
+3. Choisir ou créer les outils dans la **bibliothèque d’outils** ; renseigner diamètre, longueur de sortie, nombre de dents et vitesses (voir [[feeds-speeds]]).
 4. Ajouter les opérations : **Surfaçage**, **2D Adaptive** (évidement à engagement constant), **2D Contour**, **Perçage**.
 5. Régler dans chaque opération : hauteurs (dégagement, retrait, haut, bas), passes, surépaisseur, entrées et sorties.
-6. **Simuler** avec le brut ; vérifier collisions et matière restante.
-7. **Post-traiter** : choisir le post de la machine, la sortie et le programme ; relire l’entête du G-code.
+6. **Simuler** avec le brut et le porte-outil réel ; vérifier collisions et matière restante.
+7. **Post-traiter** : choisir le post de la machine, la sortie et le programme ; relire l’en-tête du G-code.
 
-## Découpe plasma, laser et jet d’eau
+## Module 3 — Découpe plasma, laser et jet d’eau
 
 Fusion traite ces procédés comme du profilage 2D :
 
 - Outil de type plasma, laser ou jet d’eau, avec **largeur de saignée** (kerf), hauteurs de perçage et de coupe, délai de perçage.
 - Opération **Profil 2D** de découpe : sélection des contours, côté de compensation, entrées et sorties, mode de compensation (dans l’ordinateur ou dans la commande).
-- Pour les tables Langmuir, utilisez les posts publiés par le fabricant afin que le contrôle de hauteur fonctionne — voir [FireControl](/guides/firecontrol-langmuir/).
+- Pour les tables Langmuir, utilisez les posts publiés par le fabricant afin que le contrôle de hauteur fonctionne (voir [[firecontrol]]).
 
-> [!TIP] La compensation « dans l’ordinateur » décale le parcours de la moitié du kerf ; « dans la commande » sort G41/G42 et laisse la machine compenser. Ne cumulez pas les deux. Voir [Kerf](/guides/kerf-qualite-coupe/).
+> [!EXAMPLE] **Carré de 100 mm, kerf de 1,5 mm** (valeurs d’illustration).
+> - Compensation « dans l’ordinateur » : parcours décalé de 1,5 ÷ 2 = 0,75 mm vers l’extérieur ; pièce à **100 mm**.
+> - Sans compensation : la saignée mange 0,75 mm de chaque côté ; pièce à 100 − 1,5 = **98,5 mm**.
+> - Compensation cumulée (ordinateur **et** commande en G41) : décalage double ; pièce à environ 100 + 1,5 = **101,5 mm**.
+> Ne cumulez jamais les deux. Voir [[kerf]].
 
-## Post-processeurs
+## Module 4 — Post-processeurs
 
-La **bibliothèque de post-processeurs** d’Autodesk propose des posts génériques et par fabricant (Haas, Fanuc, Mach, LinuxCNC, grbl, plasma…). Un post modifié se met dans un dossier personnel pour survivre aux mises à jour. Voir [Post-processeurs](/guides/post-processeurs/).
+La **bibliothèque de post-processeurs** d’Autodesk propose des posts génériques et par fabricant (Haas, Fanuc, Mach, LinuxCNC, grbl, plasma…). Un post modifié se met dans un dossier personnel pour survivre aux mises à jour. Voir [[post-processors]].
 
 ## Erreurs fréquentes
 
-| Erreur | Correctif |
-|---|---|
-| Origine du WCS différente de celle réglée sur la machine | Documenter l’origine dans la feuille de configuration |
-| Hauteurs référencées au modèle au lieu du brut | Revoir les hauteurs « Haut » et « Bas » |
-| Rapides lents en Usage personnel pris pour un bogue | C’est une limite de licence |
-| Post générique sur une commande spécifique | Prendre le post du fabricant, tester à vide |
+| Erreur | Conséquence | Correction |
+|---|---|---|
+| Origine du WCS différente de celle réglée sur la machine | Usinage au mauvais endroit | Documenter l’origine dans la feuille de configuration |
+| Hauteurs référencées au modèle au lieu du brut | Passes dans le vide ou trop profondes | Revoir les hauteurs « Haut » et « Bas » |
+| Rapides lents en Usage personnel pris pour un bogue | Temps perdu à chercher | C’est une limite de licence |
+| Post générique sur une commande spécifique | Codes mal interprétés | Post du fabricant, test à vide |
+| Kerf compensé deux fois | Pièce trop grande d’un kerf | Un seul mode de compensation |
 
 ## Liste de vérification avant le premier usinage
 
@@ -77,7 +87,10 @@ La **bibliothèque de post-processeurs** d’Autodesk propose des posts généri
 ## FAQ
 
 ### Fusion peut-il imbriquer des pièces de tôle ?
-Fusion propose une fonction d’imbrication (Arrange) et une extension d’imbrication avancée selon l’abonnement. Pour un atelier plasma, comparez avec la solution intégrée à SheetCam — voir [Imbrication](/guides/imbrication/).
+Fusion propose une fonction d’imbrication (*Arrange*) et une extension d’imbrication avancée selon l’abonnement. Pour un atelier plasma, comparez avec la solution intégrée à SheetCam (voir [[nesting]]).
+
+### Le 3+2 et le palpage sont-ils possibles ?
+Pas en Usage personnel : Autodesk les réserve aux abonnements payants (voir [[probing]]).
 
 ## À valider en atelier (Michaël)
 
@@ -85,70 +98,86 @@ Fusion propose une fonction d’imbrication (Arrange) et une extension d’imbri
 
 ## Sources
 
-- [Autodesk — Fusion for personal use: limitations](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Fusion-360-Free-License-Changes.html), consulté le 26 novembre 2026.
-- [Autodesk — Fusion post library](https://cam.autodesk.com/hsmposts).
-- [Autodesk Fusion — Aide en ligne](https://help.autodesk.com/view/fusion360/ENU/).
+- [Autodesk — Fusion for personal use (conditions)](https://www.autodesk.com/products/fusion-360/personal) : non commercial, moins de 1 000 $ US par an. Consulté le 28 novembre 2026.
+- [Autodesk — Changes to Autodesk Fusion for personal use (limites FAO)](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Fusion-360-Free-License-Changes.html), consulté le 28 novembre 2026.
+- [Product Design Online — The Fusion 360 personal use license is changing](https://productdesignonline.com/tips-and-tricks/the-fusion-360-personal-use-license-is-changing-september-2020/), consulté le 28 novembre 2026.
+- [Autodesk — Changes to Fusion for personal use](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Fusion-360-Free-License-Changes.html) : rapides, changements d’outil, palpage, 3+2, 10 documents actifs. Consulté le 28 novembre 2026.
+- [Autodesk — Fusion post library](https://cam.autodesk.com/hsmposts), consulté le 28 novembre 2026.
+- [Autodesk Fusion — Aide en ligne](https://help.autodesk.com/view/fusion360/ENU/), consulté le 28 novembre 2026.
+
 === en
-Autodesk Fusion combines CAD and CAM in one file: the modelled part is machined in the **Manufacture** workspace, and any model change flows into the toolpaths after regeneration. It is often a small shop’s first CAM software.
+Autodesk Fusion combines CAD and CAM in one file: the modelled part is machined in the **Manufacture** workspace, and any model change flows to the toolpaths after regeneration. Autodesk offers it as a limited free licence (personal use) and as a commercial subscription. This guide covers the personal-use licence limits, the 2D milling routine, plasma, laser and waterjet profiling with a kerf-compensation example, and posts.
 
-## Licences: what Personal Use does not do
+## Module 1 — Licences: what personal use doesn’t do
 
-| Feature | Personal Use | Commercial |
+| Feature | Personal use | Commercial |
 |---|---|---|
-| 2 / 2.5 / 3-axis milling, turning, plasma, laser and waterjet profiling | Yes | Yes |
-| Rapid moves (G0) | **Output at the cutting feed** | Yes |
-| Automatic tool change (one tool per posted file) | No | Yes |
-| Probing, 3+2, multi-axis | No | Per extension |
+| 2.5- and 3-axis milling, turning, fabrication (profiling) | Yes | Yes |
+| Rapid moves (G0) | **Linking moves at cutting feed at most** | Yes |
+| Automatic tool change | No (one post per tool) | Yes |
+| Probing, 3+2, 4- and 5-axis | No | Depending on subscription and extensions |
 | Active editable documents | 10 | Unlimited |
-| Use | Non-commercial, revenue under US$1,000/yr | Commercial |
+| Use | Non-commercial, under US$1,000 a year in revenue | Commercial |
 
-> [!WARN] Autodesk states the Personal Use licence is for non-commercial use only. A shop that bills for parts needs a commercial subscription. “Basic Access” status behaves like Personal Use.
+> [!WARN] Autodesk restricts personal use to home-based, non-commercial projects by individuals generating under US$1,000 a year, and excludes primary employment and company environments. A shop that bills for parts needs a commercial subscription.
 
-## 2D milling workflow
+> [!EXAMPLE] **A three-tool job under personal use.**
+> - Facing (T1), pocketing (T2), drilling (T3): the post refuses several tools in one file.
+> - Result: **three files** loaded one after another, with a manual tool change and length reset between each.
+
+## Module 2 — 2D milling routine
 
 1. Open the **Manufacture** workspace, Milling tab.
-2. Create a **Setup**: work coordinate system (WCS) orientation, origin (stock corner or centre, see [Work offsets](/en/guides/work-offsets-g54/)), stock type and size.
-3. Pick or create tools in the **tool library**; enter diameter, stick-out, flute count and speeds.
+2. Create a **Setup**: work coordinate system (WCS) orientation, origin (stock corner or centre, see [[work-offsets]]), stock type and size.
+3. Pick or create tools in the **tool library**; fill in diameter, stick-out, flute count and speeds (see [[feeds-speeds]]).
 4. Add operations: **Face**, **2D Adaptive** (constant-engagement clearing), **2D Contour**, **Drill**.
-5. Set in each operation: heights (clearance, retract, top, bottom), passes, stock to leave, leads.
-6. **Simulate** with stock; check collisions and remaining material.
-7. **Post process**: pick the machine’s post, output and program number; read the G-code header.
+5. In each operation set: heights (clearance, retract, top, bottom), passes, stock to leave, lead-ins and lead-outs.
+6. **Simulate** with stock and the real holder; check collisions and rest material.
+7. **Post process**: choose the machine’s post, output and program number; read the G-code header.
 
-## Plasma, laser and waterjet cutting
+## Module 3 — Plasma, laser and waterjet cutting
 
 Fusion treats these processes as 2D profiling:
 
 - Plasma, laser or waterjet tool type, with **kerf width**, pierce and cut heights, pierce delay.
-- Cutting **2D Profile** operation: contour selection, compensation side, leads, compensation mode (in computer or in control).
-- For Langmuir tables, use the maker’s published posts so torch height control works — see [FireControl](/en/guides/firecontrol-langmuir/).
+- **2D Profile** cutting operation: contour selection, compensation side, lead-ins and lead-outs, compensation mode (in computer or in control).
+- For Langmuir tables, use the builder’s published posts so torch height control works (see [[firecontrol]]).
 
-> [!TIP] “In computer” compensation offsets the path by half the kerf; “in control” outputs G41/G42 and lets the machine compensate. Never stack both. See [Kerf](/en/guides/kerf-and-cut-quality/).
+> [!EXAMPLE] **100 mm square, 1.5 mm kerf** (illustrative values).
+> - “In computer” compensation: path offset 1.5 ÷ 2 = 0.75 mm outward; part at **100 mm**.
+> - No compensation: the kerf eats 0.75 mm per side; part at 100 − 1.5 = **98.5 mm**.
+> - Double compensation (computer **and** control G41): double offset; part at about 100 + 1.5 = **101.5 mm**.
+> Never stack the two. See [[kerf]].
 
-## Post processors
+## Module 4 — Post-processors
 
-Autodesk’s **post library** offers generic and maker-specific posts (Haas, Fanuc, Mach, LinuxCNC, grbl, plasma…). Keep a modified post in a personal folder so it survives updates. See [Post processors](/en/guides/post-processors/).
+Autodesk’s **post library** offers generic and builder-specific posts (Haas, Fanuc, Mach, LinuxCNC, grbl, plasma…). Keep an edited post in a personal folder so it survives updates. See [[post-processors]].
 
 ## Common mistakes
 
-| Mistake | Fix |
-|---|---|
-| WCS origin differs from the one set on the machine | Document the origin on the setup sheet |
-| Heights referenced to the model instead of stock | Review “Top” and “Bottom” heights |
-| Slow rapids in Personal Use mistaken for a bug | It is a licence limit |
-| Generic post on a specific control | Use the maker’s post, dry-run |
+| Mistake | Consequence | Fix |
+|---|---|---|
+| WCS origin differs from the machine’s | Cutting in the wrong place | Document the origin on the setup sheet |
+| Heights referenced to the model instead of stock | Air cuts or too-deep passes | Review “Top” and “Bottom” heights |
+| Slow personal-use rapids taken for a bug | Time wasted troubleshooting | It’s a licence limit |
+| Generic post on a specific control | Codes misread | Builder’s post, dry run |
+| Kerf compensated twice | Part one kerf too big | One compensation mode only |
 
-## Checklist before the first cut
+## Pre-first-cut checklist
 
-- [ ] Stock and origin identical to the real setup
+- [ ] Stock and origin match the real setup
 - [ ] Tools measured, tool numbers consistent with the machine
-- [ ] Simulation collision-free
+- [ ] Collision-free simulation
 - [ ] Right post, units checked (G20/G21)
-- [ ] First pass in the air or with a raised Z
+- [ ] First run in the air or with Z offset raised
 
 ## FAQ
 
 ### Can Fusion nest sheet-metal parts?
-Fusion offers an Arrange function and an advanced nesting extension depending on subscription. For a plasma shop, compare with SheetCam’s built-in nesting — see [Nesting](/en/guides/nesting/).
+Fusion offers an *Arrange* nesting function and an advanced nesting extension depending on subscription. For a plasma shop, compare with SheetCam’s built-in nesting (see [[nesting]]).
+
+### Are 3+2 and probing available?
+Not under personal use: Autodesk reserves them for paid subscriptions (see [[probing]]).
 
 ## For Michaël to review
 
@@ -156,6 +185,9 @@ Fusion offers an Arrange function and an advanced nesting extension depending on
 
 ## Sources
 
-- [Autodesk — Fusion for personal use: limitations](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Fusion-360-Free-License-Changes.html), consulted November 26, 2026.
-- [Autodesk — Fusion post library](https://cam.autodesk.com/hsmposts).
-- [Autodesk Fusion — Online help](https://help.autodesk.com/view/fusion360/ENU/).
+- [Autodesk — Fusion for personal use (terms)](https://www.autodesk.com/products/fusion-360/personal): non-commercial, under US$1,000 a year. Consulted November 28, 2026.
+- [Autodesk — Changes to Autodesk Fusion for personal use (CAM limits)](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Fusion-360-Free-License-Changes.html), consulted November 28, 2026.
+- [Product Design Online — The Fusion 360 personal use license is changing](https://productdesignonline.com/tips-and-tricks/the-fusion-360-personal-use-license-is-changing-september-2020/), consulted November 28, 2026.
+- [Autodesk — Changes to Fusion for personal use](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Fusion-360-Free-License-Changes.html): rapids, tool changes, probing, 3+2, 10 active documents. Consulted November 28, 2026.
+- [Autodesk — Fusion post library](https://cam.autodesk.com/hsmposts), consulted November 28, 2026.
+- [Autodesk Fusion — Online help](https://help.autodesk.com/view/fusion360/ENU/), consulted November 28, 2026.

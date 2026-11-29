@@ -15,24 +15,25 @@ fr_title: Grades et alliages de métaux en atelier : acier, inox, aluminium, cui
 en_title: Metal grades in the shop: steel, stainless, aluminum, copper, brass, bronze
 fr_desc: A36, 44W, 1018, 4140, A500, 304, 316, 17-4PH, 5052, 6061, C110, C360, C932 : à quoi sert chaque grade, comment il se coupe, se plie, se soude et s’usine, avec lien vers les prix publiés.
 en_desc: A36, 44W, 1018, 4140, A500, 304, 316, 17-4PH, 5052, 6061, C110, C360, C932: what each grade is for, how it cuts, bends, welds and machines, linked to published prices.
+reviewed: 2026-11-28
 ---
 === fr
-Ce guide suit le catalogue d’un atelier québécois réel (celui que suit notre [comparateur de prix](/prix/)) : aciers au carbone et alliés, aciers de construction, inox, aluminium et alliages cuivreux. Les propriétés mécaniques exactes viennent des normes (ASTM, CSA, AA) et des certificats d’usine (*mill certs*) ; ici, on parle d’usage et de comportement en atelier.
+Ce guide suit le catalogue d’un atelier québécois réel (celui que suit le [comparateur de prix](/prix/) du site) : aciers au carbone et alliés, aciers de construction, inox, aluminium et alliages cuivreux. Les propriétés mécaniques exactes viennent des normes (ASTM, CSA, AA) et des certificats d’usine (*mill certs*) ; ici, il est question d’usage et de comportement en atelier, avec un exemple de lecture de grade CSA.
 
 > [!NOTE]
 > **« Grade », c’est quoi ?** C’est le nom précis du métal commandé : A36 ou 44W pour l’acier de construction, 304 ou 316 pour l’inox, 5052 ou 6061 pour l’aluminium. Pour l’aluminium et le cuivre, on dit aussi **alliage**. Les normes françaises écrivent « nuance » ; en atelier au Québec, on dit « grade ». C’est la même chose.
 
-## Aciers de construction (profilés, plaques, tubes)
+## Module 1 — Aciers de construction (profilés, plaques, tubes)
 
 | Grade | Norme | Où on le voit | En atelier |
 |---|---|---|---|
 | A36 | ASTM A36 | Plaque, profilés, barres plates | Le « acier doux » de référence : soudable, se coupe bien au plasma et à l’oxycoupage |
-| 44W / 50W | CSA G40.21 | Plaque et profilés au Canada | Le chiffre est la limite élastique minimale en ksi (44 ou 50) ; grade canadien courant en charpente |
+| 300W / 350W (44W / 50W) | CSA G40.21 | Plaque et profilés au Canada | Le chiffre est la limite élastique minimale en MPa (300 ou 350), ou en ksi dans l’ancienne appellation (44 ou 50) ; grade canadien courant en charpente |
 | A500 gr. B / C | ASTM A500 | Tubes structuraux (HSS) carrés, rectangulaires, ronds | Formé à froid, soudé ; gr. C plus résistant |
 | A53 / A106 | ASTM A53, A106 | Tuyau | A106 pour service haute température ; souvent vendu au tuyau, pas à la tôle |
-| A513 / A519 | ASTM A513, A519 | Tube mécanique (DOM, sans soudure) | Tolérances plus serrées que le structural |
+| A513 / A519 | ASTM A513, A519 | Tube mécanique : A513 soudé par résistance électrique (dont le DOM, type 5), A519 sans soudure | Tolérances plus serrées que le structural |
 
-## Aciers au carbone et alliés (barres, usinage)
+## Module 2 — Aciers au carbone et alliés (barres, usinage)
 
 | Grade | Caractère | Usage typique |
 |---|---|---|
@@ -42,9 +43,9 @@ Ce guide suit le catalogue d’un atelier québécois réel (celui que suit notr
 | 4130 / 4140 / 4340 | Chrome-molybdène (et nickel pour 4340) | Pièces fortement sollicitées ; « HT » = prétraité (traité thermiquement) |
 | O1 | Acier à outils trempant à l’huile | Outillage, poinçons, lames |
 
-> [!WARN] Souder du 4140 ou du 1045 demande en général préchauffage et procédure adaptée ; le 12L14 se soude mal. Suivez une procédure qualifiée (CSA W47.1 / W59 au Canada pour les structures).
+> [!WARN] Souder du 4140 ou du 1045 demande en général préchauffage et procédure adaptée ; le 12L14 se soude mal. Suivre une procédure qualifiée (CSA W47.1 / W59 au Canada pour les structures).
 
-## Inox
+## Module 3 — Inox
 
 | Grade | Famille | En atelier |
 |---|---|---|
@@ -55,9 +56,9 @@ Ce guide suit le catalogue d’un atelier québécois réel (celui que suit notr
 | 17-4PH | À durcissement structural | Haute résistance ; l’état (H900, H1150…) change dureté et ténacité |
 | Inconel 600 | Alliage de nickel | Haute température ; coûteux et difficile à usiner |
 
-Au plasma, l’inox se coupe idéalement avec les gaz et consommables prévus par le fabricant de la source ; à l’air, la face coupée s’oxyde. Les fumées de découpe et de soudage d’inox contiennent du chrome : voir [Sécurité](/guides/securite-cnc-cnesst/).
+Au plasma, l’inox se coupe idéalement avec les gaz et consommables prévus par le fabricant de la source ; à l’air, la face coupée s’oxyde. Les fumées de découpe et de soudage d’inox contiennent du chrome : voir [[safety]].
 
-## Aluminium
+## Module 4 — Aluminium
 
 | Grade | Caractère | Usage typique |
 |---|---|---|
@@ -68,7 +69,7 @@ Au plasma, l’inox se coupe idéalement avec les gaz et consommables prévus pa
 
 > [!TIP] Pour une pièce pliée, 5052-H32 est le choix par défaut ; pour une pièce usinée, 6061-T6. Plier du 6061-T6 à petit rayon finit souvent par une fissure sur l’extérieur du pli.
 
-## Cuivre, laiton, bronze
+## Module 5 — Cuivre, laiton, bronze
 
 | Grade | Nom courant | En atelier |
 |---|---|---|
@@ -77,47 +78,66 @@ Au plasma, l’inox se coupe idéalement avec les gaz et consommables prévus pa
 | C932 | Bronze SAE 660 | Coussinets et bagues |
 | C954 | Bronze d’aluminium | Coussinets fortement chargés, résistance à l’usure |
 
-## Comment choisir
+## Module 6 — Exemple : lire un grade CSA et refuser une substitution
+
+> [!EXAMPLE] **Le dessin demande du 350W ; l’étagère a du 300W.** CSA G40.21 désigne ses grades par la limite élastique minimale en MPa, avec l’équivalent en ksi entre parenthèses : 300W (44W), 350W (50W), 345WM (50WM).
+> - Conversion : 1 ksi ≈ 6,895 MPa. 50 ksi × 6,895 ≈ **345 MPa**, d’où l’appellation 345WM (50WM) ; 44 ksi × 6,895 ≈ 303 MPa, arrondi à **300W**.
+> - Écart : 350 ÷ 300 ≈ **1,17**, soit environ 17 % de limite élastique minimale en plus pour le 350W.
+> - Conclusion : le 300W ne remplace pas le 350W sans l’accord écrit de l’ingénieur. L’inverse (350W pour 300W) est souvent acceptable, mais se confirme aussi.
+> - Le certificat d’usine indique le grade réellement livré, et parfois une double certification (par exemple CSA et ASTM).
+
+## Module 7 — Comment choisir
 
 1. **Fonction** : charge, corrosion, température, conductivité.
 2. **Procédé** : pliage (5052 plutôt que 6061-T6), soudage (304L plutôt que 303), usinage (12L14, C360).
-3. **Disponibilité et prix** : comparez dans le [comparateur](/prix/) — tôle, plaque, barre et tube.
-4. **Certificat** : demandez le certificat d’usine si la pièce est structurale ou réglementée.
+3. **Disponibilité et prix** : comparer dans le [comparateur](/prix/) — tôle, plaque, barre et tube.
+4. **Certificat** : demander le certificat d’usine si la pièce est structurale ou réglementée.
+
+## Erreurs fréquentes
+
+| Erreur | Conséquence | Correction |
+|---|---|---|
+| Substituer un grade de limite élastique inférieure (300W pour 350W) | Pièce non conforme au calcul | Accord écrit de l’ingénieur, sinon le bon grade |
+| Plier du 6061-T6 à petit rayon | Fissure sur l’extérieur du pli | 5052-H32 pour les pièces pliées, ou rayon plus grand |
+| Souder du 303 ou du 12L14 | Soudure fragile ou fissurée | 304L, ou acier soudable |
+| Chute sans grade marqué | Mauvais métal dans une pièce | Marquer le grade sur chaque chute |
 
 ## FAQ
 
 ### A36 ou 44W ?
-Les deux sont des aciers de construction courants ; 44W est le grade CSA canadien, A36 le grade ASTM. Beaucoup de produits sont certifiés aux deux (double certification) : vérifiez le certificat.
+Les deux sont des aciers de construction courants ; 44W (300W en appellation métrique) est le grade CSA canadien, A36 le grade ASTM. Beaucoup de produits sont certifiés aux deux (double certification) : le certificat fait foi.
 
 ### Pourquoi l’inox « colle » à l’usinage ?
-Les austénitiques (304, 316) s’écrouissent : un outil qui frotte durcit la surface. Copeau suffisant, outil affûté, pas d’arrêt en pleine coupe. Voir [Avances et vitesses](/guides/avances-vitesses/).
+Les austénitiques (304, 316) s’écrouissent : un outil qui frotte durcit la surface. Copeau suffisant, outil affûté, pas d’arrêt en pleine coupe. Voir [[feeds-speeds]].
 
 ## À valider en atelier (Michaël)
 
-- Les grades les plus demandés dans votre atelier et vos remarques d’usage.
-- Les doubles certifications courantes chez vos fournisseurs.
+- Les grades les plus demandés à l’atelier et les remarques d’usage.
+- Les doubles certifications courantes chez les fournisseurs.
 
 ## Sources
 
-- [ASTM A36 — Carbon structural steel](https://www.astm.org/a0036_a0036m-19.html), consulté le 26 novembre 2026.
-- [ASTM A500 — Cold-formed structural tubing](https://www.astm.org/a0500_a0500m-23.html).
-- [CSA G40.20/G40.21 — Structural quality steel](https://www.csagroup.org/store/product/G40.20-13-G40.21-13/).
-- [The Aluminum Association — Alloy and temper system](https://www.aluminum.org/).
-- [Copper Development Association — Alloy data](https://www.copper.org/resources/properties/).
+- [ASTM A36 — Carbon structural steel](https://www.astm.org/a0036_a0036m-19.html), consulté le 28 novembre 2026.
+- [ASTM A500 — Cold-formed structural tubing](https://www.astm.org/a0500_a0500m-23.html), consulté le 28 novembre 2026.
+- [CSA G40.20/G40.21 — Structural quality steel](https://www.csagroup.org/store/product/G40.20-13-G40.21-13/), consulté le 28 novembre 2026.
+- [Portland Bolt — CSA G40.21 (grades et limites élastiques)](https://www.portlandbolt.com/technical/specifications/csa-g40-21/), consulté le 28 novembre 2026.
+- [ASTM A513 — Electric-resistance-welded carbon and alloy steel mechanical tubing](https://www.astm.org/a0513_a0513m-20.html), consulté le 28 novembre 2026.
+- [The Aluminum Association — Alloy and temper system](https://www.aluminum.org/), consulté le 28 novembre 2026.
+- [Copper Development Association — Alloy data](https://www.copper.org/resources/properties/), consulté le 28 novembre 2026.
 === en
-This guide follows the catalogue of a real Quebec shop (the one our [price tool](/en/sheet-prices/) tracks): carbon and alloy steels, structural steels, stainless, aluminum and copper alloys. Exact mechanical properties come from the standards (ASTM, CSA, AA) and mill certs; here we talk about use and shop behaviour.
+This guide follows the catalogue of a real Quebec shop (the one the site’s [price tool](/en/sheet-prices/) tracks): carbon and alloy steels, structural steels, stainless, aluminum and copper alloys. Exact mechanical properties come from the standards (ASTM, CSA, AA) and mill certs; this guide covers use and shop behaviour, with an example of reading a CSA grade.
 
-## Structural steels (shapes, plate, tube)
+## Module 1 — Structural steels (shapes, plate, tube)
 
 | Grade | Standard | Where you see it | In the shop |
 |---|---|---|---|
 | A36 | ASTM A36 | Plate, shapes, flat bar | The reference “mild steel”: weldable, cuts well with plasma and oxy-fuel |
-| 44W / 50W | CSA G40.21 | Plate and shapes in Canada | The number is the minimum yield in ksi (44 or 50); a common Canadian structural grade |
+| 300W / 350W (44W / 50W) | CSA G40.21 | Plate and shapes in Canada | The number is the minimum yield in MPa (300 or 350), or in ksi in the older name (44 or 50); a common Canadian structural grade |
 | A500 gr. B / C | ASTM A500 | Structural tube (HSS), square, rectangular, round | Cold-formed, welded; gr. C is stronger |
 | A53 / A106 | ASTM A53, A106 | Pipe | A106 for high-temperature service; sold as pipe, not sheet |
-| A513 / A519 | ASTM A513, A519 | Mechanical tube (DOM, seamless) | Tighter tolerances than structural |
+| A513 / A519 | ASTM A513, A519 | Mechanical tube: A513 electric-resistance welded (including DOM, type 5), A519 seamless | Tighter tolerances than structural |
 
-## Carbon and alloy steels (bar, machining)
+## Module 2 — Carbon and alloy steels (bar, machining)
 
 | Grade | Character | Typical use |
 |---|---|---|
@@ -129,7 +149,7 @@ This guide follows the catalogue of a real Quebec shop (the one our [price tool]
 
 > [!WARN] Welding 4140 or 1045 generally requires preheat and a suitable procedure; 12L14 welds poorly. Follow a qualified procedure (CSA W47.1 / W59 in Canada for structures).
 
-## Stainless
+## Module 3 — Stainless
 
 | Grade | Family | In the shop |
 |---|---|---|
@@ -140,9 +160,9 @@ This guide follows the catalogue of a real Quebec shop (the one our [price tool]
 | 17-4PH | Precipitation hardening | High strength; condition (H900, H1150…) changes hardness and toughness |
 | Inconel 600 | Nickel alloy | High temperature; costly and hard to machine |
 
-On plasma, stainless is best cut with the gases and consumables the power source maker specifies; on air, the cut face oxidizes. Stainless cutting and welding fumes contain chromium: see [Safety](/en/guides/cnc-shop-safety/).
+On plasma, stainless is best cut with the gases and consumables the power source maker specifies; on air, the cut face oxidizes. Stainless cutting and welding fumes contain chromium: see [[safety]].
 
-## Aluminum
+## Module 4 — Aluminum
 
 | Grade | Character | Typical use |
 |---|---|---|
@@ -153,7 +173,7 @@ On plasma, stainless is best cut with the gases and consumables the power source
 
 > [!TIP] For a bent part, 5052-H32 is the default; for a machined part, 6061-T6. Bending 6061-T6 at a tight radius often ends with a crack on the outside of the bend.
 
-## Copper, brass, bronze
+## Module 5 — Copper, brass, bronze
 
 | Grade | Common name | In the shop |
 |---|---|---|
@@ -162,30 +182,49 @@ On plasma, stainless is best cut with the gases and consumables the power source
 | C932 | SAE 660 bearing bronze | Bushings and bearings |
 | C954 | Aluminum bronze | Heavily loaded bushings, wear resistance |
 
-## How to choose
+## Module 6 — Example: reading a CSA grade and refusing a substitution
+
+> [!EXAMPLE] **The drawing calls for 350W; the rack holds 300W.** CSA G40.21 designates its grades by minimum yield strength in MPa, with the ksi equivalent in parentheses: 300W (44W), 350W (50W), 345WM (50WM).
+> - Conversion: 1 ksi ≈ 6.895 MPa. 50 ksi × 6.895 ≈ **345 MPa**, hence the name 345WM (50WM); 44 ksi × 6.895 ≈ 303 MPa, rounded to **300W**.
+> - Gap: 350 ÷ 300 ≈ **1.17**, about 17% more minimum yield strength for 350W.
+> - Conclusion: 300W does not replace 350W without the engineer’s written approval. The reverse (350W for 300W) is often acceptable, but gets confirmed too.
+> - The mill cert states the grade actually delivered, and sometimes a dual certification (for example CSA and ASTM).
+
+## Module 7 — How to choose
 
 1. **Function**: load, corrosion, temperature, conductivity.
 2. **Process**: bending (5052 over 6061-T6), welding (304L over 303), machining (12L14, C360).
 3. **Availability and price**: compare in the [price tool](/en/sheet-prices/) — sheet, plate, bar and tube.
 4. **Certification**: ask for the mill cert if the part is structural or regulated.
 
+## Common mistakes
+
+| Mistake | Consequence | Fix |
+|---|---|---|
+| Substituting a lower-yield grade (300W for 350W) | Part doesn’t meet the design | The engineer’s written approval, otherwise the right grade |
+| Bending 6061-T6 at a tight radius | Crack on the outside of the bend | 5052-H32 for bent parts, or a larger radius |
+| Welding 303 or 12L14 | Brittle or cracked weld | 304L, or a weldable steel |
+| Offcut with no grade marked | Wrong metal in a part | Mark the grade on every offcut |
+
 ## FAQ
 
 ### A36 or 44W?
-Both are common structural steels; 44W is the Canadian CSA grade, A36 the ASTM grade. Many products are dual-certified: check the cert.
+Both are common structural steels; 44W (300W in metric) is the Canadian CSA grade, A36 the ASTM grade. Many products are dual-certified: the cert is what counts.
 
 ### Why does stainless “stick” when machining?
-Austenitics (304, 316) work-harden: a rubbing tool hardens the surface. Enough chip, a sharp tool, no dwelling mid-cut. See [Feeds and speeds](/en/guides/feeds-and-speeds/).
+Austenitics (304, 316) work-harden: a rubbing tool hardens the surface. Enough chip, a sharp tool, no dwelling mid-cut. See [[feeds-speeds]].
 
 ## For Michaël to review
 
-- The grades most requested in your shop and your usage notes.
-- Common dual certifications at your suppliers.
+- The grades most requested at the shop and usage notes.
+- Common dual certifications at suppliers.
 
 ## Sources
 
-- [ASTM A36 — Carbon structural steel](https://www.astm.org/a0036_a0036m-19.html), consulted November 26, 2026.
-- [ASTM A500 — Cold-formed structural tubing](https://www.astm.org/a0500_a0500m-23.html).
-- [CSA G40.20/G40.21 — Structural quality steel](https://www.csagroup.org/store/product/G40.20-13-G40.21-13/).
-- [The Aluminum Association — Alloy and temper system](https://www.aluminum.org/).
-- [Copper Development Association — Alloy data](https://www.copper.org/resources/properties/).
+- [ASTM A36 — Carbon structural steel](https://www.astm.org/a0036_a0036m-19.html), consulted November 28, 2026.
+- [ASTM A500 — Cold-formed structural tubing](https://www.astm.org/a0500_a0500m-23.html), consulted November 28, 2026.
+- [CSA G40.20/G40.21 — Structural quality steel](https://www.csagroup.org/store/product/G40.20-13-G40.21-13/), consulted November 28, 2026.
+- [Portland Bolt — CSA G40.21 (grades and yield strengths)](https://www.portlandbolt.com/technical/specifications/csa-g40-21/), accessed November 28, 2026.
+- [ASTM A513 — Electric-resistance-welded carbon and alloy steel mechanical tubing](https://www.astm.org/a0513_a0513m-20.html), accessed November 28, 2026.
+- [The Aluminum Association — Alloy and temper system](https://www.aluminum.org/), consulted November 28, 2026.
+- [Copper Development Association — Alloy data](https://www.copper.org/resources/properties/), consulted November 28, 2026.

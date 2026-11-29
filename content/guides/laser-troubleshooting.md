@@ -15,13 +15,14 @@ en_title: Fiber laser troubleshooting: dross, burrs, burning and incomplete cuts
 fr_desc: Symptôme → cause → correctif pour la découpe laser fibre : scories adhérentes, bavure, brûlure des coins, stries, coupe qui ne traverse pas. Buse, centrage, focale, gaz, fenêtre de protection, dans le bon ordre.
 en_desc: Symptom → cause → fix for fiber laser cutting: clinging dross, burrs, burned corners, striations, cuts that don’t go through. Nozzle, centering, focus, gas and protective window, in the right order.
 codes: bochu, raytools
+reviewed: 2026-11-28
 ---
 === fr
-Sur un laser fibre, 80 % des problèmes de qualité viennent de quatre choses que l’opérateur peut vérifier en quelques minutes : **la buse, le centrage du faisceau, la fenêtre de protection et le gaz**. Les paramètres de la table de coupe viennent après. Ce guide suit cet ordre.
+Sur un laser fibre, 80 % des problèmes de qualité viennent de quatre choses que l’opérateur peut vérifier en quelques minutes : **la buse, le centrage du faisceau, la fenêtre de protection et le gaz**. Les paramètres de la table de coupe viennent après. Ce guide suit cet ordre, puis donne un tableau symptôme-cause-correctif et un plan d’essai chiffré.
 
 > [!WARN] Le faisceau d’un laser fibre (environ 1 µm) est invisible et dangereux pour les yeux, même réfléchi. Les vérifications de buse et de fenêtre se font machine en mode sécurité, selon la procédure du fabricant. Voir [[safety]].
 
-## La règle : vérifier avant de toucher aux paramètres
+## Module 1 — La règle : vérifier avant de toucher aux paramètres
 
 1. **Buse** : propre, ronde, pas éclaboussée ni déformée ; bon diamètre et bon type (simple ou double) pour la recette.
 2. **Centrage** : faire le test de centrage (ruban ou tir sur adhésif) prévu par le fabricant ; un faisceau décentré donne une qualité différente selon la direction de coupe.
@@ -30,7 +31,7 @@ Sur un laser fibre, 80 % des problèmes de qualité viennent de quatre choses qu
 5. **Matière** : grade, épaisseur réelle, état de surface (calamine, huile, film plastique côté correct).
 6. **Recette** : seulement ensuite, revenir à la charte du fabricant et ajuster un paramètre à la fois.
 
-## Tableau symptôme → cause → correctif
+## Module 2 — Tableau symptôme → cause → correctif
 
 | Symptôme | Causes probables | Correctifs à essayer, dans l’ordre |
 |---|---|---|
@@ -43,7 +44,18 @@ Sur un laser fibre, 80 % des problèmes de qualité viennent de quatre choses qu
 | Bord bleui ou jaune sur inox (N₂) | Contamination d’oxygène dans le gaz, pureté insuffisante | Vérifier pureté, purge des conduites, fuites |
 | Perçage qui explose ou éclabousse | Recette de perçage inadaptée, surface sale | Perçage progressif selon la charte, surface propre, hauteur de perçage |
 
-## Gaz d’assistance : rappel utile au dépannage
+> [!NOTE] Ce tableau donne des pistes de départ, pas des réglages. Les tableaux publiés par les fabricants ne concordent pas toujours, surtout sur la focale ; sur l’inox coupé à l’azote, des essais mesurés placent la position de focale en premier, puis la vitesse, la pression ayant un effet secondaire (Halcyon Laser, d’après Mahrle et al. 2021 et Duspara et al. 2022).
+
+## Module 3 — Exemple : un plan d’essai, un paramètre à la fois
+
+> [!EXAMPLE] **Inox 304 de 3 mm à l’azote, bavure fine en dessous après vérification de la buse, du centrage, de la fenêtre et de la pression.** Les valeurs de recette sont illustratives ; prendre celles de la charte de la machine.
+> - Recette : focale −2,0 mm, vitesse V.
+> - Étape 1, focale seule (vitesse fixe) : lignes d’essai à −1,5 / −2,0 / −2,5 mm → garder la meilleure, par exemple −2,5 mm.
+> - Étape 2, vitesse seule (focale retenue) : V − 5 % et V + 5 % → garder la meilleure.
+> - Total : **5 lignes d’essai** au lieu des 9 d’une grille 3 × 3, et chaque changement s’explique par un seul paramètre.
+> - Noter la combinaison retenue dans la recette, avec la date, la buse et le lot de tôle.
+
+## Module 4 — Gaz d’assistance : rappel utile au dépannage
 
 | Gaz | Usage courant | Effet sur le bord |
 |---|---|---|
@@ -51,9 +63,9 @@ Sur un laser fibre, 80 % des problèmes de qualité viennent de quatre choses qu
 | Azote (N₂) | Inox, aluminium, acier doux mince quand on veut un bord propre | Bord non oxydé ; demande plus de pression et de débit |
 | Air comprimé | Matières minces selon la machine | Compromis coût/qualité ; dépend d’un air propre et sec |
 
-Les pressions, diamètres de buse et focales exacts sont propres à chaque machine et à chaque source : utilisez la charte de votre fabricant (voir [[cut-charts]]).
+Les pressions, diamètres de buse et focales exacts sont propres à chaque machine et à chaque source : la charte du fabricant de la machine fait foi (voir [[cut-charts]]).
 
-## Liste de vérification de début de quart
+## Module 5 — Liste de vérification de début de quart
 
 - [ ] Buse inspectée, bon diamètre pour la recette du jour
 - [ ] Test de centrage fait après tout changement de buse ou choc
@@ -64,40 +76,45 @@ Les pressions, diamètres de buse et focales exacts sont propres à chaque machi
 
 ## Erreurs fréquentes
 
-| Erreur | Pourquoi c’est un problème |
-|---|---|
-| Changer trois paramètres à la fois | On ne sait plus lequel a réglé (ou empiré) le problème |
-| Monter la puissance pour « forcer » | Masque une fenêtre sale ou un mauvais centrage, et chauffe davantage l’optique |
-| Ignorer la tôle (calamine, film) | La meilleure recette ne compense pas une matière hors norme |
-| Ne pas noter le correctif | Le même problème revient au prochain quart |
+| Erreur | Conséquence | Correction |
+|---|---|---|
+| Changer trois paramètres à la fois | On ne sait plus lequel a réglé (ou empiré) le problème | Un paramètre par ligne d’essai |
+| Monter la puissance pour « forcer » | Masque une fenêtre sale ou un mauvais centrage, et chauffe davantage l’optique | Vérifier fenêtre et centrage d’abord |
+| Ignorer la tôle (calamine, film) | La meilleure recette ne compense pas une matière hors norme | Contrôler grade, épaisseur et surface |
+| Ne pas noter le correctif | Le même problème revient au prochain quart | Registre de recette daté |
 
 ## FAQ
 
 ### Pourquoi la coupe est belle d’un côté de la pièce et pas de l’autre ?
-C’est presque toujours le centrage du faisceau dans la buse ou une buse ovalisée : le flux de gaz n’est plus symétrique. Faites le test de centrage et changez la buse.
+C’est presque toujours le centrage du faisceau dans la buse ou une buse ovalisée : le flux de gaz n’est plus symétrique. Test de centrage, puis nouvelle buse.
 
 ### Faut-il nettoyer la lentille ?
 Sur la plupart des têtes de coupe, l’opérateur n’intervient que sur la **fenêtre de protection** ; la lentille de focalisation est protégée et ne s’ouvre que selon la procédure du fabricant, en environnement propre.
 
-### Mes scories partent au marteau : est-ce acceptable ?
+### Les scories partent au marteau : est-ce acceptable ?
 Ça dépend de la spécification de la pièce. Si on doit ébavurer chaque pièce, le coût de main-d’œuvre dépasse souvent le gain de vitesse ; voir [[deburring]].
 
 ## À valider en atelier (Michaël)
 
-- L’ordre de vérification utilisé sur vos machines et la fréquence de remplacement des fenêtres.
-- Vos cas réels de scories sur acier doux à l’O₂ et leur correctif.
+- L’ordre de vérification utilisé sur les machines de l’atelier et la fréquence de remplacement des fenêtres.
+- Les cas réels de scories sur acier doux à l’O₂ et leur correctif.
+- Les valeurs du plan d’essai (focale −2,0 mm, pas de 0,5 mm, ±5 %) sont illustratives.
 
 ## Sources
 
-- [IPG Photonics — Laser cutting](https://www.ipgphotonics.com/en/applications/materials-processing/cutting), consulté le 26 novembre 2026.
-- [Precitec — Têtes de découpe laser (entretien de la fenêtre de protection)](https://www.precitec.com/laser-cutting/), consulté le 26 novembre 2026.
-- [CNESST — Sécurité des machines](https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/securite-machines), consulté le 26 novembre 2026.
+- [TRUMPF — Découpe laser : principes et gaz de coupe](https://www.trumpf.com/en_CA/solutions/applications/laser-cutting/), consulté le 28 novembre 2026.
+- [The Fabricator — 4 foundational elements of laser cutting quality](https://www.thefabricator.com/thefabricator/article/lasercutting/4-foundational-elements-of-laser-cutting-quality) : longueur d’onde de 1 µm, centrage (test au ruban), pression à la buse et non à la source. Consulté le 28 novembre 2026.
+- [Halcyon Laser — Dross and burrs: troubleshooting laser cuts](https://halcyonlaser.com/resources/laser-cutting-dross-burrs-troubleshooting) : ordre de vérification, focale puis vitesse sur l’inox à l’azote, un paramètre à la fois. Consulté le 28 novembre 2026.
+- [Raytools — Manuel de la tête de découpe BS06K (PDF)](https://fr.laserdemark.com/Content/upload/pdf/202328903/Raytools-BS06K-laser-cutting-head.pdf?rnd=592) : longueur d’onde 1080 nm, entretien de la fenêtre de protection, poste exempt de poussière, impuretés du gaz. Consulté le 28 novembre 2026.
+- [The Fabricator — Finishing off oxide layer problems](https://www.thefabricator.com/thefabricator/article/finishing/finishing-off-oxide-layer-problems) : couche d’oxyde de la coupe à l’O₂ et adhérence de la peinture. Consulté le 28 novembre 2026.
+- [ARKU — Best practice for removing oxide from the cutting edge](https://www.arku.com/en/blog/best-practice-for-removing-oxide-from-the-cutting-edge). Consulté le 28 novembre 2026.
+- [CNESST — Sécurité des machines](https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/securite-machines), consulté le 28 novembre 2026.
 === en
-On a fiber laser, most quality problems come from four things the operator can check in minutes: **the nozzle, beam centering, the protective window and the gas**. Cut chart parameters come after. This guide follows that order.
+On a fiber laser, most quality problems come from four things the operator can check in minutes: **the nozzle, beam centering, the protective window and the gas**. Cut chart parameters come after. This guide follows that order, then gives a symptom-cause-fix table and a worked test plan.
 
 > [!WARN] A fiber laser beam (about 1 µm) is invisible and dangerous to the eyes, even when reflected. Nozzle and window checks are done with the machine in its safe mode, following the manufacturer’s procedure. See [[safety]].
 
-## The rule: check before you touch parameters
+## Module 1 — The rule: check before you touch parameters
 
 1. **Nozzle**: clean, round, not spattered or deformed; correct diameter and type (single or double) for the recipe.
 2. **Centering**: run the manufacturer’s centering test (tape shot); an off-centre beam gives different quality depending on cut direction.
@@ -106,7 +123,7 @@ On a fiber laser, most quality problems come from four things the operator can c
 5. **Material**: grade, actual thickness, surface condition (mill scale, oil, protective film on the right side).
 6. **Recipe**: only then go back to the manufacturer’s chart and change one parameter at a time.
 
-## Symptom → cause → fix table
+## Module 2 — Symptom → cause → fix table
 
 | Symptom | Likely causes | Fixes to try, in order |
 |---|---|---|
@@ -119,7 +136,18 @@ On a fiber laser, most quality problems come from four things the operator can c
 | Blue or yellow edge on stainless (N₂) | Oxygen contamination in the gas, low purity | Check purity, purge lines, leaks |
 | Pierce blows out or spatters | Wrong pierce recipe, dirty surface | Stepped pierce per chart, clean surface, pierce height |
 
-## Assist gas: a troubleshooting refresher
+> [!NOTE] This table gives starting points, not settings. Manufacturers’ published tables don’t always agree, especially on focus; on stainless cut with nitrogen, measured trials put focal position first, then speed, with pressure having a secondary effect (Halcyon Laser, citing Mahrle et al. 2021 and Duspara et al. 2022).
+
+## Module 3 — Example: a test plan, one parameter at a time
+
+> [!EXAMPLE] **3 mm 304 stainless with nitrogen, fine burr underneath after checking nozzle, centering, window and pressure.** The recipe values are illustrative; use the machine chart’s values.
+> - Recipe: focus −2.0 mm, speed V.
+> - Step 1, focus only (fixed speed): test lines at −1.5 / −2.0 / −2.5 mm → keep the best, for example −2.5 mm.
+> - Step 2, speed only (chosen focus): V − 5% and V + 5% → keep the best.
+> - Total: **5 test lines** instead of the 9 in a 3 × 3 grid, and every change is explained by a single parameter.
+> - Record the chosen combination in the recipe, with the date, nozzle and sheet lot.
+
+## Module 4 — Assist gas: a troubleshooting refresher
 
 | Gas | Typical use | Effect on the edge |
 |---|---|---|
@@ -127,9 +155,9 @@ On a fiber laser, most quality problems come from four things the operator can c
 | Nitrogen (N₂) | Stainless, aluminum, thin mild steel when a clean edge is needed | Oxide-free edge; needs more pressure and flow |
 | Compressed air | Thin material depending on the machine | Cost/quality compromise; depends on clean, dry air |
 
-Exact pressures, nozzle sizes and focus positions are specific to each machine and source: use your manufacturer’s chart (see [[cut-charts]]).
+Exact pressures, nozzle sizes and focus positions are specific to each machine and source: the machine manufacturer’s chart is the reference (see [[cut-charts]]).
 
-## Start-of-shift checklist
+## Module 5 — Start-of-shift checklist
 
 - [ ] Nozzle inspected, right diameter for today’s recipe
 - [ ] Centering test done after any nozzle change or crash
@@ -140,19 +168,19 @@ Exact pressures, nozzle sizes and focus positions are specific to each machine a
 
 ## Common mistakes
 
-| Mistake | Why it hurts |
-|---|---|
-| Changing three parameters at once | You no longer know which one fixed (or worsened) the problem |
-| Turning power up to “force” it | Hides a dirty window or bad centering, and heats the optics more |
-| Ignoring the sheet (scale, film) | The best recipe can’t make up for off-spec material |
-| Not writing down the fix | The same problem returns next shift |
+| Mistake | Consequence | Fix |
+|---|---|---|
+| Changing three parameters at once | No way to know which one fixed (or worsened) the problem | One parameter per test line |
+| Turning power up to “force” it | Hides a dirty window or bad centering, and heats the optics more | Check window and centering first |
+| Ignoring the sheet (scale, film) | The best recipe can’t make up for off-spec material | Check grade, thickness and surface |
+| Not writing down the fix | The same problem returns next shift | Dated recipe log |
 
 ## FAQ
 
 ### Why is the cut good on one side of the part and not the other?
-It is almost always beam centering in the nozzle or an oval nozzle: gas flow is no longer symmetrical. Run the centering test and replace the nozzle.
+It is almost always beam centering in the nozzle or an oval nozzle: gas flow is no longer symmetrical. Centering test, then a new nozzle.
 
-### Should I clean the lens?
+### Should the lens be cleaned?
 On most cutting heads the operator only services the **protective window**; the focusing lens is protected and is opened only per the manufacturer’s procedure, in a clean environment.
 
 ### The dross knocks off with a hammer: is that acceptable?
@@ -160,12 +188,16 @@ It depends on the part spec. If every part needs deburring, labour usually costs
 
 ## For Michaël to review
 
-- The check order used on your machines and how often windows are replaced.
-- Your real cases of dross on mild steel with O₂ and their fix.
+- The check order used on the shop’s machines and how often windows are replaced.
+- Real cases of dross on mild steel with O₂ and their fix.
+- The test-plan values (focus −2.0 mm, 0.5 mm steps, ±5%) are illustrative.
 
 ## Sources
 
-- [TRUMPF — Laser cutting: principles and cutting gases](https://www.trumpf.com/en_CA/solutions/applications/laser-cutting/), consulted November 26, 2026.
-- [IPG Photonics — Laser cutting](https://www.ipgphotonics.com/en/applications/materials-processing/cutting), consulted November 26, 2026.
-- [Precitec — Laser cutting heads (protective window maintenance)](https://www.precitec.com/laser-cutting/), consulted November 26, 2026.
-- [CNESST — Machine safety (French)](https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/securite-machines), consulted November 26, 2026.
+- [TRUMPF — Laser cutting: principles and cutting gases](https://www.trumpf.com/en_CA/solutions/applications/laser-cutting/), consulted November 28, 2026.
+- [The Fabricator — 4 foundational elements of laser cutting quality](https://www.thefabricator.com/thefabricator/article/lasercutting/4-foundational-elements-of-laser-cutting-quality): 1 µm wavelength, centering (tape test), pressure at the nozzle rather than at the source. Consulted November 28, 2026.
+- [Halcyon Laser — Dross and burrs: troubleshooting laser cuts](https://halcyonlaser.com/resources/laser-cutting-dross-burrs-troubleshooting): check order, focus then speed on nitrogen-cut stainless, one setting at a time. Consulted November 28, 2026.
+- [Raytools — BS06K cutting head manual (PDF)](https://fr.laserdemark.com/Content/upload/pdf/202328903/Raytools-BS06K-laser-cutting-head.pdf?rnd=592): 1080 nm wavelength, protective window maintenance, dust-free workstation, gas impurities. Consulted November 28, 2026.
+- [The Fabricator — Finishing off oxide layer problems](https://www.thefabricator.com/thefabricator/article/finishing/finishing-off-oxide-layer-problems): oxide layer from O₂ cutting and paint adhesion. Consulted November 28, 2026.
+- [ARKU — Best practice for removing oxide from the cutting edge](https://www.arku.com/en/blog/best-practice-for-removing-oxide-from-the-cutting-edge). Consulted November 28, 2026.
+- [CNESST — Machine safety (French)](https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/securite-machines), consulted November 28, 2026.
