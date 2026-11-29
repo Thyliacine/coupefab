@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Autodesk Inventor: sheet metal rules, flat pattern, DXF and Inventor CAM — CoupeFab</title>
 <meta name="description" content="Sheet metal styles and unfold rules (K-factor, bend table), creating the flat pattern, exporting the flat face to DXF with layers, and where Inventor CAM sits compared to Fusion.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/inventor-sheet-metal-and-cam/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/inventor-sheet-metal-and-cam/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/inventor-tolerie-cam/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/inventor-tolerie-cam/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/inventor-sheet-metal-and-cam/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/inventor-sheet-metal-and-cam/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/inventor-tolerie-cam/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/inventor-tolerie-cam/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Autodesk Inventor: sheet metal rules, flat pattern, DXF and Inventor CAM — CoupeFab">
 <meta property="og:description" content="Sheet metal styles and unfold rules (K-factor, bend table), creating the flat pattern, exporting the flat face to DXF with layers, and where Inventor CAM sits compared to Fusion.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/inventor-sheet-metal-and-cam/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/inventor-sheet-metal-and-cam/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/inventor-tolerie-cam/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/inventor-sheet-metal-and-cam/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,82 +126,104 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/software/">CAD/CAM software and controls</a></li><li aria-current="page">Inventor</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CAD/CAM software and controls", "item": "https://coupefab.vercel.app/en/guides/software/"}, {"@type": "ListItem", "position": 4, "name": "Inventor"}]}</script>
-<article class="guide" data-guide="inventor">
-  <header class="guide-head">
-    <p class="kicker">Software · CAD</p>
-    <h1>Autodesk Inventor: sheet metal rules, flat pattern, DXF and Inventor CAM</h1>
-    <p class="guide-lede">Sheet metal styles and unfold rules (K-factor, bend table), creating the flat pattern, exporting the flat face to DXF with layers, and where Inventor CAM sits compared to Fusion.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Intermediate</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="inventor" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/software/">CAD/CAM software and controls</a></li><li aria-current="page">Inventor</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CAD/CAM software and controls", "item": "https://coupefab.ca/en/guides/software/"}, {"@type": "ListItem", "position": 4, "name": "Inventor"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/software/">CAD/CAM software and controls</a></p>
+        <p class="kicker">Software · CAD</p>
+        <h1>Autodesk Inventor: sheet metal rules, flat pattern, DXF and Inventor CAM</h1>
+        <p class="guide-lede">Sheet metal styles and unfold rules (K-factor, bend table), creating the flat pattern, exporting the flat face to DXF with layers, and where Inventor CAM sits compared to Fusion.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>8 min</li><li>7 modules</li><li>Quiz · 4</li><li>Perspective : shop mechanic</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — The two rules</li><li>Module 2 — What the K-factor changes</li><li>Module 3 — Modelling and flattening</li><li>Module 4 — Exporting the DXF</li><li>Module 5 — Inventor CAM and Inventor Nesting</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>inventor</li><li>sheet metal</li><li>unfold rule</li><li>k-factor</li><li>flat pattern</li><li>dxf</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#1-sheet-metal-and-unfold-rules">1. Sheet metal and unfold rules</a></li><li><a href="#2-model-and-unfold">2. Model and unfold</a></li><li><a href="#3-export-to-dxf">3. Export to DXF</a></li><li><a href="#4-inventor-cam">4. Inventor CAM</a></li><li><a href="#checklist">Checklist</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-the-two-rules" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — The two rules</span></a></li><li><a href="#module-2-what-the-k-factor-changes" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — What the K-factor changes</span></a></li><li><a href="#module-3-modelling-and-flattening" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Modelling and flattening</span></a></li><li><a href="#module-4-exporting-the-dxf" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Exporting the DXF</span></a></li><li><a href="#module-5-inventor-cam-and-inventor-nesting" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Inventor CAM and Inventor Nesting</span></a></li><li><a href="#common-mistakes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>Inventor handles sheet metal with centralized <strong>rules</strong>: once the shop’s rule is defined, every flat pattern uses it. That step decides whether bent parts come out to size.</p>
-<h2 id="1-sheet-metal-and-unfold-rules">1. Sheet metal and unfold rules</h2>
-<p>In <strong>Sheet Metal Defaults</strong>, you choose:</p>
+<section class="c-voice" aria-label="From the shop mechanic"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>From the shop mechanic</p><p class="c-voice-t">In Inventor, flat pattern quality depends on two rules: the sheet metal rule and the unfold rule. One rule per material, thickness and tooling, with values measured by the brake operator, and the flat pattern and DXF come out right. On export: R12 if the machine needs it, separate layers, polyline for the outer profile.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Name rules with material, thickness and die: “STEEL-3mm-V24”.</li><li>Export DXF from the flat pattern with only the layers you need.</li></ul></div></section>
+<p>In Inventor, a sheet metal part comes out on size when two things are right: the <strong>sheet metal rule</strong> (material, thickness, radius, reliefs) and the <strong>unfold rule</strong> (K-factor, bend table or equation). Once those rules hold the values from <strong>your</strong> press brake, every flat pattern and every DXF benefits. This guide follows the full path in Inventor 2027: rules, modelling, flat pattern, DXF export with the right layers, then where Inventor CAM and Inventor Nesting fit.</p>
+<h2 id="module-1-the-two-rules" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — The two rules</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Item</th><th>Contents</th></tr></thead><tbody>
-<tr><td>Sheet metal rule</td><td>Material, thickness, bend radius, reliefs</td></tr>
-<tr><td>Unfold rule</td><td>Linear K-factor, <strong>bend table</strong> or custom equation</td></tr>
+<thead><tr><th>Rule</th><th>Where</th><th>Content</th></tr></thead><tbody>
+<tr><td><strong>Sheet metal rule</strong></td><td>Manage › Style and Standard Editor</td><td>Material, thickness, linked unfold rule, miter/rip/seam gap, bend radius, bend and corner reliefs</td></tr>
+<tr><td><strong>Unfold rule</strong></td><td>Same editor</td><td>Method: <strong>linear</strong> (K-factor), <strong>bend table</strong>, or <strong>equation</strong> (compensation, deduction, allowance, K-factor)</td></tr>
 </tbody></table></div>
-<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Create one rule per material / thickness / tooling combination, with values measured by your bender. See <a href="/en/guides/bend-allowance-k-factor/">Bend allowance and K-factor</a>.</p></aside>
-<h2 id="2-model-and-unfold">2. Model and unfold</h2>
-<ol class="steps"><li>Create the part from the <strong>Sheet Metal</strong> template.</li><li>Native features: Face, Contour Flange, Flange, Hem, Bend.</li><li><strong>Create Flat Pattern</strong>; fix any reported errors.</li><li>Check the flat pattern orientation and size.</li></ol>
-<h2 id="3-export-to-dxf">3. Export to DXF</h2>
-<ol class="steps"><li>In the flat pattern, right-click the face (or “Flat Pattern” in the browser) → <strong>Save Copy As / Export Face As DXF</strong>.</li><li>Choose the DXF version.</li><li><strong>Layer</strong> tab: turn the outer profile, inner profiles, bend up and down lines, and etching on or off, and name their layers.</li><li>Turn off layers not needed for cutting (tangent lines, bend centrelines if not wanted).</li></ol>
-<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Exporting bend lines on the same layer as the cut may get them cut. Keep them on dedicated layers or turn them off.</p></aside>
-<h2 id="4-inventor-cam">4. Inventor CAM</h2>
-<p>Inventor CAM (from Inventor HSM) builds CAM into Inventor, with logic close to <a href="/en/guides/fusion-cam-getting-started/">Fusion</a>: setup, 2D / 3D operations, simulation, posting with the same Autodesk post library. It is offered with the <strong>Product Design &amp; Manufacturing Collection</strong>; check which level your subscription includes.</p>
-<h2 id="checklist">Checklist</h2>
-<ul class="checklist"><li>Shop unfold rule applied</li><li>Flat pattern without errors</li><li>DXF: cut, bend and etch layers separate</li><li>1:1 scale checked in a viewer</li></ul>
-<h2 id="faq">FAQ</h2>
+<p>For the active part, <strong>Sheet Metal › Sheet Metal Defaults</strong> picks the rule, material and unfold rule, and lets you edit them.</p>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p>The Default rule shipped with Inventor uses the linear method; check the K-factor in your template (it is often 0.44). The <strong>spline factor</strong> (0.5 by default) affects elliptical or spline profiles and non-cylindrical bends.</p></aside>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Create one rule per material / thickness / tooling combination and name it clearly: “STEEL-2mm-R2-V16”. Start from the Default rule, click <strong>New</strong>, then enter the values your brake operator measured. See <a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a>.</p></aside>
+<h3 id="linear-or-bend-table">Linear or bend table?</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Method</th><th>When</th><th>Limit</th></tr></thead><tbody>
+<tr><td>Linear (K-factor)</td><td>A K-factor measured for the material and tooling</td><td>Same factor for every angle</td></tr>
+<tr><td>Bend table</td><td>Values measured by angle, thickness and radius</td><td>You have to measure them; a <strong>backup K-factor</strong> covers angles not in the table</td></tr>
+<tr><td>Equation</td><td>You have a shop formula</td><td>Document and test it</td></tr>
+</tbody></table></div>
+<h2 id="module-2-what-the-k-factor-changes" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — What the K-factor changes</h2>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>50 × 50 mm angle (outside dimensions), 2 mm steel, 2 mm inside radius, 90° bend.</strong></p>
+<ul><li>Bend allowance (BA) = (π ÷ 2) × (R + K × T).</li><li>With K = 0.44: BA = 1.5708 × (2 + 0.88) = <strong>4.524 mm</strong>.</li><li>Outside setback (OSSB) = R + T = 4 mm. Bend deduction = 2 × 4 − 4.524 = 3.476 mm.</li><li>Flat length = 50 + 50 − 3.476 = <strong>96.52 mm</strong>.</li><li>With K = 0.33: BA = 4.178 mm, flat length = <strong>96.18 mm</strong>.</li></ul>
+<p>A 0.34 mm difference per bend: on a four-bend part, over 1 mm. That is why the rule must come from a measured test bend, not a default value.</p></aside>
+<h2 id="module-3-modelling-and-flattening" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Modelling and flattening</h2>
+<ol class="steps"><li>Create the part with the <strong>Sheet Metal</strong> template (or convert a part to sheet metal).</li><li>Pick the rule in <strong>Sheet Metal Defaults</strong>.</li><li>Build with native features: <strong>Face</strong>, <strong>Contour Flange</strong>, <strong>Flange</strong>, <strong>Hem</strong>, <strong>Fold</strong>, <strong>Corner</strong>, <strong>Punch</strong>.</li><li>Define the <strong>A-Side</strong>: the “up” face, which sets the punch direction.</li><li><strong>Create Flat Pattern</strong>; fix any reported errors.</li><li>Check orientation, outside dimensions and bend line positions.</li></ol>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>A part modelled as a solid and then “hacked” into sheet metal (without native features) can give a wrong flat pattern, or none at all. Model sheet metal as sheet metal from the start.</p></aside>
+<h2 id="module-4-exporting-the-dxf" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Exporting the DXF</h2>
+<ol class="steps"><li>In the browser, right-click <strong>Flat Pattern</strong> › <strong>Save Copy As</strong>, type <strong>DXF</strong>.</li><li>Pick the <strong>DXF version</strong>. Autodesk’s help notes most machine tools require <strong>R12</strong>.</li><li><strong>Layer</strong> tab: the yellow bulb exports the layer, off means not exported. Separate layers for outer profile, inner profiles, bend up and down lines, punches, etching.</li><li><strong>Geometry</strong> tab: type (polyline for the outer profile, often required), tolerance, quadrant (many machines want positive X and Y). <strong>Trim Centerlines at Contour</strong> if a bend line crosses a hole.</li><li><strong>Save Configuration</strong> under a clear name to reuse it.</li><li>Open the DXF in a viewer: 1:1 scale, closed contours, layers as planned. See <a href="/en/guides/dxf-best-practices/">DXF best practices</a>.</li></ol>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Bend lines on the same layer as the cut may be cut by the laser or plasma. Keep them on their own layer, or switch them off on export.</p></aside>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p><strong>Inner profiles</strong> come from cut features (laser, plasma, waterjet paths); <strong>feature profiles</strong> come from punches. Depending on the machine (laser or punch press), export them on separate layers.</p></aside>
+<h2 id="module-5-inventor-cam-and-inventor-nesting" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Inventor CAM and Inventor Nesting</h2>
+<ul><li><strong>Inventor CAM</strong> (formerly Inventor HSM) runs inside Inventor: 2.5- to 5-axis milling, turning, mill-turn, and 2D cutting (waterjet, plasma, laser). The logic is close to <a href="/en/guides/fusion-cam-getting-started/">Fusion CAM</a>: setup, operations, simulation, Autodesk posts. It is only available in the <strong>Product Design &amp; Manufacturing Collection</strong> (as Inventor CAM Ultimate).</li><li><strong>Inventor Nesting</strong> (also in the collection) does true-shape nesting for sheet and panel parts. See <a href="/en/guides/nesting/">Nesting</a>.</li></ul>
+<h2 id="common-mistakes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Default rule left in place</td><td>Flat patterns off by tenths per bend</td><td>Rule per material, thickness, tooling</td></tr>
+<tr><td>A-Side not defined</td><td>Punches and etching on the wrong side</td><td>Define the A-Side before flattening</td></tr>
+<tr><td>Bend lines on the cut layer</td><td>Part cut into pieces</td><td>Separate or switched-off layers</td></tr>
+<tr><td>DXF in too recent a version</td><td>Machine rejects the file</td><td>R12 if the machine requires it</td></tr>
+<tr><td>Part modelled as a solid</td><td>No flat pattern</td><td>Native sheet metal features</td></tr>
+<tr><td>Outer profile in segments</td><td>CAM does not close the contour</td><td>Polyline option</td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Checklist</h2>
+<ul class="checklist"><li>Shop sheet metal rule and unfold rule applied</li><li>K-factor or table from a measured test bend</li><li>A-Side defined</li><li>Flat pattern error-free, dimensions checked</li><li>DXF: version, layers, polyline, quadrant</li><li>Export configuration saved</li><li>1:1 check in a viewer</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Sheet metal rule: material, thickness, radius, reliefs.</li><li>Unfold rule: linear K-factor, bend table or equation.</li><li>Use the Sheet Metal template and native features (Face, Contour Flange, Flange, Hem, Fold).</li><li>K-factor 0.44 versus 0.33 on a 2 mm angle: 0.34 mm difference per bend.</li><li>DXF: right-click Flat Pattern › Save Copy As; layers by light bulb, geometry as polyline.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">4 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Where does the brake operator’s measured K go?</legend><label class="c-opt"><input type="radio" name="inventor-q1" value="2"><span>In the title block</span></label><label class="c-opt"><input type="radio" name="inventor-q1" value="0" data-ok><span>In the unfold rule</span></label><label class="c-opt"><input type="radio" name="inventor-q1" value="1"><span>In the DXF</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>In the unfold rule</strong> K-factor, table or equation.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>How many rules should you create?</legend><label class="c-opt"><input type="radio" name="inventor-q2" value="1" data-ok><span>One per material / thickness / tooling combination</span></label><label class="c-opt"><input type="radio" name="inventor-q2" value="0"><span>One for everything</span></label><label class="c-opt"><input type="radio" name="inventor-q2" value="2"><span>None</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>One per material / thickness / tooling combination</strong> Each combination bends differently.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Which template for a bent part?</legend><label class="c-opt"><input type="radio" name="inventor-q3" value="2"><span>Assembly</span></label><label class="c-opt"><input type="radio" name="inventor-q3" value="0"><span>Standard part</span></label><label class="c-opt"><input type="radio" name="inventor-q3" value="1" data-ok><span>Sheet Metal</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Sheet Metal</strong> The Sheet Metal template gives access to the flat.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>A bend line exports on the cut layer. Risk?</legend><label class="c-opt"><input type="radio" name="inventor-q4" value="2"><span>The DXF no longer opens</span></label><label class="c-opt"><input type="radio" name="inventor-q4" value="0"><span>None</span></label><label class="c-opt"><input type="radio" name="inventor-q4" value="1" data-ok><span>The laser or plasma cuts it</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>The laser or plasma cuts it</strong> Keep bend lines on their own layer or switch them off on export.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="inventor-or-fusion-for-a-small-shop">Inventor or Fusion for a small shop?</h3>
-<p>Inventor is strong in large assemblies and production sheet metal; Fusion is more affordable and builds CAM into the same environment. The choice depends mostly on your customers and their file formats.</p>
+<p>Inventor is strong on large assemblies and production sheet metal; Fusion is more affordable and puts CAM in the same environment. The choice depends mostly on your customers and the formats they send. See <a href="/en/guides/onshape-sheet-metal-cam/">Onshape</a> and <a href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/">SOLIDWORKS sheet metal</a> for other options.</p>
+<h3 id="why-does-my-inventor-flat-pattern-differ-from-my-supplier-s">Why does my Inventor flat pattern differ from my supplier’s?</h3>
+<p>Different K-factor or radius. Ask the brake shop for its values for the material, thickness and tooling, and put them in a rule.</p>
 <section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Your unfold rule and the DXF layers your CAM expects.</li></ul>
+<ul><li>Your unfold rule and the DXF layers your CAM expects.</li><li>The K-factor in your current Inventor template.</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://help.autodesk.com/view/INVNTOR/2025/ENU/" class="ext" rel="noopener">Autodesk — Inventor help: sheet metal and unfold rules</a>, consulted November 26, 2026.</li><li><a href="https://www.autodesk.com/products/inventor-cam/overview" class="ext" rel="noopener">Autodesk — Inventor CAM</a>.</li><li><a href="https://www.autodesk.com/collections/product-design-manufacturing/overview" class="ext" rel="noopener">Autodesk — Product Design &amp; Manufacturing Collection</a>.</li></ul></section>
+<ul><li><a href="https://help.autodesk.com/cloudhelp/2027/ENU/Inventor-Help/files/GUID-4141CA32-0DCE-4806-AE73-EF9CD97B0206.htm" class="ext" rel="noopener">Autodesk — Inventor 2027 Help: add or edit a sheet metal unfold rule</a>, consulted November 28, 2026.</li><li><a href="https://help.autodesk.com/cloudhelp/2027/ENU/Inventor-Help/files/GUID-D1EBE010-86D3-49CC-88B3-522F9A0CCA3B.htm" class="ext" rel="noopener">Autodesk — Inventor 2027 Help: change default rules for sheet metal parts</a>, consulted November 28, 2026.</li><li><a href="https://help.autodesk.com/cloudhelp/2027/ENU/Inventor-Help/files/GUID-772414ED-A283-4A02-878E-AD0A114F5BA3.htm" class="ext" rel="noopener">Autodesk — Inventor 2027 Help: work with flat patterns (DXF export)</a>, consulted November 28, 2026.</li><li><a href="https://www.autodesk.com/products/inventor-cam/overview" class="ext" rel="noopener">Autodesk — Inventor CAM</a>, consulted November 28, 2026.</li><li><a href="https://www.autodesk.com/collections/product-design-manufacturing/included-software" class="ext" rel="noopener">Autodesk — Software included in the Product Design &amp; Manufacturing Collection</a>, consulted November 28, 2026.</li><li><a href="https://ukcommunity.arkance.world/hc/en-us/articles/21548723428882-Inventor-Sheet-Metal-k-Factor-Sample-Bend-Tables-Instructions" class="ext" rel="noopener">ARKANCE (Autodesk reseller) — Inventor Sheet Metal k-Factor</a>: default K-factor 0.44. Consulted November 28, 2026.</li><li><a href="https://www.thefabricator.com/thefabricator/article/bending/sheet-metal-bending-calculation-basics" class="ext" rel="noopener">The Fabricator — Sheet metal bending calculation basics</a>: bend allowance, outside setback, bend deduction. Consulted November 28, 2026.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/bricscad-to-clean-dxf/" rel="prev"><span>← Previous lesson</span><strong>BricsCAD → DXF</strong></a><a class="c-pn c-next" href="/en/guides/firecontrol-langmuir/" rel="next"><span>Next lesson →</span><strong>FireControl (Langmuir)</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/" data-hub="software"><span class="card-meta">Software · CAD · Intermediate · 3 min read</span><strong>SOLIDWORKS sheet metal: bend parameters, flat pattern and a clean DXF for cutting</strong><span class="card-desc">Base flange, K-factor, bend table or deduction, flat pattern, then DXF/DWG export of the flat pattern with bend lines on their own layer: the workflow to send a file that cuts right the first time.</span></a><a class="gcard" href="/en/guides/bend-allowance-k-factor/" data-hub="fundamentals"><span class="card-meta">Fundamentals · sheet metal · Intermediate · 3 min read</span><strong>Bending: bend allowance, K-factor and bend deduction, with the formulas</strong><span class="card-desc">Get the flat pattern right: formulas for bend allowance (BA), outside setback (OSSB) and bend deduction (BD), back-calculate the real K-factor from a test bend, and enter it in CAD.</span></a><a class="gcard" href="/en/guides/dxf-best-practices/" data-hub="fundamentals"><span class="card-meta">Fundamentals · CAD/CAM · Beginner · 3 min read</span><strong>DXF for cutting: the rules that prevent 90% of problems</strong><span class="card-desc">Units, 1:1 scale, closed contours, duplicates, splines, layers, text and tiny features: the rules to follow before sending a DXF to CAM or to a cutting job shop.</span></a><a class="gcard" href="/en/guides/fusion-cam-getting-started/" data-hub="software"><span class="card-meta">Software · CAM · Beginner · 3 min read</span><strong>Getting started with Autodesk Fusion CAM: 2D milling, plasma cutting and posting</strong><span class="card-desc">Setup, 2D operations, Adaptive, plasma or laser profiling, simulation and post processing in Fusion’s Manufacture workspace, plus the real limits of the Personal Use licence.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/" data-hub="software"><span class="card-meta">Software · CAD · Intermediate · 4 min read</span><strong>SOLIDWORKS sheet metal: bend parameters, flat pattern and a clean DXF for cutting</strong><span class="card-desc">Base flange, K-factor, bend table or deduction, flat pattern, then DXF/DWG export of the flat pattern with bend lines on their own layer: the workflow to send a file that cuts right the first time.</span></a><a class="gcard" href="/en/guides/bend-allowance-k-factor/" data-hub="fundamentals"><span class="card-meta">Fundamentals · sheet metal · Intermediate · 5 min read</span><strong>Bending: bend allowance, K-factor and bend deduction, with the formulas</strong><span class="card-desc">Get the flat pattern right: formulas for bend allowance (BA), outside setback (OSSB) and bend deduction (BD), back-calculate the real K-factor from a test bend, and enter it in CAD.</span></a><a class="gcard" href="/en/guides/dxf-best-practices/" data-hub="fundamentals"><span class="card-meta">Fundamentals · CAD/CAM · Beginner · 5 min read</span><strong>DXF for cutting: the rules that prevent 90% of problems</strong><span class="card-desc">Units, 1:1 scale, closed contours, duplicates, splines, layers, text and tiny features: the rules to follow before sending a DXF to CAM or to a cutting job shop.</span></a><a class="gcard" href="/en/guides/fusion-cam-getting-started/" data-hub="software"><span class="card-meta">Software · CAM · Beginner · 4 min read</span><strong>Getting started with Autodesk Fusion CAM: 2D milling, plasma cutting and posting</strong><span class="card-desc">Setup, 2D operations, Adaptive, plasma or laser profiling, simulation and post processing in Fusion’s Manufacture workspace, plus the real limits of the Personal Use licence.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Autodesk Inventor: sheet metal rules, flat pattern, DXF and Inventor CAM", "description": "Sheet metal styles and unfold rules (K-factor, bend table), creating the flat pattern, exporting the flat face to DXF with layers, and where Inventor CAM sits compared to Fusion.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/inventor-sheet-metal-and-cam/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/inventor-sheet-metal-and-cam/", "proficiencyLevel": "Intermediate", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["inventor", "sheet metal", "unfold rule", "k-factor", "flat pattern", "dxf", "inventor cam", "autodesk"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Autodesk Inventor: sheet metal rules, flat pattern, DXF and Inventor CAM", "description": "Sheet metal styles and unfold rules (K-factor, bend table), creating the flat pattern, exporting the flat face to DXF with layers, and where Inventor CAM sits compared to Fusion.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Create the part from the Sheet Metal template", "text": "Create the part from the Sheet Metal template."}, {"@type": "HowToStep", "name": "Native features", "text": "Native features: Face, Contour Flange, Flange, Hem, Bend."}, {"@type": "HowToStep", "name": "Create Flat Pattern ; fix any reported errors", "text": "Create Flat Pattern ; fix any reported errors."}, {"@type": "HowToStep", "name": "Check the flat pattern orientation and size", "text": "Check the flat pattern orientation and size."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Inventor or Fusion for a small shop?", "acceptedAnswer": {"@type": "Answer", "text": "Inventor is strong in large assemblies and production sheet metal; Fusion is more affordable and builds CAM into the same environment. The choice depends mostly on your customers and their file formats."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Autodesk Inventor: sheet metal rules, flat pattern, DXF and Inventor CAM", "description": "Sheet metal styles and unfold rules (K-factor, bend table), creating the flat pattern, exporting the flat face to DXF with layers, and where Inventor CAM sits compared to Fusion.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/inventor-sheet-metal-and-cam/", "mainEntityOfPage": "https://coupefab.ca/en/guides/inventor-sheet-metal-and-cam/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT8M", "teaches": ["Module 1 — The two rules", "Module 2 — What the K-factor changes", "Module 3 — Modelling and flattening", "Module 4 — Exporting the DXF", "Module 5 — Inventor CAM and Inventor Nesting"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["inventor", "sheet metal", "unfold rule", "k-factor", "flat pattern", "dxf", "inventor cam", "autodesk"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Autodesk Inventor: sheet metal rules, flat pattern, DXF and Inventor CAM", "description": "Sheet metal styles and unfold rules (K-factor, bend table), creating the flat pattern, exporting the flat face to DXF with layers, and where Inventor CAM sits compared to Fusion.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Create the part with the Sheet Metal template (or convert a part to sheet metal)", "text": "Create the part with the Sheet Metal template (or convert a part to sheet metal)."}, {"@type": "HowToStep", "name": "Pick the rule in Sheet Metal Defaults ", "text": "Pick the rule in Sheet Metal Defaults ."}, {"@type": "HowToStep", "name": "Build with native features", "text": "Build with native features: Face , Contour Flange , Flange , Hem , Fold , Corner , Punch ."}, {"@type": "HowToStep", "name": "Define the A-Side ", "text": "Define the A-Side : the “up” face, which sets the punch direction."}, {"@type": "HowToStep", "name": "Create Flat Pattern ; fix any reported errors", "text": "Create Flat Pattern ; fix any reported errors."}, {"@type": "HowToStep", "name": "Check orientation, outside dimensions and bend line positions", "text": "Check orientation, outside dimensions and bend line positions."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Inventor or Fusion for a small shop?", "acceptedAnswer": {"@type": "Answer", "text": "Inventor is strong on large assemblies and production sheet metal; Fusion is more affordable and puts CAM in the same environment. The choice depends mostly on your customers and the formats they send. See Onshape and SOLIDWORKS sheet metal for other options."}}, {"@type": "Question", "name": "Why does my Inventor flat pattern differ from my supplier’s?", "acceptedAnswer": {"@type": "Answer", "text": "Different K-factor or radius. Ask the brake shop for its values for the material, thickness and tooling, and put them in a rule."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -174,27 +234,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/inventor-tolerie-cam/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/inventor-sheet-metal-and-cam/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LinuxCNC and QtPlasmaC: open-source control for plasma tables, with height control — CoupeFab</title>
 <meta name="description" content="What LinuxCNC is, typical hardware (Mesa cards), the QtPlasmaC interface for plasma, its torch height control (THC), the VAD anti-dive threshold and the commissioning steps.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/linuxcnc-qtplasmac/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/linuxcnc-qtplasmac/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/linuxcnc-qtplasmac/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/linuxcnc-qtplasmac/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/linuxcnc-qtplasmac/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/linuxcnc-qtplasmac/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/linuxcnc-qtplasmac/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/linuxcnc-qtplasmac/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LinuxCNC and QtPlasmaC: open-source control for plasma tables, with height control — CoupeFab">
 <meta property="og:description" content="What LinuxCNC is, typical hardware (Mesa cards), the QtPlasmaC interface for plasma, its torch height control (THC), the VAD anti-dive threshold and the commissioning steps.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/linuxcnc-qtplasmac/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/linuxcnc-qtplasmac/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/linuxcnc-qtplasmac/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/linuxcnc-qtplasmac/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,86 +126,127 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/software/">CAD/CAM software and controls</a></li><li aria-current="page">LinuxCNC / QtPlasmaC</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CAD/CAM software and controls", "item": "https://coupefab.vercel.app/en/guides/software/"}, {"@type": "ListItem", "position": 4, "name": "LinuxCNC / QtPlasmaC"}]}</script>
-<article class="guide" data-guide="linuxcnc">
-  <header class="guide-head">
-    <p class="kicker">Open source · control</p>
-    <h1>LinuxCNC and QtPlasmaC: open-source control for plasma tables, with height control</h1>
-    <p class="guide-lede">What LinuxCNC is, typical hardware (Mesa cards), the QtPlasmaC interface for plasma, its torch height control (THC), the VAD anti-dive threshold and the commissioning steps.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Advanced</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="linuxcnc" data-course data-level="avance">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/software/">CAD/CAM software and controls</a></li><li aria-current="page">LinuxCNC / QtPlasmaC</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CAD/CAM software and controls", "item": "https://coupefab.ca/en/guides/software/"}, {"@type": "ListItem", "position": 4, "name": "LinuxCNC / QtPlasmaC"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/software/">CAD/CAM software and controls</a></p>
+        <p class="kicker">Open source · control</p>
+        <h1>LinuxCNC and QtPlasmaC: open-source control for plasma tables, with height control</h1>
+        <p class="guide-lede">What LinuxCNC is, typical hardware (Mesa cards), the QtPlasmaC interface for plasma, its torch height control (THC), the VAD anti-dive threshold and the commissioning steps.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-avance">Advanced</li><li>8 min</li><li>8 modules</li><li>Quiz · 4</li><li>Perspective : shop mechanic</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — Hardware</li><li>Module 2 — Interfaces</li><li>Module 3 — Commissioning</li><li>Module 4 — The materials file</li><li>Module 5 — THC, anti-dive and small holes</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>linuxcnc</li><li>qtplasmac</li><li>plasma</li><li>thc</li><li>vad</li><li>anti-dive</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/thc-hunting-diving-troubleshooting/">THC hunting and diving</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#typical-hardware">Typical hardware</a></li><li><a href="#qtplasmac-in-brief">QtPlasmaC in brief</a></li><li><a href="#commissioning">Commissioning</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 8 modules</p><ol class="c-toc-mods"><li><a href="#module-1-hardware" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Hardware</span></a></li><li><a href="#module-2-interfaces" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Interfaces</span></a></li><li><a href="#module-3-commissioning" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Commissioning</span></a></li><li><a href="#module-4-the-materials-file" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — The materials file</span></a></li><li><a href="#module-5-thc-anti-dive-and-small-holes" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — THC, anti-dive and small holes</span></a></li><li><a href="#common-mistakes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#commissioning-checklist" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Commissioning checklist</span></a></li><li><a href="#error-codes" data-toc-mod="8"><span class="c-tn">8</span><span class="c-tt">Error codes and alarms</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p><strong>LinuxCNC</strong> is <strong>open-source</strong> CNC control software that generates motion in real time. It drives mills, lathes, routers and plasma tables. <strong>QtPlasmaC</strong> is its plasma interface, included in the distribution.</p>
-<h2 id="typical-hardware">Typical hardware</h2>
+<section class="c-voice" aria-label="From the shop mechanic"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>From the shop mechanic</p><p class="c-voice-t">LinuxCNC with QtPlasmaC is a very complete free plasma control, but it needs care to build. The basics: a low-latency PC or a Mesa card, divided and isolated arc voltage (THCAD), then a materials file filled from the cut chart and anti-dive switched on.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Test PC latency before installing anything else.</li><li>Feed the supply’s divided arc voltage to an isolated input, never directly.</li></ul></div></section>
+<p><strong>LinuxCNC</strong> is a free, open-source CNC control: a Linux PC with a real-time kernel generates motion, and an interface card (often <strong>Mesa</strong>) connects to the motors, limit switches and torch. It runs mills, lathes, routers and plasma tables. <strong>QtPlasmaC</strong> is the built-in plasma interface: torch height control (THC), anti-dive, materials file, small-hole handling. The stable release is <strong>2.9.10</strong> (July 2026). This guide covers the hardware, commissioning, then setting up QtPlasmaC on a plasma table.</p>
+<h2 id="module-1-hardware" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Hardware</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Item</th><th>Examples</th></tr></thead><tbody>
-<tr><td>PC</td><td>Dedicated PC with real-time kernel (official LinuxCNC image)</td></tr>
-<tr><td>Interface</td><td><strong>Mesa</strong> cards (Ethernet or PCI) — recommended for plasma</td></tr>
-<tr><td>Arc voltage sensing</td><td>Isolated card (for example Mesa THCAD) or a no-sensing mode depending on hardware</td></tr>
-<tr><td>Plasma source</td><td>With divided arc voltage output</td></tr>
+<thead><tr><th>Part</th><th>Common choice</th><th>Why</th></tr></thead><tbody>
+<tr><td>PC</td><td>Dedicated desktop, official LinuxCNC image (Debian + real-time kernel)</td><td>Motion generation must keep its cycle</td></tr>
+<tr><td>Interface</td><td><strong>Mesa</strong> Ethernet or PCI card</td><td>Steps are generated on the card; less load on the PC</td></tr>
+<tr><td>Parallel port</td><td>Possible on a low-latency PC</td><td>Cheaper, more sensitive to the PC</td></tr>
+<tr><td>Arc voltage measurement</td><td>Isolated <strong>Mesa THCAD</strong> card (THCAD-5, -10 or -300)</td><td>Arc voltage must be isolated; the THCAD also does ohmic sensing</td></tr>
+<tr><td>Plasma source</td><td>With divided-voltage output and Arc OK output</td><td>THC measurement and arc confirmation</td></tr>
 </tbody></table></div>
-<h2 id="qtplasmac-in-brief">QtPlasmaC in brief</h2>
-<ul><li>Touch or keyboard interface, cut settings per <strong>material</strong> (materials file: pierce and cut heights, delay, speed, amperage, voltage).</li><li><strong>Torch height control (THC)</strong>: enabled after a fixed delay or <strong>automatically</strong> when voltage settles.</li><li><strong>Anti-dive</strong>: <strong>VAD</strong> threshold (velocity anti-dive) — THC is frozen when actual speed drops below a percentage of programmed speed (corners, small holes).</li><li>Hole and arc handling, cut from line, recovery after arc loss, initial height probing (ohmic or float).</li></ul>
-<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Freezing THC in corners and small holes stops the torch from diving when arc voltage rises during slowdown. See <a href="/en/guides/lead-ins-pierce-height/">Lead-ins and pierce height</a>.</p></aside>
-<h2 id="commissioning">Commissioning</h2>
-<ol class="steps"><li>Install the official LinuxCNC image; test PC <strong>latency</strong>.</li><li>Configure the Mesa card with the configuration wizard (PnCconf or your card’s tool).</li><li>Run the <strong>QtPlasmaC</strong> configuration wizard: axes, inputs, arc sensing mode.</li><li>Set motors, limits and homing; check dimensions on a test part.</li><li>Build the <strong>materials file</strong> from your source’s cut charts.</li><li>Pick a QtPlasmaC-compatible CAM <strong>post</strong> (SheetCam offers one; Fusion too depending on version).</li><li>Test cuts, then tune THC.</li></ol>
-<h2 id="common-mistakes">Common mistakes</h2>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Raw arc voltage from a plasma source is lethal. Never feed undivided, non-isolated arc voltage into an interface card. Use the source’s divided output and an isolated card.</p></aside>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Test the PC’s <strong>latency</strong> before anything else (<code>latency-histogram</code> or <code>latency-test</code>, see the LinuxCNC docs). If the PC is bad, no tuning will save it; a Mesa Ethernet card greatly reduces that dependence.</p></aside>
+<h2 id="module-2-interfaces" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Interfaces</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Mistake</th><th>Fix</th></tr></thead><tbody>
-<tr><td>High-latency PC</td><td>Change PC or use a Mesa Ethernet card</td></tr>
-<tr><td>Noisy arc voltage</td><td>Shielded wiring, proper ground, isolated card</td></tr>
-<tr><td>THC active in corners</td><td>Set the VAD threshold</td></tr>
-<tr><td>Incompatible post</td><td>Use the CAM’s QtPlasmaC post</td></tr>
+<thead><tr><th>Interface</th><th>For</th></tr></thead><tbody>
+<tr><td>AXIS</td><td>Mill, router: the classic interface</td></tr>
+<tr><td>Gmoccapy, QtDragon</td><td>Touch screen, mill and lathe</td></tr>
+<tr><td>Touchy</td><td>Simple touch screen</td></tr>
+<tr><td><strong>QtPlasmaC</strong></td><td>Plasma: THC, materials, conversational cutting</td></tr>
 </tbody></table></div>
-<h2 id="faq">FAQ</h2>
+<h2 id="module-3-commissioning" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Commissioning</h2>
+<ol class="steps"><li>Install the official image (LinuxCNC Downloads page); test latency.</li><li>Configure the Mesa card with <strong>PnCconf</strong> (or the card’s tool). For the THCAD, enter the frequency divider (F/32 recommended with a Mesa card per the QtPlasmaC docs).</li><li>Run the <strong>QtPlasmaC</strong> configuration: axes, inputs (float switch, ohmic, breakaway, Arc OK), measurement <strong>mode</strong>.</li><li>Set motors, limits, homing; cut or trace a test square and measure it.</li><li>Build the <strong>materials file</strong> from the source’s cut charts.</li><li>Pick a QtPlasmaC-compatible CAM <strong>post</strong> (SheetCam and others provide one).</li><li>Test cuts, then THC tuning.</li></ol>
+<h3 id="the-three-qtplasmac-modes">The three QtPlasmaC modes</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mode</th><th>Arc voltage (THC)</th><th>Arc OK</th></tr></thead><tbody>
+<tr><td>0</td><td>External voltage input</td><td>Calculated from voltage</td></tr>
+<tr><td>1</td><td>External voltage input</td><td>External Arc OK input</td></tr>
+<tr><td>2</td><td>External up/down signals (external THC)</td><td>External Arc OK input</td></tr>
+</tbody></table></div>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p>The docs recommend using the source’s Arc OK (transfer) output when it has one, rather than mode 0’s calculated Arc OK.</p></aside>
+<h2 id="module-4-the-materials-file" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — The materials file</h2>
+<p>Each material is a <code>[MATERIAL_NUMBER_n]</code> block with, among others:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Field</th><th>Content</th></tr></thead><tbody>
+<tr><td><code>KERF_WIDTH</code></td><td>Kerf width (compensation)</td></tr>
+<tr><td><code>THC</code></td><td>0 = off, 1 = on</td></tr>
+<tr><td><code>PIERCE_HEIGHT</code>, <code>PIERCE_DELAY</code></td><td>Pierce height and delay</td></tr>
+<tr><td><code>PUDDLE_JUMP_HEIGHT</code>, <code>PUDDLE_JUMP_DELAY</code></td><td>Puddle jump after the pierce</td></tr>
+<tr><td><code>CUT_HEIGHT</code>, <code>CUT_SPEED</code></td><td>Cut height and speed</td></tr>
+<tr><td><code>CUT_AMPS</code></td><td>Amperage (informational unless PowerMax comms are on)</td></tr>
+<tr><td><code>CUT_VOLTS</code></td><td>Target voltage (modes 0 and 1, if not auto-sampling)</td></tr>
+<tr><td><code>PAUSE_AT_END</code></td><td>Dwell at the end of the cut</td></tr>
+</tbody></table></div>
+<p>Select the material by hand in the PARAMETERS tab, in MDI with <code>M190 Pn</code>, or from the G-code.</p>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Fill the file straight from the maker’s cut chart (heights, speed, voltage, amperage). Tune one parameter at a time and write down the original value.</p></aside>
+<h2 id="module-5-thc-anti-dive-and-small-holes" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — THC, anti-dive and small holes</h2>
+<ul><li><strong>Activation</strong>: the THC only becomes active once speed reaches 99.9% of cut speed, then after the <strong>THC delay</strong>. With <strong>Auto Volts</strong>, the actual voltage is sampled at the end of the delay and becomes the target.</li><li><strong>VAD</strong> (Velocity Anti-Dive): if speed drops below a percentage of cut speed (corners, small arcs), the THC is locked until speed returns to 99.9%.</li><li><strong>Void Anti-Dive</strong>: locks the THC when voltage rises too fast (crossing a hole or an existing cut).</li><li><strong>Hole sensing</strong> (off by default): <code>#&lt;holes&gt; = 1</code> slows holes under 32 mm to 60% of speed; <code>= 2</code> adds an over-cut (4 mm by default); <code>= 3</code> and <code>= 4</code> also handle arcs under 16 mm.</li></ul>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>VAD threshold.</strong> Cut speed 2,500 mm/min, VAD threshold 90%.</p>
+<ul><li>The THC locks as soon as actual speed drops below 2,500 × 0.90 = <strong>2,250 mm/min</strong>.</li><li>In a sharp corner the machine slows to, say, 1,200 mm/min: voltage rises (the torch seems “further” away), but the THC does not drive the torch down, because it is locked.</li><li>It unlocks when speed returns to 99.9% of 2,500, i.e. <strong>2,497.5 mm/min</strong>.</li></ul>
+<p>Without that lock, the torch would dive in every corner.</p></aside>
+<p>See <a href="/en/guides/thc-hunting-diving-troubleshooting/">THC hunting and diving</a> and <a href="/en/guides/lead-ins-pierce-height/">Lead-ins and pierce</a>.</p>
+<h2 id="common-mistakes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>High-latency PC</td><td>Lost steps, jerky motion</td><td>Change PC or use a Mesa Ethernet card</td></tr>
+<tr><td>Noisy arc voltage</td><td>THC hunting</td><td>Shielded cable, clean ground, THCAD near the source</td></tr>
+<tr><td>VAD off or too low</td><td>Diving in corners</td><td>Enable VAD, threshold near 90% as a starting point to validate</td></tr>
+<tr><td>Calculated Arc OK when the source has an output</td><td>Unstable Arc OK</td><td>Switch to mode 1</td></tr>
+<tr><td>Non-QtPlasmaC post</td><td>Material, holes and THC ignored</td><td>CAM’s QtPlasmaC post</td></tr>
+<tr><td>Changing three parameters at once</td><td>You no longer know what helped</td><td>One parameter, one cut, one note</td></tr>
+</tbody></table></div>
+<h2 id="commissioning-checklist" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Commissioning checklist</h2>
+<ul class="checklist"><li>Latency tested and acceptable</li><li>Arc voltage divided and isolated (THCAD), divider entered in PnCconf</li><li>QtPlasmaC mode chosen (0, 1 or 2)</li><li>Test square measured</li><li>Materials file filled from the cut chart</li><li>VAD and Void Anti-Dive enabled</li><li>QtPlasmaC post in the CAM</li></ul>
+<section class="ec-guide"><h2 id="error-codes" class="c-mod" data-mod="8"><span class="c-mod-n">Module 8</span>Error codes and alarms</h2><p>Codes taken only from public manuals and official documents, with the source under each table. Exact numbers and meanings can vary with software version and machine builder: when in doubt, <em>your</em> machine’s manual wins.</p><section class="ec-brand" data-brand="linuxcnc" data-kind="cnc"><details class="ec-fold"><summary><h3 id="ec-linuxcnc">LinuxCNC — LinuxCNC (messages) <span class="ec-count">2</span></h3></summary><p class="ec-note">LinuxCNC has no numeric codes: it shows messages. The settings involved are in the INI file.</p><div class="table-wrap" tabindex="0"><table class="ec-table"><caption class="vh">LinuxCNC — LinuxCNC (messages)</caption><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th><th scope="col">What to check</th></tr></thead><tbody><tr data-b="linuxcnc" data-q="joint n following error joint n following error l’axe s’écarte de la position commandée de plus que l’erreur permise : min_ferror à très basse vitesse, puis jusqu’à ferror à grande vitesse. the joint deviates from commanded position by more than allowed: min_ferror at very low speed, ramping up to ferror at speed. linuxcnc"><th scope="row" class="ec-code"><code>joint N following error</code></th><td><span class="ec-msg">joint N following error</span>The joint deviates from commanded position by more than allowed: MIN_FERROR at very low speed, ramping up to FERROR at speed.</td><td>Check mechanics, max velocity and acceleration, motor tuning; only raise FERROR knowingly.</td></tr><tr data-b="linuxcnc" data-q="soft limit (min_limit / max_limit) le mouvement dépasse une limite logicielle de l’axe : la commande arrête le mouvement. les limites ne s’appliquent qu’après la prise d’origine. the move exceeds an axis soft limit: the controller aborts motion. limits only apply after homing. linuxcnc"><th scope="row" class="ec-code"><code>soft limit</code></th><td><span class="ec-msg">(MIN_LIMIT / MAX_LIMIT)</span>The move exceeds an axis soft limit: the controller aborts motion. Limits only apply after homing.</td><td>Check the work offset and program; re-home.</td></tr></tbody></table></div><p class="ec-src"><strong>Source:</strong> <a href="https://linuxcnc.org/docs/html/config/ini-config.html" class="ext" rel="noopener">LinuxCNC — Documentation, INI Configuration (FERROR, MIN_FERROR, MIN_LIMIT, MAX_LIMIT)</a> · consulted November 26, 2026</p></details></section><p class="ec-cta"><a class="btn-ghost" href="/en/error-codes/">Search a code across all brands →</a></p></section><section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Dedicated real-time PC; a Mesa card (common choice) or a parallel port on a very low-latency PC; stable release 2.9.10.</li><li>Divided, isolated arc voltage (Mesa THCAD); modes 0, 1, 2 depending on Arc OK and THC.</li><li>THC active at 99.9% of cut speed, after the THC delay; VAD locks it below the threshold.</li><li>Hole sensing: #&lt;holes&gt; = 1 slows holes under 32 mm to 60%.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">4 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Which interface card is the common choice for plasma on LinuxCNC?</legend><label class="c-opt"><input type="radio" name="linuxcnc-q1" value="2"><span>A USB stick</span></label><label class="c-opt"><input type="radio" name="linuxcnc-q1" value="1"><span>A laptop parallel port</span></label><label class="c-opt"><input type="radio" name="linuxcnc-q1" value="0" data-ok><span>A Mesa card</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>A Mesa card</strong> Ethernet or PCI; a parallel port is still possible on a very low-latency PC.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Why an isolated card for arc voltage?</legend><label class="c-opt"><input type="radio" name="linuxcnc-q2" value="0" data-ok><span>Arc voltage is dangerous and must be isolated</span></label><label class="c-opt"><input type="radio" name="linuxcnc-q2" value="1"><span>Speed</span></label><label class="c-opt"><input type="radio" name="linuxcnc-q2" value="2"><span>It isn’t needed</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Arc voltage is dangerous and must be isolated</strong> The supply provides divided voltage to be measured isolated.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>What does VAD do?</legend><label class="c-opt"><input type="radio" name="linuxcnc-q3" value="1"><span>Sets kerf</span></label><label class="c-opt"><input type="radio" name="linuxcnc-q3" value="2"><span>Changes tools</span></label><label class="c-opt"><input type="radio" name="linuxcnc-q3" value="0" data-ok><span>Locks THC when speed drops (anti-dive)</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Locks THC when speed drops (anti-dive)</strong> Velocity anti-dive.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Speed 2,500 mm/min, VAD 90%. Below what speed does the THC lock?</legend><label class="c-opt"><input type="radio" name="linuxcnc-q4" value="2"><span>1,250 mm/min</span></label><label class="c-opt"><input type="radio" name="linuxcnc-q4" value="0"><span>2,497.5 mm/min</span></label><label class="c-opt"><input type="radio" name="linuxcnc-q4" value="1" data-ok><span>2,250 mm/min</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>2,250 mm/min</strong> 2,500 × 0.90 = 2,250 mm/min.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="is-linuxcnc-harder-than-mach">Is LinuxCNC harder than Mach?</h3>
-<p>Initial setup takes more reading, but QtPlasmaC documentation is detailed and the software is free and maintained.</p>
+<p>Setup takes more reading at first, but the QtPlasmaC documentation is detailed, the software is free and it is actively maintained. See <a href="/en/guides/mach3-mach4/">Mach3 / Mach4</a>.</p>
+<h3 id="do-i-need-a-mesa-card">Do I need a Mesa card?</h3>
+<p>No, a parallel port works on a low-latency PC. For plasma, the docs give THCAD settings for both cases; a Mesa card gives more margin.</p>
+<h3 id="can-qtplasmac-talk-to-a-powermax">Can QtPlasmaC talk to a Powermax?</h3>
+<p>Yes, over RS485 on compatible Hypertherm sources: amperage, pressure and cut mode are then driven from the materials file.</p>
 <section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Your starter materials file if you use QtPlasmaC.</li></ul>
+<ul><li>Your starting materials file if you use QtPlasmaC.</li><li>The VAD threshold and THC delay you use on mild steel.</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://linuxcnc.org/docs/stable/html/plasma/qtplasmac.html" class="ext" rel="noopener">LinuxCNC — QtPlasmaC (stable documentation)</a>, consulted November 26, 2026.</li><li><a href="https://linuxcnc.org/" class="ext" rel="noopener">LinuxCNC — Official site</a>.</li><li><a href="https://store.mesanet.com/" class="ext" rel="noopener">Mesa Electronics</a>.</li></ul></section>
+<ul><li><a href="https://linuxcnc.org/docs/stable/html/plasma/qtplasmac.html" class="ext" rel="noopener">LinuxCNC — QtPlasmaC (stable documentation)</a>, consulted November 28, 2026.</li><li><a href="https://linuxcnc.org/docs/stable/html/install/latency-test.html" class="ext" rel="noopener">LinuxCNC — Latency Testing</a>, consulted November 28, 2026.</li><li><a href="https://linuxcnc.org/downloads/" class="ext" rel="noopener">LinuxCNC — Downloads</a>, consulted November 28, 2026.</li><li><a href="https://linuxcnc.org/" class="ext" rel="noopener">LinuxCNC — Official site (release announcements, 2.9.10)</a>, consulted November 28, 2026.</li><li><a href="https://www.mesanet.com/pdf/analog/thcadman.pdf" class="ext" rel="noopener">Mesa Electronics — THCAD manual (PDF)</a>: isolated inputs (2,500 V), THCAD-5, -10 and -300 models. Consulted November 28, 2026.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/fusion-cam-getting-started/" rel="prev"><span>← Previous lesson</span><strong>Fusion CAM</strong></a><a class="c-pn c-next" href="/en/guides/bricscad-to-clean-dxf/" rel="next"><span>Next lesson →</span><strong>BricsCAD → DXF</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/cnc-plasma-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 3 min read</span><strong>CNC plasma cutting: how it works and how to start right</strong><span class="card-desc">How the plasma arc works, air versus high-definition plasma, torch height control (THC), water or downdraft table, software chain and settings: the overview to choose well and nail your first cuts.</span></a><a class="gcard" href="/en/guides/lead-ins-pierce-height/" data-hub="fundamentals"><span class="card-meta">Fundamentals · plasma · Intermediate · 3 min read</span><strong>Lead-ins, lead-outs, pierce height and pierce delay in plasma cutting</strong><span class="card-desc">Where to place the lead-in, what shape to give it, why pierce higher than cut height, how to set the delay, and clean holes — with the values that come from your chart.</span></a><a class="gcard" href="/en/guides/mach3-mach4/" data-hub="software"><span class="card-meta">Software · control · Intermediate · 3 min read</span><strong>Mach3, Mach4 and MachPro: where the PC CNC control software stands</strong><span class="card-desc">Current status of Mach3 (no longer updated), Mach4 Hobby and Industrial (maintenance) and MachPro, the role of the motion controller, and what to check before upgrading an old Mach3 machine.</span></a><a class="gcard" href="/en/guides/plasma-troubleshooting-dross-bevel/" data-hub="troubleshooting"><span class="card-meta">Troubleshooting · plasma · Intermediate · 3 min read</span><strong>Plasma troubleshooting: dross, bevel, top spatter, arc loss</strong><span class="card-desc">Identify the dross type (low speed, high speed, top spatter), read the cut angle, correct height, speed and current in small steps, and fix arc loss and fast wear — based on Hypertherm’s guides.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/cnc-plasma-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 7 min read</span><strong>CNC plasma cutting: how it works and how to start right</strong><span class="card-desc">How the plasma arc works, air versus high-definition plasma, torch height control (THC), water or downdraft table, software chain and settings: the overview to choose well and nail your first cuts.</span></a><a class="gcard" href="/en/guides/lead-ins-pierce-height/" data-hub="fundamentals"><span class="card-meta">Fundamentals · plasma · Intermediate · 5 min read</span><strong>Lead-ins, lead-outs, pierce height and pierce delay in plasma cutting</strong><span class="card-desc">Where to place the lead-in, what shape to give it, why pierce higher than cut height, how to set the delay, and clean holes — with the values that come from your chart.</span></a><a class="gcard" href="/en/guides/mach3-mach4/" data-hub="software"><span class="card-meta">Software · control · Intermediate · 6 min read</span><strong>Mach3, Mach4 and MachPro: where the PC CNC control software stands</strong><span class="card-desc">Current status of Mach3 (no longer updated), Mach4 Hobby and Industrial (maintenance) and MachPro, the role of the motion controller, and what to check before upgrading an old Mach3 machine.</span></a><a class="gcard" href="/en/guides/plasma-troubleshooting-dross-bevel/" data-hub="troubleshooting"><span class="card-meta">Troubleshooting · plasma · Intermediate · 4 min read</span><strong>Plasma troubleshooting: dross, bevel, top spatter, arc loss</strong><span class="card-desc">Identify the dross type (low speed, high speed, top spatter), read the cut angle, correct height, speed and current in small steps, and fix arc loss and fast wear — based on Hypertherm’s guides.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "LinuxCNC and QtPlasmaC: open-source control for plasma tables, with height control", "description": "What LinuxCNC is, typical hardware (Mesa cards), the QtPlasmaC interface for plasma, its torch height control (THC), the VAD anti-dive threshold and the commissioning steps.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/linuxcnc-qtplasmac/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/linuxcnc-qtplasmac/", "proficiencyLevel": "Expert", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["linuxcnc", "qtplasmac", "plasma", "thc", "vad", "anti-dive", "mesa", "open source", "control", "hal"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "LinuxCNC and QtPlasmaC: open-source control for plasma tables, with height control", "description": "What LinuxCNC is, typical hardware (Mesa cards), the QtPlasmaC interface for plasma, its torch height control (THC), the VAD anti-dive threshold and the commissioning steps.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Install the official LinuxCNC image; test PC latency ", "text": "Install the official LinuxCNC image; test PC latency ."}, {"@type": "HowToStep", "name": "Configure the Mesa card with the configuration wizard (PnCconf or your card’s tool)", "text": "Configure the Mesa card with the configuration wizard (PnCconf or your card’s tool)."}, {"@type": "HowToStep", "name": "Run the QtPlasmaC configuration wizard", "text": "Run the QtPlasmaC configuration wizard: axes, inputs, arc sensing mode."}, {"@type": "HowToStep", "name": "Set motors, limits and homing; check dimensions on a test part", "text": "Set motors, limits and homing; check dimensions on a test part."}, {"@type": "HowToStep", "name": "Build the materials file from your source’s cut charts", "text": "Build the materials file from your source’s cut charts."}, {"@type": "HowToStep", "name": "Pick a QtPlasmaC-compatible CAM post (SheetCam offers one; Fusion too depending on version)", "text": "Pick a QtPlasmaC-compatible CAM post (SheetCam offers one; Fusion too depending on version)."}, {"@type": "HowToStep", "name": "Test cuts, then tune THC", "text": "Test cuts, then tune THC."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is LinuxCNC harder than Mach?", "acceptedAnswer": {"@type": "Answer", "text": "Initial setup takes more reading, but QtPlasmaC documentation is detailed and the software is free and maintained."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "LinuxCNC and QtPlasmaC: open-source control for plasma tables, with height control", "description": "What LinuxCNC is, typical hardware (Mesa cards), the QtPlasmaC interface for plasma, its torch height control (THC), the VAD anti-dive threshold and the commissioning steps.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/linuxcnc-qtplasmac/", "mainEntityOfPage": "https://coupefab.ca/en/guides/linuxcnc-qtplasmac/", "proficiencyLevel": "Expert", "educationalLevel": "Advanced", "learningResourceType": "Lesson", "timeRequired": "PT8M", "teaches": ["Module 1 — Hardware", "Module 2 — Interfaces", "Module 3 — Commissioning", "Module 4 — The materials file", "Module 5 — THC, anti-dive and small holes"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["linuxcnc", "qtplasmac", "plasma", "thc", "vad", "anti-dive", "mesa", "open source", "control", "hal"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "LinuxCNC and QtPlasmaC: open-source control for plasma tables, with height control", "description": "What LinuxCNC is, typical hardware (Mesa cards), the QtPlasmaC interface for plasma, its torch height control (THC), the VAD anti-dive threshold and the commissioning steps.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Install the official image (LinuxCNC Downloads page); test latency", "text": "Install the official image (LinuxCNC Downloads page); test latency."}, {"@type": "HowToStep", "name": "Configure the Mesa card with PnCconf (or the card’s tool)", "text": "Configure the Mesa card with PnCconf (or the card’s tool). For the THCAD, enter the frequency divider (F/32 recommended with a Mesa card per the QtPlasmaC docs)."}, {"@type": "HowToStep", "name": "Run the QtPlasmaC configuration", "text": "Run the QtPlasmaC configuration: axes, inputs (float switch, ohmic, breakaway, Arc OK), measurement mode ."}, {"@type": "HowToStep", "name": "Set motors, limits, homing; cut or trace a test square and measure it", "text": "Set motors, limits, homing; cut or trace a test square and measure it."}, {"@type": "HowToStep", "name": "Build the materials file from the source’s cut charts", "text": "Build the materials file from the source’s cut charts."}, {"@type": "HowToStep", "name": "Pick a QtPlasmaC-compatible CAM post (SheetCam and others provide one)", "text": "Pick a QtPlasmaC-compatible CAM post (SheetCam and others provide one)."}, {"@type": "HowToStep", "name": "Test cuts, then THC tuning", "text": "Test cuts, then THC tuning."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is LinuxCNC harder than Mach?", "acceptedAnswer": {"@type": "Answer", "text": "Setup takes more reading at first, but the QtPlasmaC documentation is detailed, the software is free and it is actively maintained. See Mach3 / Mach4 ."}}, {"@type": "Question", "name": "Do I need a Mesa card?", "acceptedAnswer": {"@type": "Answer", "text": "No, a parallel port works on a low-latency PC. For plasma, the docs give THCAD settings for both cases; a Mesa card gives more margin."}}, {"@type": "Question", "name": "Can QtPlasmaC talk to a Powermax?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, over RS485 on compatible Hypertherm sources: amperage, pressure and cut mode are then driven from the materials file."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -178,27 +257,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/linuxcnc-qtplasmac/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/linuxcnc-qtplasmac/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

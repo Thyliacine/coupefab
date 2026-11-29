@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LightBurn: set up your laser, layers and cut settings — CoupeFab</title>
 <meta name="description" content="Core or Pro depending on the controller (GCode, Ruida DSP, galvo), adding the machine, colour layers, speed and power, material test grid and kerf offset.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/lightburn-laser/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/lightburn-laser/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/lightburn-laser/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/lightburn-laser/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/lightburn-laser/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/lightburn-laser/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/lightburn-laser/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/lightburn-laser/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LightBurn: set up your laser, layers and cut settings — CoupeFab">
 <meta property="og:description" content="Core or Pro depending on the controller (GCode, Ruida DSP, galvo), adding the machine, colour layers, speed and power, material test grid and kerf offset.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/lightburn-laser/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/lightburn-laser/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/lightburn-laser/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/lightburn-laser/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,78 +126,123 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/software/">CAD/CAM software and controls</a></li><li aria-current="page">LightBurn</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CAD/CAM software and controls", "item": "https://coupefab.vercel.app/en/guides/software/"}, {"@type": "ListItem", "position": 4, "name": "LightBurn"}]}</script>
-<article class="guide" data-guide="lightburn">
-  <header class="guide-head">
-    <p class="kicker">Software · laser</p>
-    <h1>LightBurn: set up your laser, layers and cut settings</h1>
-    <p class="guide-lede">Core or Pro depending on the controller (GCode, Ruida DSP, galvo), adding the machine, colour layers, speed and power, material test grid and kerf offset.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Beginner</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="lightburn" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/software/">CAD/CAM software and controls</a></li><li aria-current="page">LightBurn</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CAD/CAM software and controls", "item": "https://coupefab.ca/en/guides/software/"}, {"@type": "ListItem", "position": 4, "name": "LightBurn"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/software/">CAD/CAM software and controls</a></p>
+        <p class="kicker">Software · laser</p>
+        <h1>LightBurn: set up your laser, layers and cut settings</h1>
+        <p class="guide-lede">Core or Pro depending on the controller (GCode, Ruida DSP, galvo), adding the machine, colour layers, speed and power, material test grid and kerf offset.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Beginner</li><li>9 min</li><li>10 modules</li><li>Quiz · 4</li><li>Perspective : shop mechanic</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — Pick the licence for your controller</li><li>Module 2 — Add the machine</li><li>Module 3 — Layers are your process sheet</li><li>Module 4 — Finding settings: the tests</li><li>Module 5 — Kerf, tabs and cut order</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>lightburn</li><li>laser</li><li>diode</li><li>co2</li><li>fiber</li><li>galvo</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/cnc-shop-safety/">Safety and CNESST</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#which-licence">Which licence</a></li><li><a href="#workflow">Workflow</a></li><li><a href="#finding-the-right-settings">Finding the right settings</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 10 modules</p><ol class="c-toc-mods"><li><a href="#module-1-pick-the-licence-for-your-controller" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Pick the licence for your controller</span></a></li><li><a href="#module-2-add-the-machine" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Add the machine</span></a></li><li><a href="#module-3-layers-are-your-process-sheet" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Layers are your process sheet</span></a></li><li><a href="#module-4-finding-settings-the-tests" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Finding settings: the tests</span></a></li><li><a href="#module-5-kerf-tabs-and-cut-order" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Kerf, tabs and cut order</span></a></li><li><a href="#module-6-place-the-job-origin-and-framing" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Module 6 — Place the job: origin and framing</span></a></li><li><a href="#module-7-prepare-the-file" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Module 7 — Prepare the file</span></a></li><li><a href="#module-8-safety" data-toc-mod="8"><span class="c-tn">8</span><span class="c-tt">Module 8 — Safety</span></a></li><li><a href="#common-mistakes" data-toc-mod="9"><span class="c-tn">9</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist-before-running" data-toc-mod="10"><span class="c-tn">10</span><span class="c-tt">Checklist before running</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p><strong>LightBurn</strong> is the most widely used layout and control software for small and mid-power diode, CO₂ and fiber galvo lasers. It draws, organizes layers and sends the job straight to the machine.</p>
-<h2 id="which-licence">Which licence</h2>
+<section class="c-voice" aria-label="From the shop mechanic"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>From the shop mechanic</p><p class="c-voice-t">LightBurn has become the default software for small-shop lasers. The first question is the licence: Core for G-code controllers, Pro for DSP and galvo controllers. After that, everything is set by colour layers.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Run a test grid (speed × power) for every new material.</li><li>Never leave a laser cutting unattended.</li></ul></div></section>
+<p><strong>LightBurn</strong> is commercial software for preparing and running diode lasers, DSP-controlled CO₂ lasers and marking galvos. It draws, sorts objects into layers and sends the job straight to the machine. Set it up like any cutting machine: right controller, right origin, settings tested on scrap, then a frame before every job.</p>
+<h2 id="module-1-pick-the-licence-for-your-controller" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Pick the licence for your controller</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Licence</th><th>Controllers</th><th>Indicative price (USD, as of November 26, 2026)</th></tr></thead><tbody>
-<tr><td><strong>Core</strong></td><td>G-code based controllers (grbl, Smoothieware, Marlin…)</td><td>$99</td></tr>
+<thead><tr><th>Licence</th><th>Controllers</th><th>Price (USD, checked November 28, 2026)</th></tr></thead><tbody>
+<tr><td><strong>Core</strong></td><td>G-code-based controllers (grbl, Smoothieware, Marlin…)</td><td>$99</td></tr>
 <tr><td><strong>Pro</strong></td><td>G-code <strong>+ DSP</strong> (Ruida, Trocen, TopWisdom…) <strong>+ galvo</strong></td><td>$199</td></tr>
 </tbody></table></div>
-<p>The licence is perpetual with <strong>one year of updates</strong>; renewal is optional afterwards. A free trial lets you confirm compatibility before buying.</p>
-<h2 id="workflow">Workflow</h2>
-<ol class="steps"><li><strong>Add the machine</strong>: auto-detect or pick the controller; work area; origin.</li><li>Import or draw (SVG, DXF, AI, PDF, images).</li><li>Assign each object to a <strong>colour layer</strong>; one layer = one mode (line, fill, image, cut) and its settings.</li><li>Set <strong>speed</strong>, <strong>power</strong> (min/max), passes, air assist, Z offset.</li><li><strong>Preview</strong> (estimated time, cut order).</li><li><strong>Frame</strong> to check position on the material, then start.</li></ol>
-<h2 id="finding-the-right-settings">Finding the right settings</h2>
-<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Use the <strong>Material Test</strong> tool: it engraves a speed × power grid on scrap. Save the best pair in the <strong>material library</strong> so you never redo it.</p></aside>
-<ul><li><strong>Kerf</strong>: measure a test part and enter the kerf offset on the layer to hit size — see <a href="/en/guides/kerf-and-cut-quality/">Kerf</a>.</li><li><strong>Cut order</strong>: inside before outside, so the part doesn’t drop before the end.</li></ul>
-<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Class 4 lasers require wavelength-specific eyewear, fume extraction and constant supervision (fire risk). Some materials (PVC, vinyl) release corrosive, toxic gases. See <a href="/en/guides/cnc-shop-safety/">Safety</a>.</p></aside>
-<h2 id="faq">FAQ</h2>
-<h3 id="does-lightburn-drive-an-industrial-fiber-laser-cutter">Does LightBurn drive an industrial fiber laser cutter?</h3>
-<p>Generally no: industrial sheet cutting machines have their own control and nesting software. LightBurn targets desktop machines, CO₂ with DSP controllers and marking galvos. See <a href="/en/guides/fiber-laser-cutting/">Fiber laser</a>.</p>
+<p>The licence is perpetual with <strong>one year of updates</strong>; renewal is optional. A free trial lets you confirm LightBurn talks to your machine <strong>before</strong> you buy.</p>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Before paying, identify the controller (plate, screen, documentation) with LightBurn’s “Identifying Your Laser” page. A CO₂ with a display and keypad often has a DSP (Ruida or other): you need Pro. Many diode lasers are G-code: Core is enough. The free trial settles it.</p></aside>
+<h2 id="module-2-add-the-machine" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Add the machine</h2>
+<ol class="steps"><li><strong>Devices</strong> → auto-detect, or create manually by choosing the controller type.</li><li><strong>Work area</strong>: the real bed size, not the advertised one.</li><li><strong>Machine origin</strong>: the corner the head goes to when homing.</li><li><strong>Units</strong>: set them in Device Settings → Dimensions / Units.</li></ol>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Check <strong>speed units</strong> before copying a setting found online. 10 mm/s is 600 mm/min: mixing them up gives either a cut too fast to go through or one far too slow that can start a fire. LightBurn converts existing values when you switch units, but not the numbers you type.</p></aside>
+<h2 id="module-3-layers-are-your-process-sheet" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Layers are your process sheet</h2>
+<p>Each colour is a <strong>layer</strong>, and each layer has a <strong>mode</strong> and its settings:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mode</th><th>Use</th></tr></thead><tbody>
+<tr><td><strong>Line</strong></td><td>Cutting and outline marking</td></tr>
+<tr><td><strong>Fill</strong></td><td>Engraving solid areas (text, logos); closed shapes required</td></tr>
+<tr><td><strong>Image</strong></td><td>Engraving photos and greyscale images</td></tr>
+<tr><td><strong>Offset Fill</strong></td><td>Fill that follows the outline</td></tr>
+</tbody></table></div>
+<p>Basic layer settings:</p>
+<ul><li><strong>Speed</strong>: faster = lighter mark, shallower cut.</li><li><strong>Max power</strong>: the power reached at full speed.</li><li><strong>Min power</strong> (DSP, and greyscale images): the power in corners and when slowing down. Too high and corners burn.</li><li><strong>Passes</strong>, <strong>Z offset</strong> and <strong>Z step per pass</strong> (with a motorised Z), <strong>air assist</strong>.</li><li>The <strong>Output</strong> switch: a layer switched off isn’t sent to the machine. Handy for a reference layer.</li></ul>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Name layers by function: “CUT 3 mm”, “ENGRAVE”, “REFERENCE – no output”. When you reopen the file six months later, you know what to do.</p></aside>
+<h2 id="module-4-finding-settings-the-tests" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Finding settings: the tests</h2>
+<ul><li><strong>Material Test</strong> (Laser Tools → Material Test): by default a 10 × 10 grid varying power and speed. You can also vary interval or number of passes.</li><li><strong>Focus Test</strong>: a series of lines at different Z heights; needs a motorised Z.</li><li><strong>Interval Test</strong>: to choose line spacing for engraving.</li><li><strong>Material Library</strong>: save the good setting (material, thickness, operation) and apply it with one click next time.</li></ul>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p>Settings depend on your tube or diode, the lens, the focus and the batch of material. A setting copied from another machine is a starting point, never a final value.</p></aside>
+<h2 id="module-5-kerf-tabs-and-cut-order" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Kerf, tabs and cut order</h2>
+<p><strong>Kerf offset</strong> (Line-mode layers, closed shapes only): the beam removes material on both sides of the line; parts come out undersized and holes oversized. A positive value grows the outline, a negative one shrinks it; shapes inside other shapes on the same layer are offset the other way so holes stay the right size. The offset applies to the output, not the drawing.</p>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>A 50 mm square that comes out at 49.80 mm.</strong> The part lost 0.20 mm across, so 0.10 mm per side. Kerf offset: <strong>+0.10 mm</strong> (outward). Recut and remeasure. With differences this small, caliper measuring is tricky: LightBurn offers a kerf test file that gives a more reliable value.</p></aside>
+<ul><li><strong>Tabs / Bridges</strong>: short sections the laser skips so parts stay in the sheet until the end. Sized right, they break by hand.</li><li><strong>Cut inner shapes first</strong> (Optimization Settings): holes and engraving before the outside contour, so the part doesn’t drop or shift before the end. The outer shape must be closed.</li><li><strong>Lead-In / Lead-Out</strong>: moves the start mark off the part edge, useful in thick material.</li></ul>
+<h2 id="module-6-place-the-job-origin-and-framing" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Module 6 — Place the job: origin and framing</h2>
+<p>The <strong>Start From</strong> menu has three choices:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mode</th><th>The job is placed…</th><th>When to use it</th></tr></thead><tbody>
+<tr><td><strong>Absolute Coords</strong></td><td>Where it sits in the LightBurn grid</td><td>Machine with reliable homing, fixed jig on the bed</td></tr>
+<tr><td><strong>Current Position</strong></td><td>Relative to the head when you press Start</td><td>Parts placed anywhere, small diodes without limit switches</td></tr>
+<tr><td><strong>User Origin</strong></td><td>Relative to a point you defined</td><td>A run of parts in the same spot</td></tr>
+</tbody></table></div>
+<p>The 9-dot selector chooses which corner or centre of the job lands on that point. Galvos always use absolute coordinates.</p>
+<p>Then <strong>Frame</strong>: the head traces the job outline without cutting. It’s the last position check.</p>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>For a run of parts, fix a stop or jig on the bed and work in absolute coordinates or user origin. Every part lands in the same spot without reframing. See <a href="/en/guides/3d-printed-jigs-fixtures/">3D-printed jigs and fixtures</a>.</p></aside>
+<h2 id="module-7-prepare-the-file" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Module 7 — Prepare the file</h2>
+<ul><li><strong>Import</strong>: SVG, DXF, AI, PDF, images. Check size after import (a known dimension with the Measure tool).</li><li><strong>Delete Duplicates</strong> (Edit → Delete Duplicates): duplicate lines cut twice.</li><li><strong>Close paths with tolerance</strong>: Fill and kerf need closed shapes.</li><li><strong>Preview</strong>: cut order, travel moves, time estimate, kerf effect. Look at it every time.</li></ul>
+<h2 id="module-8-safety" class="c-mod" data-mod="8"><span class="c-mod-n">Module 8</span>Module 8 — Safety</h2>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>A Class 4 laser needs eyewear rated for <strong>its</strong> wavelength (diode glasses don’t protect from a CO₂ or fibre), fume extraction and constant supervision: the cut can catch fire. PVC, vinyl and chlorinated plastics give off hydrogen chloride, which forms corrosive, toxic hydrochloric acid (Epilog, Trotec, LightBurn): don’t cut them. Keep an extinguisher near the machine. See <a href="/en/guides/cnc-shop-safety/">Safety and CNESST</a>.</p></aside>
+<h2 id="common-mistakes" class="c-mod" data-mod="9"><span class="c-mod-n">Module 9</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>What you see</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Speed units mixed up (mm/s and mm/min)</td><td>No cut, or flames</td><td>Check the unit before typing</td></tr>
+<tr><td>Wrong licence</td><td>LightBurn doesn’t see the controller</td><td>Core = G-code; DSP and galvo = Pro</td></tr>
+<tr><td>No kerf offset</td><td>Undersized parts, loose joints</td><td>Measure and apply kerf</td></tr>
+<tr><td>Outside contour cut before holes</td><td>Part drops or shifts, holes off</td><td>Cut inner shapes first</td></tr>
+<tr><td>Duplicate lines</td><td>Burnt edge</td><td>Delete duplicates</td></tr>
+<tr><td>Min power too high</td><td>Burnt corners</td><td>Lower min power</td></tr>
+<tr><td>No framing</td><td>Job beside the part</td><td>Frame every time</td></tr>
+</tbody></table></div>
+<h2 id="checklist-before-running" class="c-mod" data-mod="10"><span class="c-mod-n">Module 10</span>Checklist before running</h2>
+<ul class="checklist"><li>Right device selected, right units</li><li>Focus set</li><li>Layers named, modes and settings checked (or taken from the library)</li><li>Duplicates deleted, shapes closed</li><li>Kerf applied, tabs if needed, inner shapes first</li><li>Preview checked</li><li>Start From mode chosen, frame done</li><li>Extraction and air assist on, eyewear, extinguisher within reach</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Core: G-code controllers (grbl, Smoothieware, Marlin…); Pro: G-code + DSP (Ruida…) + galvo.</li><li>One colour layer = one mode (line, fill, image, cut) and its settings.</li><li>Add the machine with the right controller, work area and origin.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">4 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>A laser with a Ruida controller. Which licence?</legend><label class="c-opt"><input type="radio" name="lightburn-q1" value="0"><span>Core</span></label><label class="c-opt"><input type="radio" name="lightburn-q1" value="1" data-ok><span>Pro</span></label><label class="c-opt"><input type="radio" name="lightburn-q1" value="2"><span>None</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Pro</strong> DSP controllers need Pro.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>In LightBurn, what is a colour layer?</legend><label class="c-opt"><input type="radio" name="lightburn-q2" value="1"><span>Just a display colour</span></label><label class="c-opt"><input type="radio" name="lightburn-q2" value="2"><span>A file</span></label><label class="c-opt"><input type="radio" name="lightburn-q2" value="0" data-ok><span>A mode and its settings</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>A mode and its settings</strong> Line, fill, image or cut.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>How do you find settings for a new material?</legend><label class="c-opt"><input type="radio" name="lightburn-q3" value="0" data-ok><span>A speed × power test grid</span></label><label class="c-opt"><input type="radio" name="lightburn-q3" value="1"><span>Guess</span></label><label class="c-opt"><input type="radio" name="lightburn-q3" value="2"><span>Always 100%</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>A speed × power test grid</strong> Choose from real tests.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>A 50 mm square comes out at 49.80 mm. What kerf offset?</legend><label class="c-opt"><input type="radio" name="lightburn-q4" value="2"><span>+0.20 mm</span></label><label class="c-opt"><input type="radio" name="lightburn-q4" value="1" data-ok><span>+0.10 mm (outward)</span></label><label class="c-opt"><input type="radio" name="lightburn-q4" value="0"><span>−0.20 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>+0.10 mm (outward)</strong> 0.20 mm lost across, so 0.10 mm per side.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="does-lightburn-run-an-industrial-fibre-laser-cutter">Does LightBurn run an industrial fibre laser cutter?</h3>
+<p>Generally not: sheet-cutting machines have their own control and nesting software. LightBurn targets desktop machines, DSP CO₂ lasers and marking galvos. See <a href="/en/guides/fiber-laser-cutting/">Fiber laser</a>.</p>
+<h3 id="why-won-t-fill-work-on-my-text">Why won’t Fill work on my text?</h3>
+<p>The shapes aren’t closed, or there are duplicates. Close paths and delete duplicates.</p>
+<h3 id="can-i-use-another-user-s-settings">Can I use another user’s settings?</h3>
+<p>As a starting point, yes, after checking units. Always confirm with a material test on your machine.</p>
 <section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Your tested settings if you run a laser.</li></ul>
+<ul><li>Your tested settings (material, thickness, speed, power, kerf) if you have a laser.</li><li>The kerf value measured on your most common materials.</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://lightburnsoftware.com/collections/frontpage" class="ext" rel="noopener">LightBurn — Store and licences</a>, consulted November 26, 2026.</li><li><a href="https://docs.lightburnsoftware.com/" class="ext" rel="noopener">LightBurn — Documentation</a>.</li><li><a href="https://docs.lightburnsoftware.com/latest/Reference/MaterialTest/" class="ext" rel="noopener">LightBurn — Material Test</a>.</li></ul></section>
+<ul><li><a href="https://lightburnsoftware.com/collections/frontpage" class="ext" rel="noopener">LightBurn — Store and licences</a>, accessed November 28, 2026.</li><li><a href="https://docs.lightburnsoftware.com/2.2/GetStarted/LaserID/" class="ext" rel="noopener">LightBurn — Identifying Your Laser</a>, accessed November 28, 2026.</li><li><a href="https://www.epiloglaser.com/how-it-works/faq/laser-machine-unsafe-materials/" class="ext" rel="noopener">Epilog — What materials are unsafe to engrave or cut?</a>, accessed November 28, 2026.</li><li><a href="https://www.troteclaser.com/en-us/resources/faqs/unsuitable-materials-laser-processing" class="ext" rel="noopener">Trotec — Materials not suited for laser processing</a>, accessed November 28, 2026.</li><li><a href="https://docs.lightburnsoftware.com/latest/Reference/CoordinatesOrigin/" class="ext" rel="noopener">LightBurn — Coordinates and Job Origin</a>.</li><li><a href="https://docs.lightburnsoftware.com/latest/Reference/CutSettingsEditor/SharedSettings/" class="ext" rel="noopener">LightBurn — Main / Shared layer settings (speed, power)</a> and <a href="https://docs.lightburnsoftware.com/latest/Reference/CutSettingsEditor/LineMode/" class="ext" rel="noopener">Line Mode</a>.</li><li><a href="https://docs.lightburnsoftware.com/latest/Guides/Test-KerfOffset/" class="ext" rel="noopener">LightBurn — Kerf: what it is and how to compensate</a>.</li><li><a href="https://docs.lightburnsoftware.com/latest/Reference/MaterialTest/" class="ext" rel="noopener">LightBurn — Material Test</a> and <a href="https://docs.lightburnsoftware.com/latest/Reference/MaterialLibrary/" class="ext" rel="noopener">Material Library</a>.</li><li><a href="https://docs.lightburnsoftware.com/latest/Reference/OptimizationSettings/" class="ext" rel="noopener">LightBurn — Optimization Settings</a> and <a href="https://docs.lightburnsoftware.com/latest/Reference/AddTabs/" class="ext" rel="noopener">Add Tabs</a>.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/torchmate-avid-cnc-plasma/" rel="prev"><span>← Previous lesson</span><strong>Torchmate and Avid CNC</strong></a><a class="c-pn c-next" href="/en/guides/pronest-nesting/" rel="next"><span>Next lesson →</span><strong>ProNest</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/fiber-laser-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 3 min read</span><strong>Fiber laser cutting: assist gas, thicknesses, safety and choosing</strong><span class="card-desc">How a fiber laser cuts, oxygen versus nitrogen versus compressed air, what makes edge quality, class 4 laser safety and how it differs from plasma — to decide with your eyes open.</span></a><a class="gcard" href="/en/guides/kerf-and-cut-quality/" data-hub="fundamentals"><span class="card-meta">Fundamentals · plasma · Beginner · 4 min read</span><strong>Kerf and cut quality: read a chart, measure, compensate</strong><span class="card-desc">What kerf is, how to read a manufacturer cut chart without mixing manuals, and how to measure and compensate your table’s real kerf.</span></a><a class="gcard" href="/en/guides/cnc-shop-safety/" data-hub="shop"><span class="card-meta">Shop · safety · Beginner · 3 min read</span><strong>CNC shop safety: PPE, fumes, noise, radiation and CNESST pointers</strong><span class="card-desc">The hazards specific to plasma and laser cutting, routing and bending, the right protective equipment, capturing fumes at the source, and CNESST and RSST references in Quebec.</span></a><a class="gcard" href="/en/guides/dxf-best-practices/" data-hub="fundamentals"><span class="card-meta">Fundamentals · CAD/CAM · Beginner · 3 min read</span><strong>DXF for cutting: the rules that prevent 90% of problems</strong><span class="card-desc">Units, 1:1 scale, closed contours, duplicates, splines, layers, text and tiny features: the rules to follow before sending a DXF to CAM or to a cutting job shop.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/fiber-laser-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 5 min read</span><strong>Fiber laser cutting: assist gas, thicknesses, safety and choosing</strong><span class="card-desc">How a fiber laser cuts, oxygen versus nitrogen versus compressed air, what makes edge quality, class 4 laser safety and how it differs from plasma — to decide with your eyes open.</span></a><a class="gcard" href="/en/guides/kerf-and-cut-quality/" data-hub="fundamentals"><span class="card-meta">Fundamentals · plasma · Beginner · 5 min read</span><strong>Kerf and cut quality: read a chart, measure, compensate</strong><span class="card-desc">What kerf is, how to read a manufacturer cut chart without mixing manuals, and how to measure and compensate your table’s real kerf.</span></a><a class="gcard" href="/en/guides/cnc-shop-safety/" data-hub="shop"><span class="card-meta">Shop · safety · Beginner · 6 min read</span><strong>CNC shop safety: PPE, fumes, noise, radiation and CNESST pointers</strong><span class="card-desc">The hazards specific to plasma and laser cutting, routing and bending, the right protective equipment, capturing fumes at the source, and CNESST and RSST references in Quebec.</span></a><a class="gcard" href="/en/guides/dxf-best-practices/" data-hub="fundamentals"><span class="card-meta">Fundamentals · CAD/CAM · Beginner · 5 min read</span><strong>DXF for cutting: the rules that prevent 90% of problems</strong><span class="card-desc">Units, 1:1 scale, closed contours, duplicates, splines, layers, text and tiny features: the rules to follow before sending a DXF to CAM or to a cutting job shop.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "LightBurn: set up your laser, layers and cut settings", "description": "Core or Pro depending on the controller (GCode, Ruida DSP, galvo), adding the machine, colour layers, speed and power, material test grid and kerf offset.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/lightburn-laser/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/lightburn-laser/", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["lightburn", "laser", "diode", "co2", "fiber", "galvo", "ruida", "grbl", "material test", "cut settings", "layers"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "LightBurn: set up your laser, layers and cut settings", "description": "Core or Pro depending on the controller (GCode, Ruida DSP, galvo), adding the machine, colour layers, speed and power, material test grid and kerf offset.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Add the machine ", "text": "Add the machine : auto-detect or pick the controller; work area; origin."}, {"@type": "HowToStep", "name": "Import or draw (SVG, DXF, AI, PDF, images)", "text": "Import or draw (SVG, DXF, AI, PDF, images)."}, {"@type": "HowToStep", "name": "Assign each object to a colour layer ; one layer = one mode (line, fill, image, cut) and its settings", "text": "Assign each object to a colour layer ; one layer = one mode (line, fill, image, cut) and its settings."}, {"@type": "HowToStep", "name": "Set speed , power (min/max), passes, air assist, Z offset", "text": "Set speed , power (min/max), passes, air assist, Z offset."}, {"@type": "HowToStep", "name": "Preview (estimated time, cut order)", "text": "Preview (estimated time, cut order)."}, {"@type": "HowToStep", "name": "Frame to check position on the material, then start", "text": "Frame to check position on the material, then start."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does LightBurn drive an industrial fiber laser cutter?", "acceptedAnswer": {"@type": "Answer", "text": "Generally no: industrial sheet cutting machines have their own control and nesting software. LightBurn targets desktop machines, CO₂ with DSP controllers and marking galvos. See Fiber laser ."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "LightBurn: set up your laser, layers and cut settings", "description": "Core or Pro depending on the controller (GCode, Ruida DSP, galvo), adding the machine, colour layers, speed and power, material test grid and kerf offset.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/lightburn-laser/", "mainEntityOfPage": "https://coupefab.ca/en/guides/lightburn-laser/", "proficiencyLevel": "Beginner", "educationalLevel": "Beginner", "learningResourceType": "Lesson", "timeRequired": "PT9M", "teaches": ["Module 1 — Pick the licence for your controller", "Module 2 — Add the machine", "Module 3 — Layers are your process sheet", "Module 4 — Finding settings: the tests", "Module 5 — Kerf, tabs and cut order"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["lightburn", "laser", "diode", "co2", "fiber", "galvo", "ruida", "grbl", "material test", "cut settings", "layers", "kerf offset", "tabs", "job origin", "frame", "cut order"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "LightBurn: set up your laser, layers and cut settings", "description": "Core or Pro depending on the controller (GCode, Ruida DSP, galvo), adding the machine, colour layers, speed and power, material test grid and kerf offset.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Devices → auto-detect, or create manually by choosing the controller type", "text": "Devices → auto-detect, or create manually by choosing the controller type."}, {"@type": "HowToStep", "name": "Work area ", "text": "Work area : the real bed size, not the advertised one."}, {"@type": "HowToStep", "name": "Machine origin ", "text": "Machine origin : the corner the head goes to when homing."}, {"@type": "HowToStep", "name": "Units ", "text": "Units : set them in Device Settings → Dimensions / Units."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does LightBurn run an industrial fibre laser cutter?", "acceptedAnswer": {"@type": "Answer", "text": "Generally not: sheet-cutting machines have their own control and nesting software. LightBurn targets desktop machines, DSP CO₂ lasers and marking galvos. See Fiber laser ."}}, {"@type": "Question", "name": "Why won’t Fill work on my text?", "acceptedAnswer": {"@type": "Answer", "text": "The shapes aren’t closed, or there are duplicates. Close paths and delete duplicates."}}, {"@type": "Question", "name": "Can I use another user’s settings?", "acceptedAnswer": {"@type": "Answer", "text": "As a starting point, yes, after checking units. Always confirm with a material test on your machine."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -170,27 +253,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/lightburn-laser/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/lightburn-laser/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

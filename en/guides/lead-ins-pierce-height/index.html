@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lead-ins, lead-outs, pierce height and pierce delay in plasma cutting — CoupeFab</title>
 <meta name="description" content="Where to place the lead-in, what shape to give it, why pierce higher than cut height, how to set the delay, and clean holes — with the values that come from your chart.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/lead-ins-pierce-height/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/lead-ins-pierce-height/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/entrees-sorties-percage-plasma/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/entrees-sorties-percage-plasma/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/lead-ins-pierce-height/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/lead-ins-pierce-height/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/entrees-sorties-percage-plasma/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/entrees-sorties-percage-plasma/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lead-ins, lead-outs, pierce height and pierce delay in plasma cutting — CoupeFab">
 <meta property="og:description" content="Where to place the lead-in, what shape to give it, why pierce higher than cut height, how to set the delay, and clean holes — with the values that come from your chart.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/lead-ins-pierce-height/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/lead-ins-pierce-height/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/entrees-sorties-percage-plasma/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/lead-ins-pierce-height/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,36 +126,50 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">Lead-ins and pierce</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.vercel.app/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "Lead-ins and pierce"}]}</script>
-<article class="guide" data-guide="lead-ins-pierce">
-  <header class="guide-head">
-    <p class="kicker">Fundamentals · plasma</p>
-    <h1>Lead-ins, lead-outs, pierce height and pierce delay in plasma cutting</h1>
-    <p class="guide-lede">Where to place the lead-in, what shape to give it, why pierce higher than cut height, how to set the delay, and clean holes — with the values that come from your chart.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Intermediate</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="lead-ins-pierce" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">Lead-ins and pierce</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.ca/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "Lead-ins and pierce"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/start-cnc-plasma/">Path · Getting started with CNC plasma</a><span class="c-lesson-n">Lesson 6 of 8</span></p>
+        <p class="kicker">Fundamentals · plasma</p>
+        <h1>Lead-ins, lead-outs, pierce height and pierce delay in plasma cutting</h1>
+        <p class="guide-lede">Where to place the lead-in, what shape to give it, why pierce higher than cut height, how to set the delay, and clean holes — with the values that come from your chart.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>7 min</li><li>8 modules</li><li>Quiz · 5</li><li>Perspective : shop mechanic</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — The settings and where they come from</li><li>Module 2 — Example: reading a chart for 1/2 in</li><li>Module 3 — Where to place the lead-in</li><li>Module 4 — Lead-in and lead-out shapes</li><li>Module 5 — Cut direction</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>plasma</li><li>lead-in</li><li>lead-out</li><li>pierce height</li><li>pierce delay</li><li>ihs</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/reading-cut-charts/">Reading cut charts</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#the-settings-and-where-they-come-from">The settings and where they come from</a></li><li><a href="#where-to-place-the-lead-in">Where to place the lead-in</a></li><li><a href="#lead-in-and-lead-out-shapes">Lead-in and lead-out shapes</a></li><li><a href="#cut-direction">Cut direction</a></li><li><a href="#clean-holes">Clean holes</a></li><li><a href="#piercing-thick-plate">Piercing thick plate</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 8 modules</p><ol class="c-toc-mods"><li><a href="#module-1-the-settings-and-where-they-come-from" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — The settings and where they come from</span></a></li><li><a href="#module-2-example-reading-a-chart-for-1-2-in" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Example: reading a chart for 1/2 in</span></a></li><li><a href="#module-3-where-to-place-the-lead-in" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Where to place the lead-in</span></a></li><li><a href="#module-4-lead-in-and-lead-out-shapes" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Lead-in and lead-out shapes</span></a></li><li><a href="#module-5-cut-direction" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Cut direction</span></a></li><li><a href="#module-6-clean-holes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Module 6 — Clean holes</span></a></li><li><a href="#module-7-piercing-thick-plate" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Module 7 — Piercing thick plate</span></a></li><li><a href="#common-mistakes" data-toc-mod="8"><span class="c-tn">8</span><span class="c-tt">Common mistakes</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>Piercing is the hardest moment for consumables: molten metal is blown back toward the torch before the arc breaks through. The lead-in then carries the stabilized arc to the contour, and the lead-out ends it without marking the part. Set well, they make the difference between a clean part and a part to grind.</p>
-<h2 id="the-settings-and-where-they-come-from">The settings and where they come from</h2>
+<section class="c-voice" aria-label="From the shop mechanic"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>From the shop mechanic</p><p class="c-voice-t">The pierce is the hardest moment for a torch. Too low and spatter blows back into the nozzle; too short and the arc hasn’t gone through when the machine moves. Height and delay come from the chart, then the lead-in length is tuned by testing.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Put lead-ins in the scrap, never on a functional edge.</li><li>On small holes, shorten the lead-in and slow down rather than keep the contour settings.</li></ul></div></section>
+<p>Piercing is the hardest moment for consumables: molten metal is blown back toward the torch before the arc breaks through. The lead-in then carries the stabilized arc to the contour, and the lead-out ends it without marking the part. Set well, they make the difference between a clean part and a part to grind. This guide shows where the settings come from, how to read a chart, where to place and how to shape the lead-in, cut direction, holes and piercing thick plate.</p>
+<h2 id="module-1-the-settings-and-where-they-come-from" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — The settings and where they come from</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Setting</th><th>Job</th><th>Source of the value</th></tr></thead><tbody>
-<tr><td>Pierce height</td><td>Protect the torch from spatter</td><td>Your source’s cut chart (often expressed relative to cut height)</td></tr>
+<tr><td>Pierce height</td><td>Protect the torch from spatter</td><td>The power supply’s cut chart (often expressed relative to cut height)</td></tr>
 <tr><td>Pierce delay</td><td>Let the arc break through before moving</td><td>Cut chart, by thickness</td></tr>
 <tr><td>Cut height</td><td>Distance while cutting</td><td>Cut chart</td></tr>
 <tr><td>Arc voltage (THC)</td><td>Height control</td><td>Chart; automatic mode depends on the control</td></tr>
-<tr><td>Lead-in length</td><td>Stable arc before the contour</td><td>Testing; depends on thickness and pierce</td></tr>
+<tr><td>Lead-in length</td><td>Stable arc before the contour</td><td>Testing; near maximum pierce thickness, Hypertherm advises a lead-in roughly equal to the thickness</td></tr>
 </tbody></table></div>
 <aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Do not copy a “universal” height or delay from a forum. Hypertherm charts, for example, give these values by thickness, amperage, gas and consumable set — the only honest baseline.</p></aside>
-<h2 id="where-to-place-the-lead-in">Where to place the lead-in</h2>
+<h2 id="module-2-example-reading-a-chart-for-1-2-in" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Example: reading a chart for 1/2 in</h2>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>1/2 in mild steel, Powermax125, 125 A, air</strong> (Hypertherm “Mild steel – 125 A – air” chart).</p>
+<ul><li>Cut height <strong>0.18 in</strong>; initial pierce height <strong>0.36 in</strong>, i.e. <strong>200%</strong> of cut height; pierce delay <strong>0.5 s</strong>.</li><li>“Best quality” speed <strong>75 in/min</strong> at 164 V; kerf 0.051 in.</li><li>A 1/4 in lead-in (illustrative value, tune by testing) takes 0.25 ÷ 75 × 60 ≈ <strong>0.2 s</strong>: it costs almost nothing in time.</li><li>The same chart switches to <strong>edge start</strong> from 1-1/4 in: on this system the pierce capacity (1 in) is lower than the cut capacity (1-1/2 in in the chart).</li></ul></aside>
+<h2 id="module-3-where-to-place-the-lead-in" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Where to place the lead-in</h2>
 <ol class="steps"><li><strong>Scrap side.</strong> For an outside profile, the lead-in starts in the scrap; for a hole, it starts inside the hole (which will drop).</li><li><strong>Away from functional edges.</strong> Avoid a datum face, a precision hole or a visible edge; the entry point almost always leaves a mark.</li><li><strong>Into a corner when possible.</strong> On an outside profile, entering near a corner hides the mark.</li><li><strong>Far enough from the contour.</strong> The pierce crater must sit entirely in the scrap.</li><li><strong>Cut order.</strong> Small inside features first, outside profile last, so the part does not move before the end.</li></ol>
-<h2 id="lead-in-and-lead-out-shapes">Lead-in and lead-out shapes</h2>
+<h2 id="module-4-lead-in-and-lead-out-shapes" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Lead-in and lead-out shapes</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Shape</th><th>Typical use</th></tr></thead><tbody>
 <tr><td>Straight perpendicular</td><td>Simple, outside profiles</td></tr>
@@ -126,65 +178,50 @@
 <tr><td>Short or no lead-out, small overcut</td><td>Avoid a gouge at the closing point</td></tr>
 </tbody></table></div>
 <p>Too long an <strong>overcut</strong> gouges the part; too short leaves a tab. Tune it by testing in small steps.</p>
-<h2 id="cut-direction">Cut direction</h2>
-<p>The plasma jet swirls: one side of the kerf is squarer than the other. With a standard swirl ring (clockwise), the right side in the direction of travel is usually the good side: cut outside profiles <strong>clockwise</strong> and holes <strong>counter-clockwise</strong>. Check your manual: some consumables swirl the other way.</p>
-<h2 id="clean-holes">Clean holes</h2>
+<h2 id="module-5-cut-direction" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Cut direction</h2>
+<p>The plasma jet swirls: one side of the kerf is squarer than the other. With a standard swirl ring (clockwise), the right side in the direction of travel is usually the good side: cut outside profiles <strong>clockwise</strong> and holes <strong>counter-clockwise</strong>. Check the torch manual: some consumables swirl the other way.</p>
+<h2 id="module-6-clean-holes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Module 6 — Clean holes</h2>
 <ul><li>Small plasma holes show more bevel and taper. Manufacturers publish guidance (minimum diameter relative to thickness, reduced speed, THC off in the hole); Hypertherm, for example, markets True Hole technology on some high-end systems.</li><li>Disable or lock the <strong>THC</strong> on small holes and in corners (the control’s anti-dive function): speed drops, voltage rises, the torch would dive.</li><li>For a precise functional hole: drill or ream afterward, or go to laser.</li></ul>
-<h2 id="piercing-thick-plate">Piercing thick plate</h2>
+<h2 id="module-7-piercing-thick-plate" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Module 7 — Piercing thick plate</h2>
 <p>Beyond the maker’s stated pierce capacity, use a moving pierce or an edge start. Pierce capacity is <strong>lower</strong> than the advertised cut capacity: read both numbers on the source’s spec sheet.</p>
-<h2 id="common-mistakes">Common mistakes</h2>
+<h2 id="common-mistakes" class="c-mod" data-mod="8"><span class="c-mod-n">Module 8</span>Common mistakes</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Symptom</th><th>Likely cause</th></tr></thead><tbody>
-<tr><td>Nozzle and shield wear fast, stuck spatter</td><td>Pierce height too low or delay too short</td></tr>
-<tr><td>No break-through, arc goes out</td><td>Delay too short for the thickness</td></tr>
-<tr><td>Crater bites into the part</td><td>Lead-in too short or badly placed</td></tr>
-<tr><td>Nick at the closing point</td><td>Overcut too long, lead-out badly oriented</td></tr>
-<tr><td>Torch dives in holes</td><td>THC active at low speed</td></tr>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Pierce height too low or delay too short</td><td>Nozzle and shield wear fast, stuck spatter</td><td>Chart height and delay (e.g., 0.36 in and 0.5 s at 1/2 in)</td></tr>
+<tr><td>Delay too short for the thickness</td><td>No break-through, arc goes out</td><td>Chart delay for the actual thickness</td></tr>
+<tr><td>Lead-in too short or badly placed</td><td>Crater bites into the part</td><td>Lengthen the lead-in, pierce fully in the scrap</td></tr>
+<tr><td>Overcut too long, lead-out badly oriented</td><td>Nick at the closing point</td><td>Reduce the overcut in small steps</td></tr>
+<tr><td>THC active at low speed</td><td>Torch dives in holes</td><td>Lock the THC in holes and corners</td></tr>
 </tbody></table></div>
-<h2 id="faq">FAQ</h2>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Pierce height, delay, cut height and voltage come from your supply’s chart.</li><li>The lead-in stabilises the arc before the contour; its length is tuned by testing.</li><li>No “universal” forum value.</li><li>Powermax125 example, 1/2 in, 125 A air: cut 0.18 in, pierce 0.36 in (200%), delay 0.5 s.</li><li>Beyond the pierce capacity (1 in on this chart), use an edge start.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Why pierce higher than cut height?</legend><label class="c-opt"><input type="radio" name="lead-ins-pierce-q1" value="1"><span>To cut faster</span></label><label class="c-opt"><input type="radio" name="lead-ins-pierce-q1" value="0" data-ok><span>To protect the torch from spatter</span></label><label class="c-opt"><input type="radio" name="lead-ins-pierce-q1" value="2"><span>To save gas</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>To protect the torch from spatter</strong> Pierce spatter blows back toward the nozzle.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Where do you put a lead-in?</legend><label class="c-opt"><input type="radio" name="lead-ins-pierce-q2" value="2"><span>Anywhere</span></label><label class="c-opt"><input type="radio" name="lead-ins-pierce-q2" value="0"><span>On the critical edge</span></label><label class="c-opt"><input type="radio" name="lead-ins-pierce-q2" value="1" data-ok><span>In the scrap</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>In the scrap</strong> The lead-in mark must not land on the finished part.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Where does pierce delay come from?</legend><label class="c-opt"><input type="radio" name="lead-ins-pierce-q3" value="1" data-ok><span>The cut chart, by thickness</span></label><label class="c-opt"><input type="radio" name="lead-ins-pierce-q3" value="0"><span>A forum</span></label><label class="c-opt"><input type="radio" name="lead-ins-pierce-q3" value="2"><span>The DXF</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>The cut chart, by thickness</strong> It depends on thickness and process.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Chart: cut height 0.18 in, pierce at 200%. Pierce height?</legend><label class="c-opt"><input type="radio" name="lead-ins-pierce-q4" value="1" data-ok><span>0.36 in</span></label><label class="c-opt"><input type="radio" name="lead-ins-pierce-q4" value="0"><span>0.18 in</span></label><label class="c-opt"><input type="radio" name="lead-ins-pierce-q4" value="2"><span>0.09 in</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>0.36 in</strong> 200% of 0.18 in = 0.36 in.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>On the Powermax125 125 A chart, how do you start in 1-1/4 in mild steel?</legend><label class="c-opt"><input type="radio" name="lead-ins-pierce-q5" value="0"><span>Normal pierce with a longer delay</span></label><label class="c-opt"><input type="radio" name="lead-ins-pierce-q5" value="1" data-ok><span>Edge start</span></label><label class="c-opt"><input type="radio" name="lead-ins-pierce-q5" value="2"><span>Pierce at cut height</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Edge start</strong> The chart says “Edge Start” from 1-1/4 in: pierce capacity is lower than cut capacity.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="do-i-need-a-lead-in-for-marking">Do I need a lead-in for marking?</h3>
 <p>No: marking runs at low current without a through pierce. Use the CAM marking operation.</p>
 <h3 id="longer-delay-safer">Longer delay = safer?</h3>
-<p>Not necessarily: too long a delay widens the crater and wears the nozzle. Follow the chart, then tune by testing.</p>
+<p>Not necessarily: Hypertherm explains that too long a delay lets the arc “wander” while looking for the edge of an already pierced hole. The chart delay is an average over consumable life; it may need to increase as parts wear. Follow the chart, then tune by testing.</p>
 <section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Your typical lead-in lengths by thickness on your tables.</li><li>The recommended cut direction for your consumables.</li></ul>
+<ul><li>Typical lead-in lengths by thickness on the shop’s tables (the 1/4 in in the example is illustrative).</li><li>The recommended cut direction for the consumables in use.</li><li>Chart values for the power supply actually installed (the example uses the Powermax125).</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://xnet.hypertherm.com/docs/en/Powermax125_retrofit_torch_OM/bzv0315406918125.html" class="ext" rel="noopener">Hypertherm — How to use the cut charts</a>, consulted November 26, 2026.</li><li><a href="https://xnet.hypertherm.com/docs/en/Powermax125_retrofit_torch_OM/vkl1065237733940.html" class="ext" rel="noopener">Hypertherm — Mild steel, 125 A, air (example chart with pierce height and delay)</a>.</li><li><a href="https://linuxcnc.org/docs/stable/html/plasma/plasma-cnc-primer.html" class="ext" rel="noopener">LinuxCNC — Plasma Cutting Primer</a>.</li><li><a href="https://www.langmuirsystems.com/pages/thc-guide" class="ext" rel="noopener">Langmuir Systems — THC guide (Torch Speed Cutoff, SMART Voltage)</a>.</li></ul></section>
+<ul><li><a href="https://xnet.hypertherm.com/docs/en/Powermax125_retrofit_torch_OM/bzv0315406918125.html" class="ext" rel="noopener">Hypertherm — How to use the cut charts</a>, consulted November 28, 2026.</li><li><a href="https://xnet.hypertherm.com/docs/en/Powermax125_retrofit_torch_OM/vkl1065237733940.html" class="ext" rel="noopener">Hypertherm — Mild steel, 125 A, air (example chart with pierce height and delay)</a>, consulted November 28, 2026.</li><li><a href="https://www.manualsdir.com/manuals/772331/hypertherm-powermax125-service-manua.html?page=107" class="ext" rel="noopener">Hypertherm — Powermax125 Service Manual 808070, p. 107: machine-torch piercing (ManualsDir copy)</a>, accessed November 28, 2026.</li><li><a href="https://linuxcnc.org/docs/stable/html/plasma/plasma-cnc-primer.html" class="ext" rel="noopener">LinuxCNC — Plasma Cutting Primer</a>, consulted November 28, 2026.</li><li><a href="https://www.langmuirsystems.com/pages/thc-guide" class="ext" rel="noopener">Langmuir Systems — THC guide (Torch Speed Cutoff, SMART Voltage)</a>, consulted November 28, 2026.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/plasma-consumables-canada/" rel="prev"><span>← Previous lesson</span><strong>Plasma consumables</strong></a><a class="c-pn c-next" href="/en/guides/kerf-and-cut-quality/" rel="next"><span>Next lesson →</span><strong>Kerf and cut quality</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/kerf-and-cut-quality/" data-hub="fundamentals"><span class="card-meta">Fundamentals · plasma · Beginner · 4 min read</span><strong>Kerf and cut quality: read a chart, measure, compensate</strong><span class="card-desc">What kerf is, how to read a manufacturer cut chart without mixing manuals, and how to measure and compensate your table’s real kerf.</span></a><a class="gcard" href="/en/guides/cnc-plasma-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 3 min read</span><strong>CNC plasma cutting: how it works and how to start right</strong><span class="card-desc">How the plasma arc works, air versus high-definition plasma, torch height control (THC), water or downdraft table, software chain and settings: the overview to choose well and nail your first cuts.</span></a><a class="gcard" href="/en/guides/getting-started-sheetcam/" data-hub="software"><span class="card-meta">Software · plasma CAM · Beginner · 4 min read</span><strong>Getting started with SheetCam: from DXF to plasma G-code</strong><span class="card-desc">Units, job, DXF import, plasma tool, operation, nesting and post processor: the SheetCam workflow step by step, with the pitfalls the SheetCam team documents itself.</span></a><a class="gcard" href="/en/guides/plasma-troubleshooting-dross-bevel/" data-hub="troubleshooting"><span class="card-meta">Troubleshooting · plasma · Intermediate · 3 min read</span><strong>Plasma troubleshooting: dross, bevel, top spatter, arc loss</strong><span class="card-desc">Identify the dross type (low speed, high speed, top spatter), read the cut angle, correct height, speed and current in small steps, and fix arc loss and fast wear — based on Hypertherm’s guides.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/kerf-and-cut-quality/" data-hub="fundamentals"><span class="card-meta">Fundamentals · plasma · Beginner · 5 min read</span><strong>Kerf and cut quality: read a chart, measure, compensate</strong><span class="card-desc">What kerf is, how to read a manufacturer cut chart without mixing manuals, and how to measure and compensate your table’s real kerf.</span></a><a class="gcard" href="/en/guides/cnc-plasma-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 7 min read</span><strong>CNC plasma cutting: how it works and how to start right</strong><span class="card-desc">How the plasma arc works, air versus high-definition plasma, torch height control (THC), water or downdraft table, software chain and settings: the overview to choose well and nail your first cuts.</span></a><a class="gcard" href="/en/guides/getting-started-sheetcam/" data-hub="software"><span class="card-meta">Software · plasma CAM · Beginner · 5 min read</span><strong>Getting started with SheetCam: from DXF to plasma G-code</strong><span class="card-desc">Units, job, DXF import, plasma tool, operation, nesting and post processor: the SheetCam workflow step by step, with the pitfalls the SheetCam team documents itself.</span></a><a class="gcard" href="/en/guides/plasma-troubleshooting-dross-bevel/" data-hub="troubleshooting"><span class="card-meta">Troubleshooting · plasma · Intermediate · 4 min read</span><strong>Plasma troubleshooting: dross, bevel, top spatter, arc loss</strong><span class="card-desc">Identify the dross type (low speed, high speed, top spatter), read the cut angle, correct height, speed and current in small steps, and fix arc loss and fast wear — based on Hypertherm’s guides.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Lead-ins, lead-outs, pierce height and pierce delay in plasma cutting", "description": "Where to place the lead-in, what shape to give it, why pierce higher than cut height, how to set the delay, and clean holes — with the values that come from your chart.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/lead-ins-pierce-height/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/lead-ins-pierce-height/", "proficiencyLevel": "Intermediate", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["plasma", "lead-in", "lead-out", "pierce height", "pierce delay", "ihs", "thc", "holes", "laser", "waterjet"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Lead-ins, lead-outs, pierce height and pierce delay in plasma cutting", "description": "Where to place the lead-in, what shape to give it, why pierce higher than cut height, how to set the delay, and clean holes — with the values that come from your chart.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Scrap side", "text": "Scrap side. For an outside profile, the lead-in starts in the scrap; for a hole, it starts inside the hole (which will drop)."}, {"@type": "HowToStep", "name": "Away from functional edges", "text": "Away from functional edges. Avoid a datum face, a precision hole or a visible edge; the entry point almost always leaves a mark."}, {"@type": "HowToStep", "name": "Into a corner when possible", "text": "Into a corner when possible. On an outside profile, entering near a corner hides the mark."}, {"@type": "HowToStep", "name": "Far enough from the contour", "text": "Far enough from the contour. The pierce crater must sit entirely in the scrap."}, {"@type": "HowToStep", "name": "Cut order", "text": "Cut order. Small inside features first, outside profile last, so the part does not move before the end."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a lead-in for marking?", "acceptedAnswer": {"@type": "Answer", "text": "No: marking runs at low current without a through pierce. Use the CAM marking operation."}}, {"@type": "Question", "name": "Longer delay = safer?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily: too long a delay widens the crater and wears the nozzle. Follow the chart, then tune by testing."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Lead-ins, lead-outs, pierce height and pierce delay in plasma cutting", "description": "Where to place the lead-in, what shape to give it, why pierce higher than cut height, how to set the delay, and clean holes — with the values that come from your chart.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/lead-ins-pierce-height/", "mainEntityOfPage": "https://coupefab.ca/en/guides/lead-ins-pierce-height/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — The settings and where they come from", "Module 2 — Example: reading a chart for 1/2 in", "Module 3 — Where to place the lead-in", "Module 4 — Lead-in and lead-out shapes", "Module 5 — Cut direction"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["plasma", "lead-in", "lead-out", "pierce height", "pierce delay", "ihs", "thc", "holes", "laser", "waterjet"], "isPartOf": {"@type": "Course", "name": "Getting started with CNC plasma", "url": "https://coupefab.ca/en/guides/paths/start-cnc-plasma/", "description": "From safety to the first good part: how plasma works, clean DXF, SheetCam, consumables, lead-ins and pierces, kerf and cut charts.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Lead-ins, lead-outs, pierce height and pierce delay in plasma cutting", "description": "Where to place the lead-in, what shape to give it, why pierce higher than cut height, how to set the delay, and clean holes — with the values that come from your chart.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Scrap side", "text": "Scrap side. For an outside profile, the lead-in starts in the scrap; for a hole, it starts inside the hole (which will drop)."}, {"@type": "HowToStep", "name": "Away from functional edges", "text": "Away from functional edges. Avoid a datum face, a precision hole or a visible edge; the entry point almost always leaves a mark."}, {"@type": "HowToStep", "name": "Into a corner when possible", "text": "Into a corner when possible. On an outside profile, entering near a corner hides the mark."}, {"@type": "HowToStep", "name": "Far enough from the contour", "text": "Far enough from the contour. The pierce crater must sit entirely in the scrap."}, {"@type": "HowToStep", "name": "Cut order", "text": "Cut order. Small inside features first, outside profile last, so the part does not move before the end."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a lead-in for marking?", "acceptedAnswer": {"@type": "Answer", "text": "No: marking runs at low current without a through pierce. Use the CAM marking operation."}}, {"@type": "Question", "name": "Longer delay = safer?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily: Hypertherm explains that too long a delay lets the arc “wander” while looking for the edge of an already pierced hole. The chart delay is an average over consumable life; it may need to increase as parts wear. Follow the chart, then tune by testing."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -195,27 +232,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/entrees-sorties-percage-plasma/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/lead-ins-pierce-height/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
