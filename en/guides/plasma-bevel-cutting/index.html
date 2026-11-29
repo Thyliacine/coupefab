@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plasma bevel cutting: bevel types, compensation and setup — CoupeFab</title>
 <meta name="description" content="V, A, Y and K: plasma bevel vocabulary, cut order, angle and land compensation (True Bevel), and a test-part tuning method for weld-ready bevels.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/plasma-bevel-cutting/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/plasma-bevel-cutting/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/plasma-biseau-chanfrein/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/plasma-biseau-chanfrein/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/plasma-bevel-cutting/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/plasma-bevel-cutting/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/plasma-biseau-chanfrein/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/plasma-biseau-chanfrein/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Plasma bevel cutting: bevel types, compensation and setup — CoupeFab">
 <meta property="og:description" content="V, A, Y and K: plasma bevel vocabulary, cut order, angle and land compensation (True Bevel), and a test-part tuning method for weld-ready bevels.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/plasma-bevel-cutting/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/plasma-bevel-cutting/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/plasma-biseau-chanfrein/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/plasma-bevel-cutting/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,91 +126,107 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">Plasma bevel cutting</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.vercel.app/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "Plasma bevel cutting"}]}</script>
-<article class="guide" data-guide="plasma-bevel">
-  <header class="guide-head">
-    <p class="kicker">Process · advanced plasma</p>
-    <h1>Plasma bevel cutting: bevel types, compensation and setup</h1>
-    <p class="guide-lede">V, A, Y and K: plasma bevel vocabulary, cut order, angle and land compensation (True Bevel), and a test-part tuning method for weld-ready bevels.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Advanced</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="plasma-bevel" data-course data-level="avance">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">Plasma bevel cutting</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.ca/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "Plasma bevel cutting"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/cut-quality-troubleshooting/">Path · Cut quality and troubleshooting</a><span class="c-lesson-n">Lesson 8 of 8</span></p>
+        <p class="kicker">Process · advanced plasma</p>
+        <h1>Plasma bevel cutting: bevel types, compensation and setup</h1>
+        <p class="guide-lede">V, A, Y and K: plasma bevel vocabulary, cut order, angle and land compensation (True Bevel), and a test-part tuning method for weld-ready bevels.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-avance">Advanced</li><li>7 min</li><li>6 modules</li><li>Quiz · 5</li><li>Perspective : shop mechanic</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — Bevel types</li><li>Module 2 — The geometry to know</li><li>Module 3 — What True Bevel charts contain</li><li>Module 4 — Tuning method</li><li>Common mistakes</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>bevel</li><li>plasma bevel</li><li>v bevel</li><li>a bevel</li><li>y bevel</li><li>k bevel</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/plasma-troubleshooting-dross-bevel/">Plasma troubleshooting</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#bevel-types">Bevel types</a></li><li><a href="#why-compensate">Why compensate</a></li><li><a href="#tuning-method">Tuning method</a></li><li><a href="#checklist">Checklist</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 6 modules</p><ol class="c-toc-mods"><li><a href="#module-1-bevel-types" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Bevel types</span></a></li><li><a href="#module-2-the-geometry-to-know" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — The geometry to know</span></a></li><li><a href="#module-3-what-true-bevel-charts-contain" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — What True Bevel charts contain</span></a></li><li><a href="#module-4-tuning-method" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Tuning method</span></a></li><li><a href="#common-mistakes" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#quebec-shops"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Quebec shops offering this service</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>A <strong>bevel</strong> plasma head (rotating and tilting) cuts weld-prep bevels at the same time as the part, instead of grinding or machining them later. The gain on plate is huge, provided you master <strong>compensation</strong>: the plasma arc doesn’t cut exactly at the programmed angle, and the land depends on the order of passes.</p>
-<h2 id="bevel-types">Bevel types</h2>
+<section class="c-voice" aria-label="From the shop mechanic"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>From the shop mechanic</p><p class="c-voice-t">Cutting a bevel with plasma saves a grinding step before welding. But the programmed angle is never exactly the cut angle: you need a starting chart, a measured test part and compensation, one variable at a time.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Measure the angle with a protractor and the land with calipers on each side of the test square.</li><li>Record compensations by thickness: you’ll reuse them.</li></ul></div></section>
+<p>A plasma <strong>bevel</strong> head (rotating and tilting) cuts weld-prep bevels at the same time as the part, instead of grinding or machining them afterwards. The gain on plate is real, as long as you handle <strong>compensation</strong>: once you tilt the torch, the arc no longer behaves like a straight cut, and the cut angle is not the commanded angle. This guide covers bevel vocabulary, the geometry to know, what Hypertherm’s <em>True Bevel</em> compensation charts contain, and a test-part tuning method.</p>
+<h2 id="module-1-bevel-types" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Bevel types</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Type</th><th>Description</th><th>Passes</th></tr></thead><tbody>
-<tr><td><strong>V</strong> (top bevel)</td><td>Bevel from the top, no land</td><td>1 tilted pass</td></tr>
-<tr><td><strong>A</strong> (bottom bevel)</td><td>Bevel from the bottom</td><td>1 tilted pass</td></tr>
-<tr><td><strong>Y</strong> (V with land)</td><td>Straight land at the bottom + top bevel</td><td>2 passes: land (straight) then V</td></tr>
-<tr><td><strong>K</strong> (double with land)</td><td>Bottom bevel + land + top bevel</td><td>3 passes: A, land, V</td></tr>
+<tr><td><strong>I</strong></td><td>Straight cut (reference)</td><td>1</td></tr>
+<tr><td><strong>V</strong></td><td>Bevel from the top, no land</td><td>1 tilted pass</td></tr>
+<tr><td><strong>A</strong></td><td>Bevel toward the bottom</td><td>1 tilted pass</td></tr>
+<tr><td><strong>Y</strong> (<em>Y Top</em>: V with land)</td><td>Straight land at the bottom + bevel on top</td><td>2 passes: land (straight) then V</td></tr>
+<tr><td><strong>K</strong> (double with land)</td><td>Bottom bevel + land + top bevel</td><td>3 passes</td></tr>
 </tbody></table></div>
-<p>Per Hypertherm’s <em>True Bevel</em> documentation, for a Y you cut the straight land first, then the bevel; for a K, the bottom bevel, then the land, then the top bevel.</p>
-<h2 id="why-compensate">Why compensate</h2>
-<ul><li>The actual angle differs from the commanded angle (the jet has its own cut angle and kerf varies with tilt).</li><li>Speed must drop as the thickness crossed increases (thickness along the diagonal).</li><li>The land depends on where the previous pass landed: a small compensation error shows directly in land height or width.</li></ul>
-<p>Hypertherm’s <strong>True Bevel</strong> charts (XPR, HPR depending on the case) give angle and position compensations by thickness and angle; you then fine-tune from measurements. The relation used to correct the land: <strong>correction = land error × tan(actual angle)</strong>, applied to the relevant pass.</p>
-<h2 id="tuning-method">Tuning method</h2>
-<ol class="steps"><li>Pick the process and bevel chart for the material, thickness and angle.</li><li>Cut a <strong>test part</strong> (square) with the desired bevel on each side.</li><li><strong>Measure</strong> the angle (protractor or gauge) and land (caliper) on several sides.</li><li>Correct the <strong>angle</strong> first, then <strong>position</strong> (land), one variable at a time.</li><li>Save the compensation in the control’s custom chart.</li><li>Validate on a second test part and document it.</li></ol>
-<h2 id="checklist">Checklist</h2>
-<ul class="checklist"><li>Bevel head calibrated (manufacturer’s procedure) with no play</li><li>Bevel consumables as specified</li><li>Height and sensing suited to the tilted torch</li><li>Correct pass order for Y and K</li><li>Measurements recorded in the process sheet</li></ul>
-<h2 id="common-mistakes">Common mistakes</h2>
+<p>Hypertherm’s <em>True Bevel</em> white paper covers <strong>V, A and Y Top</strong> cuts; for the Y, its tables assume <strong>land first, then bevel</strong>, and it notes that sequence changes the result. The angle sign depends on the controller’s convention: Hypertherm’s tables write V as a negative angle and A as a positive one. K is not in those tables: its order and compensations are set with the head builder and the nesting software.</p>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p>Per Hypertherm, a V gives an edge close to a straight cut with a sharp bottom edge; an A gives a rougher edge and a rounded top corner (hot gas blown onto the edge), but may give better edges from about 38 mm up.</p></aside>
+<h2 id="module-2-the-geometry-to-know" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — The geometry to know</h2>
+<p>For plate thickness T cut at angle α:</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><ul><li><strong>Thickness the arc crosses</strong> = T ÷ cos α</li><li><strong>Horizontal offset</strong> of the bevel (top versus bottom) = bevel depth × tan α</li><li>For a Y, bevel depth = T − land</li></ul></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>20 mm plate, 30° Y, 30% land (6 mm)</strong> (illustrative values).</p>
+<ul><li>Thickness crossed by a full-thickness bevel: 20 ÷ cos 30° ≈ <strong>23.1 mm</strong>: pick speed and amperage as for a thicker plate.</li><li>Bevel depth: 20 − 6 = 14 mm; top offset: 14 × tan 30° ≈ <strong>8.1 mm</strong>.</li><li>If the measured land is 7 mm instead of 6, the bevel pass is 1 mm “short” in height, roughly 1 × tan 30° ≈ <strong>0.58 mm</strong> of horizontal position to correct on that pass.</li><li>At 45° on 12 mm, the crossed thickness becomes 12 ÷ cos 45° ≈ 17 mm.</li></ul></aside>
+<p>This geometry shows the size of a correction; starting values come from the chart.</p>
+<h2 id="module-3-what-true-bevel-charts-contain" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — What True Bevel charts contain</h2>
+<p>From Hypertherm’s white paper (HPRXD systems, mild steel):</p>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Mistake</th><th>Consequence</th></tr></thead><tbody>
-<tr><td>Programming the drawing angle without compensation</td><td>Angle and land outside the welding procedure tolerance</td></tr>
-<tr><td>Keeping straight-cut speed</td><td>Incomplete cut or dross on the bevel</td></tr>
-<tr><td>Correcting angle and position together</td><td>Tuning goes in circles</td></tr>
-<tr><td>Forgetting welding rules</td><td>“Nice” bevel that doesn’t meet the WPS; see <a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></td></tr>
+<thead><tr><th>Item</th><th>Documented value</th></tr></thead><tbody>
+<tr><td>Thicknesses</td><td>6 to 50 mm (80 A to 400 A)</td></tr>
+<tr><td>V and A angles</td><td>15° to 45°</td></tr>
+<tr><td>Y Top angles</td><td>22.5° to 45°, land 20% to 50% of thickness</td></tr>
+<tr><td>Torch-to-plate clearance</td><td>2.5 mm default (2 to 4 mm range)</td></tr>
+<tr><td>Table outputs</td><td>Angle compensation, kerf, cut height, speed, arc voltage, position compensation</td></tr>
 </tbody></table></div>
-<h2 id="faq">FAQ</h2>
-<h3 id="can-an-entry-level-table-cut-bevels">Can an entry-level table cut bevels?</h3>
-<p>Bevel cutting needs a motorized head, plus a control and software that drive it (nesting with bevels, like ProNest); it’s industrial equipment. Manual guided beveling is still possible for small quantities.</p>
+<ul><li>More clearance lowers collision risk but raises effective cut height: worse edge and more angle compensation.</li><li>On A cuts in thin plate, compensation can reach <strong>+10.3°</strong>; many heads can’t tilt past 45° to 48°. The table then flags the angle as “clipped”: the desired angle may be unreachable.</li><li>Prerequisites: AC (tilt-rotate) or ABXYZ (virtual pivot) head, mechanics and transformation equations <strong>validated</strong> before using the tables, torch pivot length (TPL) measured.</li></ul>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Compensation does not fix a badly calibrated head. If the pivot or TPL is wrong, errors change with angle and tuning goes in circles.</p></aside>
+<h2 id="module-4-tuning-method" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Tuning method</h2>
+<ol class="steps"><li>Validate head mechanics and TPL (builder’s procedure).</li><li>Pick the bevel chart for material, thickness, angle and land.</li><li>Cut a <strong>test part</strong> (square) with the target bevel on each side.</li><li><strong>Measure</strong> angle (protractor or gauge) and land (calipers) on several sides.</li><li>Correct <strong>angle</strong> first, then <strong>position</strong> (land), one variable at a time.</li><li>Save the compensation in the control’s or software’s custom chart (see <a href="/en/guides/pronest-nesting/">ProNest</a> and <a href="/en/guides/hypertherm-edge-connect-phoenix/">Hypertherm EDGE / Phoenix</a>).</li><li>Validate on a second test part and document.</li></ol>
+<h2 id="common-mistakes" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Programming the print angle without compensation</td><td>Angle and land outside the weld procedure</td><td>Start from the chart, measure, compensate</td></tr>
+<tr><td>Keeping straight-cut speed</td><td>Incomplete cut or dross</td><td>Choose by crossed thickness (T ÷ cos α)</td></tr>
+<tr><td>Correcting angle and position together</td><td>Tuning goes in circles</td><td>One variable at a time</td></tr>
+<tr><td>Raising clearance “to be safe”</td><td>Worse edge, more compensation</td><td>Return to chart clearance</td></tr>
+<tr><td>Forgetting weld rules</td><td>“Nice” bevel that fails the WPS</td><td>See <a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Checklist</h2>
+<ul class="checklist"><li>Bevel head calibrated, TPL measured, no play</li><li>Correct bevel consumables</li><li>Clearance and sensing suited to the tilted torch</li><li>Correct pass order for Y (land then bevel) and K</li><li>Measurements and compensations recorded on the process sheet</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>V (top), A (bottom), Y (V with land, 2 passes), K (double with land, 3 passes).</li><li>Angle and land are tuned on a measured test part, then compensated.</li><li>Use the bevel chart for material, thickness and angle.</li><li>The arc crosses T ÷ cos α: at 30° on 20 mm, about 23 mm; choose speed and amperage accordingly.</li><li>True Bevel tables cover V, A and Y Top; for the Y, land first, then bevel.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>How many passes for a Y bevel?</legend><label class="c-opt"><input type="radio" name="plasma-bevel-q1" value="1" data-ok><span>2</span></label><label class="c-opt"><input type="radio" name="plasma-bevel-q1" value="0"><span>1</span></label><label class="c-opt"><input type="radio" name="plasma-bevel-q1" value="2"><span>3</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>2</strong> A straight pass for the land, then the V.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Why cut a test square?</legend><label class="c-opt"><input type="radio" name="plasma-bevel-q2" value="1"><span>Looks</span></label><label class="c-opt"><input type="radio" name="plasma-bevel-q2" value="0" data-ok><span>To measure the real angle and land and compensate</span></label><label class="c-opt"><input type="radio" name="plasma-bevel-q2" value="2"><span>Required by law</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>To measure the real angle and land and compensate</strong> The cut angle differs from the programmed one.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>A K bevel is?</legend><label class="c-opt"><input type="radio" name="plasma-bevel-q3" value="0"><span>One chamfer</span></label><label class="c-opt"><input type="radio" name="plasma-bevel-q3" value="1" data-ok><span>Bottom bevel, land, top bevel</span></label><label class="c-opt"><input type="radio" name="plasma-bevel-q3" value="2"><span>A bend</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Bottom bevel, land, top bevel</strong> Three passes: bottom bevel, land, top bevel.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>20 mm plate, 30° bevel. Roughly what thickness does the arc cross?</legend><label class="c-opt"><input type="radio" name="plasma-bevel-q4" value="2"><span>40 mm</span></label><label class="c-opt"><input type="radio" name="plasma-bevel-q4" value="0"><span>17 mm</span></label><label class="c-opt"><input type="radio" name="plasma-bevel-q4" value="1" data-ok><span>23 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>23 mm</strong> 20 ÷ cos 30° ≈ 23.1 mm.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>The land on a 30° Y is 1 mm too tall. Horizontal position correction of about…</legend><label class="c-opt"><input type="radio" name="plasma-bevel-q5" value="0" data-ok><span>0.58 mm</span></label><label class="c-opt"><input type="radio" name="plasma-bevel-q5" value="2"><span>0.87 mm</span></label><label class="c-opt"><input type="radio" name="plasma-bevel-q5" value="1"><span>1.73 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>0.58 mm</strong> 1 × tan 30° ≈ 0.58 mm on the bevel pass.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="can-an-entry-level-table-bevel">Can an entry-level table bevel?</h3>
+<p>Automatic bevelling needs a motorized head plus a control and software that drive it; that’s industrial equipment. Manual bevelling with a guide is still possible for small runs.</p>
 <h3 id="what-software-programs-bevels">What software programs bevels?</h3>
-<p>Industrial nesting software (ProNest and similar) handles bevel attributes per edge; see <a href="/en/guides/pronest-nesting/">ProNest</a>.</p>
-<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Bevel equipment you’ve met and the tolerances achieved.</li></ul>
+<p>Industrial nesting software (ProNest and similar) handles per-edge bevel attributes and applies position compensation; see <a href="/en/guides/pronest-nesting/">ProNest</a>.</p>
+<h3 id="why-won-t-my-a-reach-45-in-thin-plate">Why won’t my A reach 45° in thin plate?</h3>
+<p>The required compensation can exceed the head’s maximum tilt (often 45° to 48°). Accept a smaller angle or switch to a V.</p>
+<section class="shops"><h2 id="quebec-shops">Quebec shops offering this service</h2><ul class="shop-grid"><li class="shop"><div class="shop-h"><strong>Fabmec</strong></div><p class="shop-city">Jonquière (Saguenay), QC</p><p class="shop-d">Industrial plasma cutting, including bevels for weld preparation.</p><a class="shop-link" href="https://fabmec.ca/service-de-decoupe-au-plasma-industriel/" rel="noopener" target="_blank">fabmec.ca <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li></ul><p class="shop-note">Shops are listed free of charge and in no order of preference (alphabetical). Services checked on each shop’s official website on November 26, 2026; confirm capacity and lead time before ordering. Few Quebec shops advertise this service publicly; we list none we could not verify.</p></section><section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Bevel equipment at customers and the angle and land tolerances they get.</li><li>Chart values are from Hypertherm’s white paper (HPRXD); compensations for XPR and other systems still need confirming.</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.hypertherm.com/globalassets/learn-about-cutting/articles/wp_807830r1.pdf" class="ext" rel="noopener">Hypertherm — True Bevel technology: bevel compensation cut charts (white paper, PDF)</a>, consulted November 26, 2026.</li><li><a href="https://www.thefabricator.com/thefabricator/article/plasmacutting/better-bevels-with-plasma-arc-cutting" class="ext" rel="noopener">The Fabricator — Better bevels with plasma arc cutting</a>, consulted November 26, 2026.</li></ul></section>
+<ul><li><a href="https://www.hypertherm.com/globalassets/learn-about-cutting/articles/wp_807830r1.pdf" class="ext" rel="noopener">Hypertherm — True Bevel technology: bevel compensation cut charts (white paper, PDF)</a>, consulted November 28, 2026.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/waterjet-cutting/" rel="prev"><span>← Previous lesson</span><strong>Waterjet</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/weld-preparation-bevels/" data-hub="process"><span class="card-meta">Process · before welding · Intermediate · 3 min read</span><strong>Preparing parts for welding: bevels, root face, root opening and cleanliness</strong><span class="card-desc">Groove joint vocabulary (angle, root face, root opening), where dimensions come from (welding procedure, CSA W59, AWS D1.1), how to cut and clean the bevel with plasma, oxyfuel or grinding, and a fit-up checklist.</span></a><a class="gcard" href="/en/guides/cnc-plasma-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 3 min read</span><strong>CNC plasma cutting: how it works and how to start right</strong><span class="card-desc">How the plasma arc works, air versus high-definition plasma, torch height control (THC), water or downdraft table, software chain and settings: the overview to choose well and nail your first cuts.</span></a><a class="gcard" href="/en/guides/reading-cut-charts/" data-hub="fundamentals"><span class="card-meta">Fundamentals · plasma and laser · Beginner · 4 min read</span><strong>How to read a plasma cut chart (and a laser recipe) correctly</strong><span class="card-desc">Cut height, pierce height, pierce delay, “best quality” vs “production” speed, arc voltage, kerf, gas flow: every column of a Hypertherm cut chart explained, and how to enter it in SheetCam, Fusion or the control.</span></a><a class="gcard" href="/en/guides/hypertherm-edge-connect-phoenix/" data-hub="software"><span class="card-meta">Software · plasma control · Intermediate · 3 min read</span><strong>Hypertherm EDGE Connect and Phoenix controls: an operator’s first steps</strong><span class="card-desc">EDGE Connect, EDGE Pro, MicroEDGE Pro and Phoenix software: loading a part, nesting, CutPro Wizard, cut processes and charts, height control, True Hole, and where to find the right documentation.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/weld-preparation-bevels/" data-hub="process"><span class="card-meta">Process · before welding · Intermediate · 4 min read</span><strong>Preparing parts for welding: bevels, root face, root opening and cleanliness</strong><span class="card-desc">Groove joint vocabulary (angle, root face, root opening), where dimensions come from (welding procedure, CSA W59, AWS D1.1), how to cut and clean the bevel with plasma, oxyfuel or grinding, and a fit-up checklist.</span></a><a class="gcard" href="/en/guides/cnc-plasma-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 7 min read</span><strong>CNC plasma cutting: how it works and how to start right</strong><span class="card-desc">How the plasma arc works, air versus high-definition plasma, torch height control (THC), water or downdraft table, software chain and settings: the overview to choose well and nail your first cuts.</span></a><a class="gcard" href="/en/guides/reading-cut-charts/" data-hub="fundamentals"><span class="card-meta">Fundamentals · plasma and laser · Beginner · 5 min read</span><strong>How to read a plasma cut chart (and a laser recipe) correctly</strong><span class="card-desc">Cut height, pierce height, pierce delay, “best quality” vs “production” speed, arc voltage, kerf, gas flow: every column of a Hypertherm cut chart explained, and how to enter it in SheetCam, Fusion or the control.</span></a><a class="gcard" href="/en/guides/hypertherm-edge-connect-phoenix/" data-hub="software"><span class="card-meta">Software · plasma control · Intermediate · 4 min read</span><strong>Hypertherm EDGE Connect and Phoenix controls: an operator’s first steps</strong><span class="card-desc">EDGE Connect, EDGE Pro, MicroEDGE Pro and Phoenix software: loading a part, nesting, CutPro Wizard, cut processes and charts, height control, True Hole, and where to find the right documentation.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Plasma bevel cutting: bevel types, compensation and setup", "description": "V, A, Y and K: plasma bevel vocabulary, cut order, angle and land compensation (True Bevel), and a test-part tuning method for weld-ready bevels.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/plasma-bevel-cutting/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/plasma-bevel-cutting/", "proficiencyLevel": "Expert", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["bevel", "plasma bevel", "v bevel", "a bevel", "y bevel", "k bevel", "land", "true bevel", "bevel head", "xpr", "compensation", "weld prep", "rotating head"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Plasma bevel cutting: bevel types, compensation and setup", "description": "V, A, Y and K: plasma bevel vocabulary, cut order, angle and land compensation (True Bevel), and a test-part tuning method for weld-ready bevels.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Pick the process and bevel chart for the material, thickness and angle", "text": "Pick the process and bevel chart for the material, thickness and angle."}, {"@type": "HowToStep", "name": "Cut a test part (square) with the desired bevel on each side", "text": "Cut a test part (square) with the desired bevel on each side."}, {"@type": "HowToStep", "name": "Measure the angle (protractor or gauge) and land (caliper) on several sides", "text": "Measure the angle (protractor or gauge) and land (caliper) on several sides."}, {"@type": "HowToStep", "name": "Correct the angle first, then position (land), one variable at a time", "text": "Correct the angle first, then position (land), one variable at a time."}, {"@type": "HowToStep", "name": "Save the compensation in the control’s custom chart", "text": "Save the compensation in the control’s custom chart."}, {"@type": "HowToStep", "name": "Validate on a second test part and document it", "text": "Validate on a second test part and document it."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can an entry-level table cut bevels?", "acceptedAnswer": {"@type": "Answer", "text": "Bevel cutting needs a motorized head, plus a control and software that drive it (nesting with bevels, like ProNest); it’s industrial equipment. Manual guided beveling is still possible for small quantities."}}, {"@type": "Question", "name": "What software programs bevels?", "acceptedAnswer": {"@type": "Answer", "text": "Industrial nesting software (ProNest and similar) handles bevel attributes per edge; see ProNest ."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Plasma bevel cutting: bevel types, compensation and setup", "description": "V, A, Y and K: plasma bevel vocabulary, cut order, angle and land compensation (True Bevel), and a test-part tuning method for weld-ready bevels.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/plasma-bevel-cutting/", "mainEntityOfPage": "https://coupefab.ca/en/guides/plasma-bevel-cutting/", "proficiencyLevel": "Expert", "educationalLevel": "Advanced", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — Bevel types", "Module 2 — The geometry to know", "Module 3 — What True Bevel charts contain", "Module 4 — Tuning method", "Common mistakes"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["bevel", "plasma bevel", "v bevel", "a bevel", "y bevel", "k bevel", "land", "true bevel", "bevel head", "xpr", "compensation", "weld prep", "rotating head"], "isPartOf": {"@type": "Course", "name": "Cut quality and troubleshooting", "url": "https://coupefab.ca/en/guides/paths/cut-quality-troubleshooting/", "description": "Dross, bevel, THC hunting, nesting, fiber laser, oxyfuel and waterjet: diagnose and pick the right process.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Plasma bevel cutting: bevel types, compensation and setup", "description": "V, A, Y and K: plasma bevel vocabulary, cut order, angle and land compensation (True Bevel), and a test-part tuning method for weld-ready bevels.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Validate head mechanics and TPL (builder’s procedure)", "text": "Validate head mechanics and TPL (builder’s procedure)."}, {"@type": "HowToStep", "name": "Pick the bevel chart for material, thickness, angle and land", "text": "Pick the bevel chart for material, thickness, angle and land."}, {"@type": "HowToStep", "name": "Cut a test part (square) with the target bevel on each side", "text": "Cut a test part (square) with the target bevel on each side."}, {"@type": "HowToStep", "name": "Measure angle (protractor or gauge) and land (calipers) on several sides", "text": "Measure angle (protractor or gauge) and land (calipers) on several sides."}, {"@type": "HowToStep", "name": "Correct angle first, then position (land), one variable at a time", "text": "Correct angle first, then position (land), one variable at a time."}, {"@type": "HowToStep", "name": "Save the compensation in the control’s or software’s custom chart (see ProNest and Hypertherm EDGE / Phoenix )", "text": "Save the compensation in the control’s or software’s custom chart (see ProNest and Hypertherm EDGE / Phoenix )."}, {"@type": "HowToStep", "name": "Validate on a second test part and document", "text": "Validate on a second test part and document."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can an entry-level table bevel?", "acceptedAnswer": {"@type": "Answer", "text": "Automatic bevelling needs a motorized head plus a control and software that drive it; that’s industrial equipment. Manual bevelling with a guide is still possible for small runs."}}, {"@type": "Question", "name": "What software programs bevels?", "acceptedAnswer": {"@type": "Answer", "text": "Industrial nesting software (ProNest and similar) handles per-edge bevel attributes and applies position compensation; see ProNest ."}}, {"@type": "Question", "name": "Why won’t my A reach 45° in thin plate?", "acceptedAnswer": {"@type": "Answer", "text": "The required compensation can exceed the head’s maximum tilt (often 45° to 48°). Accept a smaller angle or switch to a V."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -183,27 +237,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/plasma-biseau-chanfrein/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/plasma-bevel-cutting/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

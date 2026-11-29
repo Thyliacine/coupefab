@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Press brake: choose the V-die, compute tonnage, predict the radius — CoupeFab</title>
 <meta name="description" content="Air bending, the 8× thickness rule, the 20 percent rule for inside radius, tonnage per foot formula, springback and bend sequence — with Steve Benson’s formulas (The Fabricator).">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/press-brake-bending/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/press-brake-bending/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/presse-plieuse/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/presse-plieuse/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/press-brake-bending/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/press-brake-bending/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/presse-plieuse/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/presse-plieuse/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Press brake: choose the V-die, compute tonnage, predict the radius — CoupeFab">
 <meta property="og:description" content="Air bending, the 8× thickness rule, the 20 percent rule for inside radius, tonnage per foot formula, springback and bend sequence — with Steve Benson’s formulas (The Fabricator).">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/press-brake-bending/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/press-brake-bending/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/presse-plieuse/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/press-brake-bending/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,24 +126,35 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">Press brake</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.vercel.app/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "Press brake"}]}</script>
-<article class="guide" data-guide="press-brake">
-  <header class="guide-head">
-    <p class="kicker">Process · forming</p>
-    <h1>Press brake: choose the V-die, compute tonnage, predict the radius</h1>
-    <p class="guide-lede">Air bending, the 8× thickness rule, the 20 percent rule for inside radius, tonnage per foot formula, springback and bend sequence — with Steve Benson’s formulas (The Fabricator).</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Intermediate</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="press-brake" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">Press brake</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.ca/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "Press brake"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/design-and-bend-sheet-metal/">Path · Designing and bending sheet metal</a><span class="c-lesson-n">Lesson 5 of 8</span></p>
+        <p class="kicker">Process · forming</p>
+        <h1>Press brake: choose the V-die, compute tonnage, predict the radius</h1>
+        <p class="guide-lede">Air bending, the 8× thickness rule, the 20 percent rule for inside radius, tonnage per foot formula, springback and bend sequence — with Steve Benson’s formulas (The Fabricator).</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>7 min</li><li>7 modules</li><li>Quiz · 5</li><li>Perspective : shop mechanic</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — Three rules and a formula</li><li>Module 2 — Step by step</li><li>Module 3 — Worked examples</li><li>Module 4 — Springback</li><li>Module 5 — Safety</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>press brake</li><li>bending</li><li>air bending</li><li>v-die</li><li>tonnage</li><li>inside radius</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/cnc-shop-safety/">Safety and CNESST</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#three-rules-and-a-formula">Three rules and a formula</a></li><li><a href="#step-by-step">Step by step</a></li><li><a href="#springback">Springback</a></li><li><a href="#safety">Safety</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-three-rules-and-a-formula" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Three rules and a formula</span></a></li><li><a href="#module-2-step-by-step" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Step by step</span></a></li><li><a href="#module-3-worked-examples" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Worked examples</span></a></li><li><a href="#module-4-springback" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Springback</span></a></li><li><a href="#module-5-safety" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Safety</span></a></li><li><a href="#common-mistakes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#quebec-shops"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Quebec shops offering this service</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>A press brake forms sheet between a punch and a V-die. In <strong>air bending</strong> (the most common), the angle depends on punch penetration depth and the inside radius depends mostly on the <strong>V opening</strong>. Choosing the V means choosing the radius, the tonnage and angle stability.</p>
-<h2 id="three-rules-and-a-formula">Three rules and a formula</h2>
+<section class="c-voice" aria-label="From the shop mechanic"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>From the shop mechanic</p><p class="c-voice-t">At the brake, everything starts with the requested radius: if it’s smaller than the die opening can make, nothing will make it possible in air bending. The 8× rule gives a starting point, the tonnage calculation says whether the press and tooling can take it, and the test piece gives the truth.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Keep fingers out of the pinch point: guarding isn’t optional.</li><li>Bend a test piece and check the angle before the run.</li></ul></div></section>
+<p>A press brake forms sheet between a punch and a V-die. In <strong>air bending</strong> (the most common), the angle depends on punch penetration depth and the inside radius depends mostly on the <strong>V opening</strong>. Choosing the V means choosing the radius, the tonnage and angle stability. This guide covers Benson’s rules, two worked examples, springback, safety and common mistakes.</p>
+<h2 id="module-1-three-rules-and-a-formula" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Three rules and a formula</h2>
 <p>Steve Benson, former chair of the FMA’s Precision Sheet Metal Technology Council, sums them up in <em>The Fabricator</em>:</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Rule</th><th>Statement</th><th>Limit</th></tr></thead><tbody>
@@ -116,58 +165,54 @@
 <p><strong>Tonnage per foot of bend</strong> (60,000 psi steel = factor 1):</p>
 <p>tons/ft = [ (575 × T²) / V ] × material factor</p>
 <p>with T and V in inches. Material factor = tensile strength ÷ 60,000 psi (e.g. 85,000 psi → 1.4). Multiply by bend length in feet and compare with the capacity of the press <strong>and</strong> the tooling.</p>
-<h2 id="step-by-step">Step by step</h2>
-<ol class="steps"><li><strong>Check the specified radius</strong>: it must exceed the sharp-bend radius, or it is physically impossible in air bending.</li><li><strong>Choose the V opening</strong>: start at 8 × T, then adjust toward the target radius with the 20 percent rule.</li><li><strong>Compute tonnage</strong> with the formula and bend length; check press and tooling.</li><li><strong>Compute the real radius</strong> with the available V (20 percent rule, median value).</li><li><strong>Compute bend deduction</strong> with that radius — see <a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor</a>.</li><li><strong>Check minimum flange</strong>: the flange must rest on both die shoulders throughout the bend.</li><li><strong>Plan the sequence</strong> to avoid collisions with the punch and frame.</li><li><strong>Test bend</strong>, measure angle and flanges, correct.</li></ol>
-<h3 id="worked-example-from-benson-s-article">Worked example (from Benson’s article)</h3>
-<p>304 stainless, T = 0.075 in, V = 0.551 in, tensile 85,000 psi (factor 1.4): tonnage = [(575 × 0.075²) / 0.551] × 1.4 ≈ 8.2 tons per foot; inside radius ≈ 0.551 × 21% ≈ 0.116 in.</p>
-<h2 id="springback">Springback</h2>
+<h2 id="module-2-step-by-step" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Step by step</h2>
+<ol class="steps"><li><strong>Check the specified radius</strong>: it must exceed the sharp-bend radius, or it is physically impossible in air bending.</li><li><strong>Choose the V opening</strong>: start at 8 × T, then adjust toward the target radius with the 20 percent rule.</li><li><strong>Compute tonnage</strong> with the formula and bend length; check press and tooling.</li><li><strong>Compute the real radius</strong> with the available V (20 percent rule, median value).</li><li><strong>Compute bend deduction</strong> with that radius — see <a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a>.</li><li><strong>Check minimum flange</strong>: the flange must rest on both die shoulders throughout the bend.</li><li><strong>Plan the sequence</strong> to avoid collisions with the punch and frame.</li><li><strong>Test bend</strong>, measure angle and flanges, correct.</li></ol>
+<h2 id="module-3-worked-examples" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Worked examples</h2>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>304 stainless, T = 0.075 in, V = 0.551 in, tensile 85,000 psi (factor 1.4)</strong> (example from Benson’s article).</p>
+<ul><li>Tonnage = [(575 × 0.075²) ÷ 0.551] × 1.4 ≈ <strong>8.2 tons per foot</strong>.</li><li>Inside radius ≈ 0.551 × 21% ≈ <strong>0.116 in</strong>.</li></ul></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>3 mm (0.118 in) cold-rolled steel, 1,200 mm (3.94 ft) bend</strong> (applying Benson’s rules; bend length is illustrative).</p>
+<ul><li>Starting V: 8 × 3 = <strong>24 mm</strong> (0.945 in).</li><li>Expected inside radius: 24 × 15–17% ≈ <strong>3.6 to 4.1 mm</strong>. Sharp-bend radius: 0.63 × 3 ≈ 1.9 mm, so air bending is still possible.</li><li>Tonnage: (575 × 0.118²) ÷ 0.945 ≈ <strong>8.5 tons/ft</strong>; × 3.94 ft ≈ <strong>33 tons</strong> (US short tons, ≈ 30 metric tonnes).</li><li>Compare that figure with the press capacity <strong>and</strong> the tooling’s rated load per foot (or per metre).</li></ul></aside>
+<h2 id="module-4-springback" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Springback</h2>
 <p>After bending, the sheet relaxes slightly. It grows with material strength and radius-to-thickness ratio. Compensate by overbending (CNC control with angle correction, or trials).</p>
-<h2 id="safety">Safety</h2>
-<p>The pinch point between punch and die is one of the most dangerous in the shop. Guards, light curtains or compliant safeguarding devices, guarded foot pedal, training. In Quebec, see CNESST machine-guarding requirements (RSST). See <a href="/en/guides/cnc-shop-safety/">Safety</a>.</p>
-<h2 id="common-mistakes">Common mistakes</h2>
-<ul><li>Bending in too narrow a V “to get a small radius”: overloaded tooling or press.</li><li>CAD radius different from the real radius: wrong flat.</li><li>Flange too short, falls into the V.</li><li>Bending across the grain without checking minimum radius (cracks, especially heat-treated aluminum).</li></ul>
-<h2 id="faq">FAQ</h2>
+<h2 id="module-5-safety" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Safety</h2>
+<p>The pinch point between punch and die is one of the most dangerous in the shop. Guards, light curtains or compliant safeguarding devices, guarded foot pedal, training. In Quebec, see CNESST machine-guarding requirements (RSST). See <a href="/en/guides/cnc-shop-safety/">Safety and CNESST</a>.</p>
+<h2 id="common-mistakes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>V too narrow “to get a small radius”</td><td>Overloaded tooling or press</td><td>Recompute tonnage; accept the V’s radius or change process</td></tr>
+<tr><td>CAD radius different from the real radius</td><td>Wrong flat</td><td>CAD radius = radius from the real V</td></tr>
+<tr><td>Flange too short</td><td>Flange falls into the V</td><td>Check minimum flange before cutting</td></tr>
+<tr><td>Bend parallel to the grain on heat-treated aluminum, without checking minimum radius</td><td>Cracks</td><td>Reorient the part or increase the radius</td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Checklist</h2>
+<ul class="checklist"><li>Requested radius larger than the sharp-bend radius</li><li>V opening chosen (start at 8 × T, adjusted with the 20% rule)</li><li>Tonnage calculated for the bend length, compared with the press <strong>and</strong> the tooling</li><li>Bend deduction calculated with the real radius</li><li>Minimum flange respected (rests on both V shoulders)</li><li>Bend sequence checked for collisions</li><li>Grain direction checked for tight radii (heat-treated aluminum)</li><li>Guards, light curtains and guarded foot pedal in place; lockout to change tooling (see <a href="/en/guides/lockout-cnc-machines-quebec/">Lockout (CNESST)</a>)</li><li>Test bend measured (angle and flanges) before the run</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>8× rule: die opening ≈ 8 × thickness (cold-rolled steel baseline).</li><li>20% rule: inside radius is a percentage of the die opening (about 15–17% cold-rolled steel, 20–22% 304 stainless).</li><li>Below a certain radius (about 63% of thickness in mild steel), the bend goes sharp.</li><li>Tons per foot = (575 × T²) ÷ V × material factor, T and V in inches.</li><li>3 mm cold-rolled steel in a 24 mm die: ≈ 8.5 tons/ft, so ≈ 33 tons for a 1,200 mm bend.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>3 mm steel. Starting die opening?</legend><label class="c-opt"><input type="radio" name="press-brake-q1" value="0"><span>12 mm</span></label><label class="c-opt"><input type="radio" name="press-brake-q1" value="2"><span>48 mm</span></label><label class="c-opt"><input type="radio" name="press-brake-q1" value="1" data-ok><span>24 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>24 mm</strong> 8 × 3 = 24 mm.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>24 mm die, cold-rolled steel. Approximate inside radius?</legend><label class="c-opt"><input type="radio" name="press-brake-q2" value="0" data-ok><span>≈ 3.6 to 4 mm</span></label><label class="c-opt"><input type="radio" name="press-brake-q2" value="2"><span>≈ 12 mm</span></label><label class="c-opt"><input type="radio" name="press-brake-q2" value="1"><span>≈ 1 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>≈ 3.6 to 4 mm</strong> About 15–17% of the opening.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Why does stainless give a larger radius in the same die?</legend><label class="c-opt"><input type="radio" name="press-brake-q3" value="1" data-ok><span>Its percentage is higher (about 20–22%)</span></label><label class="c-opt"><input type="radio" name="press-brake-q3" value="2"><span>It’s softer</span></label><label class="c-opt"><input type="radio" name="press-brake-q3" value="0"><span>It’s thinner</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Its percentage is higher (about 20–22%)</strong> Stainless is stronger and springs back more.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>60,000 psi steel, 8.5 tons/ft, 3.94 ft bend. Total tonnage?</legend><label class="c-opt"><input type="radio" name="press-brake-q4" value="1" data-ok><span>≈ 33 tons</span></label><label class="c-opt"><input type="radio" name="press-brake-q4" value="0"><span>8.5 tons</span></label><label class="c-opt"><input type="radio" name="press-brake-q4" value="2"><span>≈ 17 tons</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>≈ 33 tons</strong> 8.5 × 3.94 ≈ 33 tons, to compare with the press and the tooling.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>Same thickness and die, 85,000 psi stainless instead of 60,000 psi steel. Tonnage:</legend><label class="c-opt"><input type="radio" name="press-brake-q5" value="0"><span>Doesn’t change</span></label><label class="c-opt"><input type="radio" name="press-brake-q5" value="1" data-ok><span>Rises by about 40%</span></label><label class="c-opt"><input type="radio" name="press-brake-q5" value="2"><span>Drops</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Rises by about 40%</strong> Material factor = 85,000 ÷ 60,000 ≈ 1.4.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="air-bending-bottoming-or-coining">Air bending, bottoming or coining?</h3>
 <p>Air: one tool set for many angles, low tonnage, angle sensitive to variation. Bottoming and coining: more consistent angle, much more tonnage.</p>
-<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Your available V openings and press capacities.</li><li>A typical bend sequence to illustrate.</li></ul>
+<section class="shops"><h2 id="quebec-shops">Quebec shops offering this service</h2><ul class="shop-grid"><li class="shop"><div class="shop-h"><strong>IEL</strong></div><p class="shop-city">Sainte-Claire, QC</p><p class="shop-d">Sheet-metal bending on press brakes.</p><a class="shop-link" href="https://www.iel.ca/nos-services/pliage/" rel="noopener" target="_blank">iel.ca <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>PS Métal</strong></div><p class="shop-city">Québec, QC</p><p class="shop-d">5 × 10 ft CNC oxy/plasma table (up to 1½ in steel) and CNC bending.</p><a class="shop-link" href="https://www.psmetal.com/fr/nos-services/service/pliage" rel="noopener" target="_blank">psmetal.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>Soudex Métal</strong></div><p class="shop-city">Grand-Saint-Esprit, QC</p><p class="shop-d">Plasma cutting (Hypertherm HPR260XD) and a 590-ton press brake.</p><a class="shop-link" href="https://www.soudexmetal.ca/services-conception-metallique/decoupe-metal/" rel="noopener" target="_blank">soudexmetal.ca <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>Soudure NT</strong></div><p class="shop-city">Saint-Télesphore, QC</p><p class="shop-d">3000 W fiber laser (5 × 10 ft), 160-ton CNC bending and MIG/TIG welding.</p><a class="shop-link" href="https://soudurent.com/" rel="noopener" target="_blank">soudurent.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>uMake</strong></div><p class="shop-city">Montréal, QC</p><p class="shop-d">Online factory: laser, waterjet, CNC routing and bending with instant quotes.</p><a class="shop-link" href="https://www.umake.ca/fr/pliage-du-metal-quebec" rel="noopener" target="_blank">umake.ca <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li></ul><p class="shop-note">Shops are listed free of charge and in no order of preference (alphabetical). Services checked on each shop’s official website on November 26, 2026; confirm capacity and lead time before ordering.</p></section><section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Available V openings, press capacities and tooling load ratings.</li><li>The 1,200 mm bend length in the example (illustrative).</li><li>A typical bend sequence to illustrate.</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.thefabricator.com/thefabricator/article/bending/six-steps-for-selecting-the-right-die-for-press-brakes" class="ext" rel="noopener">The Fabricator — Six steps for selecting the right die for press brakes (S. Benson)</a>, consulted November 26, 2026.</li><li><a href="https://www.legisquebec.gouv.qc.ca/en/document/cr/S-2.1,%20r.%2013" class="ext" rel="noopener">CNESST — Regulation respecting occupational health and safety (RSST)</a>.</li></ul></section>
+<ul><li><a href="https://www.thefabricator.com/thefabricator/article/bending/six-steps-for-selecting-the-right-die-for-press-brakes" class="ext" rel="noopener">The Fabricator — Six steps for selecting the right die for press brakes (S. Benson)</a>, consulted November 28, 2026.</li><li><a href="https://www.wilatooling.com/en-us/knowledge-innovation/knowledge-articles/v-opening/" class="ext" rel="noopener">WILA — V-opening (6–8 × thickness rule, natural radius as % of the opening)</a>, consulted November 28, 2026.</li><li><a href="https://www.kdmachinery.com/buying-guide/fabrication-buying-guide/press-brakes/" class="ext" rel="noopener">KD Machinery — Press brakes buying guide (575 × T² ÷ V formula)</a>, consulted November 28, 2026.</li><li><a href="https://www.legisquebec.gouv.qc.ca/en/document/cr/S-2.1,%20r.%2013" class="ext" rel="noopener">CNESST — Regulation respecting occupational health and safety (RSST)</a>, consulted November 28, 2026.</li></ul></section>
 <aside class="price-cta"><div><p class="price-cta-k">CoupeFab tool</p><p class="price-cta-t">Compare material prices</p><p>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</p></div><a class="btn" href="/en/sheet-prices/">Open the price tool</a></aside>
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/" rel="prev"><span>← Previous lesson</span><strong>SOLIDWORKS sheet metal</strong></a><a class="c-pn c-next" href="/en/guides/cnc-tolerances/" rel="next"><span>Next lesson →</span><strong>Tolerances</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/bend-allowance-k-factor/" data-hub="fundamentals"><span class="card-meta">Fundamentals · sheet metal · Intermediate · 3 min read</span><strong>Bending: bend allowance, K-factor and bend deduction, with the formulas</strong><span class="card-desc">Get the flat pattern right: formulas for bend allowance (BA), outside setback (OSSB) and bend deduction (BD), back-calculate the real K-factor from a test bend, and enter it in CAD.</span></a><a class="gcard" href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/" data-hub="software"><span class="card-meta">Software · CAD · Intermediate · 3 min read</span><strong>SOLIDWORKS sheet metal: bend parameters, flat pattern and a clean DXF for cutting</strong><span class="card-desc">Base flange, K-factor, bend table or deduction, flat pattern, then DXF/DWG export of the flat pattern with bend lines on their own layer: the workflow to send a file that cuts right the first time.</span></a><a class="gcard" href="/en/guides/cnc-tolerances/" data-hub="fundamentals"><span class="card-meta">Fundamentals · drawings · Intermediate · 3 min read</span><strong>Tolerances in fabrication: ISO 2768, fits and what each process can hold</strong><span class="card-desc">ISO 2768-1 general tolerances, ISO 286 fits, functional dimensioning and realistic tolerances by process (plasma, laser, bending, machining) — for drawings that cost the right price.</span></a><a class="gcard" href="/en/guides/metal-grades/" data-hub="materials"><span class="card-meta">Fundamentals · materials · Beginner · 3 min read</span><strong>Metal grades in the shop: steel, stainless, aluminum, copper, brass, bronze</strong><span class="card-desc">A36, 44W, 1018, 4140, A500, 304, 316, 17-4PH, 5052, 6061, C110, C360, C932: what each grade is for, how it cuts, bends, welds and machines, linked to published prices.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/bend-allowance-k-factor/" data-hub="fundamentals"><span class="card-meta">Fundamentals · sheet metal · Intermediate · 5 min read</span><strong>Bending: bend allowance, K-factor and bend deduction, with the formulas</strong><span class="card-desc">Get the flat pattern right: formulas for bend allowance (BA), outside setback (OSSB) and bend deduction (BD), back-calculate the real K-factor from a test bend, and enter it in CAD.</span></a><a class="gcard" href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/" data-hub="software"><span class="card-meta">Software · CAD · Intermediate · 4 min read</span><strong>SOLIDWORKS sheet metal: bend parameters, flat pattern and a clean DXF for cutting</strong><span class="card-desc">Base flange, K-factor, bend table or deduction, flat pattern, then DXF/DWG export of the flat pattern with bend lines on their own layer: the workflow to send a file that cuts right the first time.</span></a><a class="gcard" href="/en/guides/cnc-tolerances/" data-hub="fundamentals"><span class="card-meta">Fundamentals · drawings · Intermediate · 5 min read</span><strong>Tolerances in fabrication: ISO 2768, fits and what each process can hold</strong><span class="card-desc">ISO 2768-1 general tolerances, ISO 286 fits, functional dimensioning and realistic tolerances by process (plasma, laser, bending, machining) — for drawings that cost the right price.</span></a><a class="gcard" href="/en/guides/metal-grades/" data-hub="materials"><span class="card-meta">Fundamentals · materials · Beginner · 5 min read</span><strong>Metal grades in the shop: steel, stainless, aluminum, copper, brass, bronze</strong><span class="card-desc">A36, 44W, 1018, 4140, A500, 304, 316, 17-4PH, 5052, 6061, C110, C360, C932: what each grade is for, how it cuts, bends, welds and machines, linked to published prices.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Press brake: choose the V-die, compute tonnage, predict the radius", "description": "Air bending, the 8× thickness rule, the 20 percent rule for inside radius, tonnage per foot formula, springback and bend sequence — with Steve Benson’s formulas (The Fabricator).", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/press-brake-bending/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/press-brake-bending/", "proficiencyLevel": "Intermediate", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["press brake", "bending", "air bending", "v-die", "tonnage", "inside radius", "springback", "sheet metal"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Press brake: choose the V-die, compute tonnage, predict the radius", "description": "Air bending, the 8× thickness rule, the 20 percent rule for inside radius, tonnage per foot formula, springback and bend sequence — with Steve Benson’s formulas (The Fabricator).", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Check the specified radius ", "text": "Check the specified radius : it must exceed the sharp-bend radius, or it is physically impossible in air bending."}, {"@type": "HowToStep", "name": "Choose the V opening ", "text": "Choose the V opening : start at 8 × T, then adjust toward the target radius with the 20 percent rule."}, {"@type": "HowToStep", "name": "Compute tonnage with the formula and bend length; check press and tooling", "text": "Compute tonnage with the formula and bend length; check press and tooling."}, {"@type": "HowToStep", "name": "Compute the real radius with the available V (20 percent rule, median value)", "text": "Compute the real radius with the available V (20 percent rule, median value)."}, {"@type": "HowToStep", "name": "Compute bend deduction with that radius — see Bending", "text": "Compute bend deduction with that radius — see Bending: K-factor ."}, {"@type": "HowToStep", "name": "Check minimum flange ", "text": "Check minimum flange : the flange must rest on both die shoulders throughout the bend."}, {"@type": "HowToStep", "name": "Plan the sequence to avoid collisions with the punch and frame", "text": "Plan the sequence to avoid collisions with the punch and frame."}, {"@type": "HowToStep", "name": "Test bend , measure angle and flanges, correct", "text": "Test bend , measure angle and flanges, correct."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Air bending, bottoming or coining?", "acceptedAnswer": {"@type": "Answer", "text": "Air: one tool set for many angles, low tonnage, angle sensitive to variation. Bottoming and coining: more consistent angle, much more tonnage."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Press brake: choose the V-die, compute tonnage, predict the radius", "description": "Air bending, the 8× thickness rule, the 20 percent rule for inside radius, tonnage per foot formula, springback and bend sequence — with Steve Benson’s formulas (The Fabricator).", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/press-brake-bending/", "mainEntityOfPage": "https://coupefab.ca/en/guides/press-brake-bending/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — Three rules and a formula", "Module 2 — Step by step", "Module 3 — Worked examples", "Module 4 — Springback", "Module 5 — Safety"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["press brake", "bending", "air bending", "v-die", "tonnage", "inside radius", "springback", "sheet metal"], "isPartOf": {"@type": "Course", "name": "Designing and bending sheet metal", "url": "https://coupefab.ca/en/guides/paths/design-and-bend-sheet-metal/", "description": "Gauges, design rules, bend deduction and K-factor, SOLIDWORKS sheet metal, press brake, tolerances, deburring and weld prep.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Press brake: choose the V-die, compute tonnage, predict the radius", "description": "Air bending, the 8× thickness rule, the 20 percent rule for inside radius, tonnage per foot formula, springback and bend sequence — with Steve Benson’s formulas (The Fabricator).", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Check the specified radius ", "text": "Check the specified radius : it must exceed the sharp-bend radius, or it is physically impossible in air bending."}, {"@type": "HowToStep", "name": "Choose the V opening ", "text": "Choose the V opening : start at 8 × T, then adjust toward the target radius with the 20 percent rule."}, {"@type": "HowToStep", "name": "Compute tonnage with the formula and bend length; check press and tooling", "text": "Compute tonnage with the formula and bend length; check press and tooling."}, {"@type": "HowToStep", "name": "Compute the real radius with the available V (20 percent rule, median value)", "text": "Compute the real radius with the available V (20 percent rule, median value)."}, {"@type": "HowToStep", "name": "Compute bend deduction with that radius — see Bending", "text": "Compute bend deduction with that radius — see Bending: K-factor and deduction ."}, {"@type": "HowToStep", "name": "Check minimum flange ", "text": "Check minimum flange : the flange must rest on both die shoulders throughout the bend."}, {"@type": "HowToStep", "name": "Plan the sequence to avoid collisions with the punch and frame", "text": "Plan the sequence to avoid collisions with the punch and frame."}, {"@type": "HowToStep", "name": "Test bend , measure angle and flanges, correct", "text": "Test bend , measure angle and flanges, correct."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Air bending, bottoming or coining?", "acceptedAnswer": {"@type": "Answer", "text": "Air: one tool set for many angles, low tonnage, angle sensitive to variation. Bottoming and coining: more consistent angle, much more tonnage."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -178,27 +223,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/presse-plieuse/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/press-brake-bending/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
