@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Programmer et régler une CNC — Parcours CoupeFab</title>
+<meta name="description" content="Avances et vitesses, choix des outils, montage, cycles, filetage, palpage, tournage, état de surface, tolérances, usure d’outil et dépannage. Et finir en machiniste efficace.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/guides/parcours/programmer-regler-cnc/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/programmer-regler-cnc/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/program-and-set-up-cnc/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/parcours/programmer-regler-cnc/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Programmer et régler une CNC — Parcours CoupeFab">
+<meta property="og:description" content="Avances et vitesses, choix des outils, montage, cycles, filetage, palpage, tournage, état de surface, tolérances, usure d’outil et dépannage. Et finir en machiniste efficace.">
+<meta property="og:url" content="https://coupefab.ca/guides/parcours/programmer-regler-cnc/">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — guides CNC et prix des tôles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-fr.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="fr">
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/" aria-label="CoupeFab — Accueil"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Navigation principale">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/guides/logiciels/">Par logiciel</a></p>
+            <ul class="mega-list two"><li><a href="/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/guides/debuter-sheetcam/">SheetCam</a></li><li><a href="/guides/solidworks-tolerie-dxf/">SOLIDWORKS tôlerie</a></li><li><a href="/guides/autocad-nettoyer-dxf/">AutoCAD (DXF)</a></li><li><a href="/guides/fusion-fao-debuter/">Fusion (FAO)</a></li><li><a href="/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/guides/bricscad-dxf/">BricsCAD → DXF</a></li><li><a href="/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/guides/inventor-tolerie-cam/">Inventor</a></li><li><a href="/guides/mastercam-parcours-2d-dynamic/">Mastercam 2D</a></li><li><a href="/guides/mastercam-post-tour/">Mastercam post et tour</a></li><li><a href="/guides/camworks-fao-solidworks/">CAMWorks</a></li><li><a href="/guides/fusion-plasma-post-par-table/">Fusion plasma : posts par table</a></li><li><a href="/guides/esprit-cam-multitache/">ESPRIT CAM</a></li><li><a href="/guides/onshape-tolerie-cam/">Onshape</a></li><li><a href="/guides/solidworks-mises-en-plan-cam/">SOLIDWORKS CAM et mises en plan</a></li><li><a href="/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/guides/gibbscam-fao/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/guides/logiciels/">Tous les logiciels →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/guides/procedes/">Par procédé</a></p>
+            <ul class="mega-list"><li><a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a></li><li><a href="/guides/laser-fibre/">Laser fibre</a></li><li><a href="/guides/jet-d-eau/">Jet d’eau</a></li><li><a href="/guides/routeur-cnc/">Routeur CNC</a></li><li><a href="/guides/fraiseuse-cnc/">Fraiseuse CNC</a></li><li><a href="/guides/tour-cnc/">Tour CNC</a></li><li><a href="/guides/presse-plieuse/">Presse plieuse</a></li><li><a href="/guides/fraiseuse-tour-conventionnels/">Fraiseuse et tour conventionnels</a></li><li><a href="/guides/plasma-biseau-chanfrein/">Plasma biseau (chanfrein)</a></li><li><a href="/guides/oxycoupage/">Oxycoupage</a></li><li><a href="/guides/electroerosion-fil-enfoncage/">Électroérosion (fil et enfonçage)</a></li><li><a href="/guides/usinage-5-axes/">Usinage 5 axes</a></li><li><a href="/guides/tour-fraiseur-decolleteuse-suisse/">Tour-fraiseur et décolleteuse suisse</a></li><li><a href="/guides/preparation-soudure-chanfrein/">Préparation de soudure</a></li><li><a href="/guides/ebavurage-finition/">Ébavurage et finition</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/guides/fondamentaux/">Par sujet</a></p>
+            <ul class="mega-list"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li><li><a href="/guides/avances-vitesses/">Avances et vitesses</a></li><li><a href="/guides/kerf-qualite-coupe/">Kerf et qualité de coupe</a></li><li><a href="/guides/pliage-k-factor/">Pliage : K-factor et déduction</a></li><li><a href="/guides/nuances-metaux/">Grades de métaux</a></li><li><a href="/guides/dxf-bonnes-pratiques/">DXF : bonnes pratiques</a></li><li class="more"><a href="/guides/fondamentaux/">Fondamentaux CNC →</a></li><li class="more"><a href="/guides/materiaux/">Matériaux, grades et alliages →</a></li><li class="more"><a href="/guides/depannage/">Dépannage →</a></li><li class="more"><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation →</a></li><li class="more"><a href="/codes-erreur/">Codes d’erreur et alarmes →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/prix/">
+              <span class="feature-k">Outil</span>
+              <strong>Prix des tôles</strong>
+              <span>Tôle, plaque, barre et tube : prix publiés chez les fournisseurs qui livrent au Québec, mis à jour chaque jour ouvrable.</span>
+            </a>
+            <a class="feature-card" href="/outils/calculateur-liquide-de-coupe/">
+              <span class="feature-k">Outil</span>
+              <strong>Calculateur de liquide de coupe</strong>
+              <span>Concentré, eau et réfractomètre pour votre machine</span>
+            </a>
+            <a class="mega-allguides" href="/guides/">Tous les guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/prix/"><span class="nav-short">Prix des métaux</span><span class="nav-full">Prix des métaux</span></a></li>
+    <li><a class="nav-link" href="/occasions/"><span class="nav-short">Occasions</span><span class="nav-full">Occasions</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/pieces/">Pièces</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outillage/">Outillage</a></li>
+    <li><a class="nav-link" href="/fournisseurs/">Fournisseurs</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outils/">Outils</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">Plus<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/pieces/">Pièces</a></li>
+          <li><a href="/outillage/">Outillage</a></li>
+          <li><a href="/outils/">Outils</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Rechercher</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Langue">
+        <a href="/guides/parcours/programmer-regler-cnc/" hreflang="fr-CA" lang="fr-CA" aria-current="true">FR</a><a href="/en/guides/paths/program-and-set-up-cnc/" hreflang="en-CA" lang="en-CA">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/infolettre/">Infolettre</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Rechercher">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Rechercher un guide (ex. SheetCam, K-factor, scories)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Fermer</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>Aucun guide trouvé. Essayez un autre mot (logiciel, procédé, matériau).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<div class="c-hub-hero c-path-hero" data-path-page="usinage-2" data-lessons="feeds-speeds,cutting-tools,fixturing,printed-fixtures,canned-cycles,threading,probing,cnc-lathe,surface-finish,tolerances,tool-life,milling-troubleshooting,lathe-finish-chatter,efficient-machinist">
+  <div class="c-hero-in c-hub-in">
+    <div>
+      <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Programmer et régler une CNC</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://coupefab.ca/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/guides/"}, {"@type": "ListItem", "position": 3, "name": "Programmer et régler une CNC"}]}</script>
+      <p class="kicker"><span class="c-path-ico c-t-usinage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span> Usinage · Parcours</p>
+      <h1>Programmer et régler une CNC</h1>
+      <p class="guide-lede">Avances et vitesses, choix des outils, montage, cycles, filetage, palpage, tournage, état de surface, tolérances, usure d’outil et dépannage. Et finir en machiniste efficace.</p>
+      <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermédiaire</li><li>14 leçons</li><li>2 h 10</li><li>Gratuit · FR + EN</li></ul>
+      <p class="c-path-cta"><a class="btn" href="/guides/avances-vitesses/" data-path-go>Commencer le parcours →</a></p>
+      <div class="c-path-prog" hidden><span class="c-bar"><span></span></span><span class="c-path-pt"></span></div>
+    </div>
+    <aside class="c-hero-card"><p class="c-card-h">Compétences</p><ul class="c-skills"><li>feeds</li><li>speeds</li><li>rpm</li><li>plaquettes</li><li>ISO 1832</li><li>CNMG</li><li>fixturing</li><li>workholding</li><li>montage</li><li>impression 3D</li><li>3D printing</li><li>gabarit</li><li>canned cycles</li><li>cycles fixes</li></ul></aside>
+  </div>
+</div>
+<div class="page">
+  <h2 class="sec-h">Programme du parcours</h2>
+  <ol class="c-syllabus"><li class="c-syl" data-lesson="feeds-speeds"><div class="c-syl-n"><span>1</span></div><div class="c-syl-b"><p class="c-syl-k">Leçon 1 · Intermédiaire · 10 min · 8 modules · Quiz</p><h3><a href="/guides/avances-vitesses/">Avances et vitesses : les formules, la méthode, et d’où viennent les chiffres</a></h3><p>Vitesse de coupe, tr/min, avance par dent, amincissement des copeaux, débit de copeaux : les formules exactes en métrique et en impérial, et comment partir des données du fabricant d’outils.</p><details><summary>Ce que vous allez apprendre</summary><ul><li>Distinguer Vc (chaleur, usure) et fz (charge, casse), et savoir lequel corriger</li><li>Calculer le S et le F en métrique et en impérial, pour le fraisage et le tournage</li><li>Corriger l’avance pour l’amincissement des copeaux en parcours adaptatif</li><li>Lire les copeaux et le son de la coupe pour ajuster sans deviner</li></ul></details></div></li><li class="c-syl" data-lesson="cutting-tools"><div class="c-syl-n"><span>2</span></div><div class="c-syl-b"><p class="c-syl-k">Leçon 2 · Intermédiaire · 9 min · 6 modules · Quiz</p><h3><a href="/guides/outils-coupe-plaquettes-iso/">Outils de coupe : matériaux d’outil, groupes ISO, lire un code de plaquette et choisir une fraise</a></h3><p>HSS, carbure, cermet, céramique, CBN et PCD ; les groupes de matières ISO P, M, K, N, S, H ; décoder CNMG 120408 ; nombre de dents, revêtements et porte-outils pour limiter le faux-rond.</p><details><summary>Ce que vous allez apprendre</summary><ul><li>Choisir entre HSS, carbure, cermet, céramique, CBN et PCD</li><li>Repérer les groupes ISO P, M, K, N, S, H et leurs couleurs</li><li>Décoder une plaquette CNMG 120408 et son équivalent impérial</li><li>Choisir une fraise et un porte-outil qui limitent la flèche et le faux-rond</li></ul></details></div></li><li class="c-syl" data-lesson="fixturing"><div class="c-syl-n"><span>3</span></div><div class="c-syl-b"><p class="c-syl-k">Leçon 3 · Intermédiaire · 9 min · 7 modules · Quiz</p><h3><a href="/guides/montage-serrage-etau-mors-doux/">Montage et serrage : étau, mors doux et butées pour des pièces répétables</a></h3><p>Serrer correctement dans un étau (centrage, hauteur, pièce factice), utiliser parallèles et mors doux, poser des butées pour la répétabilité, et préparer un montage pour le 5 axes.</p><details><summary>Ce que vous allez apprendre</summary><ul><li>Module 1 — Serrer correctement dans un étau</li><li>Module 2 — Couple, force de serrage et tenue de la pièce</li><li>Module 3 — Mors doux</li><li>Module 4 — Répétabilité : butées et origines</li></ul></details></div></li><li class="c-syl" data-lesson="printed-fixtures"><div class="c-syl-n"><span>4</span></div><div class="c-syl-b"><p class="c-syl-k">Leçon 4 · Intermédiaire · 13 min · 10 modules · Quiz</p><h3><a href="/guides/gabarits-montages-imprimes-3d/">Gabarits et montages imprimés en 3D : ce qui tient à l’atelier, et comment les concevoir</a></h3><p>Utiliser une imprimante FDM (Creality ou autre) pour des gabarits de perçage, des mors doux de finition, des nids de contrôle et des supports : choix du plastique, conception 3-2-1, inserts et bagues en métal, précision et sécurité.</p><details><summary>Ce que vous allez apprendre</summary><ul><li>Distinguer les gabarits où le plastique suffit de ceux qui demandent du métal</li><li>Choisir entre PLA, PETG, ASA, nylon et TPU selon la chaleur et les efforts</li><li>Concevoir un gabarit 3-2-1 avec dégagements de coin et nervures</li><li>Corriger la précision de l’imprimante avec un coupon d’essai et des bagues en métal</li></ul></details></div></li><li class="c-syl" data-lesson="canned-cycles"><div class="c-syl-n"><span>5</span></div><div class="c-syl-b"><p class="c-syl-k">Leçon 5 · Intermédiaire · 8 min · 7 modules · Quiz</p><h3><a href="/guides/cycles-percage-g81-g83/">Cycles fixes de perçage (G81, G82, G83, G84…) : plans R, G98/G99 et pièges</a></h3><p>Comment fonctionnent les cycles fixes de perçage, taraudage et alésage, la différence entre G98 et G99, l’annulation par G80 et les erreurs qui cassent des outils.</p><details><summary>Ce que vous allez apprendre</summary><ul><li>Module 1 — Les cinq étapes d’un cycle</li><li>Module 2 — Les cycles courants</li><li>Module 3 — G98 ou G99 ?</li><li>Module 4 — Calculer la profondeur et le taraudage</li></ul></details></div></li><li class="c-syl" data-lesson="threading"><div class="c-syl-n"><span>6</span></div><div class="c-syl-b"><p class="c-syl-k">Leçon 6 · Intermédiaire · 9 min · 6 modules · Quiz</p><h3><a href="/guides/taraudage-filetage-fraise/">Taraudage ou filetage à la fraise : choisir la méthode et programmer sans casser</a></h3><p>Quand tarauder et quand fileter à la fraise, la règle avance = pas × tr/min du taraudage rigide, un exemple G84, et les précautions pour les trous borgnes et les pièces chères.</p><details><summary>Ce que vous allez apprendre</summary><ul><li>Module 1 — Comparer les méthodes</li><li>Module 2 — Diamètre et profondeur de perçage</li><li>Module 3 — Taraudage rigide : avance = pas × vitesse</li><li>Module 4 — Filetage à la fraise : la correction d’avance</li></ul></details></div></li><li class="c-syl" data-lesson="probing"><div class="c-syl-n"><span>7</span></div><div class="c-syl-b"><p class="c-syl-k">Leçon 7 · Intermédiaire · 8 min · 7 modules · Quiz</p><h3><a href="/guides/palpage-machine-palpeur-outil/">Palpage sur machine : régler pièces et outils automatiquement et détecter les bris</a></h3><p>À quoi servent le palpeur de pièce et le mesureur d’outil, les quatre niveaux de maîtrise du procédé de Renishaw, et une démarche pour mettre le palpage en place dans un atelier.</p><details><summary>Ce que vous allez apprendre</summary><ul><li>Module 1 — Ce que mesure chaque appareil</li><li>Module 2 — Étalonnage</li><li>Module 3 — Cycles courants</li><li>Module 4 — Mesureur d’outil et détection de bris</li></ul></details></div></li><li class="c-syl" data-lesson="cnc-lathe"><div class="c-syl-n"><span>8</span></div><div class="c-syl-b"><p class="c-syl-k">Leçon 8 · Intermédiaire · 8 min · 8 modules · Quiz</p><h3><a href="/guides/tour-cnc/">Tour CNC : vitesse de coupe constante, plaquettes, correcteurs et filetage</a></h3><p>Les bases du tournage CNC : G96/G97 et limite de régime, mode diamètre, correcteurs d’outil, rayon de bec, choix des plaquettes, mors et filetage, avec les pièges qui coûtent cher.</p><details><summary>Ce que vous allez apprendre</summary><ul><li>Module 1 — G96, G97 et la limite de régime</li><li>Module 2 — Diamètre ou rayon</li><li>Module 3 — Correcteurs d’outil</li><li>Module 4 — Rayon de bec et état de surface</li></ul></details></div></li><li class="c-syl" data-lesson="surface-finish"><div class="c-syl-n"><span>9</span></div><div class="c-syl-b"><p class="c-syl-k">Leçon 9 · Intermédiaire · 7 min · 7 modules · Quiz</p><h3><a href="/guides/etat-de-surface-rugosite-ra/">État de surface : lire Ra et Rz, prévoir le fini au tour et à la fraiseuse, et le mesurer</a></h3><p>Ra, Rz, classes N et micro-pouces, symboles du dessin, calcul du fini théorique avec l’avance et le rayon de bec, ce qui dégrade le fini, et comment le contrôler au rugosimètre ou au comparateur.</p><details><summary>Ce que vous allez apprendre</summary><ul><li>Lire Ra, Rz, les classes N et les micro-pouces</li><li>Prévoir la rugosité au tour avec l’avance et le rayon de bec</li><li>Calculer la hauteur de crête d’une fraise hémisphérique</li><li>Mesurer correctement au rugosimètre ou au comparateur</li></ul></details></div></li><li class="c-syl" data-lesson="tolerances"><div class="c-syl-n"><span>10</span></div><div class="c-syl-b"><p class="c-syl-k">Leçon 10 · Intermédiaire · 8 min · 7 modules · Quiz</p><h3><a href="/guides/tolerances-cnc/">Tolérances en fabrication : ISO 2768, ajustements et ce que chaque procédé tient</a></h3><p>Tolérances générales ISO 2768-1, ajustements ISO 286, cotation fonctionnelle et tolérances réalistes selon le procédé (plasma, laser, pliage, usinage) — pour des dessins qui coûtent le juste prix.</p><details><summary>Ce que vous allez apprendre</summary><ul><li>Module 1 — Tolérances générales ISO 2768-1</li><li>Module 2 — Ajustements ISO 286 (arbres et alésages)</li><li>Module 3 — Empilement de tolérances : chaîne ou référence</li><li>Module 4 — Ce que chaque procédé tient</li></ul></details></div></li><li class="c-syl" data-lesson="tool-life"><div class="c-syl-n"><span>11</span></div><div class="c-syl-b"><p class="c-syl-k">Leçon 11 · Intermédiaire · 8 min · 6 modules · Quiz</p><h3><a href="/guides/duree-vie-outils-usure/">Durée de vie des outils de coupe : lire l’usure, la prolonger et la gérer</a></h3><p>Usure en dépouille, cratère, arête rapportée, écaillage, entaille, déformation plastique : comment reconnaître chaque mode, sa cause et son correctif, le rôle dominant de la vitesse de coupe, et un système simple de suivi en atelier.</p><details><summary>Ce que vous allez apprendre</summary><ul><li>Module 1 — Lire l’usure</li><li>Module 2 — Ce qui use le plus : la vitesse</li><li>Module 3 — Démarche d’amélioration</li><li>Module 4 — Système de suivi simple</li></ul></details></div></li><li class="c-syl" data-lesson="milling-troubleshooting"><div class="c-syl-n"><span>12</span></div><div class="c-syl-b"><p class="c-syl-k">Leçon 12 · Intermédiaire · 9 min · 8 modules · Quiz</p><h3><a href="/guides/depannage-usinage-broutage/">Dépannage en usinage : broutage, bris d’outil, mauvais fini, cotes qui dérivent</a></h3><p>Symptôme → cause → correctif pour le fraisage et le routage : vibrations, outils cassés, arête rapportée, mauvais état de surface, recoupe des copeaux et cotes qui changent en cours de série.</p><details><summary>Ce que vous allez apprendre</summary><ul><li>Module 1 — La démarche</li><li>Module 2 — Broutage (vibrations)</li><li>Module 3 — Bris d’outil</li><li>Module 4 — Mauvais état de surface</li></ul></details></div></li><li class="c-syl" data-lesson="lathe-finish-chatter"><div class="c-syl-n"><span>13</span></div><div class="c-syl-b"><p class="c-syl-k">Leçon 13 · Intermédiaire · 9 min · 6 modules · Quiz</p><h3><a href="/guides/tournage-fini-surface-vibrations/">Tournage : obtenir un bon fini et éliminer les vibrations (broutage)</a></h3><p>Rayon de bec, avance et plaquettes planeuses (wiper) pour le fini ; angle d’attaque, profondeur de passe, porte-à-faux et hauteur de centre contre les vibrations ; tableau de diagnostic tiré des recommandations Sandvik Coromant.</p><details><summary>Ce que vous allez apprendre</summary><ul><li>Module 1 — Fini de surface : avance, rayon de bec et plaquettes planeuses</li><li>Module 2 — Vibrations : causes et correctifs</li><li>Module 3 — Barres d’alésage : porte-à-faux maximal</li><li>Module 4 — Démarche de diagnostic</li></ul></details></div></li><li class="c-syl" data-lesson="efficient-machinist"><div class="c-syl-n"><span>14</span></div><div class="c-syl-b"><p class="c-syl-k">Leçon 14 · Intermédiaire · 15 min · 11 modules · Quiz</p><h3><a href="/guides/machiniste-efficace/">Le machiniste efficace : planifier, régler vite, réussir la première pièce et durer</a></h3><p>Réduction du temps de réglage, planification d’une job, contrôle de première pièce, gestion des outils, documentation, maths rapides et ergonomie : les habitudes qui font gagner des heures sans courir.</p><details><summary>Ce que vous allez apprendre</summary><ul><li>Repérer où se perd le temps dans une job (préparation, réglage, première pièce, attente)</li><li>Appliquer la méthode SMED : séparer réglage interne et externe, puis convertir</li><li>Réussir la première pièce avec les correcteurs d’usure et un rapport de premier article</li><li>Gérer les outils, la documentation et l’ergonomie pour que chaque reprise soit plus rapide</li></ul></details></div></li></ol>
+  <h2 class="sec-h" style="margin-top:2.5rem">Tous les parcours</h2>
+  <nav class="chips other-hubs" aria-label="Tous les parcours"><a class="chip" href="/guides/parcours/machiniste-les-bases/">Machiniste : les bases</a><a class="chip" href="/guides/parcours/production-matieres-difficiles/">Production et matières difficiles</a><a class="chip" href="/guides/parcours/demarrer-plasma-cnc/">Démarrer en plasma CNC</a><a class="chip" href="/guides/parcours/qualite-coupe-depannage/">Qualité de coupe et dépannage</a><a class="chip" href="/guides/parcours/concevoir-plier-tole/">Concevoir et plier la tôle</a><a class="chip" href="/guides/parcours/du-dessin-au-gcode/">Du dessin au G-code</a><a class="chip" href="/guides/parcours/routeur-cnc-bois-plastiques/">Routeur CNC : bois et plastiques</a><a class="chip" href="/guides/parcours/gerer-entretenir-atelier/">Gérer et entretenir l’atelier</a></nav>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Programmer et régler une CNC", "description": "Avances et vitesses, choix des outils, montage, cycles, filetage, palpage, tournage, état de surface, tolérances, usure d’outil et dépannage. Et finir en machiniste efficace.", "inLanguage": "fr-CA", "url": "https://coupefab.ca/guides/parcours/programmer-regler-cnc/", "educationalLevel": "Intermédiaire", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "offers": {"@type": "Offer", "category": "Free", "price": 0, "priceCurrency": "CAD"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT130M"}, "syllabusSections": [{"@type": "Syllabus", "name": "Avances et vitesses : les formules, la méthode, et d’où viennent les chiffres", "url": "https://coupefab.ca/guides/avances-vitesses/"}, {"@type": "Syllabus", "name": "Outils de coupe : matériaux d’outil, groupes ISO, lire un code de plaquette et choisir une fraise", "url": "https://coupefab.ca/guides/outils-coupe-plaquettes-iso/"}, {"@type": "Syllabus", "name": "Montage et serrage : étau, mors doux et butées pour des pièces répétables", "url": "https://coupefab.ca/guides/montage-serrage-etau-mors-doux/"}, {"@type": "Syllabus", "name": "Gabarits et montages imprimés en 3D : ce qui tient à l’atelier, et comment les concevoir", "url": "https://coupefab.ca/guides/gabarits-montages-imprimes-3d/"}, {"@type": "Syllabus", "name": "Cycles fixes de perçage (G81, G82, G83, G84…) : plans R, G98/G99 et pièges", "url": "https://coupefab.ca/guides/cycles-percage-g81-g83/"}, {"@type": "Syllabus", "name": "Taraudage ou filetage à la fraise : choisir la méthode et programmer sans casser", "url": "https://coupefab.ca/guides/taraudage-filetage-fraise/"}, {"@type": "Syllabus", "name": "Palpage sur machine : régler pièces et outils automatiquement et détecter les bris", "url": "https://coupefab.ca/guides/palpage-machine-palpeur-outil/"}, {"@type": "Syllabus", "name": "Tour CNC : vitesse de coupe constante, plaquettes, correcteurs et filetage", "url": "https://coupefab.ca/guides/tour-cnc/"}, {"@type": "Syllabus", "name": "État de surface : lire Ra et Rz, prévoir le fini au tour et à la fraiseuse, et le mesurer", "url": "https://coupefab.ca/guides/etat-de-surface-rugosite-ra/"}, {"@type": "Syllabus", "name": "Tolérances en fabrication : ISO 2768, ajustements et ce que chaque procédé tient", "url": "https://coupefab.ca/guides/tolerances-cnc/"}, {"@type": "Syllabus", "name": "Durée de vie des outils de coupe : lire l’usure, la prolonger et la gérer", "url": "https://coupefab.ca/guides/duree-vie-outils-usure/"}, {"@type": "Syllabus", "name": "Dépannage en usinage : broutage, bris d’outil, mauvais fini, cotes qui dérivent", "url": "https://coupefab.ca/guides/depannage-usinage-broutage/"}, {"@type": "Syllabus", "name": "Tournage : obtenir un bon fini et éliminer les vibrations (broutage)", "url": "https://coupefab.ca/guides/tournage-fini-surface-vibrations/"}, {"@type": "Syllabus", "name": "Le machiniste efficace : planifier, régler vite, réussir la première pièce et durer", "url": "https://coupefab.ca/guides/machiniste-efficace/"}], "teaches": ["feeds", "speeds", "rpm", "plaquettes", "ISO 1832", "CNMG", "fixturing", "workholding", "montage", "impression 3D", "3D printing", "gabarit"]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>La référence francophone de la découpe CNC et de la fabrication métallique : guides vérifiés, prix des tôles comparés, occasions au Québec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/guides/logiciels/">Logiciels CAO / FAO et commandes</a></li>
+        <li><a href="/guides/procedes/">Procédés de coupe et d’usinage</a></li>
+        <li><a href="/guides/fondamentaux/">Fondamentaux CNC</a></li>
+        <li><a href="/guides/materiaux/">Matériaux, grades et alliages</a></li>
+        <li><a href="/guides/depannage/">Dépannage</a></li>
+        <li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li>
+        <li><a href="/codes-erreur/">Codes d’erreur</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explorer</p>
+      <ul>
+        <li><a href="/prix/">Prix des métaux</a></li>
+        <li><a href="/occasions/">Occasions</a></li>
+        <li><a href="/pieces/">Pièces</a></li>
+        <li><a href="/outillage/">Outillage</a></li>
+        <li><a href="/outils/calculateur-liquide-de-coupe/">Calculateur de liquide de coupe</a></li>
+        <li><a href="/fournisseurs/">Fournisseurs</a></li>
+        <li><a href="/outils/">Outils</a></li>
+        <li><a href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        <li><a href="/nouvelles/">Nouvelles</a></li>
+        <li><a href="/infolettre/">Infolettre</a></li>
+        <li><a href="/annoncer/">Annoncer</a></li>
+        <li><a href="/a-propos/">À propos</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Mentions</p>
+      <ul>
+        <li><a href="/divulgation/">Divulgation (aucune affiliation)</a></li>
+        <li><a href="/confidentialite/">Confidentialité (Loi 25)</a></li>
+        <li><a href="/conditions/">Conditions d’utilisation</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Québec, Canada. Aucun lien d’affiliation ni publicité payante. Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre descriptif. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="Navigation de l’app"><a class="cf-tab" href="/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Accueil</span></a><a class="cf-tab" href="/fournisseurs/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Fournisseurs</span></a><a class="cf-tab" href="/prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Prix des métaux</span></a><a class="cf-tab" href="/outils/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Outils</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">Plus</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">Plus</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/ajouter-vos-prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Ajouter vos prix</b><small>Fournisseurs : publiez vos prix gratuitement</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAO/FAO, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/occasions/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Occasions<small>Machines au Québec</small></span></a></li><li><a class="cf-tile" href="/pieces/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Pièces<small>Consommables, pièces</small></span></a></li><li><a class="cf-tile" href="/outillage/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Outillage<small>Fraises, forets, inserts</small></span></a></li><li><a class="cf-tile" href="/nouvelles/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>Nouvelles<small>CNC dans le monde</small></span></a></li><li><a class="cf-tile" href="/codes-erreur/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Codes d’erreur<small>Alarmes Fanuc, Haas…</small></span></a></li><li><a class="cf-tile" href="/outils/calculateur-liquide-de-coupe/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Liquide de coupe<small>Calculateur</small></span></a></li><li><a class="cf-tile" href="/annoncer/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Annoncer<small>Visibilité fournisseurs</small></span></a></li><li><a class="cf-tile" href="/a-propos/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>À propos<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Rechercher<small>Guides et machines</small></span></button></li></ul>
+    <a class="cf-news" href="/infolettre/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Infolettre</b><small>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Langue"><a href="/guides/parcours/programmer-regler-cnc/" hreflang="fr-CA" lang="fr-CA" aria-current="true">Français</a><a href="/en/guides/paths/program-and-set-up-cnc/" hreflang="en-CA" lang="en-CA">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Installer l’app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Installer l’app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Installer l’app</b><span>Plein écran, depuis l’écran d’accueil</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Installer</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Plus tard"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Ajouter CoupeFab à l’écran d’accueil</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Touchez <b>Partager</b> dans la barre de Safari.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choisissez <b>Sur l’écran d’accueil</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Touchez <b>Ajouter</b> : CoupeFab s’ouvre ensuite en plein écran, comme une app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
