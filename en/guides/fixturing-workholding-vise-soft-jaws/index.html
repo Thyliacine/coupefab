@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fixturing and workholding: vises, soft jaws and stops for repeatable parts — CoupeFab</title>
+<meta name="description" content="Clamping correctly in a vise (centering, height, dummy part), using parallels and soft jaws, adding stops for repeatability, and preparing a fixture for 5-axis work.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/en/guides/fixturing-workholding-vise-soft-jaws/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/fixturing-workholding-vise-soft-jaws/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/montage-serrage-etau-mors-doux/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/montage-serrage-etau-mors-doux/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fixturing and workholding: vises, soft jaws and stops for repeatable parts — CoupeFab">
+<meta property="og:description" content="Clamping correctly in a vise (centering, height, dummy part), using parallels and soft jaws, adding stops for repeatability, and preparing a fixture for 5-axis work.">
+<meta property="og:url" content="https://coupefab.ca/en/guides/fixturing-workholding-vise-soft-jaws/">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Main navigation">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/en/guides/software/">By software</a></p>
+            <ul class="mega-list two"><li><a href="/en/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/en/guides/getting-started-sheetcam/">SheetCam</a></li><li><a href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/">SOLIDWORKS sheet metal</a></li><li><a href="/en/guides/autocad-dxf-cleanup/">AutoCAD (DXF)</a></li><li><a href="/en/guides/fusion-cam-getting-started/">Fusion CAM</a></li><li><a href="/en/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/en/guides/bricscad-to-clean-dxf/">BricsCAD → DXF</a></li><li><a href="/en/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/en/guides/inventor-sheet-metal-and-cam/">Inventor</a></li><li><a href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/">Mastercam 2D</a></li><li><a href="/en/guides/mastercam-posts-and-lathe/">Mastercam posts and lathe</a></li><li><a href="/en/guides/camworks-cam-solidworks/">CAMWorks</a></li><li><a href="/en/guides/fusion-plasma-posts-per-table/">Fusion plasma: posts per table</a></li><li><a href="/en/guides/esprit-cam-multitasking/">ESPRIT CAM</a></li><li><a href="/en/guides/onshape-sheet-metal-cam/">Onshape</a></li><li><a href="/en/guides/solidworks-drawings-and-cam/">SOLIDWORKS CAM and drawings</a></li><li><a href="/en/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/en/guides/gibbscam-cam/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/en/guides/software/">All software →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/en/sheet-prices/">
+              <span class="feature-k">Tool</span>
+              <strong>Sheet prices</strong>
+              <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
+            </a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/guides/montage-serrage-etau-mors-doux/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/fixturing-workholding-vise-soft-jaws/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Search guides (e.g. SheetCam, K-factor, dross)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Close</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>No guide found. Try another word (software, process, material).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="fixturing" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li><li aria-current="page">Fixturing and workholding</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Shop: safety, quoting, inspection, training", "item": "https://coupefab.ca/en/guides/shop/"}, {"@type": "ListItem", "position": 4, "name": "Fixturing and workholding"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/program-and-set-up-cnc/">Path · Programming and setting up a CNC</a><span class="c-lesson-n">Lesson 3 of 14</span></p>
+        <p class="kicker">Shop · workholding</p>
+        <h1>Fixturing and workholding: vises, soft jaws and stops for repeatable parts</h1>
+        <p class="guide-lede">Clamping correctly in a vise (centering, height, dummy part), using parallels and soft jaws, adding stops for repeatability, and preparing a fixture for 5-axis work.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>8 min</li><li>7 modules</li><li>Quiz · 5</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — Clamping correctly in a vise</li><li>Module 2 — Torque, clamping force and part holding</li><li>Module 3 — Soft jaws</li><li>Module 4 — Repeatability: stops and offsets</li><li>Module 5 — Fixturing for 5-axis</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>fixturing</li><li>workholding</li><li>montage</li><li>serrage</li><li>étau</li><li>vise</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/cnc-mill/">CNC mill</a></li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-clamping-correctly-in-a-vise" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Clamping correctly in a vise</span></a></li><li><a href="#module-2-torque-clamping-force-and-part-holding" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Torque, clamping force and part holding</span></a></li><li><a href="#module-3-soft-jaws" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Soft jaws</span></a></li><li><a href="#module-4-repeatability-stops-and-offsets" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Repeatability: stops and offsets</span></a></li><li><a href="#module-5-fixturing-for-5-axis" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Fixturing for 5-axis</span></a></li><li><a href="#common-mistakes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">Good workholding is half the job. A part can come out of square without any suspicious noise, just because the moving jaw lifted during clamping. Hence the rule: clamp with the handle at the builder’s torque, never with a hammer, and indicate after clamping.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>A hard stop on the fixed jaw keeps the offset valid from part to part.</li><li>Number your fixtures with their origin and program: they go back on without re-probing.</li></ul></div></section>
+<p>Workholding decides accuracy before the first chip. A part that moves, a jaw that lifts or a missing stop cost more than a bad tool. This guide covers the milling vise, the most common workholding in the shop, with a builder’s clamping figures, a part-holding calculation, soft jaws, repeatability and fixturing for 5-axis.</p>
+<h2 id="module-1-clamping-correctly-in-a-vise" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Clamping correctly in a vise</h2>
+<p>From Kurt’s vise manual:</p>
+<ol class="steps"><li><strong>Mount the vise</strong> on a clean, flat table; clean the underside of the vise.</li><li><strong>Centre the part</strong> in the jaws, resting on the ways or on parallels.</li><li><strong>Height</strong>: with parallels or step jaws, the bottom of the part must stay <strong>level with or below the top of the jaws</strong>. Clamping too high or on one side lifts the moving jaw (<em>jaw lift</em>) and costs accuracy.</li><li><strong>One-sided clamping</strong>: add a <strong>dummy part</strong> of the same thickness on the other side.</li><li><strong>Torque</strong>: use the supplied handle. Extensions, impact wrenches, breaker bars and hammer blows damage the screw and thrust bearing (and void the warranty). Need more force? You need a bigger vise.</li><li><strong>Jaw plates</strong>: always use them to protect the jaw seating surfaces.</li></ol>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>A lifting jaw gives a part that is no longer square, with no obvious sign during machining. Check with an indicator after clamping on a critical part.</p></aside>
+<h2 id="module-2-torque-clamping-force-and-part-holding" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Torque, clamping force and part holding</h2>
+<p>The Kurt D100 manual gives clamping force by handle torque:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Torque (ft-lb)</th><th>Clamping force (lb)</th></tr></thead><tbody>
+<tr><td>20</td><td>1,698</td></tr>
+<tr><td>40</td><td>3,300</td></tr>
+<tr><td>80</td><td>6,623</td></tr>
+<tr><td>120</td><td>9,970</td></tr>
+</tbody></table></div>
+<p>On this AngLock design, each pound of horizontal force induces about <strong>half a pound downward</strong>, pulling the part down and limiting jaw lift.</p>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Will the part slide?</strong> (principle calculation; friction coefficient of 0.2 assumed).</p>
+<ul><li>Clamped at 40 ft-lb: 3,300 lb.</li><li>Two contact faces: slip resistance ≈ 0.2 × 3,300 × 2 = <strong>1,320 lb</strong> (≈ 5.9 kN).</li><li>Estimated cutting force for a 3 mm × 0.1 mm/tooth pass in low-carbon steel (Sandvik: kc1 = 1,500 N/mm², mc = 0.25, so kc ≈ 1,500 × 0.1^−0.25 ≈ 2,700 N/mm² at a 0.1 mm chip thickness): 2,700 × 0.3 ≈ 810 N ≈ <strong>180 lb</strong>.</li><li>Comfortable margin here; it shrinks if contact area is small (thin part, jaws too high) or the pass is much heavier.</li></ul>
+<p>Cranking past the builder’s torque is not the answer: increase seating area, add a stop that takes the load, or move to a bigger vise.</p></aside>
+<h2 id="module-3-soft-jaws" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Soft jaws</h2>
+<p><strong>Soft jaws</strong> (aluminum or mild steel) are machined on the machine to the part’s shape. They’re used for:</p>
+<ul><li>shaped or already-machined parts (second operation);</li><li>production runs, with a built-in stop;</li><li>delicate parts that must not be marked.</li></ul>
+<p>Shop practice (not an instruction from the Kurt manual): machine the jaws <strong>clamped on a spacer</strong> at production clamping force, so the shape matches the clamped state.</p>
+<h2 id="module-4-repeatability-stops-and-offsets" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Repeatability: stops and offsets</h2>
+<ul><li><strong>Fixed stop</strong> on the fixed jaw or vise: each part sits in the same place and the work offset (see <a href="/en/guides/work-offsets-g54/">Work offsets (G54)</a>) stays valid.</li><li><strong>3-2-1 principle</strong> for dedicated fixtures: three supports define a plane, two a line, one a point; clamping pushes the part toward those supports, never against them.</li><li><strong>Place supports</strong> so cutting force pushes toward the stop and fixed jaw, not toward the moving jaw.</li><li><strong>Label</strong> fixtures (number, offset, program) so they can be reinstalled without re-probing (see <a href="/en/guides/on-machine-probing/">On-machine probing</a>).</li></ul>
+<h2 id="module-5-fixturing-for-5-axis" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Fixturing for 5-axis</h2>
+<p>In 5-axis, access to the part matters as much as clamping force. 5-axis vises, dovetails and raised fixtures keep the tool clear of jaws and table. Always simulate the fixture in CAM (see <a href="/en/guides/five-axis-machining/">5-axis machining</a>).</p>
+<h2 id="common-mistakes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Small part clamped at the very top of the jaws</td><td>Lift and chatter</td><td>Parallels, bottom level with jaw top</td></tr>
+<tr><td>Hammering the part down after full clamping</td><td>Badly seated part, marked jaw</td><td>Snug, seat, then clamp</td></tr>
+<tr><td>Chips under the part or parallels</td><td>Part out of square</td><td>Clean before every part</td></tr>
+<tr><td>Soft jaws cut without a spacer or clamping</td><td>Wrong shape once clamped</td><td>Machine in the clamped state</td></tr>
+<tr><td>Extension on the handle</td><td>Damaged screw and bearing</td><td>Builder’s torque, bigger vise if needed</td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Checklist</h2>
+<ul class="checklist"><li>Vise clean, indicated in</li><li>Part centred, bottom level with or below jaw top</li><li>Dummy part if clamping on one side</li><li>Torque per the builder’s table</li><li>Stop in place for runs; cutting force toward the fixed jaw</li><li>Fixture modelled in CAM (collisions)</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>The bottom of the part stays level with or below the top of the jaws.</li><li>Clamping at one end of the vise: add a dummy block of the same thickness at the other end.</li><li>3-2-1 principle: three locators for a plane, two for a line, one for a point; clamping pushes toward the locators.</li><li>Kurt D100: 40 ft-lb on the handle ≈ 3,300 lb clamping; 80 ft-lb ≈ 6,623 lb.</li><li>Slip resistance ≈ friction × clamping force × 2 faces: compare it with cutting force.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>You clamp a small part at one end of the vise. What do you do?</legend><label class="c-opt"><input type="radio" name="fixturing-q1" value="1" data-ok><span>Add a dummy block of the same thickness at the other end</span></label><label class="c-opt"><input type="radio" name="fixturing-q1" value="2"><span>Nothing, the vise is made for it</span></label><label class="c-opt"><input type="radio" name="fixturing-q1" value="0"><span>Tighten harder</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Add a dummy block of the same thickness at the other end</strong> Without a dummy, the moving jaw cocks and the part is no longer held square.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>How many locators define the primary plane in 3-2-1?</legend><label class="c-opt"><input type="radio" name="fixturing-q2" value="1"><span>2</span></label><label class="c-opt"><input type="radio" name="fixturing-q2" value="0" data-ok><span>3</span></label><label class="c-opt"><input type="radio" name="fixturing-q2" value="2"><span>1</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>3</strong> Three for a plane, two for a line, one for a point.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>How do you tighten a precision vise?</legend><label class="c-opt"><input type="radio" name="fixturing-q3" value="0"><span>With a cheater bar on the handle</span></label><label class="c-opt"><input type="radio" name="fixturing-q3" value="1"><span>With a hammer</span></label><label class="c-opt"><input type="radio" name="fixturing-q3" value="2" data-ok><span>With the supplied handle, at the intended torque</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>With the supplied handle, at the intended torque</strong> Cheater bars, impact wrenches and hammers damage the screw and thrust bearing.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Kurt D100 clamped at 40 ft-lb. Clamping force per the manual?</legend><label class="c-opt"><input type="radio" name="fixturing-q4" value="0"><span>1,698 lb</span></label><label class="c-opt"><input type="radio" name="fixturing-q4" value="2"><span>6,623 lb</span></label><label class="c-opt"><input type="radio" name="fixturing-q4" value="1" data-ok><span>3,300 lb</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>3,300 lb</strong> The builder’s table gives 3,300 lb at 40 ft-lb.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>3,300 lb clamping, two faces, friction assumed 0.2. Slip resistance?</legend><label class="c-opt"><input type="radio" name="fixturing-q5" value="1" data-ok><span>1,320 lb</span></label><label class="c-opt"><input type="radio" name="fixturing-q5" value="2"><span>6,600 lb</span></label><label class="c-opt"><input type="radio" name="fixturing-q5" value="0"><span>660 lb</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>1,320 lb</strong> 0.2 × 3,300 × 2 = 1,320 lb.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="aluminum-or-steel-soft-jaws">Aluminum or steel soft jaws?</h3>
+<p>Aluminum to machine fast and protect parts; mild steel for long runs or heavy parts.</p>
+<h3 id="how-do-i-know-if-my-jaw-is-lifting">How do I know if my jaw is lifting?</h3>
+<p>Indicator on top of the moving jaw while clamping, or a squareness check on the part after machining.</p>
+<h3 id="when-do-i-move-to-a-dedicated-fixture">When do I move to a dedicated fixture?</h3>
+<p>When the vise can’t hold the part stably, when several parts per cycle pay off, or for 5-axis.</p>
+<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Vises and workholding systems you use (brands, soft jaws).</li><li>Usual clamping torque by part type.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://www.kurtworkholding.com/wp-content/uploads/2026/03/Kurt_D100_Manual_2026-03-24.pdf" class="ext" rel="noopener">Kurt Workholding — D100 AngLock vise manual (PDF)</a>: mounting, centring, parallel height, dummy part, handle only, torque–force table, AngLock effect. Consulted November 28, 2026.</li><li><a href="https://www.kurtworkholding.com/workholding-tips/how-to-machine-better-parts-with-soft-jaws-webinar/" class="ext" rel="noopener">Kurt Workholding — How to Machine Better Parts with Soft Jaws (webinar)</a>, consulted November 28, 2026.</li><li><a href="https://www.carrlane.com/engineering-resources/fixture-design-principles/locating-clamping-principles" class="ext" rel="noopener">Carr Lane — Locating &amp; clamping principles</a>: 3-2-1 method, cutting force into the solid jaw, clamping toward the locators. Consulted November 28, 2026.</li><li><a href="https://www.enerpac.com/en-US/resources/education/the-321-locating-principle" class="ext" rel="noopener">Enerpac — The 3-2-1 locating principle</a>. Consulted November 28, 2026.</li><li><a href="https://tormach.com/articles/john-saunders-talks-vises" class="ext" rel="noopener">Tormach — John Saunders’ guide to CNC vises</a>: jaw lift, parallels, repeatable torque. Consulted November 28, 2026.</li><li><a href="https://www.cimco.com/documentation/online/cncbook/en/Ch10_ViseAndAccessories.html" class="ext" rel="noopener">CIMCO — Vise and accessories</a>: soft jaws cut on a spacer clamped at the same torque. Consulted November 28, 2026.</li><li><a href="https://www.versabuilt.com/wp-content/uploads/2026/04/09f-MultiGrip-Workholding-Design-Manual.pdf" class="ext" rel="noopener">VersaBuilt — MultiGrip workholding design manual (PDF)</a>: pocket machined with a spacer between the jaws. Consulted November 28, 2026.</li><li><a href="https://www.sandvik.coromant.com/en-gb/knowledge/materials/workpiece-materials" class="ext" rel="noopener">Sandvik Coromant — Workpiece materials (kc1 table, P1.1.Z.AN = 1500 N/mm², mc 0.25)</a> and <a href="https://www.iscar.com/Catalogs/Publication/Reference_Guide/english_1/Milling_Applications_and_Cutter_Basics_Guide/Milling_Applications_and_Cutter_Basics_Guide.pdf" class="ext" rel="noopener">ISCAR — Milling Applications and Cutter Basics Guide (PDF)</a>: kc = kc1 × hm^−mc. Consulted November 28, 2026.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/cutting-tools-iso-inserts/" rel="prev"><span>← Previous lesson</span><strong>Cutting tools and ISO inserts</strong></a><a class="c-pn c-next" href="/en/guides/3d-printed-jigs-fixtures/" rel="next"><span>Next lesson →</span><strong>3D-printed jigs and fixtures</strong></a></nav>
+      <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/cnc-mill/" data-hub="process"><span class="card-meta">Process · machining · Intermediate · 5 min read</span><strong>CNC mill: from setup sheet to the first good part</strong><span class="card-desc">The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.</span></a><a class="gcard" href="/en/guides/five-axis-machining/" data-hub="process"><span class="card-meta">Process · advanced milling · Advanced · 4 min read</span><strong>5-axis machining: 3+2 or simultaneous, kinematics, RTCP and tilted planes</strong><span class="card-desc">The difference between positional (3+2) and simultaneous 5-axis, table-table, head-head and head-table kinematics, RTCP (G43.4) and tilted planes (G68.2, CYCLE800), and what it takes to succeed: CAM, post, simulation, fixturing.</span></a><a class="gcard" href="/en/guides/work-offsets-g54/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Beginner · 6 min read</span><strong>Work offsets (G54–G59) and tool lengths, without mistakes</strong><span class="card-desc">Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.</span></a><a class="gcard" href="/en/guides/cnc-tolerances/" data-hub="fundamentals"><span class="card-meta">Fundamentals · drawings · Intermediate · 5 min read</span><strong>Tolerances in fabrication: ISO 2768, fits and what each process can hold</strong><span class="card-desc">ISO 2768-1 general tolerances, ISO 286 fits, functional dimensioning and realistic tolerances by process (plasma, laser, bending, machining) — for drawings that cost the right price.</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Fixturing and workholding: vises, soft jaws and stops for repeatable parts", "description": "Clamping correctly in a vise (centering, height, dummy part), using parallels and soft jaws, adding stops for repeatability, and preparing a fixture for 5-axis work.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/fixturing-workholding-vise-soft-jaws/", "mainEntityOfPage": "https://coupefab.ca/en/guides/fixturing-workholding-vise-soft-jaws/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT8M", "teaches": ["Module 1 — Clamping correctly in a vise", "Module 2 — Torque, clamping force and part holding", "Module 3 — Soft jaws", "Module 4 — Repeatability: stops and offsets", "Module 5 — Fixturing for 5-axis"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["fixturing", "workholding", "montage", "serrage", "étau", "vise", "kurt", "mors doux", "soft jaws", "parallèles", "parallels", "dummy part", "jaw lift", "3-2-1", "butée", "stop", "répétabilité", "5 axes"], "isPartOf": {"@type": "Course", "name": "Programming and setting up a CNC", "url": "https://coupefab.ca/en/guides/paths/program-and-set-up-cnc/", "description": "Feeds and speeds, tool selection, workholding, canned cycles, threading, probing, turning, surface finish, tolerances, tool wear and troubleshooting. Then work like an efficient machinist.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Fixturing and workholding: vises, soft jaws and stops for repeatable parts", "description": "Clamping correctly in a vise (centering, height, dummy part), using parallels and soft jaws, adding stops for repeatability, and preparing a fixture for 5-axis work.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Mount the vise on a clean, flat table; clean the underside of the vise", "text": "Mount the vise on a clean, flat table; clean the underside of the vise."}, {"@type": "HowToStep", "name": "Centre the part in the jaws, resting on the ways or on parallels", "text": "Centre the part in the jaws, resting on the ways or on parallels."}, {"@type": "HowToStep", "name": "Height ", "text": "Height : with parallels or step jaws, the bottom of the part must stay level with or below the top of the jaws . Clamping too high or on one side lifts the moving jaw ( jaw lift ) and costs accuracy."}, {"@type": "HowToStep", "name": "One-sided clamping ", "text": "One-sided clamping : add a dummy part of the same thickness on the other side."}, {"@type": "HowToStep", "name": "Torque ", "text": "Torque : use the supplied handle. Extensions, impact wrenches, breaker bars and hammer blows damage the screw and thrust bearing (and void the warranty). Need more force? You need a bigger vise."}, {"@type": "HowToStep", "name": "Jaw plates ", "text": "Jaw plates : always use them to protect the jaw seating surfaces."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Aluminum or steel soft jaws?", "acceptedAnswer": {"@type": "Answer", "text": "Aluminum to machine fast and protect parts; mild steel for long runs or heavy parts."}}, {"@type": "Question", "name": "How do I know if my jaw is lifting?", "acceptedAnswer": {"@type": "Answer", "text": "Indicator on top of the moving jaw while clamping, or a squareness check on the part after machining."}}, {"@type": "Question", "name": "When do I move to a dedicated fixture?", "acceptedAnswer": {"@type": "Answer", "text": "When the vise can’t hold the part stably, when several parts per cycle pay off, or for 5-axis."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/en/guides/software/">CAD/CAM software and controls</a></li>
+        <li><a href="/en/guides/processes/">Cutting and machining processes</a></li>
+        <li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li>
+        <li><a href="/en/guides/materials/">Materials and grades</a></li>
+        <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explore</p>
+      <ul>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
+        <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
+        <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Legal</p>
+      <ul>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/montage-serrage-etau-mors-doux/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/fixturing-workholding-vise-soft-jaws/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

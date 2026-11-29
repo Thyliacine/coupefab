@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haas CNC control: G54/G154 offsets, tool lengths, G187 and the settings that catch people out — CoupeFab</title>
+<meta name="description" content="The Haas dialect (close to Fanuc) for mills: G54–G59, G110–G129 and G154 P1–P99 offsets, G43 and Setting 15, G187 contouring accuracy, G47 engraving and a first-part routine.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/en/guides/haas-cnc-control/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/haas-cnc-control/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/commande-haas-cnc/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/commande-haas-cnc/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Haas CNC control: G54/G154 offsets, tool lengths, G187 and the settings that catch people out — CoupeFab">
+<meta property="og:description" content="The Haas dialect (close to Fanuc) for mills: G54–G59, G110–G129 and G154 P1–P99 offsets, G43 and Setting 15, G187 contouring accuracy, G47 engraving and a first-part routine.">
+<meta property="og:url" content="https://coupefab.ca/en/guides/haas-cnc-control/">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Main navigation">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/en/guides/software/">By software</a></p>
+            <ul class="mega-list two"><li><a href="/en/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/en/guides/getting-started-sheetcam/">SheetCam</a></li><li><a href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/">SOLIDWORKS sheet metal</a></li><li><a href="/en/guides/autocad-dxf-cleanup/">AutoCAD (DXF)</a></li><li><a href="/en/guides/fusion-cam-getting-started/">Fusion CAM</a></li><li><a href="/en/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/en/guides/bricscad-to-clean-dxf/">BricsCAD → DXF</a></li><li><a href="/en/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/en/guides/inventor-sheet-metal-and-cam/">Inventor</a></li><li><a href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/">Mastercam 2D</a></li><li><a href="/en/guides/mastercam-posts-and-lathe/">Mastercam posts and lathe</a></li><li><a href="/en/guides/camworks-cam-solidworks/">CAMWorks</a></li><li><a href="/en/guides/fusion-plasma-posts-per-table/">Fusion plasma: posts per table</a></li><li><a href="/en/guides/esprit-cam-multitasking/">ESPRIT CAM</a></li><li><a href="/en/guides/onshape-sheet-metal-cam/">Onshape</a></li><li><a href="/en/guides/solidworks-drawings-and-cam/">SOLIDWORKS CAM and drawings</a></li><li><a href="/en/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/en/guides/gibbscam-cam/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/en/guides/software/">All software →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/en/sheet-prices/">
+              <span class="feature-k">Tool</span>
+              <strong>Sheet prices</strong>
+              <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
+            </a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/guides/commande-haas-cnc/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/haas-cnc-control/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Search guides (e.g. SheetCam, K-factor, dross)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Close</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>No guide found. Try another word (software, process, material).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="haas" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/software/">CAD/CAM software and controls</a></li><li aria-current="page">Haas control</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CAD/CAM software and controls", "item": "https://coupefab.ca/en/guides/software/"}, {"@type": "ListItem", "position": 4, "name": "Haas control"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/software/">CAD/CAM software and controls</a></p>
+        <p class="kicker">Machine control · Haas</p>
+        <h1>Haas CNC control: G54/G154 offsets, tool lengths, G187 and the settings that catch people out</h1>
+        <p class="guide-lede">The Haas dialect (close to Fanuc) for mills: G54–G59, G110–G129 and G154 P1–P99 offsets, G43 and Setting 15, G187 contouring accuracy, G47 engraving and a first-part routine.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>7 min</li><li>7 modules</li><li>Quiz · 5</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — What is specific to Haas</li><li>Module 2 — First-part routine (mill)</li><li>Module 3 — The workbook’s calculations</li><li>Module 4 — Choosing an extra offset</li><li>Common mistakes</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>haas</li><li>ngc</li><li>next generation control</li><li>g154</li><li>g110</li><li>g187</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/work-offsets-g54/">Work offsets (G54)</a></li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-what-is-specific-to-haas" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — What is specific to Haas</span></a></li><li><a href="#module-2-first-part-routine-mill" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — First-part routine (mill)</span></a></li><li><a href="#module-3-the-workbook-s-calculations" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — The workbook’s calculations</span></a></li><li><a href="#module-4-choosing-an-extra-offset" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Choosing an extra offset</span></a></li><li><a href="#common-mistakes" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Checklist</span></a></li><li><a href="#error-codes" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Error codes and alarms</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">A Haas looks a lot like a Fanuc, but it has its own habits. Setting 15, for example, requires H to match the tool number, or you get an alarm. G154 adds work offsets, G187 sets high-speed accuracy, and the Haas programming workbook gives the speed and feed formulas.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Keep a list of settings you changed: an update can reset them.</li><li>Use G154 for multiple fixtures rather than rewriting G54.</li></ul></div></section>
+<p>Haas machining centres and lathes are everywhere in Quebec shops, from schools to job shops. Their control speaks a <strong>Fanuc-style</strong> dialect, with codes and <strong>Settings</strong> specific to Haas. Haas’s public documentation (online operator’s manual, mill programming workbook) is among the most complete on the market: this guide sums up what sets Haas apart, the first-part routine, the workbook’s calculations and the mistakes to avoid.</p>
+<h2 id="module-1-what-is-specific-to-haas" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — What is specific to Haas</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Item</th><th>Haas</th><th>Note</th></tr></thead><tbody>
+<tr><td>Standard offsets</td><td><code>G54</code>–<code>G59</code></td><td>Same as Fanuc</td></tr>
+<tr><td>Extra offsets</td><td><code>G110</code>–<code>G129</code>, then <code>G154 P1</code>–<code>P99</code></td><td><code>G154 P1</code>–<code>P20</code> are the same offsets as <code>G110</code>–<code>G129</code>; <code>G154</code> arrived with mill software 12.02</td></tr>
+<tr><td>Tool length</td><td><code>G43 H..</code></td><td><strong>Setting 15</strong>: <code>H</code> must match the tool number, or alarm</td></tr>
+<tr><td>High-speed accuracy</td><td><code>G187</code> with <code>E</code></td><td><code>E</code> from 0.0001 to 0.25; <strong>Setting 85</strong> sets the default</td></tr>
+<tr><td>Block look-ahead</td><td><code>G103 P..</code></td><td>Limits how many blocks are read ahead</td></tr>
+<tr><td>Text engraving</td><td><code>G47</code></td><td>Text and serial numbers (macro variable #599)</td></tr>
+<tr><td>Units</td><td>Setting 9</td><td>Inch or metric; <code>G20</code>/<code>G21</code> check consistency</td></tr>
+</tbody></table></div>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p>Settings change machine behaviour: units, door safety, rapid during verification, and so on. Write down the ones that differ from factory before blaming the program.</p></aside>
+<h2 id="module-2-first-part-routine-mill" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — First-part routine (mill)</h2>
+<ol class="steps"><li><strong>Pick the Haas post</strong> in CAM (Fusion, Mastercam and other common CAM systems ship Haas posts; take the one for the machine and its version, see <a href="/en/guides/post-processors/">Post processors</a>).</li><li><strong>Measure tools</strong> (setter or probe, see <a href="/en/guides/on-machine-probing/">On-machine probing</a>) and check every <code>T</code> has its <code>H</code> length.</li><li><strong>Set the work offset</strong> in <em>Handle Jog</em> on the offsets screen, or with the probe (see <a href="/en/guides/work-offsets-g54/">Work offsets (G54)</a>).</li><li><strong>Load and verify</strong>: graphics, then single block with reduced feed and rapid.</li><li><strong>Adjust</strong> tool wear (not geometry) to correct a dimension.</li></ol>
+<pre class="lang-gcode"><code>%
+O00010 (SUPPORT OP10)
+G00 G17 G20 G40 G49 G80 G90
+T1 M06
+G00 G90 G54 X-1.5 Y2.5
+S2500 M03
+G43 Z1. H01 M08
+G187 E0.001 (contouring accuracy)
+...
+G187 (back to default)
+G28 G91 Z0.
+M30
+%</code></pre>
+<h2 id="module-3-the-workbook-s-calculations" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — The workbook’s calculations</h2>
+<p>The Haas workbook gives shop formulas in inches; here they are with an example from its canned-cycle exercises.</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><ul><li>RPM = (SFM × 3.82) ÷ D (D in inches)</li><li>Feed (in/min) = chip load per tooth × number of teeth × RPM</li><li>Rigid tapping: feed (in/min) = RPM ÷ threads per inch</li><li>Metric: rpm = (Vc × 1000) ÷ (π × D); tapping: feed (mm/min) = rpm × pitch</li></ul></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Canned-cycle exercise</strong> (workbook values, 2-flute tool assumed for feed).</p>
+<ul><li>1/2 in spot drill at 220 SFM: 220 × 3.82 ÷ 0.5 ≈ <strong>1,681 rpm</strong>.</li><li>0.0025 in per tooth, 2 teeth: 0.0025 × 2 × 1,681 ≈ <strong>8.4 in/min</strong>.</li><li>7/16-14 tap in <code>G84</code> at 525 rpm: 525 ÷ 14 = <strong>37.5 in/min</strong>.</li><li>Metric equivalent: M10 × 1.5 at 500 rpm → 500 × 1.5 = <strong>750 mm/min</strong>.</li></ul></aside>
+<p>For cycle details (<code>G81</code>, <code>G83</code>, <code>G84</code>, <code>G98</code>/<code>G99</code>), see <a href="/en/guides/canned-cycles-g81-g83/">Canned cycles G81–G89</a>.</p>
+<h2 id="module-4-choosing-an-extra-offset" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Choosing an extra offset</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Need</th><th>Code</th></tr></thead><tbody>
+<tr><td>1 to 6 setups</td><td><code>G54</code>–<code>G59</code></td></tr>
+<tr><td>Up to 26 setups</td><td><code>G110</code>–<code>G129</code> as well</td></tr>
+<tr><td>More (multi-vise plates, pallets)</td><td><code>G154 P21</code>–<code>P99</code> (P1–P20 overlap G110–G129)</td></tr>
+</tbody></table></div>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Programming <code>G154 P5</code> while setting zero in <code>G54</code> cuts air or the vise. Check on the offsets screen which line is actually called.</p></aside>
+<h2 id="common-mistakes" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td><code>G43 H05</code> after <code>T3 M06</code> with Setting 15 on</td><td>Alarm</td><td><code>H</code> = tool number</td></tr>
+<tr><td>Called offset ≠ set offset</td><td>Cut in the wrong place</td><td>Check the offsets screen</td></tr>
+<tr><td>Very tight <code>G187 E</code> during roughing</td><td>Needlessly long cycle</td><td>Tight for finishing only, then plain <code>G187</code></td></tr>
+<tr><td>Fanuc program with <code>G54.1 P..</code></td><td>Code not recognized or misread</td><td>Repost with the Haas post (<code>G154 P..</code>)</td></tr>
+<tr><td>Option M-codes copied from another machine</td><td>Missing option, alarm</td><td>Check the machine’s M-code list</td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Checklist</h2>
+<ul class="checklist"><li>Software version known (features like <code>G154</code> depend on it)</li><li>Setting 15 on if the shop requires <code>H</code> = <code>T</code></li><li>Program units = Setting 9</li><li>Offset called by the program = offset set</li><li><code>G187</code> back to default after fine finishing</li></ul>
+<section class="ec-guide"><h2 id="error-codes" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Error codes and alarms</h2><p>Codes taken only from public manuals and official documents, with the source under each table. Exact numbers and meanings can vary with software version and machine builder: when in doubt, <em>your</em> machine’s manual wins.</p><section class="ec-brand" data-brand="haas" data-kind="cnc"><details class="ec-fold"><summary><h3 id="ec-haas">Haas — Haas control (NGC and Classic) <span class="ec-count">19</span></h3></summary><p class="ec-note">On the NGC, axis alarms read axis.alarm: 1.108 = alarm 108 on the X axis (1 = X, 2 = Y, 3 = Z, 5 = A, 6 = B, 7 = C).</p><div class="table-wrap" tabindex="0"><table class="ec-table"><caption class="vh">Haas — Haas control (NGC and Classic)</caption><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th><th scope="col">What to check</th></tr></thead><tbody><tr data-b="haas" data-q="107 emergency stop un bouton d’arrêt d’urgence est enfoncé. haas demande de vérifier que l’alarme 107 apparaît lors du test mensuel de chaque arrêt d’urgence. an emergency stop button is pressed. haas asks you to confirm alarm 107 appears during the monthly test of each e-stop. haas"><th scope="row" class="ec-code"><code>107</code></th><td><span class="ec-msg">EMERGENCY STOP</span>An emergency stop button is pressed. Haas asks you to confirm alarm 107 appears during the monthly test of each e-stop.</td><td>Find the cause, release the e-stop, then RESET.</td></tr><tr data-b="haas" data-q="103 / 104 / 105 servo error too large erreur de poursuite trop grande sur un axe (commande classique). haas cite d’abord un manque de lubrification de la vis à billes ; mouvement rugueux ou bruit en marche manuelle. following error too large on an axis (classic control). haas lists poor ballscrew lubrication first; rough motion or noise when jogging. haas"><th scope="row" class="ec-code"><code>103 / 104 / 105</code></th><td><span class="ec-msg">SERVO ERROR TOO LARGE</span>Following error too large on an axis (Classic control). Haas lists poor ballscrew lubrication first; rough motion or noise when jogging.</td><td>Check ballscrew lubrication; inspect screw, nut and coupling.</td></tr><tr data-b="haas" data-q="108 (chc) · 1.108 (ngc) x servo overload / x axis servo overload surcharge du servo de l’axe x. sur la ngc, 108 sert pour tous les axes : 2.108 = y, 3.108 = z, 5.108 = a, 6.108 = b, 7.108 = c (commande classique : 109 y, 110 z, 111 a, 188 b, 271 c). x-axis servo overload. on the ngc, 108 covers every axis: 2.108 = y, 3.108 = z, 5.108 = a, 6.108 = b, 7.108 = c (classic control: 109 y, 110 z, 111 a, 188 b, 271 c). haas"><th scope="row" class="ec-code"><code>108 (CHC) · 1.108 (NGC)</code></th><td><span class="ec-msg">X SERVO OVERLOAD / X AXIS SERVO OVERLOAD</span>X-axis servo overload. On the NGC, 108 covers every axis: 2.108 = Y, 3.108 = Z, 5.108 = A, 6.108 = B, 7.108 = C (Classic control: 109 Y, 110 Z, 111 A, 188 B, 271 C).</td><td>Haas lists a dull or damaged tool and ballscrew misalignment; overcurrent alarms that follow point to a crash.</td></tr><tr data-b="haas" data-q="253 electronics overheat la température de l’armoire électrique a atteint le seuil (l’icône « electronics overheat » avertit avant). electrical cabinet temperature reached the limit (the “electronics overheat” icon warns first). haas"><th scope="row" class="ec-code"><code>253</code></th><td><span class="ec-msg">ELECTRONICS OVERHEAT</span>Electrical cabinet temperature reached the limit (the “Electronics Overheat” icon warns first).</td><td>Clean or replace the cabinet air filters; check the fans.</td></tr><tr data-b="haas" data-q="314 subprogram not in memory le sous-programme appelé (ex. p### d’un g150) est introuvable, ni dans le programme ni en externe. the called subprogram (e.g. a g150 p###) is not found internally or externally. haas"><th scope="row" class="ec-code"><code>314</code></th><td><span class="ec-msg">SUBPROGRAM NOT IN MEMORY</span>The called subprogram (e.g. a G150 P###) is not found internally or externally.</td><td>Check the P or N number and that the subprogram is loaded.</td></tr><tr data-b="haas" data-q="332 h and t not matched réglage 15 (concordance h et t) actif et le numéro h ne correspond pas au t. setting 15 (h &amp; t code agreement) is on and the h number does not match the t. haas"><th scope="row" class="ec-code"><code>332</code></th><td><span class="ec-msg">H AND T NOT MATCHED</span>Setting 15 (H &amp; T code agreement) is on and the H number does not match the T.</td><td>Fix the H in the program (or review Setting 15).</td></tr><tr data-b="haas" data-q="339 multiple codes exemple du manuel : un code m placé avant g65 sur la même ligne (m14 g65 p1000). manual example: an m-code placed before g65 on the same line (m14 g65 p1000). haas"><th scope="row" class="ec-code"><code>339</code></th><td><span class="ec-msg">MULTIPLE CODES</span>Manual example: an M-code placed before G65 on the same line (M14 G65 P1000).</td><td>Put the M-code after G65 (G65 P1000 M14).</td></tr><tr data-b="haas" data-q="370 pocket definition error poche g150 mal définie : contour non fermé ou point de départ x-y hors du contour. g150 pocket badly defined: open contour or x-y start point outside the boundary. haas"><th scope="row" class="ec-code"><code>370</code></th><td><span class="ec-msg">POCKET DEFINITION ERROR</span>G150 pocket badly defined: open contour or X-Y start point outside the boundary.</td><td>Close the subprogram contour; start inside it.</td></tr><tr data-b="haas" data-q="467 (g02/g03 avec réglages 188–190) avec les réglages 188 à 190 actifs, seule l’interpolation linéaire g01 est permise ; un g02 ou g03 déclenche l’alarme 467. with settings 188–190 in effect, only linear g01 is allowed; a g02 or g03 triggers alarm 467. haas"><th scope="row" class="ec-code"><code>467</code></th><td><span class="ec-msg">(G02/G03 avec réglages 188–190)</span>With Settings 188–190 in effect, only linear G01 is allowed; a G02 or G03 triggers alarm 467.</td><td>Turn those settings off or replace the arcs.</td></tr><tr data-b="haas" data-q="973 fixture clamp incomplete surveillance du bridage (m90, réglage 276) active et broche commandée alors que l’entrée de bridage n’est pas confirmée (#709 = 1). fixture clamp monitoring (m90, setting 276) is on and the spindle was commanded while the clamp input is not confirmed (#709 = 1). haas"><th scope="row" class="ec-code"><code>973</code></th><td><span class="ec-msg">FIXTURE CLAMP INCOMPLETE</span>Fixture clamp monitoring (M90, Setting 276) is on and the spindle was commanded while the clamp input is not confirmed (#709 = 1).</td><td>Check the clamp and its sensor; M91 turns monitoring off.</td></tr><tr data-b="haas" data-q="2062 tcpc or dwo incompatible code ordre d’appel incorrect : g268/g269 utilisés avec g234 sans appeler g268 d’abord. wrong call order: g268/g269 used with g234 without calling g268 first. haas"><th scope="row" class="ec-code"><code>2062</code></th><td><span class="ec-msg">TCPC OR DWO INCOMPATIBLE CODE</span>Wrong call order: G268/G269 used with G234 without calling G268 first.</td><td>Call G268 before G234.</td></tr><tr data-b="haas" data-q="2073 axis lubrication pressure not detected graisse liquide haas (hlg) : pression non détectée pendant 5 cycles de lubrification consécutifs. haas liquid grease: pressure not detected for 5 consecutive lube cycles. haas"><th scope="row" class="ec-code"><code>2073</code></th><td><span class="ec-msg">AXIS LUBRICATION PRESSURE NOT DETECTED</span>Haas Liquid Grease: pressure not detected for 5 consecutive lube cycles.</td><td>Refill grease; check manifold, lines, fittings and pressure switch.</td></tr><tr data-b="haas" data-q="2075 axis lubrication reservoir is empty graisse liquide : la pression retombe sous 4 psi avant 15 s pendant 5 cycles. liquid grease: pressure drops below 4 psi before 15 s for 5 cycles. haas"><th scope="row" class="ec-code"><code>2075</code></th><td><span class="ec-msg">AXIS LUBRICATION RESERVOIR IS EMPTY</span>Liquid grease: pressure drops below 4 psi before 15 s for 5 cycles.</td><td>Refill with Haas grease or an approved equivalent.</td></tr><tr data-b="haas" data-q="2082 residual pressure detected prior to axis lubrication cycle pression résiduelle avant le cycle : obstruction dans le circuit de graisse. residual pressure before the cycle: blockage in the grease circuit. haas"><th scope="row" class="ec-code"><code>2082</code></th><td><span class="ec-msg">RESIDUAL PRESSURE DETECTED PRIOR TO AXIS LUBRICATION CYCLE</span>Residual pressure before the cycle: blockage in the grease circuit.</td><td>Inspect orifices, lines, fittings and manifolds; purge clogged lines.</td></tr><tr data-b="haas" data-q="4030 autofeed minimum threshold reached l’avance automatique (autofeed) a atteint son minimum. autofeed reached its minimum feed. haas"><th scope="row" class="ec-code"><code>4030</code></th><td><span class="ec-msg">AUTOFEED MINIMUM THRESHOLD REACHED</span>Autofeed reached its minimum feed.</td><td>Reduce cutting load or review Autofeed settings.</td></tr><tr data-b="haas" data-q="9300 broken tool detected détection d’outil cassé (btd) : la longueur avant et après usage diffère ; la page btd s’ouvre avec les deux photos. broken tool detection: tool length before and after use differs; the btd page opens with both photos. haas"><th scope="row" class="ec-code"><code>9300</code></th><td><span class="ec-msg">BROKEN TOOL DETECTED</span>Broken Tool Detection: tool length before and after use differs; the BTD page opens with both photos.</td><td>Inspect the tool and the part before resuming.</td></tr><tr data-b="haas" data-q="1.9930 x serial encoder communication fault exemple haas du format d’alarme d’axe ngc : défaut de communication du codeur série de l’axe x. haas example of the ngc axis-alarm format: x-axis serial encoder communication fault. haas"><th scope="row" class="ec-code"><code>1.9930</code></th><td><span class="ec-msg">X SERIAL ENCODER COMMUNICATION FAULT</span>Haas example of the NGC axis-alarm format: X-axis serial encoder communication fault.</td><td>In the alarm viewer, search for “9930” only.</td></tr><tr data-b="haas" data-q="9100.018 non resettable software error exemple haas du format « alarme.sous-alarme » : la partie après le point précise la cause. haas example of the “alarm.sub-alarm” format: the part after the point narrows the cause. haas"><th scope="row" class="ec-code"><code>9100.018</code></th><td><span class="ec-msg">NON RESETTABLE Software Error</span>Haas example of the “alarm.sub-alarm” format: the part after the point narrows the cause.</td><td>Note the full number for Haas service.</td></tr><tr data-b="haas" data-q="20000–20017 (messages d’information) messages d’information générés surtout à la mise sous tension, visibles seulement dans l’historique ; ex. 20016 touchscreen not detected. information messages, mostly at power-up, shown only in the history; e.g. 20016 touchscreen not detected. haas"><th scope="row" class="ec-code"><code>20000–20017</code></th><td><span class="ec-msg">(messages d’information)</span>Information messages, mostly at power-up, shown only in the history; e.g. 20016 Touchscreen not detected.</td><td>Normally no action needed.</td></tr></tbody></table></div><p class="ec-src"><strong>Sources:</strong> <a href="https://haascnc.com/content/dam/haascnc/en/service/manual/operator/english---mill-ngc---operator%27s-manual---2025.pdf" class="ext" rel="noopener">Haas — Mill Operator’s Manual, Next Generation Control (96-8210, rév. V, déc. 2025)</a>; <a href="https://haascnc.com/service/troubleshooting-and-how-to/troubleshooting/Ballscrew_Troubleshooting_Guide.html" class="ext" rel="noopener">Haas — Ballscrew Troubleshooting Guide (TG0038)</a>; <a href="https://haascnc.com/service/troubleshooting-and-how-to/reference-documents/next-generation-control---axis-assignments.html" class="ext" rel="noopener">Haas — Axis Assignments, NGC (RD0003)</a>; <a href="https://haascnc.com/service/troubleshooting-and-how-to/troubleshooting/haas-liquid-grease---troubleshooting-guide.html" class="ext" rel="noopener">Haas — Haas Liquid Grease Troubleshooting Guide (TG0079)</a>; <a href="https://haascnc.com/service/troubleshooting-and-how-to/reference-documents/alarm-search-help.html" class="ext" rel="noopener">Haas — Alarm Search Help Guide (RD0002)</a> · consulted November 26, 2026</p></details></section><p class="ec-cta"><a class="btn-ghost" href="/en/error-codes/">Search a code across all brands →</a></p></section><section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>G54–G59 like Fanuc, then G110–G129 and G154 P1–P99 for more offsets.</li><li>Setting 15: the H in G43 must match the tool number.</li><li>G187 E sets the accuracy/speed trade-off; setting 85 sets the default.</li><li>Rigid tapping: feed = RPM ÷ threads per inch (7/16-14 at 525 rpm → 37.5 in/min).</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Alarm on T3 M6 G43 H5. Why?</legend><label class="c-opt"><input type="radio" name="haas-q1" value="0" data-ok><span>Setting 15 requires H = tool number</span></label><label class="c-opt"><input type="radio" name="haas-q1" value="1"><span>G43 doesn’t exist on Haas</span></label><label class="c-opt"><input type="radio" name="haas-q1" value="2"><span>Spindle is stopped</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Setting 15 requires H = tool number</strong> H5 doesn’t match tool 3.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>How do you call offset number 20 in the G154 range?</legend><label class="c-opt"><input type="radio" name="haas-q2" value="1"><span>G74</span></label><label class="c-opt"><input type="radio" name="haas-q2" value="0" data-ok><span>G154 P20</span></label><label class="c-opt"><input type="radio" name="haas-q2" value="2"><span>G20</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>G154 P20</strong> G154 P1–P99 gives 99 offsets; P20 is the same register as G129.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>What is G187 for?</legend><label class="c-opt"><input type="radio" name="haas-q3" value="2"><span>Drilling</span></label><label class="c-opt"><input type="radio" name="haas-q3" value="1" data-ok><span>High-speed accuracy control</span></label><label class="c-opt"><input type="radio" name="haas-q3" value="0"><span>Threading</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>High-speed accuracy control</strong> With E from 0.0001 to 0.25.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>1/2 in spot drill at 220 SFM. Spindle speed about?</legend><label class="c-opt"><input type="radio" name="haas-q4" value="2"><span>3,360 rpm</span></label><label class="c-opt"><input type="radio" name="haas-q4" value="1" data-ok><span>1,681 rpm</span></label><label class="c-opt"><input type="radio" name="haas-q4" value="0"><span>840 rpm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>1,681 rpm</strong> 220 × 3.82 ÷ 0.5 ≈ 1,681 rpm.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>7/16-14 tap in G84 at 525 rpm. Feed?</legend><label class="c-opt"><input type="radio" name="haas-q5" value="1" data-ok><span>37.5 in/min</span></label><label class="c-opt"><input type="radio" name="haas-q5" value="0"><span>7,350 in/min</span></label><label class="c-opt"><input type="radio" name="haas-q5" value="2"><span>3.75 in/min</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>37.5 in/min</strong> 525 ÷ 14 = 37.5 in/min.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="are-haas-and-fanuc-the-same">Are Haas and Fanuc the same?</h3>
+<p>No. The G-code base is very close, but extended offsets, several cycles and all Settings are Haas-specific. Use a Haas post (see <a href="/en/guides/fanuc-cnc-control/">Fanuc control</a>).</p>
+<h3 id="where-is-the-official-code-list">Where is the official code list?</h3>
+<p>In Haas’s online operator’s manual (G-codes, M-codes and Settings sections) and the mill programming workbook (PDF).</p>
+<h3 id="how-many-work-offsets-can-i-use">How many work offsets can I use?</h3>
+<p>Six standard plus 99 with <code>G154 P1</code>–<code>P99</code>, 105 in all. Note: <code>G110</code>–<code>G129</code> don’t add to that; they are the same registers as <code>G154 P1</code>–<code>P20</code> (Haas manual and workbook).</p>
+<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Software versions and non-standard Settings on the shop’s Haas machines.</li><li><code>G187 E</code> values used for finishing by material.</li><li>Haas post chosen for each CAM system.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://haascnc.com/content/dam/haascnc/en/service/reference/programming-workbooks/mill---programming-workbook.pdf" class="ext" rel="noopener">Haas — Mill Programming Workbook (PDF)</a>: offsets G54–G59, G110–G129, G154 P1–99; Settings 9, 15 and 85; <code>E</code> with G187; G103; G47; formulas and canned-cycle exercise. Consulted November 28, 2026.</li><li><a href="https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html" class="ext" rel="noopener">Haas — Mill Operator’s Manual: G-codes</a>, consulted November 28, 2026.</li><li><a href="https://cncmachinistcalculatorultra.com/g-code/haas/g154" class="ext" rel="noopener">CNC Machinist Calculator Ultra — G154 (Haas NGC)</a>: G154 P1–P20 = G110–G129. Consulted November 28, 2026.</li><li><a href="https://openwa.pressbooks.pub/intromachining1/chapter/wa8-9/" class="ext" rel="noopener">Introduction to Machining (Open Washington textbook) — Speed and Feed</a>: RPM = (SFM × 3.82) ÷ D. Consulted November 28, 2026.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/freecad-cam/" rel="prev"><span>← Previous lesson</span><strong>FreeCAD CAM</strong></a><a class="c-pn c-next" href="/en/guides/siemens-sinumerik-control/" rel="next"><span>Next lesson →</span><strong>Siemens Sinumerik control</strong></a></nav>
+      <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/fanuc-cnc-control/" data-hub="software"><span class="card-meta">Machine control · Fanuc · Intermediate · 5 min read</span><strong>Fanuc CNC control: work offsets, tool offsets, program format and a surprise-free post</strong><span class="card-desc">Fanuc series (0i-F Plus, 30i-B Plus), program format, G54–G59 and additional work offsets, G10, tool offsets and what to check before running a program written for another machine.</span></a><a class="gcard" href="/en/guides/work-offsets-g54/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Beginner · 6 min read</span><strong>Work offsets (G54–G59) and tool lengths, without mistakes</strong><span class="card-desc">Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.</span></a><a class="gcard" href="/en/guides/g-code-m-code-reference/" data-hub="fundamentals"><span class="card-meta">Fundamentals · reference · Beginner · 5 min read</span><strong>G-code and M-code reference: the codes to know by heart</strong><span class="card-desc">Common G and M codes (motion, planes, units, compensation, canned cycles, spindle, coolant) with their meaning, an annotated example and the traps between controls.</span></a><a class="gcard" href="/en/guides/cnc-mill/" data-hub="process"><span class="card-meta">Process · machining · Intermediate · 5 min read</span><strong>CNC mill: from setup sheet to the first good part</strong><span class="card-desc">The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Haas CNC control: G54/G154 offsets, tool lengths, G187 and the settings that catch people out", "description": "The Haas dialect (close to Fanuc) for mills: G54–G59, G110–G129 and G154 P1–P99 offsets, G43 and Setting 15, G187 contouring accuracy, G47 engraving and a first-part routine.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/haas-cnc-control/", "mainEntityOfPage": "https://coupefab.ca/en/guides/haas-cnc-control/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — What is specific to Haas", "Module 2 — First-part routine (mill)", "Module 3 — The workbook’s calculations", "Module 4 — Choosing an extra offset", "Common mistakes"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["haas", "ngc", "next generation control", "g154", "g110", "g187", "g103", "g47", "setting 15", "work offsets", "tool length", "vmc", "st lathe", "haas post"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Haas CNC control: G54/G154 offsets, tool lengths, G187 and the settings that catch people out", "description": "The Haas dialect (close to Fanuc) for mills: G54–G59, G110–G129 and G154 P1–P99 offsets, G43 and Setting 15, G187 contouring accuracy, G47 engraving and a first-part routine.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Pick the Haas post in CAM (Fusion, Mastercam and other common CAM systems ship Haas posts; take the one for th", "text": "Pick the Haas post in CAM (Fusion, Mastercam and other common CAM systems ship Haas posts; take the one for the machine and its version, see Post processors )."}, {"@type": "HowToStep", "name": "Measure tools (setter or probe, see On-machine probing ) and check every T has its H length", "text": "Measure tools (setter or probe, see On-machine probing ) and check every T has its H length."}, {"@type": "HowToStep", "name": "Set the work offset in Handle Jog on the offsets screen, or with the probe (see Work offsets (G54) )", "text": "Set the work offset in Handle Jog on the offsets screen, or with the probe (see Work offsets (G54) )."}, {"@type": "HowToStep", "name": "Load and verify ", "text": "Load and verify : graphics, then single block with reduced feed and rapid."}, {"@type": "HowToStep", "name": "Adjust tool wear (not geometry) to correct a dimension", "text": "Adjust tool wear (not geometry) to correct a dimension."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are Haas and Fanuc the same?", "acceptedAnswer": {"@type": "Answer", "text": "No. The G-code base is very close, but extended offsets, several cycles and all Settings are Haas-specific. Use a Haas post (see Fanuc control )."}}, {"@type": "Question", "name": "Where is the official code list?", "acceptedAnswer": {"@type": "Answer", "text": "In Haas’s online operator’s manual (G-codes, M-codes and Settings sections) and the mill programming workbook (PDF)."}}, {"@type": "Question", "name": "How many work offsets can I use?", "acceptedAnswer": {"@type": "Answer", "text": "Six standard plus 99 with G154 P1 – P99 , 105 in all. Note: G110 – G129 don’t add to that; they are the same registers as G154 P1 – P20 (Haas manual and workbook)."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/en/guides/software/">CAD/CAM software and controls</a></li>
+        <li><a href="/en/guides/processes/">Cutting and machining processes</a></li>
+        <li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li>
+        <li><a href="/en/guides/materials/">Materials and grades</a></li>
+        <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explore</p>
+      <ul>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
+        <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
+        <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Legal</p>
+      <ul>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/commande-haas-cnc/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/haas-cnc-control/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

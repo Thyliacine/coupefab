@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fiber laser cutting: assist gas, thicknesses, safety and choosing — CoupeFab</title>
 <meta name="description" content="How a fiber laser cuts, oxygen versus nitrogen versus compressed air, what makes edge quality, class 4 laser safety and how it differs from plasma — to decide with your eyes open.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/fiber-laser-cutting/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/fiber-laser-cutting/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/laser-fibre/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/laser-fibre/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/fiber-laser-cutting/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/fiber-laser-cutting/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/laser-fibre/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/laser-fibre/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fiber laser cutting: assist gas, thicknesses, safety and choosing — CoupeFab">
 <meta property="og:description" content="How a fiber laser cuts, oxygen versus nitrogen versus compressed air, what makes edge quality, class 4 laser safety and how it differs from plasma — to decide with your eyes open.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/fiber-laser-cutting/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/fiber-laser-cutting/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/laser-fibre/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/fiber-laser-cutting/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,91 +126,109 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">Fiber laser</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.vercel.app/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "Fiber laser"}]}</script>
-<article class="guide" data-guide="fiber-laser">
-  <header class="guide-head">
-    <p class="kicker">Process · thermal cutting</p>
-    <h1>Fiber laser cutting: assist gas, thicknesses, safety and choosing</h1>
-    <p class="guide-lede">How a fiber laser cuts, oxygen versus nitrogen versus compressed air, what makes edge quality, class 4 laser safety and how it differs from plasma — to decide with your eyes open.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Beginner</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="fiber-laser" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">Fiber laser</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.ca/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "Fiber laser"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/cut-quality-troubleshooting/">Path · Cut quality and troubleshooting</a><span class="c-lesson-n">Lesson 4 of 8</span></p>
+        <p class="kicker">Process · thermal cutting</p>
+        <h1>Fiber laser cutting: assist gas, thicknesses, safety and choosing</h1>
+        <p class="guide-lede">How a fiber laser cuts, oxygen versus nitrogen versus compressed air, what makes edge quality, class 4 laser safety and how it differs from plasma — to decide with your eyes open.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Beginner</li><li>7 min</li><li>7 modules</li><li>Quiz · 5</li><li>Perspective : shop mechanic</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — Assist gas changes everything</li><li>Module 2 — Edge quality: the factors</li><li>Module 3 — Estimating cut time</li><li>Module 4 — Laser or plasma?</li><li>Module 5 — Laser safety</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>fiber laser</li><li>laser cutting</li><li>assist gas</li><li>nitrogen</li><li>oxygen</li><li>lightburn</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/cnc-shop-safety/">Safety and CNESST</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#assist-gas-changes-everything">Assist gas changes everything</a></li><li><a href="#edge-quality-the-factors">Edge quality: the factors</a></li><li><a href="#laser-or-plasma">Laser or plasma?</a></li><li><a href="#laser-safety">Laser safety</a></li><li><a href="#small-hobby-lasers-and-engravers">Small “hobby” lasers and engravers</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-assist-gas-changes-everything" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Assist gas changes everything</span></a></li><li><a href="#module-2-edge-quality-the-factors" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Edge quality: the factors</span></a></li><li><a href="#module-3-estimating-cut-time" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Estimating cut time</span></a></li><li><a href="#module-4-laser-or-plasma" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Laser or plasma?</span></a></li><li><a href="#module-5-laser-safety" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Laser safety</span></a></li><li><a href="#common-mistakes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#quebec-shops"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Quebec shops offering this service</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>A fiber laser focuses an infrared beam (around 1 µm wavelength) onto a tiny spot; an <strong>assist gas</strong> blows out the molten metal. The result: narrow kerf, crisp small features, little bevel, and very high speeds on thin sheet. Entry price and safety requirements are higher than plasma.</p>
-<h2 id="assist-gas-changes-everything">Assist gas changes everything</h2>
+<section class="c-voice" aria-label="From the shop mechanic"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>From the shop mechanic</p><p class="c-voice-t">On a fiber laser, assist gas decides almost as much as power. Oxygen helps cut thick steel but oxidises the edge; nitrogen leaves a clean edge, ready to weld or paint. And a dirty protective window drops quality faster than any setting.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Inspect the protective window at the start of every shift.</li><li>For a powder-coated part, ask for a nitrogen cut or plan to remove the oxide.</li></ul></div></section>
+<p>A fiber laser focuses an infrared beam (around 1 µm wavelength) onto a tiny spot; an <strong>assist gas</strong> blows away the molten metal. The result: a narrow kerf, crisp small details, little bevel and very high speeds in thin sheet. Entry price and safety demands are higher than for plasma. This guide covers gas choice, edge-quality factors, a cut-time estimate, the comparison with plasma, and safety.</p>
+<h2 id="module-1-assist-gas-changes-everything" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Assist gas changes everything</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Gas</th><th>Effect</th><th>Typical use</th></tr></thead><tbody>
-<tr><td>Oxygen</td><td>Exothermic reaction helps cutting; oxidized edge</td><td>Carbon steel, especially thicker</td></tr>
-<tr><td>Nitrogen</td><td>Inert gas, oxide-free bright edge</td><td>Stainless, aluminum, steel when the edge must be welded or painted without prep</td></tr>
-<tr><td>Compressed air</td><td>Economic compromise (contains nitrogen and oxygen)</td><td>Thin sheet, when the maker allows it</td></tr>
+<thead><tr><th>Gas</th><th>Effect (per Trumpf)</th><th>Stated pressure</th><th>Typical use</th></tr></thead><tbody>
+<tr><td>Oxygen (flame cutting)</td><td>Heated metal burns; the reaction releases up to <strong>5 times</strong> the laser energy; oxidized edge</td><td>Up to 6 bar</td><td>Mild steel, including over 30 mm</td></tr>
+<tr><td>Nitrogen or argon (fusion cutting)</td><td>Inert gas blows out molten metal; <strong>oxide-free edge</strong>; the laser supplies all the energy</td><td>2 to 20 bar</td><td>Stainless, aluminum, steel to be welded or painted without prep</td></tr>
+<tr><td>Compressed air</td><td>Economical compromise (nitrogen + oxygen)</td><td>Per manufacturer</td><td>Thin sheet, when the manufacturer allows it</td></tr>
 </tbody></table></div>
-<p>High-pressure nitrogen uses a lot of gas: it is often the top running cost after electricity. Makers publish parameter tables by power, gas and thickness: use your machine’s.</p>
-<h2 id="edge-quality-the-factors">Edge quality: the factors</h2>
-<ul><li><strong>Focus position</strong> and nozzle choice.</li><li><strong>Gas pressure and purity.</strong></li><li><strong>Speed</strong>: too slow = burr and burning; too fast = no break-through.</li><li><strong>Protective window cleanliness</strong>: a dirty window drops quality instantly.</li><li><strong>Sheet condition</strong>: mill scale, oil, plastic film (film side per the maker’s advice).</li></ul>
-<h2 id="laser-or-plasma">Laser or plasma?</h2>
+<p>In practice: with nitrogen, high speeds are only reached in thin sheet, and piercing is harder; some machines pierce with oxygen then switch to nitrogen. High-pressure nitrogen uses a lot of gas, often one of the first operating-cost items. Use your machine’s parameter tables (power, gas, thickness).</p>
+<h2 id="module-2-edge-quality-the-factors" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Edge quality: the factors</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Factor</th><th>Symptom when wrong</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Focus position, nozzle</td><td>Rough edge, dross</td><td>Back to the manufacturer’s table, check nozzle centering</td></tr>
+<tr><td>Gas pressure and purity</td><td>Yellowed edge (nitrogen), dross</td><td>Check pressure, purity and leaks</td></tr>
+<tr><td>Speed</td><td>Too slow: dross and burning; too fast: cut doesn’t go through</td><td>Adjust in small steps</td></tr>
+<tr><td>Protective window</td><td>Sudden quality drop on every part</td><td>Inspect and clean or replace</td></tr>
+<tr><td>Sheet condition</td><td>Spatter, failed pierces</td><td>Clean sheet; plastic film on the recommended side</td></tr>
+</tbody></table></div>
+<h2 id="module-3-estimating-cut-time" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Estimating cut time</h2>
+<p>Time ≈ cut length ÷ speed + number of pierces × pierce time.</p>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>12 × 12 in plate with 8 holes of 3/4 in</strong> (illustrative speeds and pierce times; use your table’s).</p>
+<ul><li>Length: 4 × 12 + 8 × π × 0.75 ≈ <strong>66.8 in</strong>; 9 pierces.</li><li>Thin sheet, 400 in/min, 0.5 s pierce: 66.8 ÷ 400 × 60 ≈ 10.0 s + 4.5 s ≈ <strong>14.5 s</strong>.</li><li>Thicker sheet, 100 in/min, 1.5 s pierce: 40.1 s + 13.5 s ≈ <strong>54 s</strong>.</li><li>Piercing is a third of the time in thin sheet: fewer pierces (chain cutting, see <a href="/en/guides/nesting/">Nesting</a>) pays off fast.</li></ul></aside>
+<h2 id="module-4-laser-or-plasma" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Laser or plasma?</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Criterion</th><th>Fiber laser</th><th>Plasma</th></tr></thead><tbody>
 <tr><td>Small holes, detail</td><td>Excellent</td><td>Limited (taper)</td></tr>
-<tr><td>Bevel</td><td>Very low</td><td>Present, depends on source quality</td></tr>
-<tr><td>Thick plate</td><td>Possible with power, high cost</td><td>Strong, economical</td></tr>
+<tr><td>Bevel</td><td>Very small</td><td>Present, depends on source quality</td></tr>
+<tr><td>Thick plate</td><td>Possible depending on power, high cost</td><td>Strong, economical</td></tr>
 <tr><td>Purchase cost</td><td>High</td><td>Low to medium</td></tr>
 <tr><td>Safety</td><td>Class 4: enclosure or controlled area</td><td>UV arc, fumes, noise</td></tr>
 </tbody></table></div>
-<h2 id="laser-safety">Laser safety</h2>
-<p>Industrial cutting lasers are <strong>class 4</strong>: the direct or reflected beam can injure eyes and skin and start fires. An <strong>enclosed</strong>, interlocked machine can be classified class 1 overall in normal operation. Basics: enclosure or controlled area, working interlocks, wavelength-specific eyewear for open-beam service, fume extraction, a suitable extinguisher. References: IEC 60825-1 and ANSI Z136.1; in Quebec, CNESST publishes radiation guidance. See <a href="/en/guides/cnc-shop-safety/">Safety</a>.</p>
-<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Copper and brass are highly reflective: fiber lasers cut them better than CO₂ lasers, but back-reflection can damage the source if parameters and protections are not the maker’s.</p></aside>
-<h2 id="small-hobby-lasers-and-engravers">Small “hobby” lasers and engravers</h2>
-<p>Low-power diode or fiber (galvo) engravers engrave and mark; they do not cut steel sheet. Their common software is LightBurn (see <a href="/en/guides/lightburn-laser/">LightBurn</a>).</p>
-<h2 id="faq">FAQ</h2>
+<p>See also <a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a>.</p>
+<h2 id="module-5-laser-safety" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Laser safety</h2>
+<p>Industrial cutting lasers are <strong>class 4</strong>: the direct or reflected beam can injure eyes and skin and start fires. An <strong>enclosed</strong>, interlocked machine can be classified class 1 overall in normal operation. Basics: enclosure or controlled area, working interlocks, wavelength-specific eyewear for open-beam service, fume extraction, a suitable extinguisher. References: IEC 60825-1 and ANSI Z136.1. See <a href="/en/guides/cnc-shop-safety/">Safety and CNESST</a>.</p>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Copper and brass are highly reflective: fiber lasers cut them better than CO₂ lasers, but back-reflection can damage the source if parameters and protections aren’t the manufacturer’s.</p></aside>
+<p>Low-power diode or fiber (galvo) engravers engrave and mark; they don’t cut steel sheet. Their common software is LightBurn (see <a href="/en/guides/lightburn-laser/">LightBurn</a>).</p>
+<h2 id="common-mistakes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Cutting a powder-coat part with oxygen</td><td>Oxide makes the coating flake</td><td>Nitrogen, or remove oxide before coating</td></tr>
+<tr><td>Comparing machines on maximum thickness</td><td>Quality capacity overstated</td><td>Compare thickness cut <strong>at the quality you need</strong></td></tr>
+<tr><td>Ignoring the protective window</td><td>Quality drops, optics damaged</td><td>Inspect every shift</td></tr>
+<tr><td>Cutting copper without manufacturer parameters</td><td>Back-reflection, damaged source</td><td>Manufacturer parameters and protections</td></tr>
+<tr><td>Forgetting pierce time in a quote</td><td>Time underestimated</td><td>Add pierces × pierce time</td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Checklist</h2>
+<ul class="checklist"><li>Manufacturer’s parameter table for power, gas and thickness</li><li>Right assist gas at the planned pressure and purity</li><li>Focus position and nozzle checked</li><li>Clean protective window</li><li>Clean sheet; plastic film on the recommended side</li><li>Copper and brass: manufacturer parameters and protections</li><li>Enclosure and interlocks intact (class 4 laser)</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Oxygen: carbon steel, especially thick, oxidised edge. Nitrogen: stainless, aluminum, oxide-free edge. Air: thin sheet, if the maker allows.</li><li>Edge quality: focus, nozzle, gas pressure and purity, speed, window cleanliness.</li><li>Too slow: dross and burning; too fast: no break-through.</li><li>Time ≈ length ÷ speed + pierces × pierce time; in thin sheet, piercing can be a third of the time.</li><li>Oxygen up to 6 bar (reaction up to 5 times the laser energy); nitrogen 2 to 20 bar (oxide-free edge), per Trumpf.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Which gas for a bright, oxide-free stainless edge?</legend><label class="c-opt"><input type="radio" name="fiber-laser-q1" value="2"><span>Argon only</span></label><label class="c-opt"><input type="radio" name="fiber-laser-q1" value="0"><span>Oxygen</span></label><label class="c-opt"><input type="radio" name="fiber-laser-q1" value="1" data-ok><span>Nitrogen</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Nitrogen</strong> Nitrogen is inert and leaves a clean edge.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Quality suddenly drops on every part. First check?</legend><label class="c-opt"><input type="radio" name="fiber-laser-q2" value="2"><span>Sheet price</span></label><label class="c-opt"><input type="radio" name="fiber-laser-q2" value="0" data-ok><span>The protective lens or window</span></label><label class="c-opt"><input type="radio" name="fiber-laser-q2" value="1"><span>The DXF</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>The protective lens or window</strong> A dirty window drops quality quickly.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Cut doesn’t go through. Likely cause?</legend><label class="c-opt"><input type="radio" name="fiber-laser-q3" value="2"><span>Too much nitrogen</span></label><label class="c-opt"><input type="radio" name="fiber-laser-q3" value="1" data-ok><span>Too fast</span></label><label class="c-opt"><input type="radio" name="fiber-laser-q3" value="0"><span>Too slow</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Too fast</strong> Too fast and the beam can’t get through.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>66.8 in of cut at 400 in/min and 9 pierces of 0.5 s. Estimated time?</legend><label class="c-opt"><input type="radio" name="fiber-laser-q4" value="0"><span>About 10 s</span></label><label class="c-opt"><input type="radio" name="fiber-laser-q4" value="1" data-ok><span>About 14.5 s</span></label><label class="c-opt"><input type="radio" name="fiber-laser-q4" value="2"><span>About 54 s</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>About 14.5 s</strong> 10.0 s cutting + 4.5 s piercing ≈ 14.5 s.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>Why is thick steel cut with oxygen?</legend><label class="c-opt"><input type="radio" name="fiber-laser-q5" value="2"><span>Oxygen is inert</span></label><label class="c-opt"><input type="radio" name="fiber-laser-q5" value="1" data-ok><span>The oxidation reaction adds a lot of energy</span></label><label class="c-opt"><input type="radio" name="fiber-laser-q5" value="0"><span>The edge is oxide-free</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>The oxidation reaction adds a lot of energy</strong> Per Trumpf, the reaction releases up to 5 times the laser energy.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="how-thick-does-an-x-kw-laser-cut">How thick does an X kW laser cut?</h3>
-<p>It depends on material, gas and target quality. Makers publish tables by power; compare the <strong>quality</strong> capacity, not the maximum.</p>
+<p>It depends on material, gas and target quality. Manufacturers publish tables by power; compare <strong>quality</strong> capacity, not maximum capacity.</p>
 <h3 id="do-i-need-a-different-dxf">Do I need a different DXF?</h3>
 <p>No, but laser allows finer detail: make sure small features are intended. See <a href="/en/guides/dxf-best-practices/">DXF best practices</a>.</p>
-<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Quebec laser job shops that accept subcontracting (named only with their agreement).</li><li>Your experience comparing laser and plasma on real parts.</li></ul>
+<section class="shops"><h2 id="quebec-shops">Quebec shops offering this service</h2><ul class="shop-grid"><li class="shop"><div class="shop-h"><strong>Nitek Laser</strong></div><p class="shop-city">Nicolet, QC</p><p class="shop-d">Laser cutting and precision chamfering for welding.</p><a class="shop-link" href="https://niteklaser.com/" rel="noopener" target="_blank">niteklaser.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>Quéfer</strong></div><p class="shop-city">Saint-Pie, QC</p><p class="shop-d">Fiber laser sheet cutting, formats up to 60 × 120 in.</p><a class="shop-link" href="https://www.quefer.com/nos-expertises/decoupe-laser/" rel="noopener" target="_blank">quefer.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>Soudure NT</strong></div><p class="shop-city">Saint-Télesphore, QC</p><p class="shop-d">3000 W fiber laser (5 × 10 ft), 160-ton CNC bending and MIG/TIG welding.</p><a class="shop-link" href="https://soudurent.com/" rel="noopener" target="_blank">soudurent.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>uMake</strong></div><p class="shop-city">Montréal, QC</p><p class="shop-d">Online factory: laser, waterjet, CNC routing and bending with instant quotes.</p><a class="shop-link" href="https://www.umake.ca/fr" rel="noopener" target="_blank">umake.ca <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li></ul><p class="shop-note">Shops are listed free of charge and in no order of preference (alphabetical). Services checked on each shop’s official website on November 26, 2026; confirm capacity and lead time before ordering.</p></section><section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Quebec laser shops that accept subcontract work (to be named only with their agreement).</li><li>Real speeds and pierce times to replace the illustrative values in the example.</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://webstore.iec.ch/en/publication/3587" class="ext" rel="noopener">IEC 60825-1 — Safety of laser products</a>, consulted November 26, 2026.</li><li><a href="https://www.lia.org/resources/laser-safety-information/laser-safety-standards/ansi-z136-standards/z136-1" class="ext" rel="noopener">ANSI Z136.1 — Safe Use of Lasers (Laser Institute of America)</a>.</li><li><a href="https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/ventilation-lieux-travail" class="ext" rel="noopener">CNESST — Workplace ventilation (French)</a>.</li></ul></section>
+<ul><li><a href="https://www.trumpf.com/en_INT/solutions/applications/laser-cutting/fusion-cutting/" class="ext" rel="noopener">Trumpf — Fusion cutting</a>: nitrogen or argon, 2 to 20 bar, oxide-free edge. Consulted November 28, 2026.</li><li><a href="https://www.trumpf.com/en_INT/solutions/applications/laser-cutting/flame-cutting/" class="ext" rel="noopener">Trumpf — Flame cutting</a>: oxygen up to 6 bar, up to 5 times the laser energy, over 30 mm. Consulted November 28, 2026.</li><li><a href="https://www.airproducts.co.uk/applications/laser/assist-gas-options" class="ext" rel="noopener">Air Products — Laser assist gases: what are the options?</a>: oxygen for mild steel (exothermic reaction, oxidized edge), high-pressure nitrogen for an oxide-free edge. Consulted November 28, 2026.</li><li><a href="https://webstore.iec.ch/en/publication/3587" class="ext" rel="noopener">IEC 60825-1 — Safety of laser products</a>, consulted November 28, 2026.</li><li><a href="https://www.lia.org/resources/laser-safety-information/laser-safety-standards/ansi-z136-standards/z136-1" class="ext" rel="noopener">ANSI Z136.1 — Safe Use of Lasers (Laser Institute of America)</a>, consulted November 28, 2026.</li></ul></section>
 <aside class="price-cta"><div><p class="price-cta-k">CoupeFab tool</p><p class="price-cta-t">Compare material prices</p><p>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</p></div><a class="btn" href="/en/sheet-prices/">Open the price tool</a></aside>
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/nesting/" rel="prev"><span>← Previous lesson</span><strong>Nesting</strong></a><a class="c-pn c-next" href="/en/guides/laser-troubleshooting-dross-burning/" rel="next"><span>Next lesson →</span><strong>Laser: dross and burning</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/cnc-plasma-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 3 min read</span><strong>CNC plasma cutting: how it works and how to start right</strong><span class="card-desc">How the plasma arc works, air versus high-definition plasma, torch height control (THC), water or downdraft table, software chain and settings: the overview to choose well and nail your first cuts.</span></a><a class="gcard" href="/en/guides/lightburn-laser/" data-hub="software"><span class="card-meta">Software · laser · Beginner · 3 min read</span><strong>LightBurn: set up your laser, layers and cut settings</strong><span class="card-desc">Core or Pro depending on the controller (GCode, Ruida DSP, galvo), adding the machine, colour layers, speed and power, material test grid and kerf offset.</span></a><a class="gcard" href="/en/guides/nesting/" data-hub="fundamentals"><span class="card-meta">Fundamentals · sheet metal · Intermediate · 3 min read</span><strong>Nesting: more parts per sheet without risking the cut</strong><span class="card-desc">Spacing, edge margin, rotation, reusable remnants, common-line cutting and cut order: the method to use every sheet better, in SheetCam, ProNest or another CAM.</span></a><a class="gcard" href="/en/guides/cnc-shop-safety/" data-hub="shop"><span class="card-meta">Shop · safety · Beginner · 3 min read</span><strong>CNC shop safety: PPE, fumes, noise, radiation and CNESST pointers</strong><span class="card-desc">The hazards specific to plasma and laser cutting, routing and bending, the right protective equipment, capturing fumes at the source, and CNESST and RSST references in Quebec.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/cnc-plasma-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 7 min read</span><strong>CNC plasma cutting: how it works and how to start right</strong><span class="card-desc">How the plasma arc works, air versus high-definition plasma, torch height control (THC), water or downdraft table, software chain and settings: the overview to choose well and nail your first cuts.</span></a><a class="gcard" href="/en/guides/lightburn-laser/" data-hub="software"><span class="card-meta">Software · laser · Beginner · 7 min read</span><strong>LightBurn: set up your laser, layers and cut settings</strong><span class="card-desc">Core or Pro depending on the controller (GCode, Ruida DSP, galvo), adding the machine, colour layers, speed and power, material test grid and kerf offset.</span></a><a class="gcard" href="/en/guides/nesting/" data-hub="fundamentals"><span class="card-meta">Fundamentals · sheet metal · Intermediate · 4 min read</span><strong>Nesting: more parts per sheet without risking the cut</strong><span class="card-desc">Spacing, edge margin, rotation, reusable remnants, common-line cutting and cut order: the method to use every sheet better, in SheetCam, ProNest or another CAM.</span></a><a class="gcard" href="/en/guides/cnc-shop-safety/" data-hub="shop"><span class="card-meta">Shop · safety · Beginner · 6 min read</span><strong>CNC shop safety: PPE, fumes, noise, radiation and CNESST pointers</strong><span class="card-desc">The hazards specific to plasma and laser cutting, routing and bending, the right protective equipment, capturing fumes at the source, and CNESST and RSST references in Quebec.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fiber laser cutting: assist gas, thicknesses, safety and choosing", "description": "How a fiber laser cuts, oxygen versus nitrogen versus compressed air, what makes edge quality, class 4 laser safety and how it differs from plasma — to decide with your eyes open.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/fiber-laser-cutting/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/fiber-laser-cutting/", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["fiber laser", "laser cutting", "assist gas", "nitrogen", "oxygen", "lightburn", "safety", "class 4"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How thick does an X kW laser cut?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on material, gas and target quality. Makers publish tables by power; compare the quality capacity, not the maximum."}}, {"@type": "Question", "name": "Do I need a different DXF?", "acceptedAnswer": {"@type": "Answer", "text": "No, but laser allows finer detail: make sure small features are intended. See DXF best practices ."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fiber laser cutting: assist gas, thicknesses, safety and choosing", "description": "How a fiber laser cuts, oxygen versus nitrogen versus compressed air, what makes edge quality, class 4 laser safety and how it differs from plasma — to decide with your eyes open.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/fiber-laser-cutting/", "mainEntityOfPage": "https://coupefab.ca/en/guides/fiber-laser-cutting/", "proficiencyLevel": "Beginner", "educationalLevel": "Beginner", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — Assist gas changes everything", "Module 2 — Edge quality: the factors", "Module 3 — Estimating cut time", "Module 4 — Laser or plasma?", "Module 5 — Laser safety"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["fiber laser", "laser cutting", "assist gas", "nitrogen", "oxygen", "lightburn", "safety", "class 4"], "isPartOf": {"@type": "Course", "name": "Cut quality and troubleshooting", "url": "https://coupefab.ca/en/guides/paths/cut-quality-troubleshooting/", "description": "Dross, bevel, THC hunting, nesting, fiber laser, oxyfuel and waterjet: diagnose and pick the right process.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How thick does an X kW laser cut?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on material, gas and target quality. Manufacturers publish tables by power; compare quality capacity, not maximum capacity."}}, {"@type": "Question", "name": "Do I need a different DXF?", "acceptedAnswer": {"@type": "Answer", "text": "No, but laser allows finer detail: make sure small features are intended. See DXF best practices ."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -183,27 +239,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/laser-fibre/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/fiber-laser-cutting/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

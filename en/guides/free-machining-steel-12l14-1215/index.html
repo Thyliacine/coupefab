@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free-machining steels 12L14 and 1215: machinability, limits and when to avoid them — CoupeFab</title>
 <meta name="description" content="Why 12L14 (leaded) and 1215 (resulfurized) machine much faster than 1018, and why you shouldn’t weld them or use them everywhere. Comparison and selection.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/free-machining-steel-12l14-1215/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/free-machining-steel-12l14-1215/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/acier-decolletage-12l14-1215/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/acier-decolletage-12l14-1215/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/free-machining-steel-12l14-1215/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/free-machining-steel-12l14-1215/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/acier-decolletage-12l14-1215/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/acier-decolletage-12l14-1215/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free-machining steels 12L14 and 1215: machinability, limits and when to avoid them — CoupeFab">
 <meta property="og:description" content="Why 12L14 (leaded) and 1215 (resulfurized) machine much faster than 1018, and why you shouldn’t weld them or use them everywhere. Comparison and selection.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/free-machining-steel-12l14-1215/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/free-machining-steel-12l14-1215/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/acier-decolletage-12l14-1215/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/free-machining-steel-12l14-1215/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,93 +126,111 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/materials/">Materials and grades</a></li><li aria-current="page">12L14 and 1215 (free-machining)</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Materials and grades", "item": "https://coupefab.vercel.app/en/guides/materials/"}, {"@type": "ListItem", "position": 4, "name": "12L14 and 1215 (free-machining)"}]}</script>
-<article class="guide" data-guide="free-machining-12l14">
-  <header class="guide-head">
-    <p class="kicker">Materials · free-machining steels</p>
-    <h1>Free-machining steels 12L14 and 1215: machinability, limits and when to avoid them</h1>
-    <p class="guide-lede">Why 12L14 (leaded) and 1215 (resulfurized) machine much faster than 1018, and why you shouldn’t weld them or use them everywhere. Comparison and selection.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Intermediate</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="free-machining-12l14" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/materials/">Materials and grades</a></li><li aria-current="page">12L14 and 1215 (free-machining)</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Materials and grades", "item": "https://coupefab.ca/en/guides/materials/"}, {"@type": "ListItem", "position": 4, "name": "12L14 and 1215 (free-machining)"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/materials/">Materials and grades</a></p>
+        <p class="kicker">Materials · free-machining steels</p>
+        <h1>Free-machining steels 12L14 and 1215: machinability, limits and when to avoid them</h1>
+        <p class="guide-lede">Why 12L14 (leaded) and 1215 (resulfurized) machine much faster than 1018, and why you shouldn’t weld them or use them everywhere. Comparison and selection.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>7 min</li><li>7 modules</li><li>Quiz · 4</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — What the additions do</li><li>Module 2 — Comparison</li><li>Module 3 — The cycle-time gain by the numbers</li><li>Module 4 — When to choose them, when to avoid them</li><li>Module 5 — Machining in practice</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>12l14</li><li>1215</li><li>1117</li><li>1144</li><li>free machining</li><li>leaded steel</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/metal-grades/">Metal grades</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#comparison">Comparison</a></li><li><a href="#when-to-choose-them">When to choose them</a></li><li><a href="#when-to-avoid-them">When to avoid them</a></li><li><a href="#machining-in-practice">Machining in practice</a></li><li><a href="#checklist">Checklist</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-what-the-additions-do" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — What the additions do</span></a></li><li><a href="#module-2-comparison" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Comparison</span></a></li><li><a href="#module-3-the-cycle-time-gain-by-the-numbers" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — The cycle-time gain by the numbers</span></a></li><li><a href="#module-4-when-to-choose-them-when-to-avoid-them" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — When to choose them, when to avoid them</span></a></li><li><a href="#module-5-machining-in-practice" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Machining in practice</span></a></li><li><a href="#common-mistakes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p><strong>Free-machining</strong> steels are designed for production machining (automatic lathes, Swiss-type machines): their additions (sulfur, phosphorus, <strong>lead</strong> for 12L14) break up the chip, lower cutting forces and improve finish. In exchange they lose weldability and ductility.</p>
-<h2 id="comparison">Comparison</h2>
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">12L14 is the steel that sets the pace in screw-machine work: chips that break on their own, clean finish, high speeds. But it suits no part that is welded, bent or impact-loaded. When the customer rules out lead, 1215 takes over.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Check the print for welding or case hardening before choosing a free-machining steel.</li><li>Extract fumes and don’t grind 12L14 unprotected: it contains lead.</li></ul></div></section>
+<p><strong>Free-machining</strong> steels are designed for production machining (automatic lathes, Swiss-type screw machines): their additions (sulfur, phosphorus and <strong>lead</strong> for 12L14) break up the chip, reduce cutting forces and improve finish. In exchange they lose weldability, ductility and impact resistance. This guide explains what the additions do, compares 12L14 with 1215, 1018 and 1144, puts numbers on the cycle-time gain and lists when not to use them.</p>
+<h2 id="module-1-what-the-additions-do" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — What the additions do</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Criterion</th><th>12L14</th><th>1215</th><th>1018 (reference)</th></tr></thead><tbody>
-<tr><td>Additions</td><td>Sulfur + <strong>lead</strong></td><td>Sulfur + phosphorus (lead-free)</td><td>—</td></tr>
-<tr><td>Machinability (B1112 = 100, distributor tables)</td><td>~160–180%</td><td>~135%</td><td>~70–78%</td></tr>
-<tr><td>Chip control</td><td>Excellent</td><td>Very good</td><td>Long chips</td></tr>
-<tr><td>Weldability</td><td><strong>Avoid</strong> (porosity, cracking, lead fumes)</td><td>Poor</td><td>Good</td></tr>
-<tr><td>Case hardening</td><td>Possible but less predictable</td><td>Possible, limited</td><td>Classic</td></tr>
-<tr><td>Uses</td><td>Non-critical screw-machine parts: fittings, pins, bushings</td><td>Same when lead is excluded</td><td>General and welded parts</td></tr>
+<thead><tr><th>Element (12L14, wt %)</th><th>Content</th><th>Effect</th></tr></thead><tbody>
+<tr><td>Carbon</td><td>0.15 max</td><td>Mild steel, no through-hardening</td></tr>
+<tr><td>Manganese</td><td>0.85–1.15</td><td>Forms sulfides with the sulfur</td></tr>
+<tr><td>Sulfur</td><td>0.26–0.35</td><td>Manganese sulfide inclusions that break chips</td></tr>
+<tr><td>Phosphorus</td><td>0.04–0.09</td><td>More brittle chip, better finish</td></tr>
+<tr><td><strong>Lead</strong></td><td>0.15–0.35</td><td>Fine particles that lubricate the edge and cut forces</td></tr>
 </tbody></table></div>
-<h2 id="when-to-choose-them">When to choose them</h2>
-<ul><li>Large runs of turned parts where cycle time drives price.</li><li>Parts that aren’t welded and don’t see severe impact or fatigue.</li><li><strong>1215</strong> when a requirement (customer, environment) excludes lead.</li></ul>
-<h2 id="when-to-avoid-them">When to avoid them</h2>
-<ul><li>Any <strong>welded</strong> or brazed part.</li><li>Safety, impact or fatigue parts: prefer a heat-treated alloy steel (see <a href="/en/guides/4140-vs-4340-steel/">4140 vs 4340</a>) or 1144 per the specification.</li><li>Food contact or potable water with lead: check applicable requirements.</li></ul>
-<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Machining or heating 12L14 releases lead into chips and fumes: hygiene, ventilation and chip handling per health and safety rules (see <a href="/en/guides/cnc-shop-safety/">Safety and CNESST</a>).</p></aside>
-<h2 id="machining-in-practice">Machining in practice</h2>
-<ul><li>Higher speeds and feeds than 1018, per tool makers’ data (see <a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a>).</li><li>Very good surface finish in turning; ideal for Swiss-type work (see <a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a>).</li><li>Lead doesn’t stop tool wear: track tool life (see <a href="/en/guides/tool-life-wear/">Tool life</a>).</li></ul>
-<h2 id="checklist">Checklist</h2>
-<ul class="checklist"><li>The part won’t be welded or brazed</li><li>No “lead-free” requirement (otherwise 1215)</li><li>Loading compatible (no critical impact or fatigue)</li><li>Material certificate if traceability is required</li><li>Compare published prices in the <a href="/en/sheet-prices/">price comparison tool</a></li></ul>
-<h2 id="common-mistakes">Common mistakes</h2>
+<p>Close equivalents: UNS G12144, 11SMnPb30 (1.0718) in Europe, SUM24L in Japan. <strong>1215</strong> has the same sulfur-phosphorus base, <strong>without lead</strong>.</p>
+<h2 id="module-2-comparison" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Comparison</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Mistake</th><th>Consequence</th></tr></thead><tbody>
-<tr><td>Welding a 12L14 bracket</td><td>Porous, cracked weld</td></tr>
-<tr><td>Swapping 1018 for 12L14 without asking the designer</td><td>Reduced ductility and impact resistance</td></tr>
-<tr><td>Mixed bars in stock</td><td>A 12L14 part welded by mistake; mark bar ends</td></tr>
+<thead><tr><th>Criterion</th><th>12L14</th><th>1215</th><th>1018</th><th>1144</th></tr></thead><tbody>
+<tr><td>Lead</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>Machinability (B1112 = 100 basis)</td><td>~160–170%</td><td>~135%</td><td>~78%</td><td>~76% (83% stress-proof)</td></tr>
+<tr><td>Chip control</td><td>Excellent</td><td>Very good</td><td>Long chips</td><td>Good</td></tr>
+<tr><td>Weldability</td><td><strong>Avoid</strong></td><td>Poor</td><td>Good</td><td>Poor</td></tr>
+<tr><td>Typical yield (cold drawn)</td><td>~60 ksi (415 MPa)</td><td>~60 ksi</td><td>~54 ksi</td><td>100 ksi (690 MPa) <strong>minimum</strong> (stress-proof, ASTM A311 Class B)</td></tr>
+<tr><td>Case hardening</td><td>Limited, less predictable</td><td>Limited</td><td>Good</td><td>Induction possible</td></tr>
+<tr><td>Uses</td><td>Fittings, bushings, non-critical pins</td><td>Same, lead-free</td><td>Welded or carburized parts</td><td>Stronger shafts</td></tr>
 </tbody></table></div>
-<h2 id="faq">FAQ</h2>
-<h3 id="how-do-i-recognize-12l14-in-stock">How do I recognize 12L14 in stock?</h3>
-<p>Not by eye: identify bars (end colour code, tag, certificate). A test weld isn’t a method.</p>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p><strong>Two machinability bases.</strong> Distributor tables often use B1112 = 100; the Metals Service Center Institute (MSCI) table uses 1212 = 100 (1018 at 70, 1213/1215 at 136, 12L15 at 170). Orders of magnitude agree, but don’t mix figures from two tables.</p></aside>
+<h2 id="module-3-the-cycle-time-gain-by-the-numbers" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — The cycle-time gain by the numbers</h2>
+<p>The machinability index is roughly a <strong>relative cutting speed</strong> for equal tool life.</p>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>20 mm dia bushing, 30 mm turning length, 0.15 mm/rev feed</strong> (illustrative values; use the speeds from your tool’s data sheet).</p>
+<ul><li>1018 at 120 m/min: n = 1,000 × 120 ÷ (π × 20) ≈ <strong>1,910 RPM</strong>; time = 30 ÷ (0.15 × 1,910) ≈ <strong>6.3 s</strong>.</li><li>12L14, speed times 165 ÷ 78 ≈ 2.1 (same B1112 basis): ≈ 254 m/min, ≈ <strong>4,040 RPM</strong>; time ≈ <strong>3.0 s</strong>.</li><li>Over 10,000 parts, that pass drops from 17.5 h to 8.3 h, if the machine can hold that RPM. On a small machine capped at 3,000 RPM, the real gain is smaller.</li></ul></aside>
+<h2 id="module-4-when-to-choose-them-when-to-avoid-them" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — When to choose them, when to avoid them</h2>
+<p><strong>Choose them for:</strong></p>
+<ul><li>Large runs of turned parts where cycle time drives price.</li><li>Non-welded, lightly loaded parts with no impact or severe fatigue.</li><li><strong>1215</strong> when a requirement (customer, regulation, market) rules out lead.</li></ul>
+<p><strong>Avoid them for:</strong></p>
+<ul><li>Any part that is <strong>welded</strong>, brazed or torch-cut: lead fumes, porous and cracked welds.</li><li>Safety, impact or fatigue parts (hitch pins, structural fasteners, lifting hardware): prefer a heat-treated alloy steel (see <a href="/en/guides/4140-vs-4340-steel/">4140 vs 4340</a>) or 1144 per the specification.</li><li>Bent, crimped or flared parts: sulfide stringers split.</li><li>Parts that run hot: lead embrittles steel near its melting point.</li><li>Food or drinking-water contact: check the applicable requirements.</li></ul>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Machining, grinding or heating 12L14 releases lead into chips, dust and fumes: hygiene, ventilation, chip and coolant handling per health and safety rules (see <a href="/en/guides/cnc-shop-safety/">Safety and CNESST</a>).</p></aside>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p>12L14 rusts easily: it is almost always zinc- or nickel-plated, or black-oxided and oiled.</p></aside>
+<h2 id="module-5-machining-in-practice" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Machining in practice</h2>
+<ul><li>Higher speeds and feeds than 1018, per tool makers’ data sheets (see <a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a>).</li><li>Very good turned finish; the benchmark material for Swiss-type work (see <a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a>).</li><li>Lead doesn’t stop tool wear: track tool life (see <a href="/en/guides/tool-life-wear/">Tool life</a>).</li><li>Chips and sludge contain lead: separate bin, disposal per local rules.</li></ul>
+<h2 id="common-mistakes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Welding a 12L14 bracket</td><td>Porous, cracked weld, lead fumes</td><td>1018 or a weldable steel</td></tr>
+<tr><td>Swapping 1018 for 12L14 without the designer</td><td>Less ductility and impact resistance</td><td>Designer sign-off</td></tr>
+<tr><td>Bending or crimping a 12L14 part</td><td>Cracks</td><td>1018</td></tr>
+<tr><td>Mixing bars in stock</td><td>Part welded in 12L14 by mistake</td><td>Mark bar ends</td></tr>
+<tr><td>Comparing indices from two tables</td><td>Wrong choice</td><td>One basis only</td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Checklist</h2>
+<ul class="checklist"><li>Part won’t be welded, brazed or bent</li><li>No “lead-free” requirement (otherwise 1215)</li><li>Loads compatible (no critical impact or fatigue)</li><li>Corrosion coating planned</li><li>Material cert if traceability is required</li><li>Compare published prices in the <a href="/en/sheet-prices/">price comparison tool</a></li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Machinability (B1112 = 100): 12L14 ≈ 160–170%, 1215 ≈ 135%, 1018 ≈ 78% (70% on MSCI’s 1212 basis).</li><li>12L14: sulphur and lead; avoid welding (porosity, cracking, lead fumes).</li><li>1215: lead-free, for customers or standards that exclude lead.</li><li>The machinability index is roughly a relative cutting speed: 165 ÷ 78 ≈ 2.1 times 1018’s speed.</li><li>Two bases coexist (B1112 = 100 and 1212 = 100): don’t mix tables.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">4 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>A screw-machine part that will be welded. 12L14?</legend><label class="c-opt"><input type="radio" name="free-machining-12l14-q1" value="2"><span>TIG only</span></label><label class="c-opt"><input type="radio" name="free-machining-12l14-q1" value="0"><span>Yes, fine</span></label><label class="c-opt"><input type="radio" name="free-machining-12l14-q1" value="1" data-ok><span>No, avoid welding it</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>No, avoid welding it</strong> Porosity, cracking and lead fumes.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>The customer excludes lead. Alternative?</legend><label class="c-opt"><input type="radio" name="free-machining-12l14-q2" value="1"><span>12L14</span></label><label class="c-opt"><input type="radio" name="free-machining-12l14-q2" value="2"><span>Leaded 1018</span></label><label class="c-opt"><input type="radio" name="free-machining-12l14-q2" value="0" data-ok><span>1215</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>1215</strong> 1215 uses sulphur and phosphorus, no lead.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Which steel machines best of the three?</legend><label class="c-opt"><input type="radio" name="free-machining-12l14-q3" value="0" data-ok><span>12L14</span></label><label class="c-opt"><input type="radio" name="free-machining-12l14-q3" value="2"><span>1018</span></label><label class="c-opt"><input type="radio" name="free-machining-12l14-q3" value="1"><span>1215</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>12L14</strong> About 160–170% of the B1112 reference.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>20 mm bushing in 1018 at 120 m/min. Indicative speed in 12L14 (165 vs 78, B1112 basis)?</legend><label class="c-opt"><input type="radio" name="free-machining-12l14-q4" value="2" data-ok><span>About 254 m/min</span></label><label class="c-opt"><input type="radio" name="free-machining-12l14-q4" value="0"><span>120 m/min</span></label><label class="c-opt"><input type="radio" name="free-machining-12l14-q4" value="1"><span>165 m/min</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>About 254 m/min</strong> 120 × 165 ÷ 78 ≈ 254 m/min, to confirm against the tool’s data sheet.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="how-do-i-recognise-12l14-in-stock">How do I recognise 12L14 in stock?</h3>
+<p>Not by eye: identify bars (end colour code, tag, cert). A weld test is not a method.</p>
 <h3 id="is-1215-as-fast-as-12l14">Is 1215 as fast as 12L14?</h3>
-<p>A little slower per published tables, but it avoids lead.</p>
+<p>A little slower per published tables (about 135% versus 160–170% on the B1112 basis), but it avoids lead.</p>
+<h3 id="is-12l14-as-strong-as-1018">Is 12L14 as strong as 1018?</h3>
+<p>Typical cold-drawn strength is similar, but 12L14 is noticeably less ductile and more notch-sensitive.</p>
 <section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Your storage and identification rules for free-machining bar.</li></ul>
+<ul><li>Your storage and identification rules for free-machining bar.</li><li>How we handle 12L14 chips.</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.msci.org/topic/machinability-ratings/" class="ext" rel="noopener">Metals Service Center Institute — Machinability ratings</a>, consulted November 26, 2026.</li><li><a href="https://www.chartersteel.com/documents/technical-pocket-book-guide-digital.pdf" class="ext" rel="noopener">Charter Steel — Technical reference guide (PDF)</a>, consulted November 26, 2026.</li><li><a href="https://www.matgrade.com/materials/aisi-12l14/" class="ext" rel="noopener">MatGrade — AISI 12L14: machinability and 12L14 vs 1215</a>, consulted November 26, 2026.</li></ul></section>
+<ul><li><a href="https://www.msci.org/topic/machinability-ratings/" class="ext" rel="noopener">Metals Service Center Institute — Machinability ratings</a>: 1212 = 100 basis, cold-drawn bars. Consulted November 28, 2026.</li><li><a href="https://www.chartersteel.com/documents/technical-pocket-book-guide-digital.pdf" class="ext" rel="noopener">Charter Steel — Technical reference guide (PDF)</a>.</li><li><a href="https://www.matgrade.com/materials/aisi-12l14/" class="ext" rel="noopener">MatGrade — AISI 12L14: chemistry, machinability, 12L14 vs 1215, 1018 and 1144</a>, consulted November 28, 2026.</li><li><a href="https://www.engineeringtoolbox.com/machinability-metals-d_1450.html" class="ext" rel="noopener">Engineering ToolBox — Machinability of metals (AISI, B1112 = 100)</a>, consulted November 28, 2026.</li><li><a href="https://www.niagaralasalle.com/wp-content/uploads/2024/08/stressproof.pdf" class="ext" rel="noopener">Niagara LaSalle — StressProof (1144, ASTM A311 Class B), PDF data sheet</a>, consulted November 28, 2026.</li></ul></section>
 <aside class="price-cta"><div><p class="price-cta-k">CoupeFab tool</p><p class="price-cta-t">Compare material prices</p><p>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</p></div><a class="btn" href="/en/sheet-prices/">Open the price tool</a></aside>
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/1018-cold-drawn-vs-hot-rolled/" rel="prev"><span>← Previous lesson</span><strong>1018 cold-drawn vs hot-rolled</strong></a><a class="c-pn c-next" href="/en/guides/stainless-steel-303-304-316/" rel="next"><span>Next lesson →</span><strong>Stainless: 303, 304, 316</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/1018-cold-drawn-vs-hot-rolled/" data-hub="materials"><span class="card-meta">Materials · carbon steel · Beginner · 3 min read</span><strong>1018 cold-drawn vs hot-rolled (and A36): tolerances, residual stress and machining</strong><span class="card-desc">1018 cold-drawn (CRS) or hot-rolled (HRS) bar, or A36: finish, tolerances, strength, residual stresses that bow parts machined on one side, case hardening and welding.</span></a><a class="gcard" href="/en/guides/turn-mill-swiss-type-lathes/" data-hub="process"><span class="card-meta">Process · multitasking turning · Advanced · 3 min read</span><strong>Turn-mill machines and Swiss-type lathes: principles, differences and choosing</strong><span class="card-desc">Sliding headstock and guide bushing (Swiss), B-axis and sub-spindle (turn-mill), live tooling, C and Y axes: how these machines work, which parts they suit, and what changes in CAM programming.</span></a><a class="gcard" href="/en/guides/feeds-and-speeds/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Intermediate · 3 min read</span><strong>Feeds and speeds: the formulas, the method, and where the numbers come from</strong><span class="card-desc">Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.</span></a><a class="gcard" href="/en/guides/cnc-lathe/" data-hub="process"><span class="card-meta">Process · machining · Intermediate · 3 min read</span><strong>CNC lathe: constant surface speed, inserts, offsets and threading</strong><span class="card-desc">CNC turning basics: G96/G97 and spindle limit, diameter mode, tool offsets, nose radius, insert choice, jaws and threading, with the costly traps.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/1018-cold-drawn-vs-hot-rolled/" data-hub="materials"><span class="card-meta">Materials · carbon steel · Beginner · 4 min read</span><strong>1018 cold-drawn vs hot-rolled (and A36): tolerances, residual stress and machining</strong><span class="card-desc">1018 cold-drawn (CRS) or hot-rolled (HRS) bar, or A36: finish, tolerances, strength, residual stresses that bow parts machined on one side, case hardening and welding.</span></a><a class="gcard" href="/en/guides/turn-mill-swiss-type-lathes/" data-hub="process"><span class="card-meta">Process · multitasking turning · Advanced · 4 min read</span><strong>Turn-mill machines and Swiss-type lathes: principles, differences and choosing</strong><span class="card-desc">Sliding headstock and guide bushing (Swiss), B-axis and sub-spindle (turn-mill), live tooling, C and Y axes: how these machines work, which parts they suit, and what changes in CAM programming.</span></a><a class="gcard" href="/en/guides/feeds-and-speeds/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Intermediate · 7 min read</span><strong>Feeds and speeds: the formulas, the method, and where the numbers come from</strong><span class="card-desc">Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.</span></a><a class="gcard" href="/en/guides/cnc-lathe/" data-hub="process"><span class="card-meta">Process · machining · Intermediate · 5 min read</span><strong>CNC lathe: constant surface speed, inserts, offsets and threading</strong><span class="card-desc">CNC turning basics: G96/G97 and spindle limit, diameter mode, tool offsets, nose radius, insert choice, jaws and threading, with the costly traps.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Free-machining steels 12L14 and 1215: machinability, limits and when to avoid them", "description": "Why 12L14 (leaded) and 1215 (resulfurized) machine much faster than 1018, and why you shouldn’t weld them or use them everywhere. Comparison and selection.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/free-machining-steel-12l14-1215/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/free-machining-steel-12l14-1215/", "proficiencyLevel": "Intermediate", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["12l14", "1215", "1117", "1144", "free machining", "leaded steel", "resulfurized", "screw machine", "swiss", "machinability", "weldability", "lead", "chip control"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I recognize 12L14 in stock?", "acceptedAnswer": {"@type": "Answer", "text": "Not by eye: identify bars (end colour code, tag, certificate). A test weld isn’t a method."}}, {"@type": "Question", "name": "Is 1215 as fast as 12L14?", "acceptedAnswer": {"@type": "Answer", "text": "A little slower per published tables, but it avoids lead."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Free-machining steels 12L14 and 1215: machinability, limits and when to avoid them", "description": "Why 12L14 (leaded) and 1215 (resulfurized) machine much faster than 1018, and why you shouldn’t weld them or use them everywhere. Comparison and selection.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/free-machining-steel-12l14-1215/", "mainEntityOfPage": "https://coupefab.ca/en/guides/free-machining-steel-12l14-1215/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — What the additions do", "Module 2 — Comparison", "Module 3 — The cycle-time gain by the numbers", "Module 4 — When to choose them, when to avoid them", "Module 5 — Machining in practice"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["12l14", "1215", "1117", "1144", "free machining", "leaded steel", "resulfurized", "screw machine", "swiss", "machinability", "weldability", "lead", "chip control"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I recognise 12L14 in stock?", "acceptedAnswer": {"@type": "Answer", "text": "Not by eye: identify bars (end colour code, tag, cert). A weld test is not a method."}}, {"@type": "Question", "name": "Is 1215 as fast as 12L14?", "acceptedAnswer": {"@type": "Answer", "text": "A little slower per published tables (about 135% versus 160–170% on the B1112 basis), but it avoids lead."}}, {"@type": "Question", "name": "Is 12L14 as strong as 1018?", "acceptedAnswer": {"@type": "Answer", "text": "Typical cold-drawn strength is similar, but 12L14 is noticeably less ductile and more notch-sensitive."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -185,27 +241,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/acier-decolletage-12l14-1215/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/free-machining-steel-12l14-1215/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
