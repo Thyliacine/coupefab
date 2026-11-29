@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cadenassage des machines CNC au Québec : ce que le RSST demande, en clair — CoupeFab</title>
+<meta name="description" content="Quand cadenasser une fraiseuse, un tour, une table plasma, un laser ou une presse plieuse, qui pose son cadenas, ce que doit contenir la fiche de cadenassage et les énergies qu’on oublie (air, hydraulique, gravité). D’après le guide de la CNESST.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/guides/cadenassage-machines-cnc/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/cadenassage-machines-cnc/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/lockout-cnc-machines-quebec/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/cadenassage-machines-cnc/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cadenassage des machines CNC au Québec : ce que le RSST demande, en clair — CoupeFab">
+<meta property="og:description" content="Quand cadenasser une fraiseuse, un tour, une table plasma, un laser ou une presse plieuse, qui pose son cadenas, ce que doit contenir la fiche de cadenassage et les énergies qu’on oublie (air, hydraulique, gravité). D’après le guide de la CNESST.">
+<meta property="og:url" content="https://coupefab.ca/guides/cadenassage-machines-cnc/">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — guides CNC et prix des tôles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-fr.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="fr" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/" aria-label="CoupeFab — Accueil"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Navigation principale">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/guides/logiciels/">Par logiciel</a></p>
+            <ul class="mega-list two"><li><a href="/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/guides/debuter-sheetcam/">SheetCam</a></li><li><a href="/guides/solidworks-tolerie-dxf/">SOLIDWORKS tôlerie</a></li><li><a href="/guides/autocad-nettoyer-dxf/">AutoCAD (DXF)</a></li><li><a href="/guides/fusion-fao-debuter/">Fusion (FAO)</a></li><li><a href="/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/guides/bricscad-dxf/">BricsCAD → DXF</a></li><li><a href="/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/guides/inventor-tolerie-cam/">Inventor</a></li><li><a href="/guides/mastercam-parcours-2d-dynamic/">Mastercam 2D</a></li><li><a href="/guides/mastercam-post-tour/">Mastercam post et tour</a></li><li><a href="/guides/camworks-fao-solidworks/">CAMWorks</a></li><li><a href="/guides/fusion-plasma-post-par-table/">Fusion plasma : posts par table</a></li><li><a href="/guides/esprit-cam-multitache/">ESPRIT CAM</a></li><li><a href="/guides/onshape-tolerie-cam/">Onshape</a></li><li><a href="/guides/solidworks-mises-en-plan-cam/">SOLIDWORKS CAM et mises en plan</a></li><li><a href="/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/guides/gibbscam-fao/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/guides/logiciels/">Tous les logiciels →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/guides/procedes/">Par procédé</a></p>
+            <ul class="mega-list"><li><a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a></li><li><a href="/guides/laser-fibre/">Laser fibre</a></li><li><a href="/guides/jet-d-eau/">Jet d’eau</a></li><li><a href="/guides/routeur-cnc/">Routeur CNC</a></li><li><a href="/guides/fraiseuse-cnc/">Fraiseuse CNC</a></li><li><a href="/guides/tour-cnc/">Tour CNC</a></li><li><a href="/guides/presse-plieuse/">Presse plieuse</a></li><li><a href="/guides/fraiseuse-tour-conventionnels/">Fraiseuse et tour conventionnels</a></li><li><a href="/guides/plasma-biseau-chanfrein/">Plasma biseau (chanfrein)</a></li><li><a href="/guides/oxycoupage/">Oxycoupage</a></li><li><a href="/guides/electroerosion-fil-enfoncage/">Électroérosion (fil et enfonçage)</a></li><li><a href="/guides/usinage-5-axes/">Usinage 5 axes</a></li><li><a href="/guides/tour-fraiseur-decolleteuse-suisse/">Tour-fraiseur et décolleteuse suisse</a></li><li><a href="/guides/preparation-soudure-chanfrein/">Préparation de soudure</a></li><li><a href="/guides/ebavurage-finition/">Ébavurage et finition</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/guides/fondamentaux/">Par sujet</a></p>
+            <ul class="mega-list"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li><li><a href="/guides/avances-vitesses/">Avances et vitesses</a></li><li><a href="/guides/kerf-qualite-coupe/">Kerf et qualité de coupe</a></li><li><a href="/guides/pliage-k-factor/">Pliage : K-factor et déduction</a></li><li><a href="/guides/nuances-metaux/">Grades de métaux</a></li><li><a href="/guides/dxf-bonnes-pratiques/">DXF : bonnes pratiques</a></li><li class="more"><a href="/guides/fondamentaux/">Fondamentaux CNC →</a></li><li class="more"><a href="/guides/materiaux/">Matériaux, grades et alliages →</a></li><li class="more"><a href="/guides/depannage/">Dépannage →</a></li><li class="more"><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation →</a></li><li class="more"><a href="/codes-erreur/">Codes d’erreur et alarmes →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/prix/">
+              <span class="feature-k">Outil</span>
+              <strong>Prix des tôles</strong>
+              <span>Tôle, plaque, barre et tube : prix publiés chez les fournisseurs qui livrent au Québec, mis à jour chaque jour ouvrable.</span>
+            </a>
+            <a class="feature-card" href="/outils/calculateur-liquide-de-coupe/">
+              <span class="feature-k">Outil</span>
+              <strong>Calculateur de liquide de coupe</strong>
+              <span>Concentré, eau et réfractomètre pour votre machine</span>
+            </a>
+            <a class="mega-allguides" href="/guides/">Tous les guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/prix/"><span class="nav-short">Prix des métaux</span><span class="nav-full">Prix des métaux</span></a></li>
+    <li><a class="nav-link" href="/occasions/"><span class="nav-short">Occasions</span><span class="nav-full">Occasions</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/pieces/">Pièces</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outillage/">Outillage</a></li>
+    <li><a class="nav-link" href="/fournisseurs/">Fournisseurs</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outils/">Outils</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">Plus<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/pieces/">Pièces</a></li>
+          <li><a href="/outillage/">Outillage</a></li>
+          <li><a href="/outils/">Outils</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Rechercher</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Langue">
+        <a href="/guides/cadenassage-machines-cnc/" hreflang="fr-CA" lang="fr-CA" aria-current="true">FR</a><a href="/en/guides/lockout-cnc-machines-quebec/" hreflang="en-CA" lang="en-CA">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/infolettre/">Infolettre</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Rechercher">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Rechercher un guide (ex. SheetCam, K-factor, scories)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Fermer</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>Aucun guide trouvé. Essayez un autre mot (logiciel, procédé, matériau).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="lockout-cadenassage" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li><li aria-current="page">Cadenassage (CNESST)</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://coupefab.ca/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/guides/"}, {"@type": "ListItem", "position": 3, "name": "Atelier : sécurité, soumissions, métrologie, formation", "item": "https://coupefab.ca/guides/atelier/"}, {"@type": "ListItem", "position": 4, "name": "Cadenassage (CNESST)"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/guides/parcours/gerer-entretenir-atelier/">Parcours · Gérer et entretenir l’atelier</a><span class="c-lesson-n">Leçon 1 de 9</span></p>
+        <p class="kicker">Atelier · sécurité</p>
+        <h1>Cadenassage des machines CNC au Québec : ce que le RSST demande, en clair</h1>
+        <p class="guide-lede">Quand cadenasser une fraiseuse, un tour, une table plasma, un laser ou une presse plieuse, qui pose son cadenas, ce que doit contenir la fiche de cadenassage et les énergies qu’on oublie (air, hydraulique, gravité). D’après le guide de la CNESST.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Débutant</li><li>10 min</li><li>7 modules</li><li>Quiz · 5</li><li>Point de vue : mécanicien d’atelier</li></ul>
+        <p class="c-rev">Révisé le <time datetime="2026-11-28">28 novembre 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="Ce que vous allez apprendre">
+        <p class="c-card-h">Ce que vous allez apprendre</p>
+        <ul class="c-learn"><li>Module 1 — Quand faut-il cadenasser ?</li><li>Module 2 — Chacun son cadenas</li><li>Module 3 — Ce que la fiche de cadenassage doit contenir</li><li>Module 4 — Les énergies qu’on oublie sur des machines CNC</li><li>Module 5 — Exemple : fiche pour une presse plieuse hydraulique</li></ul>
+        <p class="c-card-h">Compétences</p>
+        <ul class="c-skills"><li>cadenassage</li><li>lockout</li><li>tagout</li><li>loto</li><li>cnesst</li><li>rsst</li></ul>
+        <p class="c-card-h">Préalables</p>
+        <ul class="c-pre"><li><a href="/guides/securite-cnc-cnesst/">Sécurité et CNESST</a></li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="Sur cette page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">Sur cette page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % lu · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-quand-faut-il-cadenasser" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Quand faut-il cadenasser ?</span></a></li><li><a href="#module-2-chacun-son-cadenas" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Chacun son cadenas</span></a></li><li><a href="#module-3-ce-que-la-fiche-de-cadenassage-doit-contenir" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Ce que la fiche de cadenassage doit contenir</span></a></li><li><a href="#module-4-les-energies-qu-on-oublie-sur-des-machines-cnc" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Les énergies qu’on oublie sur des machines CNC</span></a></li><li><a href="#module-5-exemple-fiche-pour-une-presse-plieuse-hydraulique" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Exemple : fiche pour une presse plieuse hydraulique</span></a></li><li><a href="#liste-de-verification" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Liste de vérification</span></a></li><li><a href="#erreurs-frequentes" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Erreurs fréquentes</span></a></li></ol><p class="c-toc-app">Annexes</p><ol class="c-toc-apps"><li><a href="#a-retenir"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À retenir</span></a></li><li><a href="#verifiez-vos-acquis"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Vérifiez vos acquis</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#a-valider-en-atelier-michael"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À valider en atelier (Michaël)</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="Le mot du mécanicien"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>Le mot du mécanicien</p><p class="c-voice-t">L’arrêt d’urgence arrête la machine ; il ne la rend pas sûre pour y mettre les mains. Avant d’entrer dans la zone dangereuse pour débloquer un convoyeur ou nettoyer un bac, chaque personne qui entre pose son propre cadenas. C’est la loi au Québec, et c’est surtout du bon sens.</p><div class="c-floor"><p class="c-floor-h">Sur le plancher</p><ul><li>Après le cadenassage, essayez de démarrer la machine : c’est la vérification de l’absence d’énergie.</li><li>Affichez la fiche de cadenassage sur la machine, pas dans un classeur.</li></ul></div></section>
+<p>Au Québec, le <strong>cadenassage</strong> est obligatoire en vertu du <strong>Règlement sur la santé et la sécurité du travail (RSST)</strong> avant tout travail dans la <strong>zone dangereuse</strong> d’une machine. Ce guide explique, en mots simples, ce que cela veut dire pour une fraiseuse, un tour, une table plasma, un laser ou une presse plieuse. Il ne remplace ni le règlement ni le programme de cadenassage de l’employeur. Un exemple de fiche pour une presse plieuse montre comment appliquer les articles à une vraie machine.</p>
+<aside class="callout callout-warn"><p class="callout-label">Attention</p><p>Le bouton d’arrêt d’urgence et la porte fermée <strong>ne sont pas</strong> du cadenassage. L’arrêt d’urgence arrête la machine ; il n’empêche pas quelqu’un d’autre de la remettre en marche, ni l’air, l’hydraulique ou la gravité de faire bouger une pièce.</p></aside>
+<aside class="callout callout-note"><p class="callout-label">À savoir</p><p><strong>Numérotation</strong> : depuis le 27 juillet 2023 (décret 1112-2023), les articles sur le cadenassage, autrefois 188.1 à 188.13, portent les numéros <strong>195 à 207</strong>, sans changement de contenu ; le mode de commande spécifique (ancien 189.1) est maintenant l’article <strong>188</strong>. Beaucoup de fiches et de formations citent encore l’ancienne numérotation.</p></aside>
+<h2 id="module-1-quand-faut-il-cadenasser" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Quand faut-il cadenasser ?</h2>
+<p>L’article <strong>196 du RSST</strong>, tel que présenté par la CNESST, vise tout travail dans la zone dangereuse d’une machine, « notamment de montage, d’installation, d’ajustement, d’inspection, de décoinçage, de réglage, de mise hors d’usage, d’entretien, de désassemblage, de nettoyage, de maintenance, de remise à neuf, de réparation, de modification ou de déblocage ». Le cadenassage, ou à défaut une autre méthode qui assure une <strong>sécurité équivalente</strong>, doit alors être appliqué.</p>
+<p>Exemples concrets en atelier :</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Machine</th><th>Situations typiques qui demandent le contrôle des énergies</th></tr></thead><tbody>
+<tr><td>Fraiseuse, tour</td><td>Débloquer le changeur d’outil ou le convoyeur à copeaux en entrant dans la zone, changer un essuie-glace de vis, nettoyer le bac sous la table</td></tr>
+<tr><td>Table plasma</td><td>Vider ou nettoyer le bac à eau ou les lattes, intervenir sur le portique ou la torche au-delà du simple changement de consommables prévu par le fabricant</td></tr>
+<tr><td>Laser fibre</td><td>Intervenir sur la tête de coupe, les lattes, le changeur de table</td></tr>
+<tr><td>Presse plieuse</td><td>Changer ou ajuster des outils, intervenir sous le coulisseau (gravité et hydraulique)</td></tr>
+</tbody></table></div>
+<p>Le règlement prévoit deux exceptions (art. 196) : une machine qui dispose d’un <strong>mode de commande spécifique</strong> conforme à l’article 188 (un mode de réglage conçu pour travailler dans la zone en sécurité), et une machine à <strong>source d’énergie unique</strong> dont la fiche est <strong>à portée de main et sous le contrôle exclusif</strong> de la personne, sans énergie résiduelle (l’exemple de la CNESST : une scie à onglets).</p>
+<h2 id="module-2-chacun-son-cadenas" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Chacun son cadenas</h2>
+<p>L’article <strong>197</strong> est simple : le cadenassage doit être fait par <strong>chacune des personnes</strong> ayant accès à la zone dangereuse, avec <strong>son propre cadenas à cléage unique</strong> (une seule clé l’ouvre). Deux personnes dans la machine = deux cadenas, souvent sur une boîte de cadenassage.</p>
+<h2 id="module-3-ce-que-la-fiche-de-cadenassage-doit-contenir" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Ce que la fiche de cadenassage doit contenir</h2>
+<p>L’employeur doit avoir une procédure par machine (art. 199). Selon l’article <strong>200</strong>, elle comprend :</p>
+<ol class="steps"><li>l’identification de la machine ;</li><li>la personne responsable de la méthode de contrôle des énergies ;</li><li>l’identification et la localisation de tout dispositif de commande et de <strong>toute source d’énergie</strong> ;</li><li>l’identification et la localisation de <strong>chaque point de coupure</strong> ;</li><li>le type et la quantité de matériel requis (cadenas, moraillons, dispositifs pour vannes…) ;</li><li>les <strong>étapes</strong> pour contrôler les énergies ;</li><li>au besoin, la continuité lors d’un changement de personnel (transfert du matériel) ;</li><li>au besoin, les particularités : <strong>énergie résiduelle ou emmagasinée</strong> à libérer, EPI requis, autres mesures.</li></ol>
+<h2 id="module-4-les-energies-qu-on-oublie-sur-des-machines-cnc" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Les énergies qu’on oublie sur des machines CNC</h2>
+<ul><li><strong>Électrique</strong> : sectionneur principal de la machine. Attention à l’armoire : certains circuits (éclairage, prises, variateurs chargés) peuvent rester sous tension ; le manuel du fabricant fait foi.</li><li><strong>Pneumatique</strong> : l’air du changeur d’outil, du serrage de broche, des vérins. Fermer et <strong>purger</strong> la conduite.</li><li><strong>Hydraulique</strong> : presse plieuse, mandrin hydraulique, serrage de palette. La pression peut rester dans les accumulateurs.</li><li><strong>Gravité</strong> : coulisseau de presse plieuse, axe Z ou tête qui peut descendre, pièce lourde sur un montage.</li><li><strong>Thermique et chimique</strong> : pièce chaude, liquide de coupe, gaz de coupe laser (oxygène, azote) dans les conduites.</li></ul>
+<aside class="callout callout-note"><p class="callout-label">À savoir</p><p>La CNESST précise que ses exigences s’inspirent de la norme <strong>CSA Z460</strong> (<em>Maîtrise des énergies dangereuses : cadenassage et autres méthodes</em>). Sur un chantier de construction, c’est la sous-section 2.20 du Code de sécurité pour les travaux de construction qui s’applique (mêmes principes).</p></aside>
+<h2 id="module-5-exemple-fiche-pour-une-presse-plieuse-hydraulique" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Exemple : fiche pour une presse plieuse hydraulique</h2>
+<aside class="callout callout-example"><p class="callout-label">Exemple résolu</p><p><strong>Changement d’outils sur une presse plieuse, deux personnes</strong> (machine et matériel illustratifs ; la vraie fiche vient du programme de l’employeur).</p>
+<ul><li><strong>Énergies (art. 200, point 3)</strong> : électrique (sectionneur principal), hydraulique (pompe et accumulateur), gravité (coulisseau), pneumatique si la presse a des butées ou des serrages à air. Ici : <strong>3 points de coupure</strong> (sectionneur, vanne d’air, purge hydraulique) plus le <strong>blocage mécanique</strong> du coulisseau.</li><li><strong>Cadenas (art. 197)</strong> : sans boîte, chaque personne pose son cadenas sur chaque point : 2 × 3 = <strong>6 cadenas</strong>. Avec une boîte de cadenassage : les points sont cadenassés, les clés vont dans la boîte, et chacun des deux pose son cadenas personnel sur la boîte.</li><li><strong>Énergie résiduelle (point 8)</strong> : manomètre hydraulique à zéro, air purgé, coulisseau posé sur des cales ou bloqué par le dispositif prévu par le fabricant.</li><li><strong>Vérification</strong> : tentative de démarrage, aucune réaction ; sélecteur remis à l’arrêt.</li><li><strong>Fin</strong> : outils retirés, protecteurs remis, chacun retire <strong>son</strong> cadenas.</li></ul></aside>
+<h2 id="liste-de-verification" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Liste de vérification</h2>
+<ul class="checklist"><li>Fiche de cadenassage de la machine disponible sur place</li><li>Personnes touchées prévenues</li><li>Machine arrêtée normalement (cycle terminé, broche arrêtée)</li><li>Chaque source d’énergie coupée au point de coupure indiqué</li><li>Cadenas personnel de chaque intervenant posé</li><li>Énergies résiduelles libérées : air purgé, pression hydraulique à zéro, axes et coulisseau bloqués mécaniquement</li><li><strong>Vérification</strong> : tentative de démarrage, la machine ne réagit pas ; remettre le sélecteur à l’arrêt</li><li>À la fin : outils retirés, protecteurs remis, personnes à l’écart, cadenas retirés par leurs propriétaires</li></ul>
+<h2 id="erreurs-frequentes" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Erreurs fréquentes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Erreur</th><th>Conséquence</th><th>Correction</th></tr></thead><tbody>
+<tr><td>Se fier à l’arrêt d’urgence</td><td>Quelqu’un peut réarmer et redémarrer</td><td>Cadenasser au point de coupure</td></tr>
+<tr><td>Un seul cadenas pour l’équipe</td><td>Le premier qui part enlève la protection des autres</td><td>Un cadenas personnel par intervenant (art. 197)</td></tr>
+<tr><td>Couper l’électricité sans purger l’air</td><td>Un vérin ou le changeur d’outil bouge encore</td><td>Fermer et purger la conduite d’air</td></tr>
+<tr><td>Ne pas tester le démarrage</td><td>Mauvais sectionneur coupé, machine encore alimentée</td><td>Tentative de démarrage avant d’entrer</td></tr>
+<tr><td>Ignorer la gravité</td><td>Coulisseau ou axe Z qui descend</td><td>Cales ou blocage mécanique</td></tr>
+</tbody></table></div>
+<section class="c-key" aria-labelledby="a-retenir"><h2 id="a-retenir">À retenir</h2><ul><li>L’arrêt d’urgence et la porte fermée ne sont pas du cadenassage.</li><li>RSST, art. 197 : chaque personne ayant accès à la zone dangereuse pose son propre cadenas à cléage unique.</li><li>Pensez aux énergies oubliées : pneumatique, hydraulique, gravité, ressorts, condensateurs.</li><li>Deux personnes et trois points de coupure sans boîte de cadenassage : 2 × 3 = 6 cadenas ; avec une boîte, chacun pose son cadenas personnel sur la boîte.</li><li>Le coulisseau d’une presse plieuse se bloque mécaniquement (cales ou dispositif du fabricant) : la gravité est une énergie à contrôler.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="verifiez-vos-acquis"><h2 id="verifiez-vos-acquis">Vérifiez vos acquis</h2><p class="c-quiz-d">5 questions · corrigé instantané, rien n’est envoyé</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>L’arrêt d’urgence enfoncé suffit-il pour entrer dans la zone dangereuse ?</legend><label class="c-opt"><input type="radio" name="lockout-cadenassage-q1" value="1" data-ok><span>Non, ce n’est pas du cadenassage</span></label><label class="c-opt"><input type="radio" name="lockout-cadenassage-q1" value="2"><span>Seulement si la porte est fermée</span></label><label class="c-opt"><input type="radio" name="lockout-cadenassage-q1" value="0"><span>Oui</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Non, ce n’est pas du cadenassage</strong> L’arrêt d’urgence peut être réarmé ; il ne contrôle pas toutes les énergies.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Deux mécaniciens interviennent. Combien de cadenas ?</legend><label class="c-opt"><input type="radio" name="lockout-cadenassage-q2" value="1" data-ok><span>Deux, chacun le sien</span></label><label class="c-opt"><input type="radio" name="lockout-cadenassage-q2" value="2"><span>Aucun si c’est rapide</span></label><label class="c-opt"><input type="radio" name="lockout-cadenassage-q2" value="0"><span>Un, celui du premier arrivé</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Deux, chacun le sien</strong> Chaque personne pose son propre cadenas.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Énergie souvent oubliée sur une presse plieuse ?</legend><label class="c-opt"><input type="radio" name="lockout-cadenassage-q3" value="0" data-ok><span>La gravité du coulisseau et la pression hydraulique résiduelle</span></label><label class="c-opt"><input type="radio" name="lockout-cadenassage-q3" value="2"><span>Le Wi-Fi</span></label><label class="c-opt"><input type="radio" name="lockout-cadenassage-q3" value="1"><span>La lumière de l’atelier</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>La gravité du coulisseau et la pression hydraulique résiduelle</strong> Un coulisseau peut descendre même machine éteinte.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Deux personnes changent les outils d’une presse plieuse qui a trois points de coupure, sans boîte de cadenassage. Combien de cadenas faut-il ?</legend><label class="c-opt"><input type="radio" name="lockout-cadenassage-q4" value="2" data-ok><span>6, chaque personne sur chaque point</span></label><label class="c-opt"><input type="radio" name="lockout-cadenassage-q4" value="1"><span>2, un par personne sur le sectionneur seulement</span></label><label class="c-opt"><input type="radio" name="lockout-cadenassage-q4" value="0"><span>1, celui de l’atelier</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>6, chaque personne sur chaque point</strong> Chaque personne pose son propre cadenas (art. 197) sur chaque point de coupure : 2 × 3 = 6.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>Le sectionneur est cadenassé et l’hydraulique purgée sur la presse plieuse. Que reste-t-il à contrôler avant de passer les mains sous le coulisseau ?</legend><label class="c-opt"><input type="radio" name="lockout-cadenassage-q5" value="0"><span>Rien, l’énergie est coupée</span></label><label class="c-opt"><input type="radio" name="lockout-cadenassage-q5" value="2"><span>Seulement l’arrêt d’urgence</span></label><label class="c-opt"><input type="radio" name="lockout-cadenassage-q5" value="1" data-ok><span>La gravité : bloquer mécaniquement le coulisseau</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>La gravité : bloquer mécaniquement le coulisseau</strong> Le coulisseau peut descendre par gravité ; il se pose sur des cales ou se bloque avec le dispositif prévu.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Vérifier mes réponses</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Recommencer</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="pour-un-simple-changement-de-consommables-plasma-faut-il-cad">Pour un simple changement de consommables plasma, faut-il cadenasser ?</h3>
+<p>Le manuel du fabricant et la fiche de l’atelier s’appliquent. Hypertherm, par exemple, demande avant de changer une cartouche de mettre la source hors tension (de préférence, « chaque fois que possible ») ou de placer le commutateur de verrouillage de la torche en position verrouillée, puis de vérifier que la torche ne s’allume pas. Dès qu’on entre dans la zone dangereuse de la table (portique, bac), le cadenassage s’applique.</p>
+<h3 id="le-cadenas-de-l-atelier-suffit-il">Le cadenas « de l’atelier » suffit-il ?</h3>
+<p>Non. L’article 197 demande que chaque personne qui a accès à la zone dangereuse pose son propre cadenas à cléage unique.</p>
+<h3 id="ou-trouver-le-texte-exact">Où trouver le texte exact ?</h3>
+<p>Dans le RSST (sous-section sur le cadenassage, art. 195 à 207) sur Légis Québec, et dans le guide de la CNESST cité ci-dessous.</p>
+<section class="review-box"><h2 id="a-valider-en-atelier-michael">À valider en atelier (Michaël)</h2>
+<ul><li>Les fiches de cadenassage existantes de l’atelier (par machine).</li><li>Les points de coupure et le matériel de l’exemple de presse plieuse sont illustratifs.</li><li>Fournisseur de cadenas et de boîtes de cadenassage.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://www.cnesst.gouv.qc.ca/sites/default/files/documents/cadenassage-et-autres-methodes-controle-des-energies.pdf" class="ext" rel="noopener">CNESST — Cadenassage et autres méthodes de contrôle des énergies : guide d’information sur les dispositions réglementaires (novembre 2024, PDF)</a> : articles 196 à 207 reproduits et commentés, exemple de cadenassage de groupe. Consulté le 28 novembre 2026.</li><li><a href="https://www.legisquebec.gouv.qc.ca/fr/version/rc/s-2.1,%20r.%2013?code=se%3A196&amp;historique=20251006" class="ext" rel="noopener">Légis Québec — RSST, article 196, versions de la disposition</a> : texte en vigueur depuis le 27 juillet 2023 (D. 1112-2023). Consulté le 28 novembre 2026.</li><li><a href="https://www.apsam.com/risques/risques-a-la-securite-ou-mecaniques/cadenassage" class="ext" rel="noopener">APSAM — Cadenassage</a> : renumérotation des articles 188.1–188.13 en 195–207. Consulté le 28 novembre 2026.</li><li><a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147" class="ext" rel="noopener">OSHA — 29 CFR 1910.147, définitions</a> : les boutons-poussoirs et sélecteurs ne sont pas des dispositifs d’isolement. Consulté le 28 novembre 2026.</li><li><a href="https://www.legisquebec.gouv.qc.ca/fr/document/rc/S-2.1,%20r.%2013" class="ext" rel="noopener">Légis Québec — Règlement sur la santé et la sécurité du travail (S-2.1, r. 13)</a>. Consulté le 28 novembre 2026.</li><li><a href="https://www.centredoc.cnesst.gouv.qc.ca/pdf/Biblioselect/Cadenassage.pdf" class="ext" rel="noopener">CNESST — Cadenassage : ressources disponibles au Centre d’information (septembre 2024, PDF)</a> : contexte réglementaire, lien avec CSA Z460. Consulté le 28 novembre 2026.</li><li><a href="https://xnet.hypertherm.com/Xnet/library/download/?file=HYP254734" class="ext" rel="noopener">Hypertherm — Powermax65/85/105 SYNC Operator Manual (810470)</a> : consignes avant le changement de cartouche. Consulté le 28 novembre 2026.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Parcours"><span class="c-pn c-empty"></span><a class="c-pn c-next" href="/guides/entretien-preventif-cnc-plasma-laser/" rel="next"><span>Leçon suivante →</span><strong>Entretien préventif</strong></a></nav>
+      <p class="report"><a href="/a-propos/#contact">Une erreur, un ajout ? Écrivez-nous →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Guides connexes</h2><div class="gcards" data-pager="24"><a class="gcard" href="/guides/securite-cnc-cnesst/" data-hub="shop"><span class="card-meta">Atelier · sécurité · Débutant · 7 min de lecture</span><strong>Sécurité en atelier CNC : EPI, fumées, bruit, rayonnement et repères CNESST</strong><span class="card-desc">Les risques propres à la découpe plasma et laser, au routage et au pliage, l’équipement de protection adapté, la captation des fumées à la source et les références CNESST et RSST au Québec.</span></a><a class="gcard" href="/guides/alarme-collision-premiers-gestes/" data-hub="troubleshooting"><span class="card-meta">Dépannage · sur le plancher · Débutant · 7 min de lecture</span><strong>Alarme ou collision sur une machine CNC : les premiers gestes, dans l’ordre</strong><span class="card-desc">Quoi faire quand une alarme s’affiche ou qu’un outil frappe : sécuriser, noter le code exact, lire l’historique, chercher la cause avant le RESET, vérifier la machine avant de relancer. Avec les consignes publiques de Haas et Siemens.</span></a><a class="gcard" href="/guides/entretien-preventif-cnc-plasma-laser/" data-hub="shop"><span class="card-meta">Atelier · entretien · Débutant · 6 min de lecture</span><strong>Entretien préventif : calendrier pour centre d’usinage, plasma et laser fibre</strong><span class="card-desc">Quoi vérifier chaque jour, chaque semaine, chaque mois, aux six mois et chaque année sur un centre d’usinage Haas, une source plasma Powermax et une tête laser fibre, d’après les calendriers publiés par les fabricants.</span></a><a class="gcard" href="/guides/presse-plieuse/" data-hub="process"><span class="card-meta">Procédé · formage · Intermédiaire · 5 min de lecture</span><strong>Presse plieuse : choisir le V, calculer le tonnage, prévoir le rayon</strong><span class="card-desc">Pliage en l’air, règle des 8 fois l’épaisseur, règle des 20 % pour le rayon intérieur, formule de tonnage par pied, retour élastique et séquence de pliage — avec les formules de Steve Benson (The Fabricator).</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">Un guide par semaine, en français d’abord</p><p>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</p></div>
+    <p><a class="btn" href="/infolettre/">Infolettre →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cadenassage des machines CNC au Québec : ce que le RSST demande, en clair", "description": "Quand cadenasser une fraiseuse, un tour, une table plasma, un laser ou une presse plieuse, qui pose son cadenas, ce que doit contenir la fiche de cadenassage et les énergies qu’on oublie (air, hydraulique, gravité). D’après le guide de la CNESST.", "inLanguage": "fr-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/guides/cadenassage-machines-cnc/", "mainEntityOfPage": "https://coupefab.ca/guides/cadenassage-machines-cnc/", "proficiencyLevel": "Beginner", "educationalLevel": "Débutant", "learningResourceType": "Lesson", "timeRequired": "PT10M", "teaches": ["Module 1 — Quand faut-il cadenasser ?", "Module 2 — Chacun son cadenas", "Module 3 — Ce que la fiche de cadenassage doit contenir", "Module 4 — Les énergies qu’on oublie sur des machines CNC", "Module 5 — Exemple : fiche pour une presse plieuse hydraulique"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["cadenassage", "lockout", "tagout", "loto", "cnesst", "rsst", "196", "197", "200", "188.2", "188.3", "contrôle des énergies", "energy control", "csa z460", "maintenance", "déblocage", "plasma", "laser", "presse plieuse", "press brake"], "isPartOf": {"@type": "Course", "name": "Gérer et entretenir l’atelier", "url": "https://coupefab.ca/guides/parcours/gerer-entretenir-atelier/", "description": "Cadenassage, entretien préventif, réaction après une collision, achat de machine, taux horaires, soumissions, formation au Québec et méthodes de travail efficaces.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Cadenassage des machines CNC au Québec : ce que le RSST demande, en clair", "description": "Quand cadenasser une fraiseuse, un tour, une table plasma, un laser ou une presse plieuse, qui pose son cadenas, ce que doit contenir la fiche de cadenassage et les énergies qu’on oublie (air, hydraulique, gravité). D’après le guide de la CNESST.", "inLanguage": "fr-CA", "step": [{"@type": "HowToStep", "name": "l’identification de la machine ;", "text": "l’identification de la machine ;"}, {"@type": "HowToStep", "name": "la personne responsable de la méthode de contrôle des énergies ;", "text": "la personne responsable de la méthode de contrôle des énergies ;"}, {"@type": "HowToStep", "name": "l’identification et la localisation de tout dispositif de commande et de toute source d’énergie ;", "text": "l’identification et la localisation de tout dispositif de commande et de toute source d’énergie ;"}, {"@type": "HowToStep", "name": "l’identification et la localisation de chaque point de coupure ;", "text": "l’identification et la localisation de chaque point de coupure ;"}, {"@type": "HowToStep", "name": "le type et la quantité de matériel requis (cadenas, moraillons, dispositifs pour vannes…) ;", "text": "le type et la quantité de matériel requis (cadenas, moraillons, dispositifs pour vannes…) ;"}, {"@type": "HowToStep", "name": "les étapes pour contrôler les énergies ;", "text": "les étapes pour contrôler les énergies ;"}, {"@type": "HowToStep", "name": "au besoin, la continuité lors d’un changement de personnel (transfert du matériel) ;", "text": "au besoin, la continuité lors d’un changement de personnel (transfert du matériel) ;"}, {"@type": "HowToStep", "name": "au besoin, les particularités ", "text": "au besoin, les particularités : énergie résiduelle ou emmagasinée à libérer, EPI requis, autres mesures."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pour un simple changement de consommables plasma, faut-il cadenasser ?", "acceptedAnswer": {"@type": "Answer", "text": "Le manuel du fabricant et la fiche de l’atelier s’appliquent. Hypertherm, par exemple, demande avant de changer une cartouche de mettre la source hors tension (de préférence, « chaque fois que possible ») ou de placer le commutateur de verrouillage de la torche en position verrouillée, puis de vérifier que la torche ne s’allume pas. Dès qu’on entre dans la zone dangereuse de la table (portique, bac), le cadenassage s’applique."}}, {"@type": "Question", "name": "Le cadenas « de l’atelier » suffit-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L’article 197 demande que chaque personne qui a accès à la zone dangereuse pose son propre cadenas à cléage unique."}}, {"@type": "Question", "name": "Où trouver le texte exact ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans le RSST (sous-section sur le cadenassage, art. 195 à 207) sur Légis Québec, et dans le guide de la CNESST cité ci-dessous."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>La référence francophone de la découpe CNC et de la fabrication métallique : guides vérifiés, prix des tôles comparés, occasions au Québec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/guides/logiciels/">Logiciels CAO / FAO et commandes</a></li>
+        <li><a href="/guides/procedes/">Procédés de coupe et d’usinage</a></li>
+        <li><a href="/guides/fondamentaux/">Fondamentaux CNC</a></li>
+        <li><a href="/guides/materiaux/">Matériaux, grades et alliages</a></li>
+        <li><a href="/guides/depannage/">Dépannage</a></li>
+        <li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li>
+        <li><a href="/codes-erreur/">Codes d’erreur</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explorer</p>
+      <ul>
+        <li><a href="/prix/">Prix des métaux</a></li>
+        <li><a href="/occasions/">Occasions</a></li>
+        <li><a href="/pieces/">Pièces</a></li>
+        <li><a href="/outillage/">Outillage</a></li>
+        <li><a href="/outils/calculateur-liquide-de-coupe/">Calculateur de liquide de coupe</a></li>
+        <li><a href="/fournisseurs/">Fournisseurs</a></li>
+        <li><a href="/outils/">Outils</a></li>
+        <li><a href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        <li><a href="/nouvelles/">Nouvelles</a></li>
+        <li><a href="/infolettre/">Infolettre</a></li>
+        <li><a href="/annoncer/">Annoncer</a></li>
+        <li><a href="/a-propos/">À propos</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Mentions</p>
+      <ul>
+        <li><a href="/divulgation/">Divulgation (aucune affiliation)</a></li>
+        <li><a href="/confidentialite/">Confidentialité (Loi 25)</a></li>
+        <li><a href="/conditions/">Conditions d’utilisation</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Québec, Canada. Aucun lien d’affiliation ni publicité payante. Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre descriptif. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="Navigation de l’app"><a class="cf-tab" href="/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Accueil</span></a><a class="cf-tab" href="/fournisseurs/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Fournisseurs</span></a><a class="cf-tab" href="/prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Prix des métaux</span></a><a class="cf-tab" href="/outils/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Outils</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">Plus</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">Plus</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/ajouter-vos-prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Ajouter vos prix</b><small>Fournisseurs : publiez vos prix gratuitement</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAO/FAO, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/occasions/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Occasions<small>Machines au Québec</small></span></a></li><li><a class="cf-tile" href="/pieces/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Pièces<small>Consommables, pièces</small></span></a></li><li><a class="cf-tile" href="/outillage/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Outillage<small>Fraises, forets, inserts</small></span></a></li><li><a class="cf-tile" href="/nouvelles/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>Nouvelles<small>CNC dans le monde</small></span></a></li><li><a class="cf-tile" href="/codes-erreur/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Codes d’erreur<small>Alarmes Fanuc, Haas…</small></span></a></li><li><a class="cf-tile" href="/outils/calculateur-liquide-de-coupe/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Liquide de coupe<small>Calculateur</small></span></a></li><li><a class="cf-tile" href="/annoncer/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Annoncer<small>Visibilité fournisseurs</small></span></a></li><li><a class="cf-tile" href="/a-propos/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>À propos<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Rechercher<small>Guides et machines</small></span></button></li></ul>
+    <a class="cf-news" href="/infolettre/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Infolettre</b><small>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Langue"><a href="/guides/cadenassage-machines-cnc/" hreflang="fr-CA" lang="fr-CA" aria-current="true">Français</a><a href="/en/guides/lockout-cnc-machines-quebec/" hreflang="en-CA" lang="en-CA">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Installer l’app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Installer l’app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Installer l’app</b><span>Plein écran, depuis l’écran d’accueil</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Installer</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Plus tard"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Ajouter CoupeFab à l’écran d’accueil</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Touchez <b>Partager</b> dans la barre de Safari.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choisissez <b>Sur l’écran d’accueil</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Touchez <b>Ajouter</b> : CoupeFab s’ouvre ensuite en plein écran, comme une app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
