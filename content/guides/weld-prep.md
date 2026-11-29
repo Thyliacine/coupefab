@@ -14,13 +14,14 @@ fr_title: Préparer une pièce pour la soudure : chanfreins, talon, écartement 
 en_title: Preparing parts for welding: bevels, root face, root opening and cleanliness
 fr_desc: Vocabulaire d’un joint à chanfrein (angle, talon, écartement), d’où viennent les dimensions (procédure de soudage, CSA W59, AWS D1.1), comment couper et nettoyer le chanfrein au plasma, à l’oxycoupage ou à la meule, et liste de vérification d’assemblage.
 en_desc: Groove joint vocabulary (angle, root face, root opening), where dimensions come from (welding procedure, CSA W59, AWS D1.1), how to cut and clean the bevel with plasma, oxyfuel or grinding, and a fit-up checklist.
+reviewed: 2026-11-28
 ---
 === fr
-Une bonne soudure commence à la découpe. Un chanfrein mal coupé, un talon irrégulier ou une surface oxydée coûtent plus cher en meulage, en reprise et en rejet qu’un réglage de machine soigné.
+Une bonne soudure commence à la découpe. Un chanfrein mal coupé, un talon irrégulier ou une surface oxydée coûtent plus cher en meulage, en reprise et en rejet qu’un réglage de machine soigné. Ce guide donne le vocabulaire, la géométrie d’un joint en V chiffrée, les méthodes de chanfreinage, le nettoyage et la vérification de l’assemblage.
 
 > [!NOTE] Les dimensions d’un joint (angle, talon, écartement) ne se choisissent pas « au feeling » : elles viennent de la **procédure de soudage** (WPS) de l’entreprise, qualifiée selon la norme applicable. Au Canada, la certification des entreprises de soudage relève de **CSA W47.1** (acier) via le **Bureau canadien de soudage (CWB)**, et la conception des assemblages en acier de **CSA W59**. Aux États-Unis, l’équivalent courant est **AWS D1.1**.
 
-## Le vocabulaire d’un joint à chanfrein
+## Module 1 — Le vocabulaire d’un joint à chanfrein
 
 | Terme | Anglais | Définition |
 |---|---|---|
@@ -32,7 +33,15 @@ Une bonne soudure commence à la découpe. Un chanfrein mal coupé, un talon irr
 
 Exemple tiré d’un guide Lincoln Electric pour le soudage de tuyaux : angle d’ouverture de 60° (30° par côté), talon et écartement d’environ 1/16 po. C’est un **exemple de procédure pour un cas donné**, pas une règle universelle.
 
-## Couper le chanfrein
+## Module 2 — La géométrie du joint, chiffrée
+
+> [!EXAMPLE] **Joint en V sur plaque de 12,7 mm (1/2 po) : 30° par côté (60° d’ouverture), talon 1,6 mm, écartement 1,6 mm** (dimensions de l’exemple Lincoln ; la WPS décide).
+> - Profondeur chanfreinée : 12,7 − 1,6 = **11,1 mm**.
+> - Largeur de chaque chanfrein en surface : 11,1 × tan 30° ≈ 6,4 mm ; ouverture du joint en surface : 2 × 6,4 + 1,6 ≈ **14,4 mm**.
+> - Section à remplir (sans surépaisseur) : 1,6 × 12,7 + 11,1 × 6,4 ≈ **91,5 mm²**, soit environ 0,72 kg de métal déposé par mètre (acier à 7,85 g/cm³).
+> - À 45° d’ouverture (22,5° par côté), la section tombe à environ 71,4 mm² : **22 % de métal en moins**, mais seulement si la procédure qualifiée l’autorise et si l’accès reste bon.
+
+## Module 3 — Couper le chanfrein
 
 | Méthode | Avantages | Limites |
 |---|---|---|
@@ -42,7 +51,7 @@ Exemple tiré d’un guide Lincoln Electric pour le soudage de tuyaux : angle d�
 | Meulage | Disponible partout | Lent, irrégulier, poussières |
 | Usinage (fraiseuse, tour) | Précision maximale, talon exact | Pièces de taille limitée |
 
-## Nettoyer avant de souder
+## Module 4 — Nettoyer avant de souder
 
 - **Calamine, oxyde de coupe, rouille, peinture, huile** : à retirer sur la zone de soudure selon la WPS (souvent quelques centimètres de chaque côté).
 - Bord coupé à l’**oxygène** (laser ou oxycoupage) : couche d’oxyde à considérer selon la procédure.
@@ -50,7 +59,7 @@ Exemple tiré d’un guide Lincoln Electric pour le soudage de tuyaux : angle d�
 - **Inox** : outils dédiés (brosses, disques) pour éviter la contamination au fer.
 - Retirer les **scories** et bavures (voir [[deburring]]).
 
-## Liste de vérification d’assemblage (*fit-up*)
+## Module 5 — Liste de vérification d’assemblage (*fit-up*)
 
 - [ ] Dimensions du joint conformes au dessin et à la WPS (angle, talon, écartement)
 - [ ] Désalignement (*hi-lo*) dans la tolérance de la procédure
@@ -61,13 +70,13 @@ Exemple tiré d’un guide Lincoln Electric pour le soudage de tuyaux : angle d�
 
 ## Erreurs fréquentes
 
-| Erreur | Conséquence |
-|---|---|
-| Talon trop épais | Manque de pénétration à la racine |
-| Talon nul ou écartement trop grand | Effondrement, perçage de la racine |
-| Angle trop fermé | Mauvais accès, manque de fusion sur les flancs |
-| Souder sur l’oxyde ou la calamine | Porosités, inclusions |
-| Chanfrein coupé sans compenser le kerf | Pièce trop courte, écartement faux |
+| Erreur | Conséquence | Correction |
+|---|---|---|
+| Talon trop épais | Manque de pénétration à la racine | Talon de la WPS, vérifié à la jauge |
+| Talon nul ou écartement trop grand | Effondrement, perçage de la racine | Respecter talon et écartement prescrits |
+| Angle trop fermé | Mauvais accès, manque de fusion sur les flancs | Angle de la WPS ; compenser l’angle à la tête biseau |
+| Souder sur l’oxyde ou la calamine | Porosités, inclusions | Nettoyage à blanc sur la largeur prescrite |
+| Chanfrein coupé sans compenser le kerf | Pièce trop courte, écartement faux | Compensation de saignée dans la FAO |
 
 ## FAQ
 
@@ -84,16 +93,16 @@ Le dessin et la procédure de soudage qualifiée de l’entreprise ; les normes 
 
 ## Sources
 
-- [Bureau canadien de soudage (CWB Group) — Certification CSA W47.1](https://www.cwbgroup.org/services/certification/company-certification/csa-w471-fusion-welding-of-steel), consulté le 26 novembre 2026.
-- [CSA Group — CSA W59, Construction soudée en acier](https://www.csagroup.org/store/product/W59-18/), consulté le 26 novembre 2026.
-- [Lincoln Electric — Guide to welding pipe (PDF)](https://ch-delivery.lincolnelectric.com/api/public/content/a8186a0774ae4156af05bc3714e83070?v=e0ed76e7), consulté le 26 novembre 2026.
-- [Lincoln Electric — Weld fusion vs weld penetration](https://www.lincolnelectric.com/en/welding-and-cutting-resource-center/process-and-theory/weld-fusion-vs-weld-penetration), consulté le 26 novembre 2026.
+- [Bureau canadien de soudage (CWB Group) — Certification CSA W47.1](https://www.cwbgroup.org/services/certification/company-certification/csa-w471-fusion-welding-of-steel), consulté le 28 novembre 2026.
+- [CSA Group — CSA W59, Construction soudée en acier](https://www.csagroup.org/store/product/W59-18/), consulté le 28 novembre 2026.
+- [Lincoln Electric — Guide to welding pipe (PDF)](https://ch-delivery.lincolnelectric.com/api/public/content/a8186a0774ae4156af05bc3714e83070?v=e0ed76e7), consulté le 28 novembre 2026.
+- [Lincoln Electric — Weld fusion vs weld penetration](https://www.lincolnelectric.com/en/welding-and-cutting-resource-center/process-and-theory/weld-fusion-vs-weld-penetration), consulté le 28 novembre 2026.
 === en
-A good weld starts at the cut. A poorly cut bevel, an uneven root face or an oxidized surface costs more in grinding, rework and rejects than careful machine setup.
+A good weld starts at the cut. A poorly cut bevel, an uneven root face or an oxidized surface costs more in grinding, rework and rejects than careful machine setup. This guide covers the vocabulary, a V-groove worked out in numbers, beveling methods, cleaning and fit-up checks.
 
 > [!NOTE] Joint dimensions (angle, root face, root opening) aren’t chosen by feel: they come from the company’s **welding procedure** (WPS), qualified to the applicable standard. In Canada, welding company certification falls under **CSA W47.1** (steel) through the **Canadian Welding Bureau (CWB)**, and steel welded construction design under **CSA W59**. In the US, the common equivalent is **AWS D1.1**.
 
-## Groove joint vocabulary
+## Module 1 — Groove joint vocabulary
 
 | Term | French | Definition |
 |---|---|---|
@@ -105,7 +114,15 @@ A good weld starts at the cut. A poorly cut bevel, an uneven root face or an oxi
 
 Example from a Lincoln Electric pipe welding guide: 60° included angle (30° per side), root face and root opening of about 1/16 in. That is a **procedure example for one case**, not a universal rule.
 
-## Cutting the bevel
+## Module 2 — Joint geometry, with numbers
+
+> [!EXAMPLE] **V-groove on 1/2 in plate: 30° per side (60° included), 1/16 in root face, 1/16 in root opening** (dimensions from the Lincoln example; the WPS decides).
+> - Beveled depth: 0.500 − 0.0625 = **0.4375 in**.
+> - Width of each bevel at the surface: 0.4375 × tan 30° ≈ 0.253 in; groove width at the surface: 2 × 0.253 + 0.0625 ≈ **0.568 in**.
+> - Area to fill (no reinforcement): 0.0625 × 0.5 + 0.4375 × 0.253 ≈ **0.142 in²**, about 0.48 lb of deposited metal per foot (steel at 0.2836 lb/in³).
+> - At 45° included (22.5° per side), the area drops to about 0.111 in²: **22% less metal**, but only if the qualified procedure allows it and access stays good.
+
+## Module 3 — Cutting the bevel
 
 | Method | Advantages | Limits |
 |---|---|---|
@@ -115,7 +132,7 @@ Example from a Lincoln Electric pipe welding guide: 60° included angle (30° pe
 | Grinding | Available everywhere | Slow, uneven, dust |
 | Machining (mill, lathe) | Highest precision, exact land | Limited part size |
 
-## Clean before welding
+## Module 4 — Clean before welding
 
 - **Mill scale, cutting oxide, rust, paint, oil**: remove from the weld zone per the WPS (often a few centimetres each side).
 - Edge cut with **oxygen** (laser or oxyfuel): oxide layer to consider per the procedure.
@@ -123,7 +140,7 @@ Example from a Lincoln Electric pipe welding guide: 60° included angle (30° pe
 - **Stainless**: dedicated tools (brushes, discs) to avoid iron contamination.
 - Remove **dross** and burrs (see [[deburring]]).
 
-## Fit-up checklist
+## Module 5 — Fit-up checklist
 
 - [ ] Joint dimensions per the drawing and WPS (angle, root face, root opening)
 - [ ] Misalignment (hi-lo) within the procedure tolerance
@@ -134,13 +151,13 @@ Example from a Lincoln Electric pipe welding guide: 60° included angle (30° pe
 
 ## Common mistakes
 
-| Mistake | Consequence |
-|---|---|
-| Root face too thick | Lack of root penetration |
-| No root face or gap too wide | Burn-through, sagging root |
-| Angle too narrow | Poor access, lack of sidewall fusion |
-| Welding over oxide or scale | Porosity, inclusions |
-| Bevel cut without kerf compensation | Part too short, wrong gap |
+| Mistake | Consequence | Fix |
+|---|---|---|
+| Root face too thick | Lack of root penetration | WPS root face, checked with a gauge |
+| No root face or gap too wide | Burn-through, sagging root | Hold the prescribed land and gap |
+| Angle too narrow | Poor access, lack of sidewall fusion | WPS angle; compensate the angle on the bevel head |
+| Welding over oxide or scale | Porosity, inclusions | Clean to bright metal over the prescribed width |
+| Bevel cut without kerf compensation | Part too short, wrong gap | Kerf compensation in CAM |
 
 ## FAQ
 
@@ -157,7 +174,7 @@ It depends on the procedure, grade and edge condition (dross, nitriding, oxide);
 
 ## Sources
 
-- [Canadian Welding Bureau (CWB Group) — CSA W47.1 certification](https://www.cwbgroup.org/services/certification/company-certification/csa-w471-fusion-welding-of-steel), consulted November 26, 2026.
-- [CSA Group — CSA W59, Welded steel construction](https://www.csagroup.org/store/product/W59-18/), consulted November 26, 2026.
-- [Lincoln Electric — Guide to welding pipe (PDF)](https://ch-delivery.lincolnelectric.com/api/public/content/a8186a0774ae4156af05bc3714e83070?v=e0ed76e7), consulted November 26, 2026.
-- [Lincoln Electric — Weld fusion vs weld penetration](https://www.lincolnelectric.com/en/welding-and-cutting-resource-center/process-and-theory/weld-fusion-vs-weld-penetration), consulted November 26, 2026.
+- [Canadian Welding Bureau (CWB Group) — CSA W47.1 certification](https://www.cwbgroup.org/services/certification/company-certification/csa-w471-fusion-welding-of-steel), consulted November 28, 2026.
+- [CSA Group — CSA W59, Welded steel construction](https://www.csagroup.org/store/product/W59-18/), consulted November 28, 2026.
+- [Lincoln Electric — Guide to welding pipe (PDF)](https://ch-delivery.lincolnelectric.com/api/public/content/a8186a0774ae4156af05bc3714e83070?v=e0ed76e7), consulted November 28, 2026.
+- [Lincoln Electric — Weld fusion vs weld penetration](https://www.lincolnelectric.com/en/welding-and-cutting-resource-center/process-and-theory/weld-fusion-vs-weld-penetration), consulted November 28, 2026.

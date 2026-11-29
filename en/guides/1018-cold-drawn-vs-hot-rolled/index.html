@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>1018 cold-drawn vs hot-rolled (and A36): tolerances, residual stress and machining — CoupeFab</title>
 <meta name="description" content="1018 cold-drawn (CRS) or hot-rolled (HRS) bar, or A36: finish, tolerances, strength, residual stresses that bow parts machined on one side, case hardening and welding.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/1018-cold-drawn-vs-hot-rolled/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/1018-cold-drawn-vs-hot-rolled/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/acier-1018-etire-froid-vs-lamine-chaud/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/acier-1018-etire-froid-vs-lamine-chaud/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/1018-cold-drawn-vs-hot-rolled/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/1018-cold-drawn-vs-hot-rolled/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/acier-1018-etire-froid-vs-lamine-chaud/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/acier-1018-etire-froid-vs-lamine-chaud/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="1018 cold-drawn vs hot-rolled (and A36): tolerances, residual stress and machining — CoupeFab">
 <meta property="og:description" content="1018 cold-drawn (CRS) or hot-rolled (HRS) bar, or A36: finish, tolerances, strength, residual stresses that bow parts machined on one side, case hardening and welding.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/1018-cold-drawn-vs-hot-rolled/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/1018-cold-drawn-vs-hot-rolled/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/acier-1018-etire-froid-vs-lamine-chaud/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/1018-cold-drawn-vs-hot-rolled/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,94 +126,102 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/materials/">Materials and grades</a></li><li aria-current="page">1018 cold-drawn vs hot-rolled</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Materials and grades", "item": "https://coupefab.vercel.app/en/guides/materials/"}, {"@type": "ListItem", "position": 4, "name": "1018 cold-drawn vs hot-rolled"}]}</script>
-<article class="guide" data-guide="steel-1018-hr-cr">
-  <header class="guide-head">
-    <p class="kicker">Materials · carbon steel</p>
-    <h1>1018 cold-drawn vs hot-rolled (and A36): tolerances, residual stress and machining</h1>
-    <p class="guide-lede">1018 cold-drawn (CRS) or hot-rolled (HRS) bar, or A36: finish, tolerances, strength, residual stresses that bow parts machined on one side, case hardening and welding.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Beginner</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="steel-1018-hr-cr" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/materials/">Materials and grades</a></li><li aria-current="page">1018 cold-drawn vs hot-rolled</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Materials and grades", "item": "https://coupefab.ca/en/guides/materials/"}, {"@type": "ListItem", "position": 4, "name": "1018 cold-drawn vs hot-rolled"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/materials/">Materials and grades</a></p>
+        <p class="kicker">Materials · carbon steel</p>
+        <h1>1018 cold-drawn vs hot-rolled (and A36): tolerances, residual stress and machining</h1>
+        <p class="guide-lede">1018 cold-drawn (CRS) or hot-rolled (HRS) bar, or A36: finish, tolerances, strength, residual stresses that bow parts machined on one side, case hardening and welding.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Beginner</li><li>7 min</li><li>7 modules</li><li>Quiz · 4</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — Comparison</li><li>Module 2 — The trap: cold-drawing stresses</li><li>Module 3 — The numbers that matter</li><li>Module 4 — Machining</li><li>Module 5 — Welding and case hardening</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>1018</li><li>1020</li><li>a36</li><li>cold drawn</li><li>cold finished</li><li>hot rolled</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/metal-grades/">Metal grades</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#comparison">Comparison</a></li><li><a href="#the-trap-cold-drawing-stresses">The trap: cold-drawing stresses</a></li><li><a href="#machining">Machining</a></li><li><a href="#case-hardening-and-welding">Case hardening and welding</a></li><li><a href="#ordering-checklist">Ordering checklist</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-comparison" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Comparison</span></a></li><li><a href="#module-2-the-trap-cold-drawing-stresses" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — The trap: cold-drawing stresses</span></a></li><li><a href="#module-3-the-numbers-that-matter" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — The numbers that matter</span></a></li><li><a href="#module-4-machining" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Machining</span></a></li><li><a href="#module-5-welding-and-case-hardening" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Welding and case hardening</span></a></li><li><a href="#ordering-checklist" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Ordering checklist</span></a></li><li><a href="#common-mistakes" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Common mistakes</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p><strong>1018</strong> (SAE/AISI, about 0.18% carbon) is the most common bar steel in machining. It’s sold mainly <strong>cold drawn / cold finished</strong> (“CRS”) and sometimes <strong>hot rolled</strong> (“HRS”). <strong>A36</strong> is a structural standard: you find it in hot-rolled flat bar and shapes. Chemically the three are close, but not when machining.</p>
-<h2 id="comparison">Comparison</h2>
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">Cold-drawn 1018 is handy: smooth, on size, ready to cut. But it hides drawing stresses: machine a long slot on one side of a drawn bar and it can bow like a banana. When you remove a lot of material, hot-rolled stock or a stress relief avoids the surprise.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Remove stock from both sides alternately on a CR bar.</li><li>Choose HR (or stress relief) for a heavily machined or welded part.</li></ul></div></section>
+<p><strong>1018</strong> (SAE/AISI, 0.15 to 0.20% carbon) is the most common bar steel in machining. It is sold mostly <strong>cold drawn</strong> (cold finished, “CRS”) and sometimes <strong>hot rolled</strong> (“HRS”). <strong>A36</strong> is a structural specification defined by a minimum yield strength: it comes as hot-rolled plate and shapes. All three are chemically similar but machine differently, and cold-drawn bar hides stresses that make parts warp. This guide compares the three, explains that trap and how to avoid it, then covers machining, welding, case hardening and ordering.</p>
+<h2 id="module-1-comparison" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Comparison</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Criterion</th><th>1018 cold drawn</th><th>1018 hot rolled</th><th>A36 hot rolled</th></tr></thead><tbody>
+<tr><td>Defined by</td><td>Chemistry (SAE J403), bar ASTM A108</td><td>Chemistry, bar ASTM A576</td><td>Minimum mechanical properties (ASTM A36)</td></tr>
 <tr><td>Surface</td><td>Smooth, clean</td><td>Mill scale</td><td>Mill scale</td></tr>
-<tr><td>Dimensional tolerances</td><td>Tight (ready-to-use bar)</td><td>Wide</td><td>Wide</td></tr>
-<tr><td>Strength</td><td>Higher (cold work from drawing)</td><td>Lower</td><td>Specified by A36</td></tr>
+<tr><td>Dimensional tolerances</td><td>Tight (ready-to-use bar)</td><td>Loose</td><td>Loose</td></tr>
+<tr><td>Typical yield</td><td>~370 MPa (54 ksi)</td><td>~220 MPa (32 ksi)</td><td>250 MPa (36 ksi) <strong>minimum</strong></td></tr>
+<tr><td>Typical tensile</td><td>~440 MPa</td><td>~400 MPa</td><td>400–550 MPa</td></tr>
+<tr><td>Typical elongation</td><td>~15%</td><td>~25%</td><td>20–23%</td></tr>
 <tr><td>Residual stress</td><td><strong>High</strong></td><td>Low</td><td>Low</td></tr>
-<tr><td>Composition</td><td>Controlled by SAE 1018</td><td>Same</td><td>A36 mainly controls mechanical properties</td></tr>
-<tr><td>Uses</td><td>Shafts, pins, precise machined parts</td><td>Heavily machined parts, welded parts</td><td>Structure, welded fabrication</td></tr>
+<tr><td>Uses</td><td>Shafts, pins, spacers, machined parts</td><td>Heavily machined or welded parts</td><td>Plate, structures, weldments</td></tr>
 </tbody></table></div>
-<h2 id="the-trap-cold-drawing-stresses">The trap: cold-drawing stresses</h2>
-<p>Drawing leaves <strong>internal stresses</strong>. When you remove material from <strong>one side only</strong> (keyway, pocket, asymmetric facing), the bar <strong>bows</strong>. Common fixes:</p>
-<ol class="steps"><li>Rough both sides, let it rest (or <strong>stress relieve</strong> thermally), then finish.</li><li>Machine symmetrically where possible.</li><li>Choose <strong>hot-rolled</strong> or <strong>A36</strong> for heavily pocketed parts, or stress-relieved / ground bar.</li></ol>
-<h2 id="machining">Machining</h2>
-<ul><li>Cold-drawn 1018 machines decently but can be <strong>gummy</strong> (long chips); production screw machining prefers resulfurized steels (see <a href="/en/guides/free-machining-steel-12l14-1215/">12L14 and 1215 (free-machining)</a>).</li><li>Published machinability ratings (B1112 = 100 reference): about 70–78% for 1018, per distributor tables.</li><li>Chip breakers, adequate feed and coolant improve chip control.</li></ul>
-<h2 id="case-hardening-and-welding">Case hardening and welding</h2>
-<ul><li>1018 is a classic <strong>carburizing</strong> steel: tough core, hard surface.</li><li>It <strong>welds well</strong>; leaded or resulfurized steels weld poorly.</li></ul>
-<h2 id="ordering-checklist">Ordering checklist</h2>
-<ul class="checklist"><li>Grade and condition (1018 CD, 1018 HR, A36)</li><li>Shape and size (round, square, flat, hex)</li><li>Required tolerance (drawn vs ground/polished)</li><li>Length and cut-to-length by the supplier</li><li>Compare published prices in the <a href="/en/sheet-prices/">price comparison tool</a></li></ul>
-<h2 id="common-mistakes">Common mistakes</h2>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p>Typical values published by Noramark, not guaranteed minimums (except the A36 minimum). 1018 has no guaranteed mechanical properties unless a product spec adds them: check the mill cert.</p></aside>
+<h2 id="module-2-the-trap-cold-drawing-stresses" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — The trap: cold-drawing stresses</h2>
+<p>Drawing leaves <strong>internal stresses</strong>. When you remove material <strong>from one side</strong> (keyway, pocket, asymmetric facing), the balance breaks and the bar <strong>bows</strong>.</p>
+<p>Common fixes:</p>
+<ol class="steps"><li>Rough both sides alternately, unclamp, let the part relax, then finish.</li><li><strong>Stress relieve</strong> after roughing (Noramark gives 540 to 650 °C) if the part must stay straight.</li><li>Machine symmetrically when possible.</li><li>Choose <strong>hot-rolled</strong>, <strong>A36</strong>, or stress-relieved or ground bar for heavily pocketed parts.</li></ol>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Loosening the vise between roughing and finishing lets the part take its free shape; then clamp lightly to finish.</p></aside>
+<h2 id="module-3-the-numbers-that-matter" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — The numbers that matter</h2>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Weight of a 1 in (25.4 mm) round bar, 1 m long.</strong></p>
+<ul><li>Section: π × 12.7² ≈ <strong>506.7 mm²</strong>.</li><li>Volume: 506.7 × 1,000 ≈ 506,700 mm³ = <strong>506.7 cm³</strong>.</li><li>Mass: 506.7 × 7.87 g/cm³ ≈ <strong>3.99 kg/m</strong>.</li></ul></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Welding cold-drawn 1018.</strong> The heat-affected zone returns to roughly hot-rolled values: from ~370 to ~220 MPa yield, about <strong>40% less</strong> (220 ÷ 370 ≈ 0.59). A part sized on cold-drawn strength doesn’t keep it near the weld.</p></aside>
+<h2 id="module-4-machining" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Machining</h2>
+<ul><li>1018 machines well but is a bit <strong>gummy</strong>: stringy chips and a poorer finish than 12L14 or 1045. Sharp tools, positive rake, chipbreakers and enough feed help. Production screw-machine work prefers resulfurised steels (see <a href="/en/guides/free-machining-steel-12l14-1215/">12L14 and 1215 (free-machining)</a>).</li><li>Published machinability: about 70% on the 1212 = 100 basis (MSCI, AZoM); some tables give 78%, but on the older B1112 = 100 basis.</li><li>Machining A36 wears tools faster (abrasive scale) and often needs a skim pass to clean the surface.</li></ul>
+<h2 id="module-5-welding-and-case-hardening" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Welding and case hardening</h2>
+<ul><li>1018 and A36 <strong>weld very well</strong>, with no preheat in ordinary thicknesses (ER70S-6, E7018). Leaded or resulfurised steels do not.</li><li>1018 does <strong>not through-harden</strong>: too little carbon.</li><li>It is a classic <strong>carburising</strong> steel: carburise around 900–925 °C, quench and temper, for a 58–62 HRC case 0.5 to 1.5 mm deep over a tough core. Specify case depth and hardness, not “hardened 1018”.</li></ul>
+<h2 id="ordering-checklist" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Ordering checklist</h2>
+<ul class="checklist"><li>Grade and condition (1018 cold drawn, 1018 hot rolled, A36)</li><li>Shape and size (round, square, flat, hex)</li><li>Required tolerance (drawn, or turned, ground and polished)</li><li>Stress relief if the part will be heavily pocketed</li><li>Length and cut-to-length by the supplier</li><li>Mill cert if strength matters</li><li>Compare published prices in the <a href="/en/sheet-prices/">price comparison tool</a></li></ul>
+<h2 id="common-mistakes" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Common mistakes</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Mistake</th><th>Consequence</th></tr></thead><tbody>
-<tr><td>Deep keyway in cold-drawn 1018 without stress relief</td><td>Bowed shaft</td></tr>
-<tr><td>Using A36 for a precision turned part</td><td>Extra stock to remove, abrasive scale</td></tr>
-<tr><td>Assuming A36 = 1018</td><td>Composition and properties not equivalent</td></tr>
-<tr><td>Welding 12L14 instead of 1018</td><td>Porosity, cracks</td></tr>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Deep keyway in cold-drawn 1018 without stress relief</td><td>Bowed shaft</td><td>Symmetric roughing, stress relief, or hot rolled</td></tr>
+<tr><td>A36 for a precision turned part</td><td>Extra stock, abrasive scale</td><td>Cold-drawn 1018</td></tr>
+<tr><td>Assuming A36 = 1018</td><td>Chemistry and properties not equivalent</td><td>Specify the right grade</td></tr>
+<tr><td>“Hardened 1018” on the print</td><td>Hardness not reached</td><td>Carburising with depth and hardness</td></tr>
+<tr><td>Welding 12L14 instead of 1018</td><td>Porosity, cracks</td><td>Mark bars</td></tr>
 </tbody></table></div>
-<h2 id="faq">FAQ</h2>
-<h3 id="why-is-cold-drawn-1018-stronger-than-hot-rolled">Why is cold-drawn 1018 stronger than hot-rolled?</h3>
-<p>Cold drawing work-hardens the bar; strength rises, ductility drops a little, and internal stresses appear.</p>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>1018 CR: smooth, tight tolerances, stronger, high residual stress.</li><li>1018 HR and A36: mill scale, loose tolerances, low stress.</li><li>Machining one side of a CR bar can make it bow.</li><li>Cold-drawn 1018 ~370 MPa yield, hot rolled ~220 MPa; welding brings the HAZ back toward ~220.</li><li>No through-hardening: carburise (58–62 HRC, 0.5 to 1.5 mm deep), with depth and hardness specified.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">4 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Why does a CRS bar bow after a slot on one side?</legend><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q1" value="0" data-ok><span>Residual drawing stresses are released</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q1" value="2"><span>The bar is too soft</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q1" value="1"><span>The end mill is worn</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Residual drawing stresses are released</strong> Cold drawing leaves high stresses.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Which choice for a part where you remove a lot of stock?</legend><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q2" value="1" data-ok><span>1018 HR</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q2" value="2"><span>Neither</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q2" value="0"><span>1018 CR</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>1018 HR</strong> Hot rolled has little stress.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Advantage of CR?</legend><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q3" value="0" data-ok><span>Smooth surface and tight tolerance, ready to use</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q3" value="2"><span>Easier to weld</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q3" value="1"><span>No stress</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Smooth surface and tight tolerance, ready to use</strong> It’s ready to use, but stressed.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>25.4 mm round steel bar, 1 m long. Approximate mass?</legend><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q4" value="2"><span>8 kg</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q4" value="0"><span>1 kg</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q4" value="1" data-ok><span>About 4 kg</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>About 4 kg</strong> π × 12.7² × 1,000 mm³ ≈ 506.7 cm³ × 7.87 g/cm³ ≈ 3.99 kg.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="why-is-cold-drawn-1018-stronger-than-hot-rolled">Why is cold-drawn 1018 stronger than hot rolled?</h3>
+<p>Cold drawing work-hardens the bar; strength rises, ductility drops, and internal stresses appear.</p>
 <h3 id="can-1018-be-through-hardened">Can 1018 be through-hardened?</h3>
-<p>Not effectively: too little carbon. It’s carburized to harden the surface, or you choose an alloy steel (see <a href="/en/guides/4140-vs-4340-steel/">4140 vs 4340</a>).</p>
+<p>Not effectively: too little carbon. Carburise it for a hard surface, or choose a higher-carbon or alloy steel (1045, 4140; see <a href="/en/guides/4140-vs-4340-steel/">4140 vs 4340</a>).</p>
+<h3 id="is-1018-mild-steel">Is 1018 “mild steel”?</h3>
+<p>Yes, it is one of the mild steels (under about 0.25% carbon). In sheet and plate, mild steel is more often 1008, 1010 or A36; see <a href="/en/guides/mild-steel-a36-44w-1018/">Mild steel: A36, 44W, 1018</a>.</p>
 <section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Your cases of bowed parts and the method you settled on.</li></ul>
+<ul><li>Your bowed-part cases and the method chosen.</li><li>Our use of stress relieving (supplier, cost, lead time).</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.noramark.com/resources/grades/a36-vs-1018/" class="ext" rel="noopener">Noramark — A36 vs 1018 steel</a>, consulted November 26, 2026.</li><li><a href="https://www.noramark.com/resources/materials/1018-steel/" class="ext" rel="noopener">Noramark — 1018 steel: properties, machinability, uses</a>, consulted November 26, 2026.</li><li><a href="https://www.msci.org/topic/machinability-ratings/" class="ext" rel="noopener">Metals Service Center Institute — Machinability ratings</a>, consulted November 26, 2026.</li></ul></section>
+<ul><li><a href="https://www.noramark.com/resources/grades/a36-vs-1018/" class="ext" rel="noopener">Noramark — A36 vs 1018 steel</a>: definitions, compared properties, selection. Consulted November 28, 2026.</li><li><a href="https://www.noramark.com/resources/materials/1018-steel/" class="ext" rel="noopener">Noramark — 1018 steel: properties, machinability, uses</a>: cold-drawn and hot-rolled properties, stress relief, carburising, welding. Consulted November 28, 2026.</li><li><a href="https://www.msci.org/topic/machinability-ratings/" class="ext" rel="noopener">Metals Service Center Institute — Machinability ratings</a>: 1212 = 100 basis.</li><li><a href="https://www.azom.com/article.aspx?ArticleID=6115" class="ext" rel="noopener">AZoM — AISI 1018 (cold-drawn properties, machinability)</a>, consulted November 28, 2026.</li></ul></section>
 <aside class="price-cta"><div><p class="price-cta-k">CoupeFab tool</p><p class="price-cta-t">Compare material prices</p><p>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</p></div><a class="btn" href="/en/sheet-prices/">Open the price tool</a></aside>
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/mild-steel-a36-44w-1018/" rel="prev"><span>← Previous lesson</span><strong>Mild steel: A36, 44W, 1018</strong></a><a class="c-pn c-next" href="/en/guides/free-machining-steel-12l14-1215/" rel="next"><span>Next lesson →</span><strong>12L14 and 1215 (free-machining)</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/mild-steel-a36-44w-1018/" data-hub="materials"><span class="card-meta">Materials · carbon steel · Beginner · 3 min read</span><strong>Mild steel in the shop: A36, 44W, 1018, hot- or cold-rolled, and how to cut it</strong><span class="card-desc">The most-cut steel in Quebec: A36 and CSA G40.21 44W/50W, hot-rolled, pickled (HRPO) or cold-rolled sheet, mill scale, plasma/laser/oxyfuel cutting, bending and welding, linked to published prices.</span></a><a class="gcard" href="/en/guides/free-machining-steel-12l14-1215/" data-hub="materials"><span class="card-meta">Materials · free-machining steels · Intermediate · 3 min read</span><strong>Free-machining steels 12L14 and 1215: machinability, limits and when to avoid them</strong><span class="card-desc">Why 12L14 (leaded) and 1215 (resulfurized) machine much faster than 1018, and why you shouldn’t weld them or use them everywhere. Comparison and selection.</span></a><a class="gcard" href="/en/guides/4140-vs-4340-steel/" data-hub="materials"><span class="card-meta">Materials · alloy steels · Intermediate · 3 min read</span><strong>4140 vs 4340 steel: differences, conditions (annealed, prehardened) and machining</strong><span class="card-desc">4140 (chromium-molybdenum) and 4340 (with nickel): hardenability, toughness, section sizes, delivery conditions (annealed, prehardened 28–32 HRC), machining, welding with preheat, and how to choose.</span></a><a class="gcard" href="/en/guides/cnc-tolerances/" data-hub="fundamentals"><span class="card-meta">Fundamentals · drawings · Intermediate · 3 min read</span><strong>Tolerances in fabrication: ISO 2768, fits and what each process can hold</strong><span class="card-desc">ISO 2768-1 general tolerances, ISO 286 fits, functional dimensioning and realistic tolerances by process (plasma, laser, bending, machining) — for drawings that cost the right price.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/mild-steel-a36-44w-1018/" data-hub="materials"><span class="card-meta">Materials · carbon steel · Beginner · 4 min read</span><strong>Mild steel in the shop: A36, 44W, 1018, hot- or cold-rolled, and how to cut it</strong><span class="card-desc">The most-cut steel in Quebec: A36 and CSA G40.21 44W/50W, hot-rolled, pickled (HRPO) or cold-rolled sheet, mill scale, plasma/laser/oxyfuel cutting, bending and welding, linked to published prices.</span></a><a class="gcard" href="/en/guides/free-machining-steel-12l14-1215/" data-hub="materials"><span class="card-meta">Materials · free-machining steels · Intermediate · 5 min read</span><strong>Free-machining steels 12L14 and 1215: machinability, limits and when to avoid them</strong><span class="card-desc">Why 12L14 (leaded) and 1215 (resulfurized) machine much faster than 1018, and why you shouldn’t weld them or use them everywhere. Comparison and selection.</span></a><a class="gcard" href="/en/guides/4140-vs-4340-steel/" data-hub="materials"><span class="card-meta">Materials · alloy steels · Intermediate · 4 min read</span><strong>4140 vs 4340 steel: differences, conditions (annealed, prehardened) and machining</strong><span class="card-desc">4140 (chromium-molybdenum) and 4340 (with nickel): hardenability, toughness, section sizes, delivery conditions (annealed, prehardened 28–32 HRC), machining, welding with preheat, and how to choose.</span></a><a class="gcard" href="/en/guides/cnc-tolerances/" data-hub="fundamentals"><span class="card-meta">Fundamentals · drawings · Intermediate · 5 min read</span><strong>Tolerances in fabrication: ISO 2768, fits and what each process can hold</strong><span class="card-desc">ISO 2768-1 general tolerances, ISO 286 fits, functional dimensioning and realistic tolerances by process (plasma, laser, bending, machining) — for drawings that cost the right price.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "1018 cold-drawn vs hot-rolled (and A36): tolerances, residual stress and machining", "description": "1018 cold-drawn (CRS) or hot-rolled (HRS) bar, or A36: finish, tolerances, strength, residual stresses that bow parts machined on one side, case hardening and welding.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/1018-cold-drawn-vs-hot-rolled/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/1018-cold-drawn-vs-hot-rolled/", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["1018", "1020", "a36", "cold drawn", "cold finished", "hot rolled", "crs", "hrs", "residual stress", "distortion", "keyway", "carburizing", "case hardening", "machining", "bar stock"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is cold-drawn 1018 stronger than hot-rolled?", "acceptedAnswer": {"@type": "Answer", "text": "Cold drawing work-hardens the bar; strength rises, ductility drops a little, and internal stresses appear."}}, {"@type": "Question", "name": "Can 1018 be through-hardened?", "acceptedAnswer": {"@type": "Answer", "text": "Not effectively: too little carbon. It’s carburized to harden the surface, or you choose an alloy steel (see 4140 vs 4340 )."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "1018 cold-drawn vs hot-rolled (and A36): tolerances, residual stress and machining", "description": "1018 cold-drawn (CRS) or hot-rolled (HRS) bar, or A36: finish, tolerances, strength, residual stresses that bow parts machined on one side, case hardening and welding.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/1018-cold-drawn-vs-hot-rolled/", "mainEntityOfPage": "https://coupefab.ca/en/guides/1018-cold-drawn-vs-hot-rolled/", "proficiencyLevel": "Beginner", "educationalLevel": "Beginner", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — Comparison", "Module 2 — The trap: cold-drawing stresses", "Module 3 — The numbers that matter", "Module 4 — Machining", "Module 5 — Welding and case hardening"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["1018", "1020", "a36", "cold drawn", "cold finished", "hot rolled", "crs", "hrs", "residual stress", "distortion", "keyway", "carburizing", "case hardening", "machining", "bar stock"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is cold-drawn 1018 stronger than hot rolled?", "acceptedAnswer": {"@type": "Answer", "text": "Cold drawing work-hardens the bar; strength rises, ductility drops, and internal stresses appear."}}, {"@type": "Question", "name": "Can 1018 be through-hardened?", "acceptedAnswer": {"@type": "Answer", "text": "Not effectively: too little carbon. Carburise it for a hard surface, or choose a higher-carbon or alloy steel (1045, 4140; see 4140 vs 4340 )."}}, {"@type": "Question", "name": "Is 1018 “mild steel”?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is one of the mild steels (under about 0.25% carbon). In sheet and plate, mild steel is more often 1008, 1010 or A36; see Mild steel: A36, 44W, 1018 ."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -186,27 +232,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/acier-1018-etire-froid-vs-lamine-chaud/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/1018-cold-drawn-vs-hot-rolled/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

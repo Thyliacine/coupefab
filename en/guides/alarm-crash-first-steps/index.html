@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alarm or crash on a CNC machine: the first steps, in order — CoupeFab</title>
+<meta name="description" content="What to do when an alarm appears or a tool hits: make safe, write down the exact code, read the history, find the cause before RESET, check the machine before restarting. With Haas and Siemens public guidance.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/en/guides/alarm-crash-first-steps/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/alarm-crash-first-steps/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/alarme-collision-premiers-gestes/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/alarme-collision-premiers-gestes/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alarm or crash on a CNC machine: the first steps, in order — CoupeFab">
+<meta property="og:description" content="What to do when an alarm appears or a tool hits: make safe, write down the exact code, read the history, find the cause before RESET, check the machine before restarting. With Haas and Siemens public guidance.">
+<meta property="og:url" content="https://coupefab.ca/en/guides/alarm-crash-first-steps/">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Main navigation">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/en/guides/software/">By software</a></p>
+            <ul class="mega-list two"><li><a href="/en/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/en/guides/getting-started-sheetcam/">SheetCam</a></li><li><a href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/">SOLIDWORKS sheet metal</a></li><li><a href="/en/guides/autocad-dxf-cleanup/">AutoCAD (DXF)</a></li><li><a href="/en/guides/fusion-cam-getting-started/">Fusion CAM</a></li><li><a href="/en/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/en/guides/bricscad-to-clean-dxf/">BricsCAD → DXF</a></li><li><a href="/en/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/en/guides/inventor-sheet-metal-and-cam/">Inventor</a></li><li><a href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/">Mastercam 2D</a></li><li><a href="/en/guides/mastercam-posts-and-lathe/">Mastercam posts and lathe</a></li><li><a href="/en/guides/camworks-cam-solidworks/">CAMWorks</a></li><li><a href="/en/guides/fusion-plasma-posts-per-table/">Fusion plasma: posts per table</a></li><li><a href="/en/guides/esprit-cam-multitasking/">ESPRIT CAM</a></li><li><a href="/en/guides/onshape-sheet-metal-cam/">Onshape</a></li><li><a href="/en/guides/solidworks-drawings-and-cam/">SOLIDWORKS CAM and drawings</a></li><li><a href="/en/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/en/guides/gibbscam-cam/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/en/guides/software/">All software →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/en/sheet-prices/">
+              <span class="feature-k">Tool</span>
+              <strong>Sheet prices</strong>
+              <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
+            </a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/guides/alarme-collision-premiers-gestes/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/alarm-crash-first-steps/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Search guides (e.g. SheetCam, K-factor, dross)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Close</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>No guide found. Try another word (software, process, material).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="alarm-crash-response" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li><li aria-current="page">Alarm or crash: first steps</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Troubleshooting", "item": "https://coupefab.ca/en/guides/troubleshooting/"}, {"@type": "ListItem", "position": 4, "name": "Alarm or crash: first steps"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/run-and-maintain-a-shop/">Path · Running and maintaining the shop</a><span class="c-lesson-n">Lesson 3 of 9</span></p>
+        <p class="kicker">Troubleshooting · on the floor</p>
+        <h1>Alarm or crash on a CNC machine: the first steps, in order</h1>
+        <p class="guide-lede">What to do when an alarm appears or a tool hits: make safe, write down the exact code, read the history, find the cause before RESET, check the machine before restarting. With Haas and Siemens public guidance.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Beginner</li><li>9 min</li><li>6 modules</li><li>Quiz · 5</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>The first 5 minutes</li><li>Reading the alarm: what it needs to clear</li><li>After a crash</li><li>Module 4 — Example: tracing a crash back to its cause</li><li>Common mistakes</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>alarme</li><li>alarm</li><li>collision</li><li>crash</li><li>e-stop</li><li>arrêt d’urgence</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/cnc-shop-safety/">Safety and CNESST</a></li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 6 modules</p><ol class="c-toc-mods"><li><a href="#the-first-5-minutes" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">The first 5 minutes</span></a></li><li><a href="#reading-the-alarm-what-it-needs-to-clear" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Reading the alarm: what it needs to clear</span></a></li><li><a href="#after-a-crash" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">After a crash</span></a></li><li><a href="#module-4-example-tracing-a-crash-back-to-its-cause" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Example: tracing a crash back to its cause</span></a></li><li><a href="#common-mistakes" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">After a crash, the reflex is to hit RESET and go again. That’s the worst thing to do. Make it safe first, photograph the screen and note the context. Those five minutes are the difference between a quick fix and a hidden problem that comes back next week.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Keep an alarm log per machine: number, date, context, fix.</li><li>Use CoupeFab’s error code search for what a code means.</li></ul></div></section>
+<p>An alarm is not a button to make go away: it is the control reporting <strong>what it saw</strong>. The “RESET and restart” reflex wipes out the most useful clue and, after a crash, may restart a misaligned machine. This guide gives a simple order to follow, whether the alarm is a plain message or a tool just hit the part, with a worked example that traces a crash back to a wrong tool offset.</p>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>For the meaning of a specific code, use the <a href="/en/error-codes/">error code lookup</a>: more than 400 codes taken from official manuals (Haas, Siemens, FANUC, Hypertherm, ESAB, Lincoln, Grbl…), with the source under each table.</p></aside>
+<h2 id="the-first-5-minutes" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>The first 5 minutes</h2>
+<ol class="steps"><li><strong>Make it safe.</strong> If anything is still moving or could move, hit <strong>emergency stop</strong>. Nobody puts hands in the work area until the machine is stopped and, for any work in the danger zone, locked out (see <a href="/en/guides/lockout-cnc-machines-quebec/">Lockout (CNESST)</a>).</li><li><strong>Don’t press RESET yet.</strong> Take a photo of the screen: alarm number <strong>and</strong> text, program line, axis positions, active tool.</li><li><strong>Write down the context</strong>: program, tool number, work offset (G54…), what was just changed (tool, offset, program, material).</li><li><strong>Read the history.</strong> On Haas, the <strong>[ALARMS]</strong> key opens the <em>Active Alarm</em>, <em>Alarm History</em> (searchable) and <em>Alarm Viewer</em> tabs; the <em>Key History</em> tab shows the last 2000 keystrokes, very handy to see “what was done just before”.</li><li><strong>Look up the code</strong> in the control manual or the <a href="/en/error-codes/">code lookup</a>, then <strong>fix the cause</strong>. Only then: clear it.</li></ol>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Someone trapped in the machine: emergency stop immediately. Haas states that if the person is pinched or entangled, power must be turned off; the axes can then be moved by external force to free them.</p></aside>
+<h2 id="reading-the-alarm-what-it-needs-to-clear" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Reading the alarm: what it needs to clear</h2>
+<p>Controls group alarms by how they clear. Siemens documents this clearly in its SINUMERIK alarm manual (cancel criteria):</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Cancel criterion (Siemens)</th><th>What it means on the floor</th></tr></thead><tbody>
+<tr><td>Self-clearing</td><td>The alarm goes away once the cause is gone (door closed, pressure back).</td></tr>
+<tr><td>Clear key or cycle start</td><td>Message or warning: read it, fix it, clear it.</td></tr>
+<tr><td>RESET then restart the program</td><td>The program was interrupted: restart from the right place, not mid-move.</td></tr>
+<tr><td>Switch the control off and on</td><td>Deeper fault (configuration, drive): write the code down before powering off.</td></tr>
+</tbody></table></div>
+<p>On Siemens drives (SINAMICS), the manual separates a <strong>fault</strong> (drive response, logged in the fault buffer, acknowledged after the fix) from an <strong>alarm</strong> (a warning that clears itself when the cause disappears). Haas, for its part, often prefixes the axis number on NGC alarms (e.g. 1.108 = alarm 108 on X).</p>
+<h2 id="after-a-crash" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>After a crash</h2>
+<p>A crash, even a slow one, can shift a jaw, bend a tool holder, mark the spindle or move a work offset. Before going back into production:</p>
+<ol class="steps"><li><strong>Back out gently.</strong> For a tool stuck in material, Haas says: doors closed, [RESET] to clear alarms, then handle-jog the axis to free tool and part. For the tool changer: [RECOVER] and follow the screen.</li><li><strong>Inspect tool and holder</strong>: cutting edge, runout on the holder with an indicator, clean taper.</li><li><strong>Check the setup</strong>: did the vise or fixture move? Re-probe or re-measure the offset (see <a href="/en/guides/work-offsets-g54/">Work offsets (G54)</a> and <a href="/en/guides/on-machine-probing/">On-machine probing</a>).</li><li><strong>Check the machine</strong>: unusual spindle noise, play, servo alarm coming back. If the spindle or an axis took a hard hit, have it checked before holding tight tolerances again.</li><li><strong>Find the cause</strong>: Haas lists common crash causes as a wrong <strong>tool offset</strong>, a wrong <strong>work offset</strong> and the <strong>wrong tool</strong> in the spindle.</li><li><strong>Restart carefully</strong>: reduced feed and rapid, single block through the problem area.</li></ol>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p><strong>Safe Run (Haas)</strong>: on supported machines and software, this mode slows motion, makes the control more sensitive to position error and backs the axis off as soon as a crash is detected. Haas notes that it only detects crashes in handle jog and rapid (G00), not in feed moves, and that it is meant for first runs of a program, not production.</p></aside>
+<h2 id="module-4-example-tracing-a-crash-back-to-its-cause" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Example: tracing a crash back to its cause</h2>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>End mill hits the vise on a rapid approach</strong> (illustrative values).</p>
+<ul><li><strong>Screen photo</strong>: tool T5 active, work offset G54, line <code>N120 G00 Z2.</code>, Z axis stopped below the top of the part.</li><li><strong>Key History</strong>: just before, tool T6’s length was measured… with the cursor on T5’s line.</li><li><strong>Calculation</strong>: offset H05 holds <strong>85.20 mm</strong>, but T5’s real length is <strong>125.20 mm</strong>. The control thinks the tip is <strong>40 mm</strong> higher than it is: the commanded Z2 puts the real tip at 2 − 40 = <strong>Z−38</strong>, into the vise.</li><li><strong>Cause</strong>: a wrong tool offset, one of the frequent causes Haas lists. Changing the work offset “to see” would have fixed nothing.</li><li><strong>Before restarting</strong>: re-measure T5 and T6, check holder runout with an indicator (example: 0.05 mm read against 0.01 mm allowed, holder set aside), re-probe G54, then single block with reduced rapid over the affected area.</li></ul></aside>
+<h2 id="common-mistakes" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>RESET before writing the code down</td><td>Blind diagnosis, longer service call</td><td>Screen photo first</td></tr>
+<tr><td>Restarting mid-program without checking position</td><td>A second crash</td><td>Restart from a safe point, single block</td></tr>
+<tr><td>Changing an offset “to see”</td><td>The real cause (wrong tool, wrong offset) remains</td><td>Read the history, re-measure</td></tr>
+<tr><td>Ignoring an alarm that keeps coming back</td><td>A small cause turns into a breakdown (lube, filter, air)</td><td>Log every recurrence in the machine logbook</td></tr>
+<tr><td>Reaching into the zone without lockout</td><td>Serious hazard; a legal requirement in Quebec (RSST)</td><td>Lockout (see <a href="/en/guides/lockout-cnc-machines-quebec/">Lockout (CNESST)</a>)</td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Checklist</h2>
+<ul class="checklist"><li>Machine stopped, area safe (lockout for any work in the danger zone)</li><li>Photo of the screen: number, text, line, tool, offset</li><li>Alarm history checked</li><li>Meaning found in the manual or the <a href="/en/error-codes/">code lookup</a></li><li>Cause fixed before clearing</li><li>After a crash: tool, holder, setup and offset checked</li><li>Restart at reduced feed, single block through the problem area</li><li>Event logged in the machine logbook</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Make it safe; nobody puts hands in a machine that can move.</li><li>Don’t press RESET right away: photo of the number, text and program line.</li><li>After a crash: check spindle, holder, tool, part, fixture and alignment before restarting.</li><li>A length offset 40 mm too short sends the real tip 40 mm lower than commanded: Z2 becomes Z−38.</li><li>The keystroke history (Key History on Haas) often shows the handling mistake that came before the crash.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>An alarm shows after a crash. First move?</legend><label class="c-opt"><input type="radio" name="alarm-crash-response-q1" value="0"><span>RESET and go</span></label><label class="c-opt"><input type="radio" name="alarm-crash-response-q1" value="2"><span>Shut down the shop</span></label><label class="c-opt"><input type="radio" name="alarm-crash-response-q1" value="1" data-ok><span>Make it safe, then photograph the screen</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Make it safe, then photograph the screen</strong> Context is lost on RESET.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>What do you note besides the alarm number?</legend><label class="c-opt"><input type="radio" name="alarm-crash-response-q2" value="2"><span>The weather</span></label><label class="c-opt"><input type="radio" name="alarm-crash-response-q2" value="1"><span>Nothing</span></label><label class="c-opt"><input type="radio" name="alarm-crash-response-q2" value="0" data-ok><span>Program, tool, offset and current line</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Program, tool, offset and current line</strong> Context helps find the cause.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>After a light crash, what do you check before restarting?</legend><label class="c-opt"><input type="radio" name="alarm-crash-response-q3" value="1" data-ok><span>Spindle, holder, tool, fixture and alignment</span></label><label class="c-opt"><input type="radio" name="alarm-crash-response-q3" value="0"><span>Only the part</span></label><label class="c-opt"><input type="radio" name="alarm-crash-response-q3" value="2"><span>Tool colour</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Spindle, holder, tool, fixture and alignment</strong> A crash can shift or damage more than the tool.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Offset H05 holds 85.20 mm, but the tool really measures 125.20 mm. Where is the tip when the program commands G00 Z2.?</legend><label class="c-opt"><input type="radio" name="alarm-crash-response-q4" value="2" data-ok><span>At Z−38</span></label><label class="c-opt"><input type="radio" name="alarm-crash-response-q4" value="0"><span>At Z2, the control compensates</span></label><label class="c-opt"><input type="radio" name="alarm-crash-response-q4" value="1"><span>At Z42</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>At Z−38</strong> The control thinks the tip is 40 mm higher than it is: 2 − 40 = −38.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>After the crash, holder runout reads 0.05 mm against 0.01 mm allowed. What should be done?</legend><label class="c-opt"><input type="radio" name="alarm-crash-response-q5" value="2"><span>Increase the radius offset</span></label><label class="c-opt"><input type="radio" name="alarm-crash-response-q5" value="1" data-ok><span>Set the holder aside and fit one within tolerance</span></label><label class="c-opt"><input type="radio" name="alarm-crash-response-q5" value="0"><span>Restart at normal feed</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Set the holder aside and fit one within tolerance</strong> A bent holder out of tolerance must not go back into production; replace it before restarting.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="is-it-bad-to-power-cycle-the-control-to-clear-an-alarm">Is it bad to power-cycle the control to clear an alarm?</h3>
+<p>Sometimes that is the intended criterion (Siemens: “POWER ON”). But always write the code down first: some information is lost and service will ask for the exact number.</p>
+<h3 id="the-alarm-keeps-coming-back-what-now">The alarm keeps coming back. What now?</h3>
+<p>It is a signal, not a whim: the cause is not fixed. Note when it returns (at start-up, in heavy cuts, at tool change); that context guides the technician.</p>
+<h3 id="where-is-the-full-alarm-list-for-a-machine">Where is the full alarm list for a machine?</h3>
+<p>In the control’s operator or diagnostics manual, and on the control itself (Haas: <em>Alarm Viewer</em> tab). The <a href="/en/error-codes/">CoupeFab code lookup</a> gathers publicly published codes.</p>
+<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>The shop’s procedure after a crash (who checks, when to call service).</li><li>The machine logbook used in the shop.</li><li>The example values (offsets, 0.01 mm allowed runout) are illustrative.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://haascnc.com/content/dam/haascnc/en/service/manual/operator/english---mill-ngc---operator%27s-manual---2025.pdf" class="ext" rel="noopener">Haas — Mill Operator’s Manual, NGC (96-8210, PDF)</a>: Alarms and Messages display, Safe Run, recovering from a jam. Consulted November 28, 2026.</li><li><a href="https://cache.industry.siemens.com/dl/files/127/110002127/att_1364390/v1/828D_alarms_diagnostics_man_0426_en-US.pdf" class="ext" rel="noopener">Siemens — SINUMERIK 828D Alarms, Diagnostics Manual 04/2026</a>: alarm structure, cancel criteria, SINAMICS faults and alarms. Consulted November 28, 2026.</li><li><a href="https://www.upa.qc.ca/fileadmin/01_UPA_provincial/Prod_SST/Documentation/Cadenassage_controle-energies.pdf" class="ext" rel="noopener">CNESST — Lockout and other energy control methods (guide, PDF, French)</a>. Consulted November 28, 2026.</li><li><a href="https://haascnc.com/service/troubleshooting-and-how-to/reference-documents/next-generation-control---axis-assignments.html" class="ext" rel="noopener">Haas — Axis Assignments, NGC (RD0003)</a>: the number before the period is the axis (1.108 = X). Consulted November 28, 2026.</li><li><a href="https://www.legisquebec.gouv.qc.ca/en/document/cr/S-2.1,%20r.%2013" class="ext" rel="noopener">Légis Québec — Regulation respecting occupational health and safety (S-2.1, r. 13)</a>: sections 195 to 207 (lockout, formerly 188.1 to 188.13). Consulted November 28, 2026.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/preventive-maintenance-cnc-plasma-laser/" rel="prev"><span>← Previous lesson</span><strong>Preventive maintenance</strong></a><a class="c-pn c-next" href="/en/guides/efficient-machinist/" rel="next"><span>Next lesson →</span><strong>The efficient machinist</strong></a></nav>
+      <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/milling-troubleshooting-chatter/" data-hub="troubleshooting"><span class="card-meta">Troubleshooting · machining · Intermediate · 6 min read</span><strong>Machining troubleshooting: chatter, tool breakage, poor finish, drifting sizes</strong><span class="card-desc">Symptom → cause → fix for milling and routing: vibration, broken tools, built-up edge, poor surface finish, chip recutting and sizes that change during a run.</span></a><a class="gcard" href="/en/guides/lockout-cnc-machines-quebec/" data-hub="shop"><span class="card-meta">Shop · safety · Beginner · 6 min read</span><strong>Locking out CNC machines in Quebec: what the RSST requires, in plain words</strong><span class="card-desc">When to lock out a mill, lathe, plasma table, laser or press brake, who puts on a lock, what the lockout sheet must contain and the energies people forget (air, hydraulics, gravity). Based on the CNESST guide.</span></a><a class="gcard" href="/en/guides/work-offsets-g54/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Beginner · 6 min read</span><strong>Work offsets (G54–G59) and tool lengths, without mistakes</strong><span class="card-desc">Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.</span></a><a class="gcard" href="/en/guides/on-machine-probing/" data-hub="shop"><span class="card-meta">Shop · probing · Intermediate · 5 min read</span><strong>On-machine probing: setting parts and tools automatically and catching breakage</strong><span class="card-desc">What a part probe and a tool setter do, Renishaw’s four layers of process control, and a routine to bring probing into a shop.</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alarm or crash on a CNC machine: the first steps, in order", "description": "What to do when an alarm appears or a tool hits: make safe, write down the exact code, read the history, find the cause before RESET, check the machine before restarting. With Haas and Siemens public guidance.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/alarm-crash-first-steps/", "mainEntityOfPage": "https://coupefab.ca/en/guides/alarm-crash-first-steps/", "proficiencyLevel": "Beginner", "educationalLevel": "Beginner", "learningResourceType": "Lesson", "timeRequired": "PT9M", "teaches": ["The first 5 minutes", "Reading the alarm: what it needs to clear", "After a crash", "Module 4 — Example: tracing a crash back to its cause", "Common mistakes"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["alarme", "alarm", "collision", "crash", "e-stop", "arrêt d’urgence", "reset", "haas", "siemens", "fanuc", "safe run", "historique des alarmes", "alarm history", "cadenassage", "lockout", "codes d’erreur", "error codes"], "isPartOf": {"@type": "Course", "name": "Running and maintaining the shop", "url": "https://coupefab.ca/en/guides/paths/run-and-maintain-a-shop/", "description": "Lockout, preventive maintenance, what to do after a crash, buying a machine, shop rates, quoting, training in Quebec and efficient work habits.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Alarm or crash on a CNC machine: the first steps, in order", "description": "What to do when an alarm appears or a tool hits: make safe, write down the exact code, read the history, find the cause before RESET, check the machine before restarting. With Haas and Siemens public guidance.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Make it safe", "text": "Make it safe. If anything is still moving or could move, hit emergency stop . Nobody puts hands in the work area until the machine is stopped and, for any work in the danger zone, locked out (see Lockout (CNESST) )."}, {"@type": "HowToStep", "name": "Don’t press RESET yet", "text": "Don’t press RESET yet. Take a photo of the screen: alarm number and text, program line, axis positions, active tool."}, {"@type": "HowToStep", "name": "Write down the context ", "text": "Write down the context : program, tool number, work offset (G54…), what was just changed (tool, offset, program, material)."}, {"@type": "HowToStep", "name": "Read the history", "text": "Read the history. On Haas, the [ALARMS] key opens the Active Alarm , Alarm History (searchable) and Alarm Viewer tabs; the Key History tab shows the last 2000 keystrokes, very handy to see “what was done just before”."}, {"@type": "HowToStep", "name": "Look up the code in the control manual or the code lookup , then fix the cause ", "text": "Look up the code in the control manual or the code lookup , then fix the cause . Only then: clear it."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it bad to power-cycle the control to clear an alarm?", "acceptedAnswer": {"@type": "Answer", "text": "Sometimes that is the intended criterion (Siemens: “POWER ON”). But always write the code down first: some information is lost and service will ask for the exact number."}}, {"@type": "Question", "name": "The alarm keeps coming back. What now?", "acceptedAnswer": {"@type": "Answer", "text": "It is a signal, not a whim: the cause is not fixed. Note when it returns (at start-up, in heavy cuts, at tool change); that context guides the technician."}}, {"@type": "Question", "name": "Where is the full alarm list for a machine?", "acceptedAnswer": {"@type": "Answer", "text": "In the control’s operator or diagnostics manual, and on the control itself (Haas: Alarm Viewer tab). The CoupeFab code lookup gathers publicly published codes."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/en/guides/software/">CAD/CAM software and controls</a></li>
+        <li><a href="/en/guides/processes/">Cutting and machining processes</a></li>
+        <li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li>
+        <li><a href="/en/guides/materials/">Materials and grades</a></li>
+        <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explore</p>
+      <ul>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
+        <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
+        <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Legal</p>
+      <ul>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/alarme-collision-premiers-gestes/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/alarm-crash-first-steps/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
