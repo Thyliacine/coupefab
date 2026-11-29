@@ -170,6 +170,48 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
   </url>
   <url>
+    <loc>https://coupefab.ca/ajouter-vos-prix/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/ajouter-vos-prix/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/add-your-prices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/add-your-prices/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/add-your-prices/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/ajouter-vos-prix/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/fournisseurs/envoyer-brochure/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/fournisseurs/envoyer-brochure/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/suppliers/send-brochure/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/suppliers/send-brochure/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/suppliers/send-brochure/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/fournisseurs/envoyer-brochure/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/outils/calculateur-liquide-de-coupe/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/outils/calculateur-liquide-de-coupe/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/tools/coolant-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/tools/coolant-calculator/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/tools/coolant-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/outils/calculateur-liquide-de-coupe/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
     <loc>https://coupefab.ca/guides/logiciels/</loc>
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/logiciels/"/>
@@ -506,6 +548,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
   </url>
   <url>
+    <loc>https://coupefab.ca/guides/outils-coupe-plaquettes-iso/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/outils-coupe-plaquettes-iso/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/cutting-tools-iso-inserts/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/cutting-tools-iso-inserts/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/cutting-tools-iso-inserts/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/outils-coupe-plaquettes-iso/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
     <loc>https://coupefab.ca/guides/ebavurage-finition/</loc>
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/ebavurage-finition/"/>
@@ -517,6 +573,20 @@
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/deburring-finishing/"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/ebavurage-finition/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/guides/percage-alesoir-foret-taraudage/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/percage-alesoir-foret-taraudage/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/drilling-reaming-tap-drills/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/drilling-reaming-tap-drills/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/drilling-reaming-tap-drills/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/percage-alesoir-foret-taraudage/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
   </url>
   <url>
@@ -545,6 +615,20 @@
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/edm-wire-sinker/"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/electroerosion-fil-enfoncage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/guides/machiniste-efficace/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/machiniste-efficace/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/efficient-machinist/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/efficient-machinist/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/efficient-machinist/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/machiniste-efficace/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
   </url>
   <url>
@@ -744,6 +828,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
   </url>
   <url>
+    <loc>https://coupefab.ca/guides/traitement-thermique-durete/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/traitement-thermique-durete/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/heat-treatment-hardness/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/heat-treatment-hardness/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/heat-treatment-hardness/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/traitement-thermique-durete/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
     <loc>https://coupefab.ca/guides/hypertherm-edge-connect-phoenix/</loc>
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/hypertherm-edge-connect-phoenix/"/>
@@ -895,6 +993,20 @@
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/mach3-mach4/"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/mach3-mach4/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/guides/fraiseuse-tour-conventionnels/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/fraiseuse-tour-conventionnels/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/manual-mill-and-lathe/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/manual-mill-and-lathe/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/manual-mill-and-lathe/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/fraiseuse-tour-conventionnels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
   </url>
   <url>
@@ -1150,6 +1262,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
   </url>
   <url>
+    <loc>https://coupefab.ca/guides/gabarits-montages-imprimes-3d/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/gabarits-montages-imprimes-3d/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/3d-printed-jigs-fixtures/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/3d-printed-jigs-fixtures/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/3d-printed-jigs-fixtures/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/gabarits-montages-imprimes-3d/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
     <loc>https://coupefab.ca/guides/palpage-machine-palpeur-outil/</loc>
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/palpage-machine-palpeur-outil/"/>
@@ -1276,6 +1402,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
   </url>
   <url>
+    <loc>https://coupefab.ca/guides/maths-atelier-trigonometrie/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/maths-atelier-trigonometrie/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/shop-math-trigonometry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/shop-math-trigonometry/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/shop-math-trigonometry/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/maths-atelier-trigonometrie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
     <loc>https://coupefab.ca/guides/taux-horaire-atelier-quebec/</loc>
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/taux-horaire-atelier-quebec/"/>
@@ -1357,6 +1497,20 @@
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/1018-cold-drawn-vs-hot-rolled/"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/acier-1018-etire-froid-vs-lamine-chaud/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/guides/etat-de-surface-rugosite-ra/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/etat-de-surface-rugosite-ra/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/surface-finish-roughness-ra/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/surface-finish-roughness-ra/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/surface-finish-roughness-ra/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/etat-de-surface-rugosite-ra/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
   </url>
   <url>
@@ -1514,6 +1668,132 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
   </url>
   <url>
+    <loc>https://coupefab.ca/guides/parcours/machiniste-les-bases/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/machiniste-les-bases/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/machinist-fundamentals/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/paths/machinist-fundamentals/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/machinist-fundamentals/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/machiniste-les-bases/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/guides/parcours/programmer-regler-cnc/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/programmer-regler-cnc/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/program-and-set-up-cnc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/paths/program-and-set-up-cnc/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/program-and-set-up-cnc/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/programmer-regler-cnc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/guides/parcours/production-matieres-difficiles/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/production-matieres-difficiles/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/production-and-tough-materials/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/paths/production-and-tough-materials/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/production-and-tough-materials/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/production-matieres-difficiles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/guides/parcours/demarrer-plasma-cnc/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/demarrer-plasma-cnc/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/start-cnc-plasma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/paths/start-cnc-plasma/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/start-cnc-plasma/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/demarrer-plasma-cnc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/guides/parcours/qualite-coupe-depannage/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/qualite-coupe-depannage/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/cut-quality-troubleshooting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/paths/cut-quality-troubleshooting/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/cut-quality-troubleshooting/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/qualite-coupe-depannage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/guides/parcours/concevoir-plier-tole/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/concevoir-plier-tole/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/design-and-bend-sheet-metal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/paths/design-and-bend-sheet-metal/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/design-and-bend-sheet-metal/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/concevoir-plier-tole/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/guides/parcours/du-dessin-au-gcode/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/du-dessin-au-gcode/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/from-drawing-to-gcode/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/paths/from-drawing-to-gcode/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/from-drawing-to-gcode/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/du-dessin-au-gcode/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/guides/parcours/routeur-cnc-bois-plastiques/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/routeur-cnc-bois-plastiques/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/cnc-router-wood-plastics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/paths/cnc-router-wood-plastics/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/cnc-router-wood-plastics/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/routeur-cnc-bois-plastiques/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/guides/parcours/gerer-entretenir-atelier/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/gerer-entretenir-atelier/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/run-and-maintain-a-shop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/paths/run-and-maintain-a-shop/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/paths/run-and-maintain-a-shop/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/parcours/gerer-entretenir-atelier/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
     <loc>https://coupefab.ca/codes-erreur/</loc>
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/codes-erreur/"/>
@@ -1525,6 +1805,48 @@
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/error-codes/"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/codes-erreur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/outils/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/outils/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/tools/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/tools/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/tools/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/outils/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/nouvelles/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/nouvelles/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/news/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/nouvelles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/annoncer/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/annoncer/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/advertise/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/advertise/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/advertise/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/annoncer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
   </url>
 </urlset>

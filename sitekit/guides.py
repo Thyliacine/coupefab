@@ -338,9 +338,6 @@ def guide_page(g, lang, form_newsletter):
         toc = list(toc)
         idx = next((i for i, (lvl, hid, txt) in enumerate(toc) if lvl == 2 and hid.startswith(("faq", "sources", "a-valider", "for-michael"))), len(toc))
         toc.insert(idx, ec_toc)
-    # internal review notes ("À valider en atelier (Michaël)") stay in the source but are not published
-    body_html = re.sub(r'<section class="review-box">.*?</section>', "", body_html, flags=re.S)
-    toc = [x for x in toc if not (x[0] == 2 and x[1].startswith(("a-valider", "for-michael")))]
     overrides = dict(x.split(":", 1) for x in (y.strip() for y in g.m.get("tabs", "").split(",")) if ":" in x)
     tab_list = []
     if g.m.get("tabs", "").strip() != "off":
@@ -405,7 +402,6 @@ def guide_page(g, lang, form_newsletter):
       <span>{t['reviewed']} <time datetime="{g.reviewed}">{fmt_date(g.reviewed, lang)}</time></span>
       <span>{mins} {t['read']}</span>
       <span>{t['level']} : {lv}</span>
-      <span class="pill pill-draft" tabindex="0" title="{esc(t['draft_tip'])}">{t['draft']}<span class="pill-tip" role="tooltip">{esc(t['draft_tip'])}</span></span>
     </p>
   </header>
   <div class="guide-grid">
@@ -514,10 +510,9 @@ def index_page(lang):
         f'<button type="button" class="chip" aria-pressed="false" data-filter="{h}">{esc(HUBS[h][2 if fr else 3].split(" ")[0] if h != "software" else ("Logiciels" if fr else "Software"))} ({sum(1 for g in reg if g.hub == h)})</button>'
         for h in HUB_ORDER)
     intro = ("Des guides pratiques, pas des brochures : étapes, tableaux, listes de vérification, erreurs fréquentes et FAQ. "
-             "Chaque chiffre renvoie à une documentation officielle ou à une charte de fabricant. Tout est encore marqué <em>brouillon</em> jusqu’à la révision technique de Michaël."
+             "Chaque chiffre renvoie à une documentation officielle ou à une charte de fabricant."
              if fr else
-             "Practical guides, not brochures: steps, tables, checklists, common mistakes and FAQs. Every number points to official documentation or a manufacturer chart. "
-             "Everything is still marked <em>draft</em> until Michaël’s technical review.")
+             "Practical guides, not brochures: steps, tables, checklists, common mistakes and FAQs. Every number points to official documentation or a manufacturer chart.")
     return f"""
 <div class="page">
 {crumbs}

@@ -10,8 +10,10 @@ import re
 import unicodedata
 
 CALLOUT_LABELS = {
-    "fr": {"NOTE": "À savoir", "TIP": "Astuce d’atelier", "WARN": "Attention", "SHOP": "À valider en atelier"},
-    "en": {"NOTE": "Good to know", "TIP": "Shop tip", "WARN": "Caution", "SHOP": "To confirm in the shop"},
+    "fr": {"NOTE": "À savoir", "TIP": "Astuce d’atelier", "WARN": "Attention", "SHOP": "À valider en atelier",
+           "KEY": "À retenir", "EXAMPLE": "Exemple résolu", "FORMULA": "Formule"},
+    "en": {"NOTE": "Good to know", "TIP": "Shop tip", "WARN": "Caution", "SHOP": "To confirm in the shop",
+           "KEY": "Key takeaway", "EXAMPLE": "Worked example", "FORMULA": "Formula"},
 }
 
 
@@ -155,7 +157,7 @@ def render(src: str, lang: str = "fr"):
             while i < len(lines) and lines[i].strip().startswith(">"):
                 buf.append(re.sub(r"^\s*>\s?", "", lines[i])); i += 1
             kind = "NOTE"
-            mm = re.match(r"^\[!(NOTE|TIP|WARN|SHOP)\]\s*(.*)$", buf[0].strip())
+            mm = re.match(r"^\[!(NOTE|TIP|WARN|SHOP|KEY|EXAMPLE|FORMULA)\]\s*(.*)$", buf[0].strip())
             if mm:
                 kind = mm.group(1)
                 buf[0] = mm.group(2)

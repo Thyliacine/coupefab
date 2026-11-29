@@ -11,6 +11,7 @@ from .layout import layout  # noqa: F401
 from . import guides as _g
 from .taxonomy import HUBS, HUB_ORDER, hub_path
 from .home import home
+from . import coursepage as _cp
 
 
 def extend_pages(pages, form_newsletter, prix_meta=None):
@@ -28,10 +29,10 @@ def extend_pages(pages, form_newsletter, prix_meta=None):
                 home("en", form_newsletter, prix_meta), False, False))
     gen.append(("/guides/", "/en/guides/", "fr", "Guides CNC : CAO/FAO, plasma, laser, usinage et pliage — CoupeFab",
                 "Bibliothèque de guides pratiques en français : Mastercam, SolidWorks, Fusion, SheetCam, G-code, avances et vitesses, kerf, pliage, dépannage.",
-                _g.index_page("fr"), False, False))
+                _cp.index_page("fr"), False, False))
     gen.append(("/en/guides/", "/guides/", "en", "CNC guides: CAD/CAM, plasma, laser, machining and bending — CoupeFab",
                 "A library of practical guides: Mastercam, SolidWorks, Fusion, SheetCam, G-code, feeds and speeds, kerf, bending, troubleshooting.",
-                _g.index_page("en"), False, False))
+                _cp.index_page("en"), False, False))
     for h in HUB_ORDER:
         fr_t, en_t = HUBS[h][2], HUBS[h][3]
         gen.append((hub_path(h, "fr"), hub_path(h, "en"), "fr", f"{fr_t} — Guides CoupeFab", HUBS[h][4], _g.hub_page(h, "fr"), False, False))
@@ -40,7 +41,8 @@ def extend_pages(pages, form_newsletter, prix_meta=None):
         for lang in ("fr", "en"):
             other = "en" if lang == "fr" else "fr"
             gen.append((g.url(lang), g.url(other), lang, f"{g.title(lang)} — CoupeFab", g.desc(lang),
-                        _g.guide_page(g, lang, form_newsletter), False, False))
+                        _cp.guide_page(g, lang, form_newsletter), False, False))
+    gen.extend(_cp.path_entries())
     from . import errorcodes as _ec
     if _ec.data()["codes"]:
         gen.append(("/codes-erreur/", "/en/error-codes/", "fr", "Codes d’erreur et alarmes CNC, plasma et laser (FANUC, Haas, Siemens, Hypertherm…) — CoupeFab",
