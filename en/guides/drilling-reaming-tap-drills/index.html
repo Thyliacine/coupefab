@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drilling, reaming and tap drills: straight, on-size holes the first time — CoupeFab</title>
+<meta name="description" content="Spot, drill, peck, ream: point angles, tip length, choosing the cycle (G81, G82, G83, G73), metric and imperial tap drill charts, and the traps that break drills.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/en/guides/drilling-reaming-tap-drills/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/drilling-reaming-tap-drills/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/percage-alesoir-foret-taraudage/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/percage-alesoir-foret-taraudage/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Drilling, reaming and tap drills: straight, on-size holes the first time — CoupeFab">
+<meta property="og:description" content="Spot, drill, peck, ream: point angles, tip length, choosing the cycle (G81, G82, G83, G73), metric and imperial tap drill charts, and the traps that break drills.">
+<meta property="og:url" content="https://coupefab.ca/en/guides/drilling-reaming-tap-drills/">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Main navigation">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/en/guides/software/">By software</a></p>
+            <ul class="mega-list two"><li><a href="/en/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/en/guides/getting-started-sheetcam/">SheetCam</a></li><li><a href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/">SOLIDWORKS sheet metal</a></li><li><a href="/en/guides/autocad-dxf-cleanup/">AutoCAD (DXF)</a></li><li><a href="/en/guides/fusion-cam-getting-started/">Fusion CAM</a></li><li><a href="/en/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/en/guides/bricscad-to-clean-dxf/">BricsCAD → DXF</a></li><li><a href="/en/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/en/guides/inventor-sheet-metal-and-cam/">Inventor</a></li><li><a href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/">Mastercam 2D</a></li><li><a href="/en/guides/mastercam-posts-and-lathe/">Mastercam posts and lathe</a></li><li><a href="/en/guides/camworks-cam-solidworks/">CAMWorks</a></li><li><a href="/en/guides/fusion-plasma-posts-per-table/">Fusion plasma: posts per table</a></li><li><a href="/en/guides/esprit-cam-multitasking/">ESPRIT CAM</a></li><li><a href="/en/guides/onshape-sheet-metal-cam/">Onshape</a></li><li><a href="/en/guides/solidworks-drawings-and-cam/">SOLIDWORKS CAM and drawings</a></li><li><a href="/en/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/en/guides/gibbscam-cam/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/en/guides/software/">All software →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/en/sheet-prices/">
+              <span class="feature-k">Tool</span>
+              <strong>Sheet prices</strong>
+              <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
+            </a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/guides/percage-alesoir-foret-taraudage/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/drilling-reaming-tap-drills/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Search guides (e.g. SheetCam, K-factor, dross)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Close</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>No guide found. Try another word (software, process, material).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="drilling-reaming" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">Drilling, reaming and tap drills</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.ca/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "Drilling, reaming and tap drills"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/machinist-fundamentals/">Path · Machinist fundamentals</a><span class="c-lesson-n">Lesson 7 of 10</span></p>
+        <p class="kicker">Fundamentals · holemaking</p>
+        <h1>Drilling, reaming and tap drills: straight, on-size holes the first time</h1>
+        <p class="guide-lede">Spot, drill, peck, ream: point angles, tip length, choosing the cycle (G81, G82, G83, G73), metric and imperial tap drill charts, and the traps that break drills.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Beginner</li><li>8 min</li><li>7 modules</li><li>Quiz · 3</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Pick the spot angle for the drill’s point angle</li><li>Work out tip length and Z for a blind or through hole</li><li>Choose between G81, G82, G83 and G73</li><li>Find the right tap drill and ream a toleranced hole</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>perçage</li><li>foret</li><li>pointage</li><li>alésoir</li><li>foret de taraudage</li><li>G81</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/shop-math-trigonometry/">Shop math</a></li><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 7 modules</p><ol class="c-toc-mods"><li><a href="#spotting-the-hole-starts-before-the-drill" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Spotting: the hole starts before the drill</span></a></li><li><a href="#choosing-the-drill-and-working-out-tip-length" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Choosing the drill and working out tip length</span></a></li><li><a href="#choosing-the-cycle" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Choosing the cycle</span></a></li><li><a href="#feeds-and-speeds-for-drilling" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Feeds and speeds for drilling</span></a></li><li><a href="#tap-drills" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Tap drills</span></a></li><li><a href="#reaming-to-size" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Reaming to size</span></a></li><li><a href="#common-mistakes" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Common mistakes</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">A carbide drill spotted at 90° often breaks on the first hole: the corners hit before the centre. That’s why the three steps of a hole deserve attention: the spot, chip evacuation and finishing to size. Done right, they make drilling almost boring, and that’s exactly what you want.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>A squealing drill or blued chips in the flutes: switch to chip-break or full peck before touching the feed.</li><li>Retract the reamer at feed, never in rapid.</li></ul></div></section>
+<p>A hole looks simple until the day the drill snaps at the bottom of an almost-finished part. Most drilling problems come from three things: a bad spot, chips that don’t get out, and a hole drilled “to size” when it should have been reamed. This guide follows the real order of operations: spot, drill, peck, finish.</p>
+<h2 id="spotting-the-hole-starts-before-the-drill" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Spotting: the hole starts before the drill</h2>
+<p>The spot gives the drill a start so it doesn’t “walk” across the surface.</p>
+<ul><li><strong>Spot drill</strong>: for a carbide drill, pick a spot angle <strong>equal to or slightly larger</strong> than the drill’s point angle (for example 140° for a 140° drill). The centre of the drill touches first; with a smaller angle the drill’s corners hit first and the carbide chips.</li><li><strong>90° spot</strong>: handy with HSS drills when you also want an entry chamfer.</li><li><strong>Centre drill</strong>: made for lathe centre holes (tailstock centre), not for general spotting: its small pilot tip is fragile.</li></ul>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Spot just deep enough to leave a small chamfer at the edge of the hole: the deburring operation is then already done.</p></aside>
+<h2 id="choosing-the-drill-and-working-out-tip-length" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Choosing the drill and working out tip length</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Point angle</th><th>Common use</th><th>Tip length ≈</th></tr></thead><tbody>
+<tr><td>118°</td><td>General-purpose HSS, mild steel, aluminum</td><td>0.30 × D</td></tr>
+<tr><td>135°</td><td>Split-point HSS or cobalt, harder steels, stainless</td><td>0.21 × D</td></tr>
+<tr><td>140°</td><td>Common on carbide drills</td><td>0.18 × D</td></tr>
+</tbody></table></div>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>tip length = (D / 2) / tan(point angle / 2)</p></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p>20 mm through hole in plate, 10 mm 118° drill: the tip is 0.30 × 10 = 3.0 mm. Program at least Z −23 (thickness + tip) plus a small margin to break through cleanly, and make sure there’s clearance under the part.</p></aside>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>On a blind hole, the print depth is almost always the <strong>full-diameter</strong> depth. Add the tip length to Z, or the threadable or cylindrical length will be too short.</p></aside>
+<h2 id="choosing-the-cycle" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Choosing the cycle</h2>
+<p>Canned cycles are covered in <a href="/en/guides/canned-cycles-g81-g83/">Canned cycles G81–G89</a>. In practice:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Situation</th><th>Cycle</th><th>Why</th></tr></thead><tbody>
+<tr><td>Shallow hole, chips clear easily</td><td>G81</td><td>Plain drilling, fastest</td></tr>
+<tr><td>Counterbore, flat bottom, chamfer at the bottom</td><td>G82</td><td>Dwell at the bottom to clean up</td></tr>
+<tr><td>Deep hole, chips packing</td><td>G83</td><td>Full peck: the tool leaves the hole every peck</td></tr>
+<tr><td>Stringy material, medium depth</td><td>G73</td><td>Chip break: small retract without leaving the hole</td></tr>
+</tbody></table></div>
+<p>When should you peck? It depends on the drill: a standard twist drill often starts struggling to clear chips beyond a few diameters, while a through-coolant carbide drill is designed to drill deep without pecking. <strong>Follow the maker’s data sheet</strong>.</p>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>A drill that squeals or leaves blued chips in the flutes is a hole that’s packing. Go from G81 to G73, then G83 if that’s not enough, before touching the feed.</p></aside>
+<h2 id="feeds-and-speeds-for-drilling" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Feeds and speeds for drilling</h2>
+<p>Same formulas as milling, except feed is thought of <strong>per revolution</strong> (fn):</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>n = Vc × 1000 / (π × D) · vf = fn × n</p></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p>8 mm carbide drill, maker’s sheet: Vc = 80 m/min and fn = 0.15 mm/rev (example values). n = 80,000 / (π × 8) ≈ 3,183 rpm; vf = 0.15 × 3,183 ≈ 477 mm/min.</p></aside>
+<p>See <a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a> for where the numbers come from.</p>
+<h2 id="tap-drills" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Tap drills</h2>
+<p>For coarse metric threads, the shop rule lands very close to the tool makers’ charts:</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>metric tap drill ≈ nominal diameter − pitch</p></aside>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Metric (coarse)</th><th>Drill</th><th>Imperial (UNC / UNF)</th><th>Drill</th></tr></thead><tbody>
+<tr><td>M3 × 0.5</td><td>2.5 mm</td><td>#10-24 UNC</td><td>#25 (0.1495 in)</td></tr>
+<tr><td>M4 × 0.7</td><td>3.3 mm</td><td>#10-32 UNF</td><td>#21 (0.159 in)</td></tr>
+<tr><td>M5 × 0.8</td><td>4.2 mm</td><td>1/4-20 UNC</td><td>#7 (0.201 in)</td></tr>
+<tr><td>M6 × 1</td><td>5.0 mm</td><td>1/4-28 UNF</td><td>#3 (0.213 in)</td></tr>
+<tr><td>M8 × 1.25</td><td>6.8 mm</td><td>5/16-18 UNC</td><td>F (0.257 in)</td></tr>
+<tr><td>M10 × 1.5</td><td>8.5 mm</td><td>3/8-16 UNC</td><td>5/16 in (0.3125)</td></tr>
+<tr><td>M12 × 1.75</td><td>10.2 mm</td><td>1/2-13 UNC</td><td>27/64 in (0.4219)</td></tr>
+</tbody></table></div>
+<p>These values match the roughly 75%-thread charts for cutting taps. <strong>Form (roll) taps need a bigger drill</strong>: use the tap maker’s chart. Tapping itself is covered in <a href="/en/guides/tapping-thread-milling/">Tapping and thread milling</a>.</p>
+<h2 id="reaming-to-size" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Reaming to size</h2>
+<p>A drill doesn’t make a precise hole: it usually cuts slightly oversize and can wander. For a tight tolerance (an H7 for a dowel pin, say), drill undersize, then finish with a <strong>reamer</strong> or a boring tool.</p>
+<ol class="steps"><li><strong>Drill undersize</strong>, leaving the stock recommended by the reamer maker (usually a few tenths of a millimetre on diameter, depending on size).</li><li><strong>Ream</strong> at the speed and feed on the data sheet. A common shop rule: a reamer runs slower than a drill of the same size, with a higher feed per rev. Too little stock makes the reamer rub and leaves an undersize or glazed hole.</li><li><strong>Retract at feed</strong>, not rapid, so you don’t mark the wall.</li><li><strong>Check</strong> with a plain plug gauge (go / no-go) or a bore gauge. See <a href="/en/guides/measuring-inspection-caliper-micrometer/">Measuring and inspection</a>.</li></ol>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Never turn a reamer backwards in the hole: the edges dull instantly.</p></aside>
+<h2 id="common-mistakes" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Common mistakes</h2>
+<ul><li>Spotting at 90° before a 140° carbide drill: chipped corners.</li><li>Forgetting tip length on a blind or through hole.</li><li>Drilling deep with G81 and a standard drill: packed chips, broken drill.</li><li>Drilling a toleranced hole “to size” instead of reaming it.</li><li>Using a cutting-tap drill chart for a form tap.</li><li>Leaving too little stock for the reamer.</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>For a carbide drill, the spot angle should be equal to or larger than the drill’s point angle.</li><li>The print depth is full diameter: add the tip length (≈ 0.3 × D at 118°).</li><li>Coarse metric tap drill ≈ diameter − pitch; form taps need a bigger drill.</li><li>A toleranced hole is drilled undersize, then reamed.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">3 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>What drill for an M10 × 1.5 cutting tap?</legend><label class="c-opt"><input type="radio" name="drilling-reaming-q1" value="1" data-ok><span>8.5 mm</span></label><label class="c-opt"><input type="radio" name="drilling-reaming-q1" value="2"><span>8.0 mm</span></label><label class="c-opt"><input type="radio" name="drilling-reaming-q1" value="0"><span>9.0 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>8.5 mm</strong> 10 − 1.5 = 8.5 mm, as in the tool makers’ charts.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>You’re spotting before a 140° carbide drill. Which spot angle?</legend><label class="c-opt"><input type="radio" name="drilling-reaming-q2" value="2" data-ok><span>140° or a little more</span></label><label class="c-opt"><input type="radio" name="drilling-reaming-q2" value="1"><span>118°</span></label><label class="c-opt"><input type="radio" name="drilling-reaming-q2" value="0"><span>90°</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>140° or a little more</strong> The drill’s centre must touch first; a smaller angle makes the corners hit.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>A deep hole whose chips are packing: which cycle?</legend><label class="c-opt"><input type="radio" name="drilling-reaming-q3" value="2" data-ok><span>G83</span></label><label class="c-opt"><input type="radio" name="drilling-reaming-q3" value="1"><span>G82</span></label><label class="c-opt"><input type="radio" name="drilling-reaming-q3" value="0"><span>G81</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>G83</strong> G83 fully retracts the tool every peck to clear the chips.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="can-i-spot-with-a-chamfer-mill">Can I spot with a chamfer mill?</h3>
+<p>Yes, if its angle suits the drill and its tip isn’t truncated so much that it leaves a pip. It’s a common way to combine spotting and chamfering.</p>
+<h3 id="how-do-i-drill-a-through-hole-without-blowout-at-the-exit">How do I drill a through hole without blowout at the exit?</h3>
+<p>Reduce the feed for the last few millimetres (CAM can do it) and back the part with a sacrificial plate or parallel.</p>
+<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Reaming allowances and reamer brands used in the shop.</li><li>Confirm the preferred peck cycles for the usual materials.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://www.sandvik.coromant.com/en-us/knowledge/machining-formulas-definitions/drilling-formulas-definitions" class="ext" rel="noopener">Sandvik Coromant — Drilling formulas and definitions</a>, consulted November 28, 2026.</li><li><a href="https://www.harveyperformance.com/in-the-loupe/choosing-spot-drill/" class="ext" rel="noopener">Harvey Performance — Spot Drilling: The First Step to Precision Drilling</a>, consulted November 28, 2026.</li><li><a href="https://guhring.com/media/support/Tapping-Tap-Drill-Sizes-Metric.pdf" class="ext" rel="noopener">Guhring — Tap drill sizes, metric (PDF)</a>, consulted November 28, 2026.</li><li><a href="https://guhring.com/media/support/Tapping-Tap-Drill-Sizes-UNC-UNF.pdf" class="ext" rel="noopener">Guhring — Tap drill sizes, UNC/UNF (PDF)</a>, consulted November 28, 2026.</li><li><a href="https://res.cloudinary.com/osg-usa-inc/image/upload/v1717093846/Literature/03%20-%20Charts%20and%20Guides/OSG_-_Chart_-_Tap_Drill_Size_and_Pitch_Diameter_Limit_-_Vol_3_-_2024_-_IA.pdf" class="ext" rel="noopener">OSG — Tap drill sizes and pitch diameter limits (PDF)</a>: tap drill diameters for 60–80% thread (UNC/UNF). Consulted November 28, 2026.</li><li><a href="https://www.cutwel.co.uk/blog/spot-drills-vs-centre-drills" class="ext" rel="noopener">Cutwel — Spot drills vs centre drills</a>: spot angle; centre drills are for lathe centres. Consulted November 28, 2026.</li><li><a href="https://gammons.com/reaming-guide" class="ext" rel="noopener">Gammons Hoaglund — Reaming guide</a>: stock (~3% of diameter), never reverse, feed-out retract. Consulted November 28, 2026.</li><li><a href="https://solutions.travers.com/metalworking-machining/holemaking/how-to-use-a-reamer-tips-for-reaming-a-hole-with-a-hand-reamer" class="ext" rel="noopener">Travers Tool — How to use a reamer</a>: 1/2 to 2/3 drill speed, double feed, 2–4% stock. Consulted November 28, 2026.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/manual-mill-and-lathe/" rel="prev"><span>← Previous lesson</span><strong>Manual mill and lathe</strong></a><a class="c-pn c-next" href="/en/guides/cnc-mill/" rel="next"><span>Next lesson →</span><strong>CNC mill</strong></a></nav>
+      <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/canned-cycles-g81-g83/" data-hub="fundamentals"><span class="card-meta">Fundamentals · G-code · Intermediate · 5 min read</span><strong>Drilling canned cycles (G81, G82, G83, G84…): R planes, G98/G99 and pitfalls</strong><span class="card-desc">How drilling, tapping and boring canned cycles work, the difference between G98 and G99, cancelling with G80, and the mistakes that break tools.</span></a><a class="gcard" href="/en/guides/tapping-thread-milling/" data-hub="fundamentals"><span class="card-meta">Fundamentals · threading · Intermediate · 5 min read</span><strong>Tapping or thread milling: picking the method and programming without breakage</strong><span class="card-desc">When to tap and when to thread mill, the rigid tapping rule feed = pitch × RPM, a G84 example, and precautions for blind holes and expensive parts.</span></a><a class="gcard" href="/en/guides/shop-math-trigonometry/" data-hub="fundamentals"><span class="card-meta">Fundamentals · calculations · Beginner · 5 min read</span><strong>Shop math: conversions, trigonometry, bolt circles, chamfers and tapers</strong><span class="card-desc">The calculations a machinist does every day, with worked examples: inches and millimetres, right triangles, bolt-circle coordinates, chamfer and countersink depth, sine bar and taper.</span></a><a class="gcard" href="/en/guides/feeds-and-speeds/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Intermediate · 7 min read</span><strong>Feeds and speeds: the formulas, the method, and where the numbers come from</strong><span class="card-desc">Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Drilling, reaming and tap drills: straight, on-size holes the first time", "description": "Spot, drill, peck, ream: point angles, tip length, choosing the cycle (G81, G82, G83, G73), metric and imperial tap drill charts, and the traps that break drills.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-28", "url": "https://coupefab.ca/en/guides/drilling-reaming-tap-drills/", "mainEntityOfPage": "https://coupefab.ca/en/guides/drilling-reaming-tap-drills/", "proficiencyLevel": "Beginner", "educationalLevel": "Beginner", "learningResourceType": "Lesson", "timeRequired": "PT8M", "teaches": ["Pick the spot angle for the drill’s point angle", "Work out tip length and Z for a blind or through hole", "Choose between G81, G82, G83 and G73", "Find the right tap drill and ream a toleranced hole"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["perçage", "foret", "pointage", "alésoir", "foret de taraudage", "G81", "G83", "débourrage", "drilling", "reaming", "tap drill"], "isPartOf": {"@type": "Course", "name": "Machinist fundamentals", "url": "https://coupefab.ca/en/guides/paths/machinist-fundamentals/", "description": "Safety, shop math, print reading, measuring, materials, drilling and tapping, then your first CNC programs with the right offsets.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Drilling, reaming and tap drills: straight, on-size holes the first time", "description": "Spot, drill, peck, ream: point angles, tip length, choosing the cycle (G81, G82, G83, G73), metric and imperial tap drill charts, and the traps that break drills.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Drill undersize , leaving the stock recommended by the reamer maker (usually a few tenths of a millimetre on d", "text": "Drill undersize , leaving the stock recommended by the reamer maker (usually a few tenths of a millimetre on diameter, depending on size)."}, {"@type": "HowToStep", "name": "Ream at the speed and feed on the data sheet", "text": "Ream at the speed and feed on the data sheet. A common shop rule: a reamer runs slower than a drill of the same size, with a higher feed per rev. Too little stock makes the reamer rub and leaves an undersize or glazed hole."}, {"@type": "HowToStep", "name": "Retract at feed , not rapid, so you don’t mark the wall", "text": "Retract at feed , not rapid, so you don’t mark the wall."}, {"@type": "HowToStep", "name": "Check with a plain plug gauge (go / no-go) or a bore gauge", "text": "Check with a plain plug gauge (go / no-go) or a bore gauge. See Measuring and inspection ."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I spot with a chamfer mill?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if its angle suits the drill and its tip isn’t truncated so much that it leaves a pip. It’s a common way to combine spotting and chamfering."}}, {"@type": "Question", "name": "How do I drill a through hole without blowout at the exit?", "acceptedAnswer": {"@type": "Answer", "text": "Reduce the feed for the last few millimetres (CAM can do it) and back the part with a sacrificial plate or parallel."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/en/guides/software/">CAD/CAM software and controls</a></li>
+        <li><a href="/en/guides/processes/">Cutting and machining processes</a></li>
+        <li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li>
+        <li><a href="/en/guides/materials/">Materials and grades</a></li>
+        <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explore</p>
+      <ul>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
+        <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
+        <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Legal</p>
+      <ul>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/percage-alesoir-foret-taraudage/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/drilling-reaming-tap-drills/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

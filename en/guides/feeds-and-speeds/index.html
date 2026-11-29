@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feeds and speeds: the formulas, the method, and where the numbers come from — CoupeFab</title>
 <meta name="description" content="Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/feeds-and-speeds/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/feeds-and-speeds/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/avances-vitesses/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/avances-vitesses/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/feeds-and-speeds/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/feeds-and-speeds/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/avances-vitesses/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/avances-vitesses/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Feeds and speeds: the formulas, the method, and where the numbers come from — CoupeFab">
 <meta property="og:description" content="Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/feeds-and-speeds/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/feeds-and-speeds/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/avances-vitesses/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/feeds-and-speeds/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,35 +126,48 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">Feeds and speeds</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.vercel.app/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "Feeds and speeds"}]}</script>
-<article class="guide" data-guide="feeds-speeds">
-  <header class="guide-head">
-    <p class="kicker">Fundamentals · machining</p>
-    <h1>Feeds and speeds: the formulas, the method, and where the numbers come from</h1>
-    <p class="guide-lede">Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Intermediate</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="feeds-speeds" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">Feeds and speeds</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.ca/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "Feeds and speeds"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/program-and-set-up-cnc/">Path · Programming and setting up a CNC</a><span class="c-lesson-n">Lesson 1 of 14</span></p>
+        <p class="kicker">Fundamentals · machining</p>
+        <h1>Feeds and speeds: the formulas, the method, and where the numbers come from</h1>
+        <p class="guide-lede">Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>10 min</li><li>8 modules</li><li>Quiz · 3</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Tell Vc (heat, wear) from fz (load, breakage), and know which one to fix</li><li>Work out S and F in metric and imperial, for milling and turning</li><li>Correct the feed for chip thinning in adaptive toolpaths</li><li>Read the chips and the sound of the cut to adjust without guessing</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>feeds</li><li>speeds</li><li>rpm</li><li>chip load</li><li>sfm</li><li>chip thinning</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#the-quantities">The quantities</a></li><li><a href="#the-formulas">The formulas</a></li><li><a href="#chip-thinning">Chip thinning</a></li><li><a href="#the-method-step-by-step">The method, step by step</a></li><li><a href="#worked-example-hypothetical-values">Worked example (hypothetical values)</a></li><li><a href="#cnc-router">CNC router</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 8 modules</p><ol class="c-toc-mods"><li><a href="#the-quantities-in-shop-words" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">The quantities, in shop words</span></a></li><li><a href="#the-four-formulas-to-know-by-heart" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">The four formulas to know by heart</span></a></li><li><a href="#three-worked-examples" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Three worked examples</span></a></li><li><a href="#chip-thinning-the-adaptive-toolpath-trap" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Chip thinning: the adaptive-toolpath trap</span></a></li><li><a href="#the-method-step-by-step" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">The method, step by step</span></a></li><li><a href="#reading-the-cut-chips-sound-and-finish" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Reading the cut: chips, sound and finish</span></a></li><li><a href="#cnc-router" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">CNC router</span></a></li><li><a href="#common-mistakes" data-toc-mod="8"><span class="c-tn">8</span><span class="c-tt">Common mistakes</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>The “right” feeds and speeds are not in a universal table: they depend on the tool (diameter, flutes, coating, substrate), the workpiece material, machine rigidity and engagement. This guide gives the <strong>exact formulas</strong> and a <strong>method</strong>; starting values always come from the <strong>tool maker’s</strong> data.</p>
-<h2 id="the-quantities">The quantities</h2>
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">Feeds and speeds are the first thing we look at when a tool breaks, and the last thing we calculate when everything is fine. Do the maths for every new tool, even in a hurry: two minutes on a calculator costs less than a carbide end mill.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Keep a note per tool with the machine, the setup and the values that worked. The next identical job is running in ten minutes.</li><li>On the first run of a new program: feed override at 50% and a hand near feed hold. Turn it up once you’ve heard the cut.</li></ul></div></section>
+<p>Let’s be frank: a tool that breaks often doesn’t have a “wrong” number in the program, it has a number nobody worked out. Someone copied the feed from another job, or turned the feed down “to go easy” on the machine. This guide gives the method to use on every new tool: start from the <strong>tool maker’s</strong> data sheet, do the two or three calculations, then adjust by listening to the cut. There is no magic table: the right value depends on the tool, the material, the engagement and how rigid your setup is.</p>
+<h2 id="the-quantities-in-shop-words" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>The quantities, in shop words</h2>
+<p>Before you calculate, you need to speak the catalogue’s language. Seven quantities are enough.</p>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Units</th></tr></thead><tbody>
-<tr><td>Vc (or SFM)</td><td>Cutting speed at the tool periphery</td><td>m/min (or ft/min)</td></tr>
-<tr><td>n</td><td>Spindle speed</td><td>rpm</td></tr>
-<tr><td>D</td><td>Tool diameter (milling) or part diameter (turning)</td><td>mm (or in)</td></tr>
-<tr><td>z</td><td>Number of flutes</td><td>—</td></tr>
-<tr><td>fz</td><td>Feed per tooth (chip load)</td><td>mm/tooth (or in/tooth)</td></tr>
-<tr><td>vf</td><td>Table feed</td><td>mm/min (or in/min)</td></tr>
-<tr><td>ap / ae</td><td>Axial depth / radial engagement</td><td>mm</td></tr>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>What it means on the floor</th><th>Units</th></tr></thead><tbody>
+<tr><td>Vc (or SFM)</td><td>Cutting speed</td><td>How fast the cutting edge rubs past the material. <strong>This</strong> is what heats and wears the tool.</td><td>m/min (or ft/min)</td></tr>
+<tr><td>n</td><td>Spindle speed</td><td>What you type after the S.</td><td>rpm</td></tr>
+<tr><td>D</td><td>Diameter</td><td>Of the tool when milling, <strong>of the part</strong> when turning.</td><td>mm (or in)</td></tr>
+<tr><td>z</td><td>Number of flutes</td><td>The flutes that actually cut.</td><td>—</td></tr>
+<tr><td>fz</td><td>Feed per tooth (chip load)</td><td>How thick a bite each tooth takes. <strong>This</strong> is what chips and breaks edges.</td><td>mm/tooth (or in/tooth)</td></tr>
+<tr><td>vf</td><td>Table feed</td><td>What you type after the F.</td><td>mm/min (or in/min)</td></tr>
+<tr><td>ap / ae</td><td>Axial depth / radial engagement</td><td>How deep the tool is buried, and how much it bites from the side.</td><td>mm</td></tr>
 </tbody></table></div>
-<h2 id="the-formulas">The formulas</h2>
+<aside class="callout callout-key"><p class="callout-label">Key takeaway</p><p>Two numbers drive everything: <strong>Vc</strong> (heat, so wear) and <strong>fz</strong> (mechanical load, so chipping and breakage). The program’s S and F follow from them.</p></aside>
+<h2 id="the-four-formulas-to-know-by-heart" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>The four formulas to know by heart</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Calculation</th><th>Metric</th><th>Imperial</th></tr></thead><tbody>
 <tr><td>Spindle speed</td><td>n = (Vc × 1000) / (π × D)</td><td>n = (SFM × 12) / (π × D) ≈ 3.82 × SFM / D</td></tr>
@@ -124,64 +175,70 @@
 <tr><td>Feed (turning)</td><td>vf = n × fn (fn in mm/rev)</td><td>vf = n × fn (in/rev)</td></tr>
 <tr><td>Removal rate (milling)</td><td>Q = ap × ae × vf / 1000 (cm³/min)</td><td>Q = ap × ae × vf (in³/min)</td></tr>
 </tbody></table></div>
-<h2 id="chip-thinning">Chip thinning</h2>
-<p>When radial engagement ae is <strong>less than half the diameter</strong>, the real chip is thinner than fz. For a square-shoulder end mill:</p>
-<p>max chip thickness ≈ fz × 2 × √( (ae/D) × (1 − ae/D) )</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>A widely used imperial shortcut: <strong>rpm ≈ 3.82 × SFM ÷ diameter in inches</strong>. The 3.82 is 12 ÷ π.</p></aside>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>When turning, D is the <strong>part</strong> diameter, not the tool. Facing toward the centre, the diameter drops: that is why a lathe in constant surface speed (G96) speeds up, and why you cap it with G50 (FANUC) or your control’s equivalent.</p></aside>
+<h2 id="three-worked-examples" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Three worked examples</h2>
+<p>The starting values below are <strong>examples to practise the maths</strong>, not recommendations: always take the ones on your tool’s data sheet.</p>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Metric milling.</strong> 10 mm 3-flute carbide end mill in an aluminum alloy; the sheet gives Vc = 300 m/min and fz = 0.05 mm/tooth.</p>
+<ul><li>n = 300 × 1000 / (π × 10) ≈ 9,549 rpm</li><li>vf = 9,549 × 3 × 0.05 ≈ 1,432 mm/min</li><li>If your spindle tops out at 8,000 rpm: real Vc = π × 10 × 8,000 / 1000 ≈ 251 m/min, and vf = 8,000 × 3 × 0.05 = 1,200 mm/min. Keep the fz, follow the rpm.</li></ul></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Imperial milling.</strong> ½ in 3-flute carbide end mill in 6061; the sheet gives 800 SFM and 0.002 in/tooth.</p>
+<ul><li>n ≈ 3.82 × 800 / 0.5 ≈ 6,112 rpm</li><li>vf = 6,112 × 3 × 0.002 ≈ 36.7 in/min</li></ul></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Turning.</strong> Ø50 mm bar, the insert sheet gives Vc = 200 m/min and fn = 0.2 mm/rev.</p>
+<ul><li>n = 200 × 1000 / (π × 50) ≈ 1,273 rpm</li><li>vf = 1,273 × 0.2 ≈ 255 mm/min (in G95 you program F0.2 in mm/rev directly)</li></ul></aside>
+<h2 id="chip-thinning-the-adaptive-toolpath-trap" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Chip thinning: the adaptive-toolpath trap</h2>
+<p>When radial engagement ae is <strong>less than half the diameter</strong>, the real chip is thinner than the programmed fz. For a square-shoulder end mill:</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>max chip thickness ≈ fz × 2 × √( (ae/D) × (1 − ae/D) )</p></aside>
 <p>To keep the target chip thickness, <strong>increase fz</strong> accordingly. That is the principle behind constant-engagement toolpaths (Dynamic Motion in Mastercam, Adaptive in Fusion): low ae, deep ap, higher fz.</p>
-<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>A chip that is too thin rubs instead of cutting: heat, fast wear, work-hardened stainless. If a tool runs hot for no reason, first check the real chip thickness is not too low.</p></aside>
-<h2 id="the-method-step-by-step">The method, step by step</h2>
-<ol class="steps"><li><strong>Find the tool maker’s data</strong> for the material (ISO group P steel, M stainless, K cast iron, N aluminum…): it gives starting Vc and fz by diameter.</li><li><strong>Compute n</strong> with the formula; cap at spindle max. If n is capped, recompute the real Vc.</li><li><strong>Compute vf</strong> = n × z × fz, corrected for chip thinning when ae &lt; D/2.</li><li><strong>Check the machine</strong>: spindle power and torque at that speed, max feed, rigidity (small machine = less engagement, not blindly less feed).</li><li><strong>Start conservatively</strong>: for example a fraction of catalogue values on a light machine, then step up while listening and watching chips.</li><li><strong>Read the chips</strong>: colour, shape, sound. Save what works in your CAM tool library.</li></ol>
-<h2 id="worked-example-hypothetical-values">Worked example (hypothetical values)</h2>
-<p>Suppose a tool sheet gives, for a 10 mm 3-flute carbide end mill in an aluminum alloy, Vc = 300 m/min and fz = 0.05 mm/tooth (example numbers, <strong>not</strong> a recommendation):</p>
-<ul><li>n = 300 × 1000 / (π × 10) ≈ 9,549 rpm</li><li>vf = 9,549 × 3 × 0.05 ≈ 1,432 mm/min</li><li>At ae = 1 mm (10% of diameter): thinning factor = 2 × √(0.1 × 0.9) = 0.6 → to keep a real 0.05 mm chip, fz ≈ 0.05 / 0.6 ≈ 0.083 mm/tooth, so vf ≈ 2,387 mm/min.</li></ul>
-<h2 id="cnc-router">CNC router</h2>
-<p>On a router the spindle is fast and the machine less rigid: think mainly in <strong>chip load</strong> (fz), from the bit maker’s charts (Onsrud, Amana, Harvey…). Too slow a feed for the rpm makes dust and heat, not a “gentler” cut.</p>
-<h2 id="common-mistakes">Common mistakes</h2>
-<ul><li>Lowering feed without lowering rpm: chip too thin, rubbing, wear.</li><li>Ignoring chip thinning in adaptive paths: the tool runs well below its design load.</li><li>Confusing feed per tooth with feed per revolution.</li><li>Applying a carbide Vc to an HSS tool (or vice versa).</li></ul>
-<h2 id="faq">FAQ</h2>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p>Back to the 10 mm end mill at ae = 1 mm (10% of diameter): factor = 2 × √(0.1 × 0.9) = 0.6. To keep a real 0.05 mm chip, fz ≈ 0.05 / 0.6 ≈ 0.083 mm/tooth, so vf ≈ 9,549 × 3 × 0.083 ≈ 2,387 mm/min.</p></aside>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>A chip that is too thin rubs instead of cutting: heat, fast wear, work-hardened stainless. When a tool runs hot for no reason, check the real chip thickness before touching the rpm.</p></aside>
+<h2 id="the-method-step-by-step" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>The method, step by step</h2>
+<ol class="steps"><li><strong>Find the tool maker’s data</strong> for the material (ISO group P steel, M stainless, K cast iron, N aluminum, S superalloys, H hardened): it gives starting Vc and fz by diameter and engagement.</li><li><strong>Compute n</strong> with the formula; cap at spindle max. If n is capped, recompute the real Vc and keep the fz.</li><li><strong>Compute vf</strong> = n × z × fz, corrected for chip thinning when ae &lt; D/2.</li><li><strong>Check the machine</strong>: spindle power and torque at that speed, max feed, rigidity. On a small machine, reduce <strong>engagement</strong> (ap, ae), not fz blindly.</li><li><strong>Start conservatively</strong>, for example with the feed override turned down on the first pass, then step up while listening and watching the chips.</li><li><strong>Read the chips</strong> and save what works in the CAM tool library, with the machine and setup. That note is worth gold next time.</li></ol>
+<h2 id="reading-the-cut-chips-sound-and-finish" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Reading the cut: chips, sound and finish</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>What you see or hear</th><th>Likely cause</th><th>First move</th></tr></thead><tbody>
+<tr><td>Dusty chips, fine as flour</td><td>Chip too thin (fz too low or thinning ignored)</td><td>Raise fz, don’t drop rpm</td></tr>
+<tr><td>High-pitched squeal, regular marks (chatter)</td><td>Vibration: stick-out, workholding, rpm in an unstable zone</td><td>Shorten the tool, stiffen the setup, try slightly higher or lower rpm</td></tr>
+<tr><td>Growling, spindle labouring</td><td>Too much material: ap/ae or fz too high for the machine</td><td>Reduce engagement first</td></tr>
+<tr><td>Chips welded to the edge (aluminum)</td><td>Built-up edge: coolant, coating or speed not suited</td><td>Check coolant and use a grade meant for aluminum</td></tr>
+<tr><td>Fast flank wear</td><td>Vc too high for the material or grade</td><td>Lower Vc (rpm)</td></tr>
+<tr><td>Chipped edges</td><td>fz too high, vibration or shock</td><td>Lower fz, check rigidity</td></tr>
+</tbody></table></div>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Never stand in line with a breaking end mill or a badly clamped part: doors closed, safety glasses, and a hand near feed hold on the first run of a new program.</p></aside>
+<h2 id="cnc-router" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>CNC router</h2>
+<p>On a router the spindle is fast and the machine less rigid: think mainly in <strong>chip load</strong> (fz), from the bit maker’s charts (Onsrud, Amana, Harvey…). Too slow a feed for the rpm makes dust and heat, not a “gentler” cut. See <a href="/en/guides/cnc-router/">CNC router</a> and <a href="/en/guides/router-tear-out-chipping/">Router tear-out</a>.</p>
+<h2 id="common-mistakes" class="c-mod" data-mod="8"><span class="c-mod-n">Module 8</span>Common mistakes</h2>
+<ul><li>Lowering feed without lowering rpm: chip too thin, rubbing, wear.</li><li>Ignoring chip thinning in adaptive paths: the tool runs well below its design load.</li><li>Confusing feed per tooth with feed per revolution.</li><li>Applying a carbide Vc to an HSS tool (or vice versa).</li><li>Copying parameters from a rigid machine onto a small mill without reducing engagement.</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Rpm comes from <strong>cutting speed</strong> and diameter; feed comes from rpm, flutes and <strong>chip load</strong>.</li><li>If the spindle tops out, keep the fz and accept a lower Vc.</li><li>Below 50% radial engagement the chip thins out: <strong>raise</strong> fz to compensate.</li><li>On a light machine, cut engagement before you cut feed.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">3 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Your end mill runs hot and wears fast, but the chips are fine as dust. What do you look at first?</legend><label class="c-opt"><input type="radio" name="feeds-speeds-q1" value="0"><span>Lower the spindle speed</span></label><label class="c-opt"><input type="radio" name="feeds-speeds-q1" value="1" data-ok><span>Raise the chip load (fz)</span></label><label class="c-opt"><input type="radio" name="feeds-speeds-q1" value="2"><span>Lower the table feed</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Raise the chip load (fz)</strong> A chip that is too thin rubs instead of cutting. Lowering feed makes it worse; you need a thicker chip.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>A ½ in end mill should run at 800 SFM. Roughly what rpm?</legend><label class="c-opt"><input type="radio" name="feeds-speeds-q2" value="1"><span>3,056 rpm</span></label><label class="c-opt"><input type="radio" name="feeds-speeds-q2" value="2" data-ok><span>6,112 rpm</span></label><label class="c-opt"><input type="radio" name="feeds-speeds-q2" value="0"><span>1,600 rpm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>6,112 rpm</strong> 3.82 × 800 ÷ 0.5 ≈ 6,112 rpm.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Your spindle tops out below the calculated rpm. What happens to the feed?</legend><label class="c-opt"><input type="radio" name="feeds-speeds-q3" value="2"><span>Double the fz to compensate</span></label><label class="c-opt"><input type="radio" name="feeds-speeds-q3" value="1" data-ok><span>Recalculate feed with the real rpm and the same fz</span></label><label class="c-opt"><input type="radio" name="feeds-speeds-q3" value="0"><span>Keep the calculated table feed</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Recalculate feed with the real rpm and the same fz</strong> vf = n × z × fz: if n drops, vf drops in proportion to keep the same load per tooth.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="where-can-i-find-reliable-data-for-free">Where can I find reliable data for free?</h3>
 <p>Tool makers’ catalogues and calculators (Sandvik Coromant, Kennametal, Harvey Tool, Iscar…). They are starting points for rigid machines: adapt to yours.</p>
+<h3 id="should-i-start-at-the-top-or-the-bottom-of-the-catalogue-ran">Should I start at the top or the bottom of the catalogue range?</h3>
+<p>On a light machine or a long-stick-out setup, start at the bottom of the range and work up. On a rigid machine with a short setup, the middle of the range is a good start. Either way, the cut has the final say.</p>
 <h3 id="what-about-plasma-or-laser">What about plasma or laser?</h3>
 <p>Those are not cutting-tool feeds and speeds: cut speed comes from the power source maker’s chart. See <a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a>.</p>
 <section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>One or two proven tool–material combinations to give as examples, with the machine.</li><li>Tool brands actually bought in Quebec.</li></ul>
+<ul><li>One or two proven tool–material combinations to give as examples, with the machine.</li><li>Tool brands actually bought in Quebec.</li><li>The “Reading the cut” table: confirm against shop experience.</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.sandvik.coromant.com/en-us/knowledge/machining-formulas-definitions/milling-formulas-definitions" class="ext" rel="noopener">Sandvik Coromant — Milling formulas and definitions</a>, consulted November 26, 2026.</li><li><a href="https://www.sandvik.coromant.com/en-us/knowledge/machining-formulas-definitions/turning-formulas-definitions" class="ext" rel="noopener">Sandvik Coromant — Turning formulas and definitions</a>.</li><li><a href="https://www.harveyperformance.com/in-the-loupe/combat-chip-thinning/" class="ext" rel="noopener">Harvey Performance — Chip thinning</a>.</li></ul></section>
+<ul><li><a href="https://www.sandvik.coromant.com/en-us/knowledge/machining-formulas-definitions/milling-formulas-definitions" class="ext" rel="noopener">Sandvik Coromant — Milling formulas and definitions</a>, consulted November 26, 2026.</li><li><a href="https://www.sandvik.coromant.com/en-us/knowledge/machining-formulas-definitions/turning-formulas-definitions" class="ext" rel="noopener">Sandvik Coromant — Turning formulas and definitions</a>, consulted November 28, 2026.</li><li><a href="https://www.harveyperformance.com/in-the-loupe/combat-chip-thinning/" class="ext" rel="noopener">Harvey Performance — Chip thinning</a>, consulted November 28, 2026.</li><li><a href="https://www.iscar.com/Catalogs/Publication/Reference_Guide/english_1/Milling_Applications_and_Cutter_Basics_Guide/Milling_Applications_and_Cutter_Basics_Guide.pdf" class="ext" rel="noopener">ISCAR — Milling Applications and Cutter Basics Guide (PDF)</a>: n = 1000 × vc ÷ (π × d), feed, chip thinning. Consulted November 28, 2026.</li></ul></section>
 <aside class="price-cta"><div><p class="price-cta-k">CoupeFab tool</p><p class="price-cta-t">Compare material prices</p><p>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</p></div><a class="btn" href="/en/sheet-prices/">Open the price tool</a></aside>
+<nav class="c-lessons" aria-label="Path"><span class="c-pn c-empty"></span><a class="c-pn c-next" href="/en/guides/cutting-tools-iso-inserts/" rel="next"><span>Next lesson →</span><strong>Cutting tools and ISO inserts</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/cnc-mill/" data-hub="process"><span class="card-meta">Process · machining · Intermediate · 3 min read</span><strong>CNC mill: from setup sheet to the first good part</strong><span class="card-desc">The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.</span></a><a class="gcard" href="/en/guides/cnc-router/" data-hub="process"><span class="card-meta">Process · machining · Beginner · 3 min read</span><strong>CNC router: wood, plastics and aluminum, from workholding to the first file</strong><span class="card-desc">How a CNC router works, choosing bits, holding the work (vacuum table, spoilboard, clamps), setting zero, computing chip load and avoiding burns and moving parts.</span></a><a class="gcard" href="/en/guides/milling-troubleshooting-chatter/" data-hub="troubleshooting"><span class="card-meta">Troubleshooting · machining · Intermediate · 3 min read</span><strong>Machining troubleshooting: chatter, tool breakage, poor finish, drifting sizes</strong><span class="card-desc">Symptom → cause → fix for milling and routing: vibration, broken tools, built-up edge, poor surface finish, chip recutting and sizes that change during a run.</span></a><a class="gcard" href="/en/guides/metal-grades/" data-hub="materials"><span class="card-meta">Fundamentals · materials · Beginner · 3 min read</span><strong>Metal grades in the shop: steel, stainless, aluminum, copper, brass, bronze</strong><span class="card-desc">A36, 44W, 1018, 4140, A500, 304, 316, 17-4PH, 5052, 6061, C110, C360, C932: what each grade is for, how it cuts, bends, welds and machines, linked to published prices.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/cnc-mill/" data-hub="process"><span class="card-meta">Process · machining · Intermediate · 5 min read</span><strong>CNC mill: from setup sheet to the first good part</strong><span class="card-desc">The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.</span></a><a class="gcard" href="/en/guides/cnc-router/" data-hub="process"><span class="card-meta">Process · machining · Beginner · 5 min read</span><strong>CNC router: wood, plastics and aluminum, from workholding to the first file</strong><span class="card-desc">How a CNC router works, choosing bits, holding the work (vacuum table, spoilboard, clamps), setting zero, computing chip load and avoiding burns and moving parts.</span></a><a class="gcard" href="/en/guides/milling-troubleshooting-chatter/" data-hub="troubleshooting"><span class="card-meta">Troubleshooting · machining · Intermediate · 6 min read</span><strong>Machining troubleshooting: chatter, tool breakage, poor finish, drifting sizes</strong><span class="card-desc">Symptom → cause → fix for milling and routing: vibration, broken tools, built-up edge, poor surface finish, chip recutting and sizes that change during a run.</span></a><a class="gcard" href="/en/guides/metal-grades/" data-hub="materials"><span class="card-meta">Fundamentals · materials · Beginner · 5 min read</span><strong>Metal grades in the shop: steel, stainless, aluminum, copper, brass, bronze</strong><span class="card-desc">A36, 44W, 1018, 4140, A500, 304, 316, 17-4PH, 5052, 6061, C110, C360, C932: what each grade is for, how it cuts, bends, welds and machines, linked to published prices.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Feeds and speeds: the formulas, the method, and where the numbers come from", "description": "Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/feeds-and-speeds/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/feeds-and-speeds/", "proficiencyLevel": "Intermediate", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["feeds", "speeds", "rpm", "chip load", "sfm", "chip thinning", "mill", "router", "lathe", "aluminum", "steel", "stainless"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Feeds and speeds: the formulas, the method, and where the numbers come from", "description": "Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Find the tool maker’s data for the material (ISO group P steel, M stainless, K cast iron, N aluminum…)", "text": "Find the tool maker’s data for the material (ISO group P steel, M stainless, K cast iron, N aluminum…): it gives starting Vc and fz by diameter."}, {"@type": "HowToStep", "name": "Compute n with the formula; cap at spindle max", "text": "Compute n with the formula; cap at spindle max. If n is capped, recompute the real Vc."}, {"@type": "HowToStep", "name": "Compute vf = n × z × fz, corrected for chip thinning when ae &lt; D/2", "text": "Compute vf = n × z × fz, corrected for chip thinning when ae &lt; D/2."}, {"@type": "HowToStep", "name": "Check the machine ", "text": "Check the machine : spindle power and torque at that speed, max feed, rigidity (small machine = less engagement, not blindly less feed)."}, {"@type": "HowToStep", "name": "Start conservatively ", "text": "Start conservatively : for example a fraction of catalogue values on a light machine, then step up while listening and watching chips."}, {"@type": "HowToStep", "name": "Read the chips ", "text": "Read the chips : colour, shape, sound. Save what works in your CAM tool library."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where can I find reliable data for free?", "acceptedAnswer": {"@type": "Answer", "text": "Tool makers’ catalogues and calculators (Sandvik Coromant, Kennametal, Harvey Tool, Iscar…). They are starting points for rigid machines: adapt to yours."}}, {"@type": "Question", "name": "What about plasma or laser?", "acceptedAnswer": {"@type": "Answer", "text": "Those are not cutting-tool feeds and speeds: cut speed comes from the power source maker’s chart. See Kerf and cut quality ."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Feeds and speeds: the formulas, the method, and where the numbers come from", "description": "Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/feeds-and-speeds/", "mainEntityOfPage": "https://coupefab.ca/en/guides/feeds-and-speeds/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT10M", "teaches": ["Tell Vc (heat, wear) from fz (load, breakage), and know which one to fix", "Work out S and F in metric and imperial, for milling and turning", "Correct the feed for chip thinning in adaptive toolpaths", "Read the chips and the sound of the cut to adjust without guessing"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["feeds", "speeds", "rpm", "chip load", "sfm", "chip thinning", "mill", "router", "lathe", "aluminum", "steel", "stainless"], "isPartOf": {"@type": "Course", "name": "Programming and setting up a CNC", "url": "https://coupefab.ca/en/guides/paths/program-and-set-up-cnc/", "description": "Feeds and speeds, tool selection, workholding, canned cycles, threading, probing, turning, surface finish, tolerances, tool wear and troubleshooting. Then work like an efficient machinist.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Feeds and speeds: the formulas, the method, and where the numbers come from", "description": "Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Find the tool maker’s data for the material (ISO group P steel, M stainless, K cast iron, N aluminum, S supera", "text": "Find the tool maker’s data for the material (ISO group P steel, M stainless, K cast iron, N aluminum, S superalloys, H hardened): it gives starting Vc and fz by diameter and engagement."}, {"@type": "HowToStep", "name": "Compute n with the formula; cap at spindle max", "text": "Compute n with the formula; cap at spindle max. If n is capped, recompute the real Vc and keep the fz."}, {"@type": "HowToStep", "name": "Compute vf = n × z × fz, corrected for chip thinning when ae &lt; D/2", "text": "Compute vf = n × z × fz, corrected for chip thinning when ae &lt; D/2."}, {"@type": "HowToStep", "name": "Check the machine ", "text": "Check the machine : spindle power and torque at that speed, max feed, rigidity. On a small machine, reduce engagement (ap, ae), not fz blindly."}, {"@type": "HowToStep", "name": "Start conservatively , for example with the feed override turned down on the first pass, then step up while li", "text": "Start conservatively , for example with the feed override turned down on the first pass, then step up while listening and watching the chips."}, {"@type": "HowToStep", "name": "Read the chips and save what works in the CAM tool library, with the machine and setup", "text": "Read the chips and save what works in the CAM tool library, with the machine and setup. That note is worth gold next time."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where can I find reliable data for free?", "acceptedAnswer": {"@type": "Answer", "text": "Tool makers’ catalogues and calculators (Sandvik Coromant, Kennametal, Harvey Tool, Iscar…). They are starting points for rigid machines: adapt to yours."}}, {"@type": "Question", "name": "Should I start at the top or the bottom of the catalogue range?", "acceptedAnswer": {"@type": "Answer", "text": "On a light machine or a long-stick-out setup, start at the bottom of the range and work up. On a rigid machine with a short setup, the middle of the range is a good start. Either way, the cut has the final say."}}, {"@type": "Question", "name": "What about plasma or laser?", "acceptedAnswer": {"@type": "Answer", "text": "Those are not cutting-tool feeds and speeds: cut speed comes from the power source maker’s chart. See Kerf and cut quality ."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -192,27 +249,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/avances-vitesses/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/feeds-and-speeds/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

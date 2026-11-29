@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DXF for cutting: the rules that prevent 90% of problems — CoupeFab</title>
 <meta name="description" content="Units, 1:1 scale, closed contours, duplicates, splines, layers, text and tiny features: the rules to follow before sending a DXF to CAM or to a cutting job shop.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/dxf-best-practices/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/dxf-best-practices/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/dxf-bonnes-pratiques/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/dxf-bonnes-pratiques/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/dxf-best-practices/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/dxf-best-practices/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/dxf-bonnes-pratiques/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/dxf-bonnes-pratiques/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DXF for cutting: the rules that prevent 90% of problems — CoupeFab">
 <meta property="og:description" content="Units, 1:1 scale, closed contours, duplicates, splines, layers, text and tiny features: the rules to follow before sending a DXF to CAM or to a cutting job shop.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/dxf-best-practices/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/dxf-best-practices/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/dxf-bonnes-pratiques/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/dxf-best-practices/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,24 +126,35 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">DXF best practices</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.vercel.app/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "DXF best practices"}]}</script>
-<article class="guide" data-guide="dxf-best-practices">
-  <header class="guide-head">
-    <p class="kicker">Fundamentals · CAD/CAM</p>
-    <h1>DXF for cutting: the rules that prevent 90% of problems</h1>
-    <p class="guide-lede">Units, 1:1 scale, closed contours, duplicates, splines, layers, text and tiny features: the rules to follow before sending a DXF to CAM or to a cutting job shop.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Beginner</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="dxf-best-practices" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">DXF best practices</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.ca/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "DXF best practices"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/start-cnc-plasma/">Path · Getting started with CNC plasma</a><span class="c-lesson-n">Lesson 3 of 8</span></p>
+        <p class="kicker">Fundamentals · CAD/CAM</p>
+        <h1>DXF for cutting: the rules that prevent 90% of problems</h1>
+        <p class="guide-lede">Units, 1:1 scale, closed contours, duplicates, splines, layers, text and tiny features: the rules to follow before sending a DXF to CAM or to a cutting job shop.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Beginner</li><li>7 min</li><li>7 modules</li><li>Quiz · 5</li><li>Perspective : shop mechanic</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — The 10 rules</li><li>Module 2 — Check procedure</li><li>Module 3 — What mistakes cost</li><li>Module 4 — Small features and process</li><li>Module 5 — Exporting from your software</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>dxf</li><li>cad</li><li>cam</li><li>plasma</li><li>laser</li><li>waterjet</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li>None: we start from scratch.</li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#the-10-rules">The 10 rules</a></li><li><a href="#check-procedure">Check procedure</a></li><li><a href="#small-features-and-process">Small features and process</a></li><li><a href="#exporting-from-your-software">Exporting from your software</a></li><li><a href="#sending-to-a-cutting-job-shop">Sending to a cutting job shop</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-the-10-rules" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — The 10 rules</span></a></li><li><a href="#module-2-check-procedure" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Check procedure</span></a></li><li><a href="#module-3-what-mistakes-cost" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — What mistakes cost</span></a></li><li><a href="#module-4-small-features-and-process" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Small features and process</span></a></li><li><a href="#module-5-exporting-from-your-software" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Exporting from your software</span></a></li><li><a href="#module-6-sending-to-a-cutting-job-shop" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Module 6 — Sending to a cutting job shop</span></a></li><li><a href="#common-mistakes" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Common mistakes</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>DXF (Drawing Exchange Format, defined by Autodesk) is still the universal exchange format for 2D cutting. It is simple… and therefore easy to fill badly. Whether it goes to your own CAM or to a cutting job shop, these rules prevent most back-and-forth.</p>
-<h2 id="the-10-rules">The 10 rules</h2>
+<section class="c-voice" aria-label="From the shop mechanic"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>From the shop mechanic</p><p class="c-voice-t">Many cutting problems have nothing to do with the machine: a DXF at the wrong scale, duplicate lines, an open contour. Every file gets cleaned before CAM; five minutes at the desk saves a scrapped sheet.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Open the exported DXF in another program before sending it: it’s the only real check.</li><li>A known check dimension (e.g. 100 mm) confirms scale when the file opens.</li></ul></div></section>
+<p>DXF (Drawing Exchange Format, defined by Autodesk) is still the universal exchange format for 2D cutting. It is simple… and therefore easy to fill badly. Whether it goes to your own CAM or to a cutting job shop, these rules prevent most back-and-forth. This guide gives the ten rules, a check procedure, what the most common mistakes cost (worked examples) and the checklist for sending to a shop.</p>
+<h2 id="module-1-the-10-rules" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — The 10 rules</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>#</th><th>Rule</th><th>Why</th></tr></thead><tbody>
 <tr><td>1</td><td><strong>1:1</strong> scale, units declared (mm or in)</td><td>DXF does not guarantee units are read correctly</td></tr>
@@ -119,59 +168,56 @@
 <tr><td>9</td><td>Text exploded to geometry if it must be cut</td><td>A missing font at the job shop changes everything</td></tr>
 <tr><td>10</td><td>Features the process can make</td><td>A hole smaller than the thickness will not come out clean on plasma</td></tr>
 </tbody></table></div>
-<h2 id="check-procedure">Check procedure</h2>
+<h2 id="module-2-check-procedure" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Check procedure</h2>
 <ol class="steps"><li><strong>Reopen the exported DXF</strong> (not the source file) in a viewer or CAM.</li><li><strong>Measure</strong> a known dimension: is the part the right size?</li><li><strong>Select all</strong> and count entities: an odd count reveals segments or duplicates.</li><li><strong>Check closure</strong>: most CAM flags open contours on import (SheetCam displays them differently).</li><li><strong>Check layers</strong> and their names.</li><li><strong>Check small features</strong> against the process and thickness.</li></ol>
-<h2 id="small-features-and-process">Small features and process</h2>
-<p>Every process has limits: plasma (wider kerf, bevel, tapered small holes), fiber laser (narrow kerf, fine detail possible), waterjet (taper depending on speed), router (tool radius in inside corners). Manufacturers publish guidance; without data, test on a coupon. See the <a href="/en/guides/cnc-plasma-cutting/">plasma</a>, <a href="/en/guides/fiber-laser-cutting/">fiber laser</a>, <a href="/en/guides/waterjet-cutting/">waterjet</a> and <a href="/en/guides/cnc-router/">router</a> guides.</p>
+<h2 id="module-3-what-mistakes-cost" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — What mistakes cost</h2>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Three mistakes, with numbers</strong> (illustrative cut speed).</p>
+<ul><li><strong>Units</strong>: a 4 in (101.6 mm) tab exported unitless is read as millimetres: CAM sees a <strong>4 mm</strong> part, 25.4 times too small.</li><li><strong>Duplicate</strong>: a 600 mm contour drawn twice, cut at 2,500 mm/min (about 98 in/min), adds 600 ÷ 2,500 × 60 ≈ <strong>14 s</strong> and a second pierce per part; the second pass also widens the kerf.</li><li><strong>Router inside corner</strong>: with a 1/4 in (6.35 mm) end mill, the smallest possible inside radius is <strong>0.125 in (3.175 mm)</strong>. Draw it, or add a “dogbone” relief so a square-cornered part fits.</li></ul></aside>
+<h2 id="module-4-small-features-and-process" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Small features and process</h2>
+<p>Every process has limits: plasma (wider kerf, bevel, tapered small holes), fiber laser (narrow kerf, fine detail possible), waterjet (taper depending on speed), router (tool radius in inside corners). Manufacturers publish guidance; without data, test on a coupon. See <a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a>, <a href="/en/guides/fiber-laser-cutting/">Fiber laser</a>, <a href="/en/guides/waterjet-cutting/">Waterjet</a> and <a href="/en/guides/cnc-router/">CNC router</a>.</p>
 <aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>On a router a sharp inside corner is impossible: it will have at least the cutter radius. Draw inside corners with that radius, or add “dogbone” reliefs for joinery.</p></aside>
-<h2 id="exporting-from-your-software">Exporting from your software</h2>
-<ul><li><strong>BricsCAD</strong>: <a href="/en/guides/bricscad-to-clean-dxf/">From BricsCAD to a clean DXF</a></li><li><strong>AutoCAD</strong>: <a href="/en/guides/autocad-dxf-cleanup/">Cleaning up a DXF in AutoCAD</a></li><li><strong>SolidWorks</strong>: <a href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/">Sheet metal, flat pattern and DXF</a></li><li><strong>Inventor</strong>: <a href="/en/guides/inventor-sheet-metal-and-cam/">Sheet metal and Inventor CAM</a></li><li><strong>Onshape</strong>: <a href="/en/guides/onshape-sheet-metal-cam/">Sheet metal and CAM Studio</a></li><li><strong>Fusion</strong>: DXF export from a sketch or flat pattern — see <a href="/en/guides/fusion-cam-getting-started/">Fusion CAM</a></li></ul>
-<h2 id="sending-to-a-cutting-job-shop">Sending to a cutting job shop</h2>
+<h2 id="module-5-exporting-from-your-software" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Exporting from your software</h2>
+<ul><li><strong>BricsCAD</strong>: <a href="/en/guides/bricscad-to-clean-dxf/">BricsCAD → DXF</a></li><li><strong>AutoCAD</strong>: <a href="/en/guides/autocad-dxf-cleanup/">AutoCAD (DXF)</a></li><li><strong>SolidWorks</strong>: <a href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/">SOLIDWORKS sheet metal</a></li><li><strong>Inventor</strong>: <a href="/en/guides/inventor-sheet-metal-and-cam/">Inventor</a></li><li><strong>Onshape</strong>: <a href="/en/guides/onshape-sheet-metal-cam/">Onshape</a></li><li><strong>Fusion</strong>: DXF export from a sketch or flat pattern — see <a href="/en/guides/fusion-cam-getting-started/">Fusion CAM</a></li></ul>
+<h2 id="module-6-sending-to-a-cutting-job-shop" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Module 6 — Sending to a cutting job shop</h2>
 <ul class="checklist"><li>1:1 DXF + dimensioned PDF (the PDF governs critical dimensions)</li><li>Material, grade, thickness and quantity in the file name or email</li><li>Visible side or brushing direction stated</li><li>Tolerances you really need (not “±0” everywhere)</li><li>If bent: flat pattern <strong>and</strong> formed part, radius and K-factor used</li></ul>
-<h2 id="common-mistakes">Common mistakes</h2>
-<ul><li>Exporting in inches and reading in millimetres (part 25.4 times too small).</li><li>Leaving the overall border: the shop cuts one more rectangle.</li><li>Splines exported as hundreds of segments: jerky motion, longer cut time.</li><li>TrueType text not exploded.</li></ul>
-<h2 id="faq">FAQ</h2>
+<h2 id="common-mistakes" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Inch file read as millimetres</td><td>Part 25.4 times too small</td><td>Declare units; measure a known dimension on import</td></tr>
+<tr><td>Border or overall dimension left in</td><td>One extra rectangle cut</td><td>Export only cutting geometry</td></tr>
+<tr><td>Splines as hundreds of segments</td><td>Jerky motion, longer cut</td><td>Native arcs; convert splines to arcs</td></tr>
+<tr><td>TrueType text not converted</td><td>Substituted font or missing text</td><td>Convert text to geometry</td></tr>
+<tr><td>Duplicate lines</td><td>Double pass, wider kerf</td><td>Delete-duplicates command (OVERKILL or equivalent)</td></tr>
+</tbody></table></div>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>1:1 scale and declared units; one part per file.</li><li>Closed contours, no duplicates, native arcs, geometry at Z = 0.</li><li>Nothing but cut geometry; one layer per function.</li><li>Inches read as millimetres: part 25.4 times too small (4 in → 4 mm).</li><li>On a router, minimum inside radius = cutter radius (1/4 in → 0.125 in).</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Two overlapping lines in a DXF give:</legend><label class="c-opt"><input type="radio" name="dxf-best-practices-q1" value="0"><span>A cleaner cut</span></label><label class="c-opt"><input type="radio" name="dxf-best-practices-q1" value="1" data-ok><span>Two passes in the same place</span></label><label class="c-opt"><input type="radio" name="dxf-best-practices-q1" value="2"><span>Nothing</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Two passes in the same place</strong> Each entity gets cut; duplicates cut twice.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Why a closed contour?</legend><label class="c-opt"><input type="radio" name="dxf-best-practices-q2" value="0" data-ok><span>Without it there’s no kerf compensation or inside/outside</span></label><label class="c-opt"><input type="radio" name="dxf-best-practices-q2" value="1"><span>To shrink the file</span></label><label class="c-opt"><input type="radio" name="dxf-best-practices-q2" value="2"><span>For printing</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Without it there’s no kerf compensation or inside/outside</strong> CAM needs closed contours to offset the tool to the right side.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>What about dimensions and the title block?</legend><label class="c-opt"><input type="radio" name="dxf-best-practices-q3" value="0"><span>Leave them</span></label><label class="c-opt"><input type="radio" name="dxf-best-practices-q3" value="1" data-ok><span>Remove them from the cut file</span></label><label class="c-opt"><input type="radio" name="dxf-best-practices-q3" value="2"><span>Colour them red</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Remove them from the cut file</strong> They become phantom cuts.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>A 4 in tab is exported unitless and read as millimetres. Size seen by CAM?</legend><label class="c-opt"><input type="radio" name="dxf-best-practices-q4" value="2"><span>10.16 mm</span></label><label class="c-opt"><input type="radio" name="dxf-best-practices-q4" value="0" data-ok><span>4 mm</span></label><label class="c-opt"><input type="radio" name="dxf-best-practices-q4" value="1"><span>101.6 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>4 mm</strong> The number 4 is read as mm: the part is 25.4 times too small.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>1/4 in end mill on a router. Smallest possible inside corner radius?</legend><label class="c-opt"><input type="radio" name="dxf-best-practices-q5" value="0"><span>0 (sharp corner)</span></label><label class="c-opt"><input type="radio" name="dxf-best-practices-q5" value="1" data-ok><span>0.125 in</span></label><label class="c-opt"><input type="radio" name="dxf-best-practices-q5" value="2"><span>0.25 in</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>0.125 in</strong> The corner keeps at least the cutter radius.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="which-dxf-version">Which DXF version?</h3>
 <p>The newest one the recipient reads without errors. An old version (R12, for example) is sometimes still requested by legacy software, but may convert or drop some entities.</p>
 <h3 id="dxf-or-dwg">DXF or DWG?</h3>
 <p>For cutting, DXF. DWG is native to AutoCAD and less universal in CAM.</p>
-<section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-235B22E0-A567-4CF6-92D3-38A2306D73F3" class="ext" rel="noopener">Autodesk — DXF Reference</a>, consulted November 26, 2026.</li><li><a href="https://help.bricsys.com/en-us/document/command-reference/d/dxfout-command?version=V26" class="ext" rel="noopener">BricsCAD Help — DXFOUT</a>.</li><li><a href="https://sheetcamshop.myshopify.com/pages/support" class="ext" rel="noopener">SheetCam LLC — Support Manuals</a>.</li></ul></section>
+<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Small-hole and detail limits on your tables (minimum diameter per thickness).</li><li>The DXF version your customers and subcontractors ask for.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://help.autodesk.com/view/OARX/2025/ENU/?guid=GUID-235B22E0-A567-4CF6-92D3-38A2306D73F3" class="ext" rel="noopener">Autodesk — DXF Reference</a>, consulted November 28, 2026.</li><li><a href="https://help.bricsys.com/en-us/document/command-reference/d/dxfout-command?version=V26" class="ext" rel="noopener">BricsCAD Help — DXFOUT</a>, consulted November 28, 2026.</li><li><a href="https://sheetcamshop.myshopify.com/pages/support" class="ext" rel="noopener">SheetCam LLC — Support Manuals</a>, consulted November 28, 2026.</li><li><a href="https://www.xometry.com/resources/sheet/preparing-dxf-files/" class="ext" rel="noopener">Xometry — Preparing DXF files for laser or waterjet</a>: 1:1 scale, closed curves, no duplicates, no title block or dimensions, unit-guessing rules. Consulted November 28, 2026.</li><li><a href="https://www.oshcut.com/design-guide/dxf-for-laser-cutting" class="ext" rel="noopener">OSH Cut — Preparing your drawing for laser cutting</a>: part outlines only, no dimensions or text. Consulted November 28, 2026.</li><li><a href="https://wiki.mcneel.com/rhino/exporttolaser" class="ext" rel="noopener">McNeel (Rhino) — Preparing files for laser and waterjet cutting</a>: splines converted to arcs and lines, duplicates, reopen the exported file. Consulted November 28, 2026.</li><li><a href="https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-C36C0AF2-6925-4E7F-BDAD-F57897D837B2.htm" class="ext" rel="noopener">Autodesk — About saving drawings to previous drawing file formats</a>: objects converted or lost in R12. Consulted November 28, 2026.</li><li><a href="https://forum.sheetcam.com/t/open-paths/4827" class="ext" rel="noopener">SheetCam forum — Open paths (answer by Les Newell, SheetCam)</a>: open contours on import, link tolerance. Consulted November 28, 2026.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/cnc-plasma-cutting/" rel="prev"><span>← Previous lesson</span><strong>CNC plasma</strong></a><a class="c-pn c-next" href="/en/guides/getting-started-sheetcam/" rel="next"><span>Next lesson →</span><strong>SheetCam</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/bricscad-to-clean-dxf/" data-hub="software"><span class="card-meta">Software · CAD · Beginner · 3 min read</span><strong>From BricsCAD to a clean DXF for cutting</strong><span class="card-desc">DXFOUT, decimal precision, DXF version, proxy objects and cleanup: export a DXF from BricsCAD that SheetCam, ProNest or any CAM reads the first time.</span></a><a class="gcard" href="/en/guides/autocad-dxf-cleanup/" data-hub="software"><span class="card-meta">Software · 2D CAD · Beginner · 3 min read</span><strong>AutoCAD: clean up a drawing and export a DXF ready for CNC cutting</strong><span class="card-desc">Units, layers, duplicates (OVERKILL), closed contours (JOIN, PEDIT), splines, PURGE and AUDIT, then saving as DXF: the AutoCAD routine for a file CAM accepts the first time.</span></a><a class="gcard" href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/" data-hub="software"><span class="card-meta">Software · CAD · Intermediate · 3 min read</span><strong>SOLIDWORKS sheet metal: bend parameters, flat pattern and a clean DXF for cutting</strong><span class="card-desc">Base flange, K-factor, bend table or deduction, flat pattern, then DXF/DWG export of the flat pattern with bend lines on their own layer: the workflow to send a file that cuts right the first time.</span></a><a class="gcard" href="/en/guides/getting-started-sheetcam/" data-hub="software"><span class="card-meta">Software · plasma CAM · Beginner · 4 min read</span><strong>Getting started with SheetCam: from DXF to plasma G-code</strong><span class="card-desc">Units, job, DXF import, plasma tool, operation, nesting and post processor: the SheetCam workflow step by step, with the pitfalls the SheetCam team documents itself.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/bricscad-to-clean-dxf/" data-hub="software"><span class="card-meta">Software · CAD · Beginner · 4 min read</span><strong>From BricsCAD to a clean DXF for cutting</strong><span class="card-desc">DXFOUT, decimal precision, DXF version, proxy objects and cleanup: export a DXF from BricsCAD that SheetCam, ProNest or any CAM reads the first time.</span></a><a class="gcard" href="/en/guides/autocad-dxf-cleanup/" data-hub="software"><span class="card-meta">Software · 2D CAD · Beginner · 7 min read</span><strong>AutoCAD: clean up a drawing and export a DXF ready for CNC cutting</strong><span class="card-desc">Units, layers, duplicates (OVERKILL), closed contours (JOIN, PEDIT), splines, PURGE and AUDIT, then saving as DXF: the AutoCAD routine for a file CAM accepts the first time.</span></a><a class="gcard" href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/" data-hub="software"><span class="card-meta">Software · CAD · Intermediate · 4 min read</span><strong>SOLIDWORKS sheet metal: bend parameters, flat pattern and a clean DXF for cutting</strong><span class="card-desc">Base flange, K-factor, bend table or deduction, flat pattern, then DXF/DWG export of the flat pattern with bend lines on their own layer: the workflow to send a file that cuts right the first time.</span></a><a class="gcard" href="/en/guides/getting-started-sheetcam/" data-hub="software"><span class="card-meta">Software · plasma CAM · Beginner · 5 min read</span><strong>Getting started with SheetCam: from DXF to plasma G-code</strong><span class="card-desc">Units, job, DXF import, plasma tool, operation, nesting and post processor: the SheetCam workflow step by step, with the pitfalls the SheetCam team documents itself.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "DXF for cutting: the rules that prevent 90% of problems", "description": "Units, 1:1 scale, closed contours, duplicates, splines, layers, text and tiny features: the rules to follow before sending a DXF to CAM or to a cutting job shop.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/dxf-best-practices/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/dxf-best-practices/", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["dxf", "cad", "cam", "plasma", "laser", "waterjet", "router", "splines", "layers", "units"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "DXF for cutting: the rules that prevent 90% of problems", "description": "Units, 1:1 scale, closed contours, duplicates, splines, layers, text and tiny features: the rules to follow before sending a DXF to CAM or to a cutting job shop.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Reopen the exported DXF (not the source file) in a viewer or CAM", "text": "Reopen the exported DXF (not the source file) in a viewer or CAM."}, {"@type": "HowToStep", "name": "Measure a known dimension", "text": "Measure a known dimension: is the part the right size?"}, {"@type": "HowToStep", "name": "Select all and count entities", "text": "Select all and count entities: an odd count reveals segments or duplicates."}, {"@type": "HowToStep", "name": "Check closure ", "text": "Check closure : most CAM flags open contours on import (SheetCam displays them differently)."}, {"@type": "HowToStep", "name": "Check layers and their names", "text": "Check layers and their names."}, {"@type": "HowToStep", "name": "Check small features against the process and thickness", "text": "Check small features against the process and thickness."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which DXF version?", "acceptedAnswer": {"@type": "Answer", "text": "The newest one the recipient reads without errors. An old version (R12, for example) is sometimes still requested by legacy software, but may convert or drop some entities."}}, {"@type": "Question", "name": "DXF or DWG?", "acceptedAnswer": {"@type": "Answer", "text": "For cutting, DXF. DWG is native to AutoCAD and less universal in CAM."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "DXF for cutting: the rules that prevent 90% of problems", "description": "Units, 1:1 scale, closed contours, duplicates, splines, layers, text and tiny features: the rules to follow before sending a DXF to CAM or to a cutting job shop.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/dxf-best-practices/", "mainEntityOfPage": "https://coupefab.ca/en/guides/dxf-best-practices/", "proficiencyLevel": "Beginner", "educationalLevel": "Beginner", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — The 10 rules", "Module 2 — Check procedure", "Module 3 — What mistakes cost", "Module 4 — Small features and process", "Module 5 — Exporting from your software"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["dxf", "cad", "cam", "plasma", "laser", "waterjet", "router", "splines", "layers", "units"], "isPartOf": {"@type": "Course", "name": "Getting started with CNC plasma", "url": "https://coupefab.ca/en/guides/paths/start-cnc-plasma/", "description": "From safety to the first good part: how plasma works, clean DXF, SheetCam, consumables, lead-ins and pierces, kerf and cut charts.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "DXF for cutting: the rules that prevent 90% of problems", "description": "Units, 1:1 scale, closed contours, duplicates, splines, layers, text and tiny features: the rules to follow before sending a DXF to CAM or to a cutting job shop.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Reopen the exported DXF (not the source file) in a viewer or CAM", "text": "Reopen the exported DXF (not the source file) in a viewer or CAM."}, {"@type": "HowToStep", "name": "Measure a known dimension", "text": "Measure a known dimension: is the part the right size?"}, {"@type": "HowToStep", "name": "Select all and count entities", "text": "Select all and count entities: an odd count reveals segments or duplicates."}, {"@type": "HowToStep", "name": "Check closure ", "text": "Check closure : most CAM flags open contours on import (SheetCam displays them differently)."}, {"@type": "HowToStep", "name": "Check layers and their names", "text": "Check layers and their names."}, {"@type": "HowToStep", "name": "Check small features against the process and thickness", "text": "Check small features against the process and thickness."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which DXF version?", "acceptedAnswer": {"@type": "Answer", "text": "The newest one the recipient reads without errors. An old version (R12, for example) is sometimes still requested by legacy software, but may convert or drop some entities."}}, {"@type": "Question", "name": "DXF or DWG?", "acceptedAnswer": {"@type": "Answer", "text": "For cutting, DXF. DWG is native to AutoCAD and less universal in CAM."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -182,27 +228,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/dxf-bonnes-pratiques/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/dxf-best-practices/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

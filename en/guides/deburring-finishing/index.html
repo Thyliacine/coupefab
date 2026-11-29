@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deburring and finishing cut parts: dross, burrs, edges and oxide — CoupeFab</title>
 <meta name="description" content="What to remove (dross, burr, sharp edge, cutting oxide), in what order, with which method (hammer, belt sander, brushes, tumbling, wide-belt machine), and how to specify it on a drawing.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/deburring-finishing/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/deburring-finishing/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/ebavurage-finition/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/ebavurage-finition/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/deburring-finishing/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/deburring-finishing/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/ebavurage-finition/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/ebavurage-finition/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Deburring and finishing cut parts: dross, burrs, edges and oxide — CoupeFab">
 <meta property="og:description" content="What to remove (dross, burr, sharp edge, cutting oxide), in what order, with which method (hammer, belt sander, brushes, tumbling, wide-belt machine), and how to specify it on a drawing.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/deburring-finishing/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/deburring-finishing/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/ebavurage-finition/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/deburring-finishing/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,97 +126,108 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">Deburring and finishing</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.vercel.app/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "Deburring and finishing"}]}</script>
-<article class="guide" data-guide="deburring">
-  <header class="guide-head">
-    <p class="kicker">Process · after cutting</p>
-    <h1>Deburring and finishing cut parts: dross, burrs, edges and oxide</h1>
-    <p class="guide-lede">What to remove (dross, burr, sharp edge, cutting oxide), in what order, with which method (hammer, belt sander, brushes, tumbling, wide-belt machine), and how to specify it on a drawing.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Beginner</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="deburring" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">Deburring and finishing</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.ca/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "Deburring and finishing"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/design-and-bend-sheet-metal/">Path · Designing and bending sheet metal</a><span class="c-lesson-n">Lesson 7 of 8</span></p>
+        <p class="kicker">Process · after cutting</p>
+        <h1>Deburring and finishing cut parts: dross, burrs, edges and oxide</h1>
+        <p class="guide-lede">What to remove (dross, burr, sharp edge, cutting oxide), in what order, with which method (hammer, belt sander, brushes, tumbling, wide-belt machine), and how to specify it on a drawing.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Beginner</li><li>7 min</li><li>6 modules</li><li>Quiz · 5</li><li>Perspective : shop mechanic</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — First: reduce it at the source</li><li>Module 2 — What to remove and how</li><li>Module 3 — Equipment by volume</li><li>Module 4 — Specifying the edge: ISO 13715</li><li>Common mistakes</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>deburring</li><li>dross removal</li><li>slag</li><li>edge rounding</li><li>edge break</li><li>oxide removal</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li>None: we start from scratch.</li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#first-reduce-it-at-the-source">First: reduce it at the source</a></li><li><a href="#what-to-remove-and-how">What to remove and how</a></li><li><a href="#equipment-by-volume">Equipment by volume</a></li><li><a href="#specify-it-on-the-drawing">Specify it on the drawing</a></li><li><a href="#pre-shipping-checklist">Pre-shipping checklist</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 6 modules</p><ol class="c-toc-mods"><li><a href="#module-1-first-reduce-it-at-the-source" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — First: reduce it at the source</span></a></li><li><a href="#module-2-what-to-remove-and-how" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — What to remove and how</span></a></li><li><a href="#module-3-equipment-by-volume" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Equipment by volume</span></a></li><li><a href="#module-4-specifying-the-edge-iso-13715" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Specifying the edge: ISO 13715</span></a></li><li><a href="#common-mistakes" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#pre-shipping-checklist" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Pre-shipping checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#quebec-shops"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Quebec shops offering this service</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>Cutting nearly always leaves something to clean up: <strong>dross</strong> (resolidified metal under the part), a <strong>burr</strong> (small lip), a <strong>sharp edge</strong> that cuts hands and holds paint poorly, and sometimes cutting <strong>oxide</strong> on the edge. Deburring takes time — it must be priced in the quote (see <a href="/en/guides/quoting-cut-parts/">Quoting cut parts</a>) and reduced at the source with good cut settings.</p>
-<h2 id="first-reduce-it-at-the-source">First: reduce it at the source</h2>
-<ul><li>Plasma: speed, height and consumables per the chart; see <a href="/en/guides/plasma-troubleshooting-dross-bevel/">Plasma troubleshooting</a>.</li><li>Laser: nozzle, centering, focus, gas; see <a href="/en/guides/laser-troubleshooting-dross-burning/">Laser: dross and burning</a>.</li><li>A good cut needs only a light pass; a bad cut can cost more to deburr than to cut.</li></ul>
-<h2 id="what-to-remove-and-how">What to remove and how</h2>
+<section class="c-voice" aria-label="From the shop mechanic"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>From the shop mechanic</p><p class="c-voice-t">Deburring is the time nobody quotes and everybody pays for. Before buying a machine, reduce the burr at the source: right consumables, right speed, right chart. Then pick the method by defect and specify the edge with a value, not with “break edges”.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Time the deburring of a typical part and put it in the quote.</li><li>On stainless, keep abrasives and brushes for stainless only.</li></ul></div></section>
+<p>Cutting almost always leaves something to clean up: <strong>dross</strong> (resolidified metal under the part), <strong>burr</strong> (a small lip), a <strong>sharp edge</strong> that cuts hands and holds paint poorly, and sometimes cut <strong>oxide</strong> on the edge. Deburring costs time: it belongs in the quote (see <a href="/en/guides/quoting-cut-parts/">Quoting cut parts</a>) and should be reduced at the source with good cut settings. This guide covers reducing it at the source, methods by defect, equipment choice, how to specify an edge (ISO 13715) and the time math.</p>
+<h2 id="module-1-first-reduce-it-at-the-source" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — First: reduce it at the source</h2>
+<ul><li>Plasma: speed, height and consumables per the chart; see <a href="/en/guides/plasma-troubleshooting-dross-bevel/">Plasma troubleshooting</a>.</li><li>Laser: nozzle, centring, focus, gas; see <a href="/en/guides/laser-troubleshooting-dross-burning/">Laser: dross and burning</a>.</li><li>A good cut needs only a light pass; a bad cut can cost more in deburring than in cutting.</li></ul>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Deburring time multiplies</strong> (illustrative values).</p>
+<ul><li>200 parts at 90 s of deburring each: 200 × 90 = 18,000 s = <strong>5 h</strong>.</li><li>After fixing cut speed, 30 s per part: 200 × 30 = 6,000 s ≈ <strong>1.7 h</strong>.</li><li>Saving: about <strong>3.3 h</strong> on the batch, without buying a machine. Time a typical part before quoting.</li></ul></aside>
+<h2 id="module-2-what-to-remove-and-how" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — What to remove and how</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Defect</th><th>Common method</th><th>Notes</th></tr></thead><tbody>
-<tr><td>Heavy dross (plasma, oxyfuel)</td><td>Chipping hammer, chisel, impact deslagging station</td><td>Finishing equipment makers recommend removing slag <strong>before</strong> grinding so abrasives don’t wear out</td></tr>
+<tr><td>Heavy dross (plasma, oxyfuel)</td><td>Chipping hammer, chisel, impact dross-removal station</td><td>Finishing-equipment makers recommend removing dross <strong>before</strong> sanding so abrasives don’t wear out</td></tr>
 <tr><td>Fine burr (laser, punching)</td><td>Belt sander, wide-belt machine, rotary brushes</td><td>One or two passes depending on the machine</td></tr>
-<tr><td>Sharp edge → broken or rounded edge</td><td>Brushes, vibratory finishing, file, edge deburring tool</td><td>Specify the radius or chamfer wanted</td></tr>
-<tr><td>Oxide on the edge (O₂ cut)</td><td>Abrasive brushing, grinding</td><td>Important before powder coating or welding per the procedure</td></tr>
-<tr><td>Heat tint on stainless</td><td>Pickling/passivation per good practice, dedicated brushing</td><td>Stainless-only tools</td></tr>
+<tr><td>Sharp edge → broken or rounded edge</td><td>Brushes, vibratory finishing, file, edge chamfering tool</td><td>Specify the value wanted (Module 4)</td></tr>
+<tr><td>Oxide on the edge (O₂ cut)</td><td>Abrasive brushing, grinding</td><td>Important before powder coat or welding per the procedure</td></tr>
+<tr><td>Heat tint on stainless</td><td>Pickling/passivation per good practice, dedicated brushing</td><td>Stainless-only tools (see <a href="/en/guides/stainless-steel-303-304-316/">Stainless: 303, 304, 316</a>)</td></tr>
 </tbody></table></div>
-<h2 id="equipment-by-volume">Equipment by volume</h2>
+<h2 id="module-3-equipment-by-volume" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Equipment by volume</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Volume</th><th>Typical equipment</th></tr></thead><tbody>
 <tr><td>A few parts</td><td>File, grinder with flap disc, handheld belt sander</td></tr>
 <tr><td>Small batches</td><td>Stationary belt sander, edge deburring tool, vibratory finishing</td></tr>
-<tr><td>Production</td><td>Wide-belt machine with brushes (deburring and edge rounding, one or both sides depending on model)</td></tr>
+<tr><td>Production</td><td>Wide-belt machine with brushes (deburring and rounding both sides depending on model)</td></tr>
 </tbody></table></div>
-<h2 id="specify-it-on-the-drawing">Specify it on the drawing</h2>
-<ul><li><strong>“Break edges”</strong> with no value invites interpretation; prefer a maximum chamfer or radius (e.g. “edges broken 0.2–0.5 mm” if that is your requirement).</li><li>Call out faces where <strong>no</strong> burr is acceptable (bearing faces, visible faces).</li><li>State whether cutting <strong>oxide</strong> must be removed (paint, welding).</li></ul>
-<h2 id="pre-shipping-checklist">Pre-shipping checklist</h2>
-<ul class="checklist"><li>No dross that comes off by hand</li><li>Edges per the drawing (radius/chamfer)</li><li>Visible faces free of deburring scratches if required</li><li>Oxide removed if the part goes to paint</li><li>Stainless parts handled with dedicated tools</li></ul>
-<h2 id="common-mistakes">Common mistakes</h2>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Vibratory finishing suits small parts in bulk; large sheets do better on a wide-belt machine or by hand.</p></aside>
+<h2 id="module-4-specifying-the-edge-iso-13715" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Specifying the edge: ISO 13715</h2>
+<p>“Break edges” with no value is open to interpretation. <strong>ISO 13715:2017</strong> gives an edge symbol with a sign and a size in millimetres:</p>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Mistake</th><th>Consequence</th></tr></thead><tbody>
-<tr><td>Sanding heavy dross</td><td>Abrasives worn in minutes, parts heated</td></tr>
-<tr><td>Same brushes for steel and stainless</td><td>Contamination, rust on stainless</td></tr>
-<tr><td>Not pricing deburring</td><td>Margin lost on the job</td></tr>
-<tr><td>Over-rounding edges on precision parts</td><td>Functional dimensions out of tolerance</td></tr>
+<thead><tr><th>Indication</th><th>External edge</th></tr></thead><tbody>
+<tr><td><strong>+0.3</strong></td><td>Burr (excess material) up to 0.3 mm accepted; no material removal</td></tr>
+<tr><td><strong>−0.3</strong></td><td>Material removed (broken edge) up to 0.3 mm; <strong>no burr</strong></td></tr>
+<tr><td><strong>−0.1 / −0.5</strong> (two values)</td><td>Removal between 0.1 and 0.5 mm; no burr</td></tr>
+<tr><td><strong>±0.05</strong></td><td>“Sharp” edge: within 0.05 mm either way</td></tr>
 </tbody></table></div>
-<h2 id="faq">FAQ</h2>
-<h3 id="is-vibratory-finishing-suitable-for-large-parts">Is vibratory finishing suitable for large parts?</h3>
-<p>It suits small parts in bulk; large sheets go better through a wide-belt machine or by hand.</p>
+<p>A defined shape (for example a 1 × 45° chamfer) is dimensioned normally, outside ISO 13715.</p>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Burr and fit</strong> (illustrative values).</p>
+<ul><li>A 20.0 mm tab must enter a 20.2 mm slot: 0.2 mm clearance.</li><li>With a “+0.3” edge, a 0.3 mm burr on each side can bring the tab to 20.6 mm: it no longer fits.</li><li>That edge needs a <strong>−</strong> indication (no burr), for example −0.3.</li></ul></aside>
+<p>Also show the faces where <strong>no</strong> burr is accepted (bearing faces, visible faces) and whether cut <strong>oxide</strong> must be removed (paint, welding). See <a href="/en/guides/reading-drawings-gdt/">Reading drawings and GD&amp;T</a>.</p>
+<h2 id="common-mistakes" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Sanding heavy dross</td><td>Abrasives gone in minutes, hot parts</td><td>De-dross first</td></tr>
+<tr><td>Same brushes for steel and stainless</td><td>Contamination, rust on stainless</td><td>Dedicated tools</td></tr>
+<tr><td>Not costing deburring</td><td>Margin lost on the job</td><td>Time a typical part</td></tr>
+<tr><td>“Break edges” with no value</td><td>Everyone does it differently</td><td>ISO 13715 indication</td></tr>
+<tr><td>Over-rounding edges on precision parts</td><td>Functional dimensions out of tolerance</td><td>Limit removal (−0.1/−0.3)</td></tr>
+</tbody></table></div>
+<h2 id="pre-shipping-checklist" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Pre-shipping checklist</h2>
+<ul class="checklist"><li>No dross that comes off by hand</li><li>Edges per the drawing (ISO 13715 indication or dimensioned chamfer)</li><li>Visible faces free of deburring scratches if required</li><li>Oxide removed if the part goes to paint</li><li>Stainless parts handled with dedicated tools</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Reduce at the source first: the best burr is the one you don’t make.</li><li>Heavy dross: chipping hammer or impact deslagger; fine burr: belt sander or brushes.</li><li>Replace “break edges” with an ISO 13715 edge value (for example −0.3) or a dimensioned chamfer.</li><li>ISO 13715: “+” accepts a burr up to the value; “−” requires a burr-free edge, with removal up to the value.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>First step to reduce deburring?</legend><label class="c-opt"><input type="radio" name="deburring-q1" value="1"><span>Buy a sander</span></label><label class="c-opt"><input type="radio" name="deburring-q1" value="2"><span>Ignore the dross</span></label><label class="c-opt"><input type="radio" name="deburring-q1" value="0" data-ok><span>Fix the cut at the source</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Fix the cut at the source</strong> A well-tuned cut leaves less burr.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Method for a fine laser burr?</legend><label class="c-opt"><input type="radio" name="deburring-q2" value="2"><span>Oxyfuel</span></label><label class="c-opt"><input type="radio" name="deburring-q2" value="1" data-ok><span>Belt sander or brushes</span></label><label class="c-opt"><input type="radio" name="deburring-q2" value="0"><span>Chipping hammer</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Belt sander or brushes</strong> One or two passes are often enough.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>What do you specify for “break edges”?</legend><label class="c-opt"><input type="radio" name="deburring-q3" value="2"><span>Colour</span></label><label class="c-opt"><input type="radio" name="deburring-q3" value="0"><span>Nothing</span></label><label class="c-opt"><input type="radio" name="deburring-q3" value="1" data-ok><span>An edge value (ISO 13715, for example −0.3) or a dimensioned chamfer</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>An edge value (ISO 13715, for example −0.3) or a dimensioned chamfer</strong> Without a value, everyone does it their own way; ISO 13715 gives the allowed sign and size.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Edge symbol “−0.3” on an external edge. What does it mean?</legend><label class="c-opt"><input type="radio" name="deburring-q4" value="0"><span>Burr up to 0.3 mm accepted</span></label><label class="c-opt"><input type="radio" name="deburring-q4" value="2"><span>Mandatory 3 mm chamfer</span></label><label class="c-opt"><input type="radio" name="deburring-q4" value="1" data-ok><span>No burr, material removed up to 0.3 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>No burr, material removed up to 0.3 mm</strong> The minus sign forbids burrs and limits removal to 0.3 mm.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>200 parts at 90 s of deburring. Total time?</legend><label class="c-opt"><input type="radio" name="deburring-q5" value="1" data-ok><span>5 h</span></label><label class="c-opt"><input type="radio" name="deburring-q5" value="2"><span>18 h</span></label><label class="c-opt"><input type="radio" name="deburring-q5" value="0"><span>1.5 h</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>5 h</strong> 200 × 90 = 18,000 s = 5 h.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="should-parts-going-to-powder-coat-be-deburred">Should parts going to powder coat be deburred?</h3>
 <p>Generally yes: powder pulls back from sharp edges (edge effect) and oxide can hurt adhesion. Check with your coater.</p>
-<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Your equipment and typical deburring times by thickness.</li><li>Your customers’ edge requirements.</li></ul>
+<h3 id="what-does-0-3-mean-in-an-edge-symbol">What does “−0.3” mean in an edge symbol?</h3>
+<p>That the edge must be burr-free, with material removed from 0 to 0.3 mm; a sharp, burr-free edge also conforms.</p>
+<section class="shops"><h2 id="quebec-shops">Quebec shops offering this service</h2><ul class="shop-grid"><li class="shop"><div class="shop-h"><strong>Deburex</strong></div><p class="shop-city">Lanoraie, QC</p><p class="shop-d">Contract deburring of machined parts.</p><a class="shop-link" href="https://www.deburex.com/" rel="noopener" target="_blank">deburex.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>Maître Polisseur</strong></div><p class="shop-city">Laval, QC</p><p class="shop-d">Manual and mechanical deburring for machine shops and fabricators.</p><a class="shop-link" href="https://polisseur.ca/services/ebavurage/" rel="noopener" target="_blank">polisseur.ca <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>Satellite Métal</strong></div><p class="shop-city">Saint-Laurent (Montréal), QC</p><p class="shop-d">Deburring and vibratory mass finishing.</p><a class="shop-link" href="https://satellitemetal.com/services/ebavure-tribofinition/" rel="noopener" target="_blank">satellitemetal.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>SMF Mécanique (Services Mécanique Fabrication)</strong></div><p class="shop-city">Berthierville, QC</p><p class="shop-d">CNC machining (turning, milling, drilling, large parts), TIG/MIG/stick welding in shop or on site, custom fabrication and surface finishing.</p><a class="shop-link" href="https://smfmecanique.com/services-offerts/" rel="noopener" target="_blank">smfmecanique.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li></ul><p class="shop-note">Shops are listed free of charge and in no order of preference (alphabetical). Services checked on each shop’s official website on November 26, 2026; confirm capacity and lead time before ordering.</p></section><section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Your equipment and typical deburring times by thickness.</li><li>Your customers’ edge requirements (ISO 13715 or in-house notes).</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://teqram.com/en/insights/sheet-metal-deburring/" class="ext" rel="noopener">Teqram — Sheet metal deburring: methods and process steps</a>, consulted November 26, 2026.</li><li><a href="https://www.timesaversint.com/knowledge-base/dross-removal-machine/" class="ext" rel="noopener">Timesavers — Dross removal machine for sheet metal</a>, consulted November 26, 2026.</li><li><a href="https://www.evotecgroup.com/newsroom/how-to-remove-heavy-slag-after-plasma-cutting-without-damaging-the-part" class="ext" rel="noopener">Evotec — Heavy slag removal guide for plasma-cut parts</a>, consulted November 26, 2026.</li></ul></section>
+<ul><li><a href="https://www.iso.org/standard/61328.html" class="ext" rel="noopener">ISO — ISO 13715:2017, Edges of undefined shape: indication and dimensioning</a>, consulted November 28, 2026.</li><li><a href="https://www.partrelay.eu/articles/edge-breaks-deburring-iso-13715" class="ext" rel="noopener">PartRelay — Edge breaks and deburring: ISO 13715 explained</a>, consulted November 28, 2026.</li><li><a href="https://teqram.com/en/insights/sheet-metal-deburring/" class="ext" rel="noopener">Teqram — Sheet metal deburring: methods and process steps</a>, consulted November 28, 2026.</li><li><a href="https://www.timesaversint.com/knowledge-base/dross-removal-machine/" class="ext" rel="noopener">Timesavers — Dross removal machine for sheet metal</a>, consulted November 28, 2026.</li><li><a href="https://www.evotecgroup.com/newsroom/how-to-remove-heavy-slag-after-plasma-cutting-without-damaging-the-part" class="ext" rel="noopener">Evotec — Heavy slag removal guide for plasma-cut parts</a>, consulted November 28, 2026.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/cnc-tolerances/" rel="prev"><span>← Previous lesson</span><strong>Tolerances</strong></a><a class="c-pn c-next" href="/en/guides/weld-preparation-bevels/" rel="next"><span>Next lesson →</span><strong>Weld preparation</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/laser-troubleshooting-dross-burning/" data-hub="troubleshooting"><span class="card-meta">Troubleshooting · fiber laser · Intermediate · 4 min read</span><strong>Fiber laser troubleshooting: dross, burrs, burning and incomplete cuts</strong><span class="card-desc">Symptom → cause → fix for fiber laser cutting: clinging dross, burrs, burned corners, striations, cuts that don’t go through. Nozzle, centering, focus, gas and protective window, in the right order.</span></a><a class="gcard" href="/en/guides/plasma-troubleshooting-dross-bevel/" data-hub="troubleshooting"><span class="card-meta">Troubleshooting · plasma · Intermediate · 3 min read</span><strong>Plasma troubleshooting: dross, bevel, top spatter, arc loss</strong><span class="card-desc">Identify the dross type (low speed, high speed, top spatter), read the cut angle, correct height, speed and current in small steps, and fix arc loss and fast wear — based on Hypertherm’s guides.</span></a><a class="gcard" href="/en/guides/weld-preparation-bevels/" data-hub="process"><span class="card-meta">Process · before welding · Intermediate · 3 min read</span><strong>Preparing parts for welding: bevels, root face, root opening and cleanliness</strong><span class="card-desc">Groove joint vocabulary (angle, root face, root opening), where dimensions come from (welding procedure, CSA W59, AWS D1.1), how to cut and clean the bevel with plasma, oxyfuel or grinding, and a fit-up checklist.</span></a><a class="gcard" href="/en/guides/quoting-cut-parts/" data-hub="shop"><span class="card-meta">Shop · costing · Intermediate · 3 min read</span><strong>Quoting laser and plasma cut parts: a complete costing method</strong><span class="card-desc">Material with real nesting utilization, cut time (length + pierces), machine hourly rate, consumables, setup, deburring, bending and margin: the step-by-step method with a template worksheet, no made-up numbers.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/laser-troubleshooting-dross-burning/" data-hub="troubleshooting"><span class="card-meta">Troubleshooting · fiber laser · Intermediate · 6 min read</span><strong>Fiber laser troubleshooting: dross, burrs, burning and incomplete cuts</strong><span class="card-desc">Symptom → cause → fix for fiber laser cutting: clinging dross, burrs, burned corners, striations, cuts that don’t go through. Nozzle, centering, focus, gas and protective window, in the right order.</span></a><a class="gcard" href="/en/guides/plasma-troubleshooting-dross-bevel/" data-hub="troubleshooting"><span class="card-meta">Troubleshooting · plasma · Intermediate · 4 min read</span><strong>Plasma troubleshooting: dross, bevel, top spatter, arc loss</strong><span class="card-desc">Identify the dross type (low speed, high speed, top spatter), read the cut angle, correct height, speed and current in small steps, and fix arc loss and fast wear — based on Hypertherm’s guides.</span></a><a class="gcard" href="/en/guides/weld-preparation-bevels/" data-hub="process"><span class="card-meta">Process · before welding · Intermediate · 4 min read</span><strong>Preparing parts for welding: bevels, root face, root opening and cleanliness</strong><span class="card-desc">Groove joint vocabulary (angle, root face, root opening), where dimensions come from (welding procedure, CSA W59, AWS D1.1), how to cut and clean the bevel with plasma, oxyfuel or grinding, and a fit-up checklist.</span></a><a class="gcard" href="/en/guides/quoting-cut-parts/" data-hub="shop"><span class="card-meta">Shop · costing · Intermediate · 4 min read</span><strong>Quoting laser and plasma cut parts: a complete costing method</strong><span class="card-desc">Material with real nesting utilization, cut time (length + pierces), machine hourly rate, consumables, setup, deburring, bending and margin: the step-by-step method with a template worksheet, no made-up numbers.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Deburring and finishing cut parts: dross, burrs, edges and oxide", "description": "What to remove (dross, burr, sharp edge, cutting oxide), in what order, with which method (hammer, belt sander, brushes, tumbling, wide-belt machine), and how to specify it on a drawing.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/deburring-finishing/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/deburring-finishing/", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["deburring", "dross removal", "slag", "edge rounding", "edge break", "oxide removal", "wide belt", "brush", "tumbling", "vibratory", "chamfer", "burr", "finishing", "powder coating"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is vibratory finishing suitable for large parts?", "acceptedAnswer": {"@type": "Answer", "text": "It suits small parts in bulk; large sheets go better through a wide-belt machine or by hand."}}, {"@type": "Question", "name": "Should parts going to powder coat be deburred?", "acceptedAnswer": {"@type": "Answer", "text": "Generally yes: powder pulls back from sharp edges (edge effect) and oxide can hurt adhesion. Check with your coater."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Deburring and finishing cut parts: dross, burrs, edges and oxide", "description": "What to remove (dross, burr, sharp edge, cutting oxide), in what order, with which method (hammer, belt sander, brushes, tumbling, wide-belt machine), and how to specify it on a drawing.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/deburring-finishing/", "mainEntityOfPage": "https://coupefab.ca/en/guides/deburring-finishing/", "proficiencyLevel": "Beginner", "educationalLevel": "Beginner", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — First: reduce it at the source", "Module 2 — What to remove and how", "Module 3 — Equipment by volume", "Module 4 — Specifying the edge: ISO 13715", "Common mistakes"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["deburring", "dross removal", "slag", "edge rounding", "edge break", "oxide removal", "wide belt", "brush", "tumbling", "vibratory", "chamfer", "burr", "finishing", "powder coating"], "isPartOf": {"@type": "Course", "name": "Designing and bending sheet metal", "url": "https://coupefab.ca/en/guides/paths/design-and-bend-sheet-metal/", "description": "Gauges, design rules, bend deduction and K-factor, SOLIDWORKS sheet metal, press brake, tolerances, deburring and weld prep.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should parts going to powder coat be deburred?", "acceptedAnswer": {"@type": "Answer", "text": "Generally yes: powder pulls back from sharp edges (edge effect) and oxide can hurt adhesion. Check with your coater."}}, {"@type": "Question", "name": "What does “−0.3” mean in an edge symbol?", "acceptedAnswer": {"@type": "Answer", "text": "That the edge must be burr-free, with material removed from 0 to 0.3 mm; a sharp, burr-free edge also conforms."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -189,27 +238,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/ebavurage-finition/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/deburring-finishing/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
