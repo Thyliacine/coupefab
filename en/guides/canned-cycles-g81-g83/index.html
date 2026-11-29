@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drilling canned cycles (G81, G82, G83, G84…): R planes, G98/G99 and pitfalls — CoupeFab</title>
+<meta name="description" content="How drilling, tapping and boring canned cycles work, the difference between G98 and G99, cancelling with G80, and the mistakes that break tools.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/en/guides/canned-cycles-g81-g83/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/canned-cycles-g81-g83/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/cycles-percage-g81-g83/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/cycles-percage-g81-g83/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Drilling canned cycles (G81, G82, G83, G84…): R planes, G98/G99 and pitfalls — CoupeFab">
+<meta property="og:description" content="How drilling, tapping and boring canned cycles work, the difference between G98 and G99, cancelling with G80, and the mistakes that break tools.">
+<meta property="og:url" content="https://coupefab.ca/en/guides/canned-cycles-g81-g83/">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Main navigation">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/en/guides/software/">By software</a></p>
+            <ul class="mega-list two"><li><a href="/en/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/en/guides/getting-started-sheetcam/">SheetCam</a></li><li><a href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/">SOLIDWORKS sheet metal</a></li><li><a href="/en/guides/autocad-dxf-cleanup/">AutoCAD (DXF)</a></li><li><a href="/en/guides/fusion-cam-getting-started/">Fusion CAM</a></li><li><a href="/en/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/en/guides/bricscad-to-clean-dxf/">BricsCAD → DXF</a></li><li><a href="/en/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/en/guides/inventor-sheet-metal-and-cam/">Inventor</a></li><li><a href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/">Mastercam 2D</a></li><li><a href="/en/guides/mastercam-posts-and-lathe/">Mastercam posts and lathe</a></li><li><a href="/en/guides/camworks-cam-solidworks/">CAMWorks</a></li><li><a href="/en/guides/fusion-plasma-posts-per-table/">Fusion plasma: posts per table</a></li><li><a href="/en/guides/esprit-cam-multitasking/">ESPRIT CAM</a></li><li><a href="/en/guides/onshape-sheet-metal-cam/">Onshape</a></li><li><a href="/en/guides/solidworks-drawings-and-cam/">SOLIDWORKS CAM and drawings</a></li><li><a href="/en/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/en/guides/gibbscam-cam/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/en/guides/software/">All software →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/en/sheet-prices/">
+              <span class="feature-k">Tool</span>
+              <strong>Sheet prices</strong>
+              <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
+            </a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/guides/cycles-percage-g81-g83/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/canned-cycles-g81-g83/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Search guides (e.g. SheetCam, K-factor, dross)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Close</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>No guide found. Try another word (software, process, material).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="canned-cycles" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">Canned cycles G81–G89</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.ca/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "Canned cycles G81–G89"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/program-and-set-up-cnc/">Path · Programming and setting up a CNC</a><span class="c-lesson-n">Lesson 5 of 14</span></p>
+        <p class="kicker">Fundamentals · G-code</p>
+        <h1>Drilling canned cycles (G81, G82, G83, G84…): R planes, G98/G99 and pitfalls</h1>
+        <p class="guide-lede">How drilling, tapping and boring canned cycles work, the difference between G98 and G99, cancelling with G80, and the mistakes that break tools.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>7 min</li><li>7 modules</li><li>Quiz · 5</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — The five steps of a cycle</li><li>Module 2 — Common cycles</li><li>Module 3 — G98 or G99?</li><li>Module 4 — Depth and tapping math</li><li>Module 5 — Repeat and cancel</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>canned cycles</li><li>cycles fixes</li><li>g81</li><li>g82</li><li>g83</li><li>g73</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/drilling-reaming-tap-drills/">Drilling, reaming and tap drills</a></li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-the-five-steps-of-a-cycle" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — The five steps of a cycle</span></a></li><li><a href="#module-2-common-cycles" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Common cycles</span></a></li><li><a href="#module-3-g98-or-g99" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — G98 or G99?</span></a></li><li><a href="#module-4-depth-and-tapping-math" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Depth and tapping math</span></a></li><li><a href="#module-5-repeat-and-cancel" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Repeat and cancel</span></a></li><li><a href="#common-mistakes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">Canned cycles replace pages of code with one line, but two traps show up in every program: the retract between holes, G98 or G99, and the G80 that cancels the cycle. Forget it, and the next move drills an extra hole.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Put the R plane 1 or 2 mm above the part, but above anything sticking up if you use G99.</li><li>The print depth is full diameter: add the drill’s tip length.</li></ul></div></section>
+<p><strong>Canned cycles</strong> pack repetitive Z moves into one line: drilling, tapping, boring. Once called, the cycle is <strong>modal</strong>: it repeats at every new X/Y position until <code>G80</code>. Two traps show up in nearly every program: the return mode between holes (<code>G98</code> or <code>G99</code>) and forgetting <code>G80</code>. Examples follow the Haas/Fanuc dialect; check details in your control’s manual.</p>
+<h2 id="module-1-the-five-steps-of-a-cycle" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — The five steps of a cycle</h2>
+<ol class="steps"><li>Position in X and Y (rapid).</li><li>Rapid to the <strong>R plane</strong>.</li><li>Drill, tap or bore depending on the cycle.</li><li>Action at the bottom (dwell, spindle stop…).</li><li>Return to the R plane (<code>G99</code>) or starting point (<code>G98</code>).</li></ol>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Address</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>Z</code></td><td>Hole bottom</td></tr>
+<tr><td><code>R</code></td><td>Rapid retract plane, above the part</td></tr>
+<tr><td><code>Q</code></td><td>Depth of each peck (<code>G83</code>, <code>G73</code>)</td></tr>
+<tr><td><code>P</code></td><td>Dwell at the bottom (<code>G82</code>, <code>G89</code>), in ms or seconds depending on control</td></tr>
+<tr><td><code>F</code></td><td>Feed</td></tr>
+<tr><td><code>L</code> or <code>K</code></td><td>Repeat count (depending on control)</td></tr>
+</tbody></table></div>
+<h2 id="module-2-common-cycles" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Common cycles</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Code</th><th>Motion</th><th>Use</th></tr></thead><tbody>
+<tr><td><code>G81</code></td><td>Feed, rapid out</td><td>Simple drilling, spotting</td></tr>
+<tr><td><code>G82</code></td><td>Feed, dwell, rapid out</td><td>Counterbore, spot-drill chamfer</td></tr>
+<tr><td><code>G83</code></td><td>Feed in pecks (<code>Q</code>) with return to R plane</td><td>Deep drilling</td></tr>
+<tr><td><code>G73</code></td><td>Short peck without leaving the hole (chip break)</td><td>High-speed drilling, stringy chips</td></tr>
+<tr><td><code>G84</code></td><td>Feed, spindle reverse, feed out</td><td>Right-hand tapping (see <a href="/en/guides/tapping-thread-milling/">Tapping and thread milling</a>)</td></tr>
+<tr><td><code>G85</code></td><td>Feed in and out</td><td>Reaming</td></tr>
+<tr><td><code>G86</code></td><td>Feed, spindle stop, rapid out</td><td>Boring</td></tr>
+<tr><td><code>G80</code></td><td>—</td><td>Cancels the cycle</td></tr>
+</tbody></table></div>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p><code>G83</code> leaves the hole fully at each peck (better evacuation); <code>G73</code> backs off slightly to break the chip (faster). Deep hole, gummy material: <code>G83</code>.</p></aside>
+<h2 id="module-3-g98-or-g99" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — G98 or G99?</h2>
+<ul><li><strong>G99</strong>: return to the R plane between holes. Faster, when nothing sticks up between holes.</li><li><strong>G98</strong>: return to starting Z. To clear a vise jaw, clamp or shoulder.</li></ul>
+<p>The return mode applies <strong>after</strong> the hole on that line. So program <code>G98</code> on the <strong>last hole before the obstacle</strong>, not on the hole after it.</p>
+<pre class="lang-gcode"><code>T3 M06 (DRILL 6.8)
+G90 G54 G00 X10. Y10. S1800 M03
+G43 H03 Z25. M08
+G83 G99 Z-20. R2. Q3. F150.
+X30.
+G98 X50. (last hole before the clamp: retract to Z25)
+G99 X50. Y40. (crosses the clamp at Z25, then back to G99)
+X10. Y40.
+G80 G00 Z25. M09</code></pre>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p><code>G99</code> with a clamp between two holes: the move happens at the R plane, 2 mm above the part. The clamp often sticks up 20 mm.</p></aside>
+<h2 id="module-4-depth-and-tapping-math" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Depth and tapping math</h2>
+<p>Drawing depth is given at <strong>full diameter</strong>. The drill has a conical point you must add.</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>point length ≈ D ÷ (2 × tan(angle ÷ 2)) ≈ 0.30 × D at 118°, 0.21 × D at 135°</p></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>6.8 mm through hole in a 20 mm plate, 118° drill.</strong></p>
+<ul><li>Point: 6.8 × 0.30 ≈ <strong>2.04 mm</strong>.</li><li>Breakthrough wanted: 1 mm at full diameter.</li><li><code>Z</code> = −(20 + 2.04 + 1) ≈ <strong>−23.04</strong>.</li><li>With <code>R2.</code> and <code>Q3.</code>, the 25 mm stroke takes ⌈25 ÷ 3⌉ = <strong>9 pecks</strong>.</li></ul></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>M8 × 1.25 tapping with <code>G84</code>.</strong> In rigid tapping, feed must equal RPM × pitch: at 600 RPM, <code>F</code> = 600 × 1.25 = <strong>750 mm/min</strong>. A wrong feed strips or snaps the tap.</p></aside>
+<h2 id="module-5-repeat-and-cancel" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Repeat and cancel</h2>
+<ul><li><strong>Repeat at constant pitch</strong>: in <code>G91</code> with an <code>L</code> count (Haas), each repeat moves one pitch and redoes the cycle. Go back to <code>G90</code> afterwards.</li><li><strong><code>G80</code></strong> before any non-cycle move. Without it, the next X/Y drills another hole.</li><li>On Fanuc, rigid tapping often needs an <code>M29 S…</code> before <code>G84</code>, depending on the builder’s setup. On Haas, <code>G84</code> handles spindle start.</li></ul>
+<h2 id="common-mistakes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Forgetting <code>G80</code></td><td>Extra hole on the next move</td><td>Always <code>G80</code></td></tr>
+<tr><td><code>G98</code> on the hole after the clamp</td><td>The move to that hole happens at the R plane</td><td><code>G98</code> on the last hole before the obstacle</td></tr>
+<tr><td>Forgetting the drill point</td><td>Hole doesn’t break through</td><td>0.30 × D at 118°</td></tr>
+<tr><td>R plane in incremental by mistake</td><td>Rapid into the part</td><td>Check <code>G90</code>/<code>G91</code></td></tr>
+<tr><td>Tapping <code>F</code> ≠ RPM × pitch</td><td>Broken tap</td><td><code>F</code> = S × pitch</td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Checklist</h2>
+<ul class="checklist"><li>R plane above the part, not in the material</li><li><code>G98</code> on the last hole before clamps and jaws</li><li>Peck <code>Q</code> suited to diameter and material</li><li><code>G80</code> before any non-cycle move</li><li><code>Z</code> depth includes the drill point for through holes</li><li>Tapping <code>F</code> equals RPM × pitch</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>A cycle: XY position, rapid to R plane, machining, action at the bottom, retract.</li><li>G99 returns to the R plane; G98 returns to the start Z to clear clamps and jaws.</li><li>G80 cancels the cycle before any non-cycle move.</li><li>The return mode applies after that line’s hole: G98 on the last hole before the obstacle.</li><li>Drill point ≈ 0.30 × D at 118°; in rigid tapping, F = RPM × pitch.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>There’s a clamp between two holes. Which retract?</legend><label class="c-opt"><input type="radio" name="canned-cycles-q1" value="2"><span>G80</span></label><label class="c-opt"><input type="radio" name="canned-cycles-q1" value="0" data-ok><span>G98</span></label><label class="c-opt"><input type="radio" name="canned-cycles-q1" value="1"><span>G99</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>G98</strong> G98 goes back up to the start Z, above the clamp.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Which cycle for a spot or counterbore with a dwell at the bottom?</legend><label class="c-opt"><input type="radio" name="canned-cycles-q2" value="0"><span>G81</span></label><label class="c-opt"><input type="radio" name="canned-cycles-q2" value="2"><span>G85</span></label><label class="c-opt"><input type="radio" name="canned-cycles-q2" value="1" data-ok><span>G82</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>G82</strong> G82 adds a dwell at the bottom of the hole.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>What happens if you forget G80?</legend><label class="c-opt"><input type="radio" name="canned-cycles-q3" value="1"><span>The spindle stops</span></label><label class="c-opt"><input type="radio" name="canned-cycles-q3" value="0" data-ok><span>The next X/Y move triggers an extra hole</span></label><label class="c-opt"><input type="radio" name="canned-cycles-q3" value="2"><span>Nothing</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>The next X/Y move triggers an extra hole</strong> The cycle stays modal until it is cancelled.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>6.8 mm through hole in 20 mm, 118° drill, 1 mm breakthrough. Which Z?</legend><label class="c-opt"><input type="radio" name="canned-cycles-q4" value="1"><span>−21.0</span></label><label class="c-opt"><input type="radio" name="canned-cycles-q4" value="2" data-ok><span>About −23.04</span></label><label class="c-opt"><input type="radio" name="canned-cycles-q4" value="0"><span>−20.0</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>About −23.04</strong> Point 6.8 × 0.30 ≈ 2.04 mm; 20 + 2.04 + 1 ≈ 23.04.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>M8 × 1.25 tap at 600 RPM in G84. Which feed?</legend><label class="c-opt"><input type="radio" name="canned-cycles-q5" value="2"><span>F480</span></label><label class="c-opt"><input type="radio" name="canned-cycles-q5" value="0"><span>F125</span></label><label class="c-opt"><input type="radio" name="canned-cycles-q5" value="1" data-ok><span>F750</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>F750</strong> F = RPM × pitch = 600 × 1.25 = 750 mm/min.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="do-i-need-to-start-the-spindle-before-g84">Do I need to start the spindle before G84?</h3>
+<p>On Haas, <code>G84</code> starts the spindle itself. On other controls, check the manual.</p>
+<h3 id="how-do-i-repeat-a-hole-at-a-constant-pitch">How do I repeat a hole at a constant pitch?</h3>
+<p>In <code>G91</code> with an <code>L</code> count (Haas): each repeat moves one pitch and redoes the cycle.</p>
+<h3 id="g73-or-g83">G73 or G83?</h3>
+<p><code>G73</code> to break chips quickly in a shallow hole; <code>G83</code> when chips must leave the hole.</p>
+<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Usual <code>Q</code> values by diameter and material.</li><li>Cycle behaviour on our non-Haas controls (including <code>M29</code> on Fanuc).</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://haascnc.com/content/dam/haascnc/en/service/reference/programming-workbooks/mill---programming-workbook.pdf" class="ext" rel="noopener">Haas — Mill Programming Workbook (PDF)</a>: five steps of a cycle, G98/G99, G81–G89 table, <code>L</code> repeat, G84. Consulted November 28, 2026.</li><li><a href="https://linuxcnc.org/docs/stable/html/gcode/g-code.html" class="ext" rel="noopener">LinuxCNC — G-codes (G81–G89 cycles)</a>: G73, G82–G86, G98/G99, <code>L</code> repeat, F = RPM × pitch. Consulted November 28, 2026.</li><li><a href="https://www.haascnc.com/service/codes-settings.type=gcode.machine=mill.value=G84.html" class="ext" rel="noopener">Haas — G84 Tapping Canned Cycle</a>: no M03 needed before G84; F = RPM ÷ TPI. Consulted November 28, 2026.</li><li><a href="https://cncedu.hu/wp-content/uploads/2020/10/Fanuc-0i-Mate-MDUsers-Manual.pdf" class="ext" rel="noopener">FANUC Series 0i-MD — User’s Manual, Machining Center (B-64304EN-2/01, PDF)</a>: G84, <code>K</code> repeats, rigid mode by M code (M29 by default, parameters 5200/5210). Consulted November 28, 2026.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/3d-printed-jigs-fixtures/" rel="prev"><span>← Previous lesson</span><strong>3D-printed jigs and fixtures</strong></a><a class="c-pn c-next" href="/en/guides/tapping-thread-milling/" rel="next"><span>Next lesson →</span><strong>Tapping and thread milling</strong></a></nav>
+      <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/g-code-m-code-reference/" data-hub="fundamentals"><span class="card-meta">Fundamentals · reference · Beginner · 5 min read</span><strong>G-code and M-code reference: the codes to know by heart</strong><span class="card-desc">Common G and M codes (motion, planes, units, compensation, canned cycles, spindle, coolant) with their meaning, an annotated example and the traps between controls.</span></a><a class="gcard" href="/en/guides/tapping-thread-milling/" data-hub="fundamentals"><span class="card-meta">Fundamentals · threading · Intermediate · 5 min read</span><strong>Tapping or thread milling: picking the method and programming without breakage</strong><span class="card-desc">When to tap and when to thread mill, the rigid tapping rule feed = pitch × RPM, a G84 example, and precautions for blind holes and expensive parts.</span></a><a class="gcard" href="/en/guides/haas-cnc-control/" data-hub="software"><span class="card-meta">Machine control · Haas · Intermediate · 5 min read</span><strong>Haas CNC control: G54/G154 offsets, tool lengths, G187 and the settings that catch people out</strong><span class="card-desc">The Haas dialect (close to Fanuc) for mills: G54–G59, G110–G129 and G154 P1–P99 offsets, G43 and Setting 15, G187 contouring accuracy, G47 engraving and a first-part routine.</span></a><a class="gcard" href="/en/guides/fanuc-cnc-control/" data-hub="software"><span class="card-meta">Machine control · Fanuc · Intermediate · 5 min read</span><strong>Fanuc CNC control: work offsets, tool offsets, program format and a surprise-free post</strong><span class="card-desc">Fanuc series (0i-F Plus, 30i-B Plus), program format, G54–G59 and additional work offsets, G10, tool offsets and what to check before running a program written for another machine.</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Drilling canned cycles (G81, G82, G83, G84…): R planes, G98/G99 and pitfalls", "description": "How drilling, tapping and boring canned cycles work, the difference between G98 and G99, cancelling with G80, and the mistakes that break tools.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/canned-cycles-g81-g83/", "mainEntityOfPage": "https://coupefab.ca/en/guides/canned-cycles-g81-g83/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — The five steps of a cycle", "Module 2 — Common cycles", "Module 3 — G98 or G99?", "Module 4 — Depth and tapping math", "Module 5 — Repeat and cancel"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["canned cycles", "cycles fixes", "g81", "g82", "g83", "g73", "g84", "g85", "g86", "g80", "g98", "g99", "r plane", "plan r", "peck drilling", "perçage débourrage", "spot drill", "boring", "alésage", "l repeat"], "isPartOf": {"@type": "Course", "name": "Programming and setting up a CNC", "url": "https://coupefab.ca/en/guides/paths/program-and-set-up-cnc/", "description": "Feeds and speeds, tool selection, workholding, canned cycles, threading, probing, turning, surface finish, tolerances, tool wear and troubleshooting. Then work like an efficient machinist.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Drilling canned cycles (G81, G82, G83, G84…): R planes, G98/G99 and pitfalls", "description": "How drilling, tapping and boring canned cycles work, the difference between G98 and G99, cancelling with G80, and the mistakes that break tools.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Position in X and Y (rapid)", "text": "Position in X and Y (rapid)."}, {"@type": "HowToStep", "name": "Rapid to the R plane ", "text": "Rapid to the R plane ."}, {"@type": "HowToStep", "name": "Drill, tap or bore depending on the cycle", "text": "Drill, tap or bore depending on the cycle."}, {"@type": "HowToStep", "name": "Action at the bottom (dwell, spindle stop…)", "text": "Action at the bottom (dwell, spindle stop…)."}, {"@type": "HowToStep", "name": "Return to the R plane ( G99 ) or starting point ( G98 )", "text": "Return to the R plane ( G99 ) or starting point ( G98 )."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to start the spindle before G84?", "acceptedAnswer": {"@type": "Answer", "text": "On Haas, G84 starts the spindle itself. On other controls, check the manual."}}, {"@type": "Question", "name": "How do I repeat a hole at a constant pitch?", "acceptedAnswer": {"@type": "Answer", "text": "In G91 with an L count (Haas): each repeat moves one pitch and redoes the cycle."}}, {"@type": "Question", "name": "G73 or G83?", "acceptedAnswer": {"@type": "Answer", "text": "G73 to break chips quickly in a shallow hole; G83 when chips must leave the hole."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/en/guides/software/">CAD/CAM software and controls</a></li>
+        <li><a href="/en/guides/processes/">Cutting and machining processes</a></li>
+        <li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li>
+        <li><a href="/en/guides/materials/">Materials and grades</a></li>
+        <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explore</p>
+      <ul>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
+        <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
+        <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Legal</p>
+      <ul>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/cycles-percage-g81-g83/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/canned-cycles-g81-g83/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

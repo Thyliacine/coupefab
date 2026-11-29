@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CNC lathe: constant surface speed, inserts, offsets and threading — CoupeFab</title>
 <meta name="description" content="CNC turning basics: G96/G97 and spindle limit, diameter mode, tool offsets, nose radius, insert choice, jaws and threading, with the costly traps.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/cnc-lathe/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/cnc-lathe/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/tour-cnc/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/tour-cnc/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/cnc-lathe/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/cnc-lathe/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/tour-cnc/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/tour-cnc/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CNC lathe: constant surface speed, inserts, offsets and threading — CoupeFab">
 <meta property="og:description" content="CNC turning basics: G96/G97 and spindle limit, diameter mode, tool offsets, nose radius, insert choice, jaws and threading, with the costly traps.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/cnc-lathe/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/cnc-lathe/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/tour-cnc/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/cnc-lathe/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,84 +126,104 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">CNC lathe</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.vercel.app/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "CNC lathe"}]}</script>
-<article class="guide" data-guide="cnc-lathe">
-  <header class="guide-head">
-    <p class="kicker">Process · machining</p>
-    <h1>CNC lathe: constant surface speed, inserts, offsets and threading</h1>
-    <p class="guide-lede">CNC turning basics: G96/G97 and spindle limit, diameter mode, tool offsets, nose radius, insert choice, jaws and threading, with the costly traps.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Intermediate</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="cnc-lathe" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">CNC lathe</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.ca/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "CNC lathe"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/program-and-set-up-cnc/">Path · Programming and setting up a CNC</a><span class="c-lesson-n">Lesson 8 of 14</span></p>
+        <p class="kicker">Process · machining</p>
+        <h1>CNC lathe: constant surface speed, inserts, offsets and threading</h1>
+        <p class="guide-lede">CNC turning basics: G96/G97 and spindle limit, diameter mode, tool offsets, nose radius, insert choice, jaws and threading, with the costly traps.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>7 min</li><li>8 modules</li><li>Quiz · 5</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — G96, G97 and the RPM limit</li><li>Module 2 — Diameter or radius</li><li>Module 3 — Tool offsets</li><li>Module 4 — Nose radius and surface finish</li><li>Module 5 — Choosing the insert</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>lathe</li><li>turning</li><li>css</li><li>g96</li><li>g97</li><li>insert</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/work-offsets-g54/">Work offsets (G54)</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#g96-g97-and-the-spindle-limit">G96, G97 and the spindle limit</a></li><li><a href="#diameter-or-radius">Diameter or radius</a></li><li><a href="#tool-offsets">Tool offsets</a></li><li><a href="#nose-radius">Nose radius</a></li><li><a href="#choosing-the-insert">Choosing the insert</a></li><li><a href="#threading">Threading</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 8 modules</p><ol class="c-toc-mods"><li><a href="#module-1-g96-g97-and-the-rpm-limit" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — G96, G97 and the RPM limit</span></a></li><li><a href="#module-2-diameter-or-radius" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Diameter or radius</span></a></li><li><a href="#module-3-tool-offsets" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Tool offsets</span></a></li><li><a href="#module-4-nose-radius-and-surface-finish" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Nose radius and surface finish</span></a></li><li><a href="#module-5-choosing-the-insert" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Choosing the insert</span></a></li><li><a href="#module-6-threading" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Module 6 — Threading</span></a></li><li><a href="#common-mistakes" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="8"><span class="c-tn">8</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#quebec-shops"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Quebec shops offering this service</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>On a lathe, the part spins and the tool moves in X (diameter) and Z (length). Programming uses the <strong>G18</strong> (XZ) plane, with its own habits: constant surface speed, nose radius, wear offsets.</p>
-<h2 id="g96-g97-and-the-spindle-limit">G96, G97 and the spindle limit</h2>
-<ul><li><strong>G96</strong>: constant surface speed (CSS). The spindle speeds up as diameter shrinks, to hold the same Vc.</li><li><strong>G97</strong>: constant rpm (threading, centre drilling).</li><li><strong>Spindle limit</strong> (often <code>G50 S…</code> on Fanuc-style controls, <code>G96 … D…</code> on LinuxCNC): <strong>mandatory</strong> with G96, or the spindle climbs to max as the tool nears centre.</li></ul>
-<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>G96 with no spindle limit, with a long part or poorly clamped jaws, is one of the most dangerous situations in a turning shop. Check the allowable speed of the chuck and jaws.</p></aside>
-<h2 id="diameter-or-radius">Diameter or radius</h2>
-<p>Most lathes program X <strong>on diameter</strong> (LinuxCNC: <code>G7</code>). A mode mistake doubles or halves every X dimension.</p>
-<h2 id="tool-offsets">Tool offsets</h2>
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">On a CNC lathe, one line always deserves a second read: the RPM limit with G96. A long part, poorly clamped jaws and a spindle running to maximum is the accident you never want to see. The rest, offsets, nose radius and inserts, comes with method.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Note whether the machine programs X on diameter or radius before correcting a dimension.</li><li>Always thread in G97 with your own control’s cycle, not another one’s.</li></ul></div></section>
+<p>On a lathe, the part spins and the tool moves in X (diameter) and Z (length). Programming uses the <strong>G18</strong> (XZ) plane, with its own habits: constant surface speed and RPM limit, diameter mode, nose radius, wear offsets. This guide covers those points in the order they matter at setup, with the calculations that prevent bad surprises.</p>
+<h2 id="module-1-g96-g97-and-the-rpm-limit" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — G96, G97 and the RPM limit</h2>
+<ul><li><strong>G96</strong>: constant surface speed (CSS). The spindle speeds up as the diameter shrinks, to keep the same Vc.</li><li><strong>G97</strong>: constant RPM (threading, centre drilling).</li><li><strong>RPM limit</strong> (often <code>G50 S…</code> on Fanuc-style controls, <code>G96 … D…</code> on LinuxCNC): <strong>mandatory</strong> with G96, or the spindle runs to maximum as the tool nears the centre.</li></ul>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>n (RPM) = 1,000 × Vc ÷ (π × D)</p></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Facing an 80 mm diameter at Vc = 200 m/min.</strong></p>
+<ul><li>80 mm: 1,000 × 200 ÷ (π × 80) ≈ <strong>796 RPM</strong>.</li><li>10 mm: ≈ <strong>6,366 RPM</strong>.</li><li>2 mm: ≈ <strong>31,831 RPM</strong>, beyond any spindle.</li></ul>
+<p>With a 3,000 RPM limit, the control caps from about 21 mm diameter; below that, Vc drops, which is normal at the centre.</p></aside>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>A G96 with no RPM limit, with a long part or poorly clamped jaws, is one of the most dangerous situations in a turning shop. The limit must respect the rated speed of the chuck <strong>and</strong> jaws (tall or special jaws often reduce it), and grip force drops as RPM rises.</p></aside>
+<h2 id="module-2-diameter-or-radius" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Diameter or radius</h2>
+<p>Most lathes program X <strong>on diameter</strong> (LinuxCNC: <code>G7</code>; <code>G8</code> for radius). A mode mistake doubles or halves every X dimension, wear offsets included.</p>
+<h2 id="module-3-tool-offsets" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Tool offsets</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Offset</th><th>Content</th></tr></thead><tbody>
-<tr><td>Geometry</td><td>Tool tip position relative to machine reference (X, Z)</td></tr>
+<thead><tr><th>Offset</th><th>Contents</th></tr></thead><tbody>
+<tr><td>Geometry</td><td>Tool tip position relative to the machine reference (X, Z)</td></tr>
 <tr><td>Wear</td><td>Small corrections after measuring the part</td></tr>
 <tr><td>Nose radius and orientation</td><td>For radius compensation (G41/G42) on tapers and radii</td></tr>
 </tbody></table></div>
-<p>Correct a size with <strong>wear</strong>, not by editing the program or geometry.</p>
-<h2 id="nose-radius">Nose radius</h2>
-<p>An insert has a nose radius (0.4, 0.8 mm…). Without compensation, tapers and radii come out wrong (the theoretical tip is not the contact point). Enable compensation in CAM or the control, with the correct tip orientation.</p>
-<h2 id="choosing-the-insert">Choosing the insert</h2>
-<p>The ISO insert code (for example CNMG 120408) describes shape, clearance angle, tolerance, type, size, thickness and nose radius. <strong>Chipbreaker</strong> and <strong>grade</strong> are chosen from the maker’s catalogue by material (ISO groups P, M, K, N…) and operation (roughing, finishing).</p>
-<h2 id="threading">Threading</h2>
-<p>The threading cycle (<code>G76</code> on many controls) syncs feed with the spindle. Parameters differ between controls: use the cycle CAM generates for <strong>your</strong> post, or the manual page. Constant rpm (G97) required.</p>
-<h2 id="common-mistakes">Common mistakes</h2>
-<ul><li>Forgetting the spindle limit in G96.</li><li>Correcting geometry instead of wear.</li><li>No nose radius compensation on a precise taper.</li><li>Part sticking too far out of the jaws without a tailstock.</li></ul>
-<h2 id="faq">FAQ</h2>
+<p>Correct a dimension with <strong>wear</strong>, not by editing the program or geometry.</p>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Wear correction.</strong> Target diameter 25.00 mm, measured 25.04 mm in diameter mode: X wear = <strong>−0.04</strong>. In radius mode, the same correction would be −0.02. Record the correction and its reason on the setup sheet.</p></aside>
+<h2 id="module-4-nose-radius-and-surface-finish" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Nose radius and surface finish</h2>
+<p>An insert has a nose radius (0.4, 0.8, 1.2 mm…). Without compensation, tapers and radii come out wrong: the theoretical tip is not the contact point. Turn compensation on in CAM or at the control, with the correct nose <strong>orientation</strong> (code 1 to 9 depending on tip position).</p>
+<p>Nose radius and feed also set theoretical roughness:</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>theoretical Ra (µm) ≈ f² ÷ (32 × r) × 1,000 (f in mm/rev, r in mm)</p></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>r = 0.8 mm insert.</strong></p>
+<ul><li>f = 0.2 mm/rev: 0.04 ÷ 25.6 × 1,000 ≈ <strong>1.56 µm</strong>.</li><li>f = 0.1 mm/rev: ≈ <strong>0.39 µm</strong>.</li></ul>
+<p>Halving the feed quarters the theoretical roughness. Real roughness also depends on wear, vibration and material; see <a href="/en/guides/surface-finish-roughness-ra/">Surface finish (Ra, Rz)</a> and <a href="/en/guides/turning-surface-finish-chatter/">Turning: finish and chatter</a>.</p></aside>
+<h2 id="module-5-choosing-the-insert" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Choosing the insert</h2>
+<p>The ISO insert code (for example CNMG 120408) describes shape, clearance angle, tolerance, type, size, thickness and nose radius (last two digits: 08 = 0.8 mm). <strong>Chipbreaker</strong> and <strong>carbide grade</strong> are chosen from the maker’s catalogue by material (ISO groups P, M, K, N, S, H) and operation (roughing, finishing).</p>
+<h2 id="module-6-threading" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Module 6 — Threading</h2>
+<p>The threading cycle (<code>G76</code> on many controls) syncs feed to the spindle. Parameters differ between controls: use the cycle CAM generates for <strong>your</strong> post, or the manual page. Constant RPM (<strong>G97</strong>) is mandatory: in G96 the RPM would change from pass to pass. See <a href="/en/guides/tapping-thread-milling/">Tapping and thread milling</a>.</p>
+<h2 id="common-mistakes" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Forgetting the RPM limit in G96</td><td>Spindle at max near the centre</td><td><code>G50 S…</code> (or equivalent) before G96</td></tr>
+<tr><td>Correcting geometry instead of wear</td><td>Reference lost</td><td>Wear</td></tr>
+<tr><td>Mixing up diameter and radius</td><td>Correction doubled or halved</td><td>Check the mode</td></tr>
+<tr><td>No nose-radius comp on a taper</td><td>Wrong taper</td><td>G41/G42 and orientation</td></tr>
+<tr><td>Part sticking out too far without a tailstock</td><td>Chatter, part pulled out</td><td>Tailstock or steady rest</td></tr>
+<tr><td>Threading in G96</td><td>Damaged thread</td><td>G97</td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="8"><span class="c-mod-n">Module 8</span>Checklist</h2>
+<ul class="checklist"><li>RPM limit programmed with G96 and compatible with chuck and jaws</li><li>Diameter or radius mode confirmed for X</li><li>Geometry offsets measured; corrections made in <strong>wear</strong></li><li>Nose radius and orientation entered; compensation active on tapers and radii</li><li>Insert, chipbreaker and carbide grade suited to the material</li><li>Threading at constant RPM (G97), cycle from <strong>your</strong> control’s post</li><li>Reasonable part stick-out, tailstock if needed</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>G96 = constant surface speed; G97 = constant rpm (threading, centre drilling).</li><li>With G96 a spindle limit is mandatory and must suit the chuck and jaws.</li><li>Correct in wear, not in geometry.</li><li>n = 1,000 × Vc ÷ (π × D): at Vc 200, 80 mm → 796 RPM, 10 mm → 6,366 RPM.</li><li>Theoretical Ra ≈ f² ÷ (32 × r) × 1,000: halving the feed quarters Ra.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>What happens with G96 and no spindle limit when facing to centre?</legend><label class="c-opt"><input type="radio" name="cnc-lathe-q1" value="1"><span>The spindle slows down</span></label><label class="c-opt"><input type="radio" name="cnc-lathe-q1" value="2"><span>Nothing</span></label><label class="c-opt"><input type="radio" name="cnc-lathe-q1" value="0" data-ok><span>The spindle speeds up to its maximum</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>The spindle speeds up to its maximum</strong> The spindle speeds up as diameter shrinks; without a limit it goes to max.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Where do you enter a small correction after measuring the part?</legend><label class="c-opt"><input type="radio" name="cnc-lathe-q2" value="0"><span>Geometry</span></label><label class="c-opt"><input type="radio" name="cnc-lathe-q2" value="2"><span>The program</span></label><label class="c-opt"><input type="radio" name="cnc-lathe-q2" value="1" data-ok><span>Wear</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Wear</strong> Geometry stays the reference; wear absorbs corrections.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Which mode for threading?</legend><label class="c-opt"><input type="radio" name="cnc-lathe-q3" value="1" data-ok><span>G97</span></label><label class="c-opt"><input type="radio" name="cnc-lathe-q3" value="0"><span>G96</span></label><label class="c-opt"><input type="radio" name="cnc-lathe-q3" value="2"><span>G95 only</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>G97</strong> Threading is done at constant rpm, G97.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Vc = 200 m/min in G96. RPM at 10 mm diameter?</legend><label class="c-opt"><input type="radio" name="cnc-lathe-q4" value="2"><span>20,000 RPM</span></label><label class="c-opt"><input type="radio" name="cnc-lathe-q4" value="0"><span>796 RPM</span></label><label class="c-opt"><input type="radio" name="cnc-lathe-q4" value="1" data-ok><span>About 6,366 RPM</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>About 6,366 RPM</strong> 1,000 × 200 ÷ (π × 10) ≈ 6,366 RPM: hence the RPM limit.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>r = 0.8 insert, 0.2 mm/rev feed. Theoretical Ra?</legend><label class="c-opt"><input type="radio" name="cnc-lathe-q5" value="2"><span>6.25 µm</span></label><label class="c-opt"><input type="radio" name="cnc-lathe-q5" value="0"><span>0.39 µm</span></label><label class="c-opt"><input type="radio" name="cnc-lathe-q5" value="1" data-ok><span>About 1.56 µm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>About 1.56 µm</strong> 0.2² ÷ (32 × 0.8) × 1,000 ≈ 1.56 µm.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="do-i-need-cam-for-the-lathe">Do I need CAM for the lathe?</h3>
-<p>Control cycles (roughing, finishing, threading) are enough for many simple parts. For complex profiles and mill-turn, CAM (Mastercam Lathe, Fusion, SolidWorks CAM Professional) saves time. See <a href="/en/guides/mastercam-posts-and-lathe/">Mastercam: posts and lathe</a>.</p>
-<section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://linuxcnc.org/docs/stable/html/lathe/lathe-user.html" class="ext" rel="noopener">LinuxCNC — Lathe user information</a>, consulted November 26, 2026.</li><li><a href="https://linuxcnc.org/docs/stable/html/gcode/g-code.html" class="ext" rel="noopener">LinuxCNC — G-codes (G7, G8, G96, G97, G76)</a>.</li><li><a href="https://www.sandvik.coromant.com/en-us/knowledge/machining-formulas-definitions/turning-formulas-definitions" class="ext" rel="noopener">Sandvik Coromant — Turning formulas</a>.</li></ul></section>
+<p>Control cycles (roughing, finishing, threading) cover many simple parts. For complex profiles and mill-turn, CAM (Mastercam Lathe, Fusion, SolidWorks CAM Professional) saves time. See <a href="/en/guides/mastercam-posts-and-lathe/">Mastercam posts and lathe</a>.</p>
+<h3 id="how-much-stick-out-without-a-tailstock">How much stick-out without a tailstock?</h3>
+<p>Haas recommends a tailstock once the part sticking out of the chuck exceeds 3 times its diameter, and a steady rest or another strategy beyond 10:1. Adjust for material, forces and rigidity.</p>
+<section class="shops"><h2 id="quebec-shops">Quebec shops offering this service</h2><ul class="shop-grid"><li class="shop"><div class="shop-h"><strong>Argo Machine Tools</strong></div><p class="shop-city">Saint-Léonard (Montréal), QC</p><p class="shop-d">Swiss-type precision machining, CNC turning and milling.</p><a class="shop-link" href="https://www.argomachinetools.ca/fr" rel="noopener" target="_blank">argomachinetools.ca <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>G.M. Précision</strong></div><p class="shop-city">Saint-Jean-sur-Richelieu, QC</p><p class="shop-d">Contract CNC machining: milling, turning, 5-axis and Swiss turning; AS9100D.</p><a class="shop-link" href="https://gmprecision.ca/usinage-sur-tour/" rel="noopener" target="_blank">gmprecision.ca <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>Machinerie MAG</strong></div><p class="shop-city">Drummondville, QC</p><p class="shop-d">Precision machine shop: turning and milling.</p><a class="shop-link" href="https://machineriemag.com/" rel="noopener" target="_blank">machineriemag.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>MG Metal MFG</strong></div><p class="shop-city">Québec, QC</p><p class="shop-d">Milling, turning, wire EDM, CMM inspection and finishing.</p><a class="shop-link" href="https://www.mgmetalmfg.com/" rel="noopener" target="_blank">mgmetalmfg.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>Patt</strong></div><p class="shop-city">Saint-Eustache, QC</p><p class="shop-d">Wire EDM, grinding, CNC milling and turning of large parts.</p><a class="shop-link" href="https://patt-technologies.com/fr/usinage-precision/" rel="noopener" target="_blank">patt-technologies.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>SMF Mécanique (Services Mécanique Fabrication)</strong></div><p class="shop-city">Berthierville, QC</p><p class="shop-d">CNC machining (turning, milling, drilling, large parts), TIG/MIG/stick welding in shop or on site, custom fabrication and surface finishing.</p><a class="shop-link" href="https://smfmecanique.com/services-offerts/" rel="noopener" target="_blank">smfmecanique.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>Usimétal</strong></div><p class="shop-city">Drummondville, QC</p><p class="shop-d">CNC machining: turning and milling.</p><a class="shop-link" href="https://usimetal.ca/usinage-cnc/" rel="noopener" target="_blank">usimetal.ca <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li></ul><p class="shop-note">Shops are listed free of charge and in no order of preference (alphabetical). Services checked on each shop’s official website on November 26, 2026; confirm capacity and lead time before ordering.</p></section><section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>RPM limits of the chucks and jaws on our lathes.</li><li>Stick-out rule we apply.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://linuxcnc.org/docs/stable/html/lathe/lathe-user.html" class="ext" rel="noopener">LinuxCNC — Lathe user information</a>: diameter mode, tool orientation, offsets. Consulted November 28, 2026.</li><li><a href="https://linuxcnc.org/docs/stable/html/gcode/g-code.html" class="ext" rel="noopener">LinuxCNC — G-codes (G7, G8, G96, G97, G76)</a>.</li><li><a href="https://www.sandvik.coromant.com/en-us/knowledge/machining-formulas-definitions/turning-formulas-definitions" class="ext" rel="noopener">Sandvik Coromant — Turning formulas</a>: RPM, cutting speed.</li><li><a href="https://haascnc.com/service/troubleshooting-and-how-to/troubleshooting/lathe-chatter---troubleshooting.html" class="ext" rel="noopener">Haas — Lathe chatter troubleshooting (TG0092)</a>: tailstock above 3:1, steady rest above 10:1. Consulted November 28, 2026.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/on-machine-probing/" rel="prev"><span>← Previous lesson</span><strong>On-machine probing</strong></a><a class="c-pn c-next" href="/en/guides/surface-finish-roughness-ra/" rel="next"><span>Next lesson →</span><strong>Surface finish (Ra, Rz)</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/mastercam-posts-and-lathe/" data-hub="software"><span class="card-meta">Software · CAM · Advanced · 3 min read</span><strong>Mastercam: machine definition, post processor and first steps in turning</strong><span class="card-desc">How Mastercam links machine definition, control definition and post processor, what to ask your reseller, and the basic turning workflow: stock, chuck, roughing, finishing, grooving, threading.</span></a><a class="gcard" href="/en/guides/g-code-m-code-reference/" data-hub="fundamentals"><span class="card-meta">Fundamentals · reference · Beginner · 4 min read</span><strong>G-code and M-code reference: the codes to know by heart</strong><span class="card-desc">Common G and M codes (motion, planes, units, compensation, canned cycles, spindle, coolant) with their meaning, an annotated example and the traps between controls.</span></a><a class="gcard" href="/en/guides/feeds-and-speeds/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Intermediate · 3 min read</span><strong>Feeds and speeds: the formulas, the method, and where the numbers come from</strong><span class="card-desc">Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.</span></a><a class="gcard" href="/en/guides/work-offsets-g54/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Beginner · 3 min read</span><strong>Work offsets (G54–G59) and tool lengths, without mistakes</strong><span class="card-desc">Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/mastercam-posts-and-lathe/" data-hub="software"><span class="card-meta">Software · CAM · Advanced · 6 min read</span><strong>Mastercam: machine definition, post processor and first steps in turning</strong><span class="card-desc">How Mastercam links machine definition, control definition and post processor, what to ask your reseller, and the basic turning workflow: stock, chuck, roughing, finishing, grooving, threading.</span></a><a class="gcard" href="/en/guides/g-code-m-code-reference/" data-hub="fundamentals"><span class="card-meta">Fundamentals · reference · Beginner · 5 min read</span><strong>G-code and M-code reference: the codes to know by heart</strong><span class="card-desc">Common G and M codes (motion, planes, units, compensation, canned cycles, spindle, coolant) with their meaning, an annotated example and the traps between controls.</span></a><a class="gcard" href="/en/guides/feeds-and-speeds/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Intermediate · 7 min read</span><strong>Feeds and speeds: the formulas, the method, and where the numbers come from</strong><span class="card-desc">Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.</span></a><a class="gcard" href="/en/guides/work-offsets-g54/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Beginner · 6 min read</span><strong>Work offsets (G54–G59) and tool lengths, without mistakes</strong><span class="card-desc">Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CNC lathe: constant surface speed, inserts, offsets and threading", "description": "CNC turning basics: G96/G97 and spindle limit, diameter mode, tool offsets, nose radius, insert choice, jaws and threading, with the costly traps.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/cnc-lathe/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/cnc-lathe/", "proficiencyLevel": "Intermediate", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["lathe", "turning", "css", "g96", "g97", "insert", "chuck", "threading", "mastercam lathe", "tool nose radius"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need CAM for the lathe?", "acceptedAnswer": {"@type": "Answer", "text": "Control cycles (roughing, finishing, threading) are enough for many simple parts. For complex profiles and mill-turn, CAM (Mastercam Lathe, Fusion, SolidWorks CAM Professional) saves time. See Mastercam: posts and lathe ."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CNC lathe: constant surface speed, inserts, offsets and threading", "description": "CNC turning basics: G96/G97 and spindle limit, diameter mode, tool offsets, nose radius, insert choice, jaws and threading, with the costly traps.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/cnc-lathe/", "mainEntityOfPage": "https://coupefab.ca/en/guides/cnc-lathe/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — G96, G97 and the RPM limit", "Module 2 — Diameter or radius", "Module 3 — Tool offsets", "Module 4 — Nose radius and surface finish", "Module 5 — Choosing the insert"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["lathe", "turning", "css", "g96", "g97", "insert", "chuck", "threading", "mastercam lathe", "tool nose radius"], "isPartOf": {"@type": "Course", "name": "Programming and setting up a CNC", "url": "https://coupefab.ca/en/guides/paths/program-and-set-up-cnc/", "description": "Feeds and speeds, tool selection, workholding, canned cycles, threading, probing, turning, surface finish, tolerances, tool wear and troubleshooting. Then work like an efficient machinist.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need CAM for the lathe?", "acceptedAnswer": {"@type": "Answer", "text": "Control cycles (roughing, finishing, threading) cover many simple parts. For complex profiles and mill-turn, CAM (Mastercam Lathe, Fusion, SolidWorks CAM Professional) saves time. See Mastercam posts and lathe ."}}, {"@type": "Question", "name": "How much stick-out without a tailstock?", "acceptedAnswer": {"@type": "Answer", "text": "Haas recommends a tailstock once the part sticking out of the chuck exceeds 3 times its diameter, and a steady rest or another strategy beyond 10:1. Adjust for material, forces and rigidity."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -176,27 +234,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/tour-cnc/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/cnc-lathe/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

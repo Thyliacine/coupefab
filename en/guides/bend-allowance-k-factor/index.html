@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bending: bend allowance, K-factor and bend deduction, with the formulas — CoupeFab</title>
 <meta name="description" content="Get the flat pattern right: formulas for bend allowance (BA), outside setback (OSSB) and bend deduction (BD), back-calculate the real K-factor from a test bend, and enter it in CAD.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/bend-allowance-k-factor/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/bend-allowance-k-factor/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/pliage-k-factor/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/pliage-k-factor/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/bend-allowance-k-factor/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/bend-allowance-k-factor/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/pliage-k-factor/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/pliage-k-factor/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bending: bend allowance, K-factor and bend deduction, with the formulas — CoupeFab">
 <meta property="og:description" content="Get the flat pattern right: formulas for bend allowance (BA), outside setback (OSSB) and bend deduction (BD), back-calculate the real K-factor from a test bend, and enter it in CAD.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/bend-allowance-k-factor/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/bend-allowance-k-factor/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/pliage-k-factor/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/bend-allowance-k-factor/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,92 +126,100 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">Bending: K-factor and deduction</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.vercel.app/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "Bending: K-factor and deduction"}]}</script>
-<article class="guide" data-guide="bend-allowance">
-  <header class="guide-head">
-    <p class="kicker">Fundamentals · sheet metal</p>
-    <h1>Bending: bend allowance, K-factor and bend deduction, with the formulas</h1>
-    <p class="guide-lede">Get the flat pattern right: formulas for bend allowance (BA), outside setback (OSSB) and bend deduction (BD), back-calculate the real K-factor from a test bend, and enter it in CAD.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Intermediate</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="bend-allowance" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">Bending: K-factor and deduction</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.ca/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "Bending: K-factor and deduction"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/design-and-bend-sheet-metal/">Path · Designing and bending sheet metal</a><span class="c-lesson-n">Lesson 3 of 8</span></p>
+        <p class="kicker">Fundamentals · sheet metal</p>
+        <h1>Bending: bend allowance, K-factor and bend deduction, with the formulas</h1>
+        <p class="guide-lede">Get the flat pattern right: formulas for bend allowance (BA), outside setback (OSSB) and bend deduction (BD), back-calculate the real K-factor from a test bend, and enter it in CAD.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>7 min</li><li>7 modules</li><li>Quiz · 5</li><li>Perspective : shop mechanic</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — Definitions</li><li>Module 2 — The formulas</li><li>Module 3 — Where does the inside radius come from?</li><li>Module 4 — Finding your real K-factor (test bend)</li><li>Module 5 — Bend tables</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>bend allowance</li><li>bend deduction</li><li>k-factor</li><li>sheet metal</li><li>press brake</li><li>solidworks</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/shop-math-trigonometry/">Shop math</a></li><li><a href="/en/guides/sheet-metal-design-rules-dfm/">Sheet metal design rules</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#definitions">Definitions</a></li><li><a href="#the-formulas">The formulas</a></li><li><a href="#where-does-the-inside-radius-come-from">Where does the inside radius come from?</a></li><li><a href="#finding-your-real-k-factor-test-bend">Finding your real K-factor (test bend)</a></li><li><a href="#bend-tables">Bend tables</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-definitions" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Definitions</span></a></li><li><a href="#module-2-the-formulas" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — The formulas</span></a></li><li><a href="#module-3-where-does-the-inside-radius-come-from" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Where does the inside radius come from?</span></a></li><li><a href="#module-4-finding-your-real-k-factor-test-bend" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Finding your real K-factor (test bend)</span></a></li><li><a href="#module-5-bend-tables" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Bend tables</span></a></li><li><a href="#common-mistakes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>When sheet is bent, the outside stretches and the inside compresses. Somewhere between, the <strong>neutral axis</strong> keeps its length. Getting the flat pattern right means knowing where it sits: that is the <strong>K-factor</strong>. With it, CAD (SolidWorks, Inventor, Onshape, Fusion) computes a developed length that comes out right after bending.</p>
-<h2 id="definitions">Definitions</h2>
+<section class="c-voice" aria-label="From the shop mechanic"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>From the shop mechanic</p><p class="c-voice-t">Flat length is where sheet metal is won or lost. The default K-factor is only a starting point: bend a test piece, measure and recalculate. A K measured for one material, thickness and V is worth its weight in gold.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Bend one test piece per material, thickness and die combination and record the real K.</li><li>In air bending, the inside radius comes from the die opening, not just the drawing.</li></ul></div></section>
+<p>When you bend sheet, the outside stretches and the inside compresses. Between the two, the <strong>neutral axis</strong> keeps its length. The whole flat-pattern question is where it sits: that’s the <strong>K-factor</strong>. With it, CAD (SolidWorks, Inventor, Onshape, Fusion) computes a flat length that comes out right after bending. This guide gives the formulas, two worked examples (flat length and inside radius), the test-bend method and bend tables.</p>
+<h2 id="module-1-definitions" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Definitions</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Symbol</th><th>Quantity</th></tr></thead><tbody>
 <tr><td>T</td><td>Sheet thickness</td></tr>
 <tr><td>R</td><td>Inside bend radius</td></tr>
-<tr><td>A</td><td>Bend angle (the angle <strong>bent</strong>, in degrees: 90° for a square bend)</td></tr>
+<tr><td>A</td><td>Bend angle (<strong>bent</strong> angle, in degrees: 90° for a square bend)</td></tr>
 <tr><td>K</td><td>K-factor = neutral axis position ÷ T (between 0 and 1)</td></tr>
 <tr><td>BA</td><td>Bend allowance: length of the neutral axis in the bend</td></tr>
 <tr><td>OSSB</td><td>Outside setback</td></tr>
 <tr><td>BD</td><td>Bend deduction</td></tr>
 </tbody></table></div>
-<h2 id="the-formulas">The formulas</h2>
-<ul><li><strong>BA</strong> = A × (π / 180) × (R + K × T)</li><li><strong>OSSB</strong> = tan(A / 2) × (R + T)</li><li><strong>BD</strong> = 2 × OSSB − BA</li><li><strong>Developed length</strong> = sum of flange lengths measured outside (to the mold lines) − BD for each bend; or sum of straight portions + BA for each bend.</li></ul>
-<p>The SolidWorks help describes the same relationships (bend allowance, deduction, K-factor) and lets you pick the method per part or by table.</p>
-<h2 id="where-does-the-inside-radius-come-from">Where does the inside radius come from?</h2>
-<p>In <strong>air bending</strong> on a press brake, the inside radius is not the punch radius: it forms according to the V opening. Steve Benson (The Fabricator) gives the “20 percent rule”: the inside radius is about <strong>15–17%</strong> of the V opening for cold-rolled steel, <strong>20–22%</strong> for 304 stainless and <strong>9–11%</strong> for 5052-H32 aluminum (start at the median, then adjust). See <a href="/en/guides/press-brake-bending/">Press brake</a>.</p>
-<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Entering a bend radius in CAD that is not what the press will produce gives a wrong flat, even with the right K-factor.</p></aside>
-<h2 id="finding-your-real-k-factor-test-bend">Finding your real K-factor (test bend)</h2>
-<ol class="steps"><li><strong>Cut a strip</strong> of known developed length L (measure it precisely), in the target grade and thickness.</li><li><strong>Bend to 90°</strong> with production tooling.</li><li><strong>Measure</strong> both flanges outside (to the intersection of the extended outside faces): a and b. Also measure the real inside radius R (radius gauge).</li><li><strong>Compute</strong> BD = a + b − L.</li><li><strong>Compute</strong> BA = 2 × OSSB − BD, with OSSB = tan(45°) × (R + T) = R + T.</li><li><strong>Compute</strong> K = ( BA / (A × π / 180) − R ) / T.</li><li><strong>Enter</strong> K (or BD directly) in CAD for that material + thickness + tooling combination, and note the source.</li></ol>
-<h3 id="example-made-up-test-numbers">Example (made-up test numbers)</h3>
-<p>T = 3.0 mm, L = 100.0 mm, measured flanges a = 51.9 mm and b = 53.0 mm, measured R = 3.8 mm, A = 90°. BD = 51.9 + 53.0 − 100.0 = 4.9 mm. OSSB = 3.8 + 3.0 = 6.8 mm. BA = 2 × 6.8 − 4.9 = 8.7 mm. K = (8.7 / 1.5708 − 3.8) / 3.0 ≈ (5.54 − 3.8) / 3.0 ≈ 0.58. A plausible result; with your real measurements the number will be yours.</p>
-<h2 id="bend-tables">Bend tables</h2>
-<p>Rather than a single K-factor, most CAD accepts a <strong>table</strong> (thickness × radius × angle → BD or BA). It is the most reliable method in production: every row comes from a real test bend.</p>
-<h2 id="common-mistakes">Common mistakes</h2>
-<ul><li>Confusing bend angle with included angle (180° − bend angle).</li><li>Measuring flanges inside instead of outside.</li><li>Using one “generic” K-factor for every thickness.</li><li>Forgetting that rolling direction affects minimum radius and cracking.</li></ul>
-<h2 id="faq">FAQ</h2>
-<h3 id="what-default-k-should-i-use">What default K should I use?</h3>
-<p>The SolidWorks default K-factor is 0.5; it is a software starting point, not a measurement. Do a test bend.</p>
+<h2 id="module-2-the-formulas" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — The formulas</h2>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p><strong>BA</strong> = A × (π ÷ 180) × (R + K × T) · <strong>OSSB</strong> = tan(A ÷ 2) × (R + T) · <strong>BD</strong> = 2 × OSSB − BA</p></aside>
+<p><strong>Flat length</strong> = sum of flanges measured outside (to the mold lines) − BD for each bend; or sum of straight sections + BA for each bend. SolidWorks Help describes these same relations and lets you choose the method per part or by table.</p>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>50 × 50 mm angle (outside dimensions), T = 2 mm, R = 2.56 mm, A = 90°, K = 0.44</strong> (illustrative K; use yours).</p>
+<ul><li>BA = 1.5708 × (2.56 + 0.44 × 2) ≈ <strong>5.40 mm</strong>.</li><li>OSSB = tan 45° × (2.56 + 2) = <strong>4.56 mm</strong>.</li><li>BD = 2 × 4.56 − 5.40 ≈ <strong>3.72 mm</strong>.</li><li>Flat = 50 + 50 − 3.72 ≈ <strong>96.28 mm</strong>.</li></ul></aside>
+<h2 id="module-3-where-does-the-inside-radius-come-from" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Where does the inside radius come from?</h2>
+<p>In <strong>air bending</strong> on a press brake, the inside radius isn’t the punch radius: it forms according to the V opening. Steve Benson (The Fabricator) gives the “20 percent rule”: the inside radius is about <strong>15 to 17%</strong> of the V opening for cold-rolled steel, <strong>20 to 22%</strong> for 304 stainless and <strong>9 to 11%</strong> for 5052-H32 aluminum (start at the median, then adjust). See <a href="/en/guides/press-brake-bending/">Press brake</a>.</p>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>16 mm V</strong>: cold-rolled steel 16 × 0.16 ≈ <strong>2.56 mm</strong> (the R in the Module 2 example); 304 stainless 16 × 0.21 ≈ <strong>3.36 mm</strong>; 5052-H32 aluminum 16 × 0.10 ≈ <strong>1.6 mm</strong>. Same V, three radii, so three different flats.</p></aside>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Entering a bend radius in CAD that isn’t the one the brake will produce gives a wrong flat, even with the right K-factor.</p></aside>
+<h2 id="module-4-finding-your-real-k-factor-test-bend" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Finding your real K-factor (test bend)</h2>
+<ol class="steps"><li><strong>Cut a strip</strong> of known flat length L (measure it precisely), in the target grade and thickness.</li><li><strong>Bend to 90°</strong> with production tooling.</li><li><strong>Measure</strong> both flanges outside (to the intersection of the extended outer faces): a and b. Also measure the real inside radius R (radius gauge).</li><li><strong>Compute</strong> BD = a + b − L.</li><li><strong>Compute</strong> BA = 2 × OSSB − BD, with OSSB = tan 45° × (R + T) = R + T.</li><li><strong>Compute</strong> K = (BA ÷ (A × π ÷ 180) − R) ÷ T.</li><li><strong>Enter</strong> K (or BD directly) in CAD for that material + thickness + tooling combination, and note the source.</li></ol>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Test bend (made-up numbers)</strong>: T = 3.0 mm, L = 100.0 mm, measured flanges a = 52.3 mm and b = 53.3 mm, measured R = 3.8 mm, A = 90°.</p>
+<ul><li>BD = 52.3 + 53.3 − 100.0 = <strong>5.6 mm</strong>; OSSB = 3.8 + 3.0 = 6.8 mm; BA = 2 × 6.8 − 5.6 = <strong>8.0 mm</strong>.</li><li>K = (8.0 ÷ 1.5708 − 3.8) ÷ 3.0 ≈ (5.09 − 3.8) ÷ 3.0 ≈ <strong>0.43</strong>. With real measurements, the number will be your brake’s.</li></ul></aside>
+<h2 id="module-5-bend-tables" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Bend tables</h2>
+<p>Rather than a single K-factor, most CAD accepts a <strong>table</strong> (thickness × radius × angle → BD or BA). It’s the most reliable method in production: each row comes from a real test bend. See <a href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/">SOLIDWORKS sheet metal</a> and <a href="/en/guides/inventor-sheet-metal-and-cam/">Inventor</a>.</p>
+<h2 id="common-mistakes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Confusing bent angle and included angle (180° − bent angle)</td><td>Wrong BA and BD</td><td>Use the <strong>bent</strong> angle in the formulas</td></tr>
+<tr><td>Measuring flanges on the inside</td><td>Wrong BD</td><td>Measure outside, to the mold lines</td></tr>
+<tr><td>One “generic” K-factor for every thickness</td><td>Flats drift</td><td>One test bend per material + thickness + V</td></tr>
+<tr><td>Punch radius entered instead of formed radius</td><td>Wrong flat</td><td>Radius ≈ % of V (Module 3) or measured</td></tr>
+<tr><td>Ignoring grain direction</td><td>Cracking, minimum radius not held</td><td>Bend across the grain when it matters</td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Checklist</h2>
+<ul class="checklist"><li>Bent angle (not included) in CAD</li><li>Inside radius = radius formed by the chosen V</li><li>K or BD from a test bend for that material, thickness and V</li><li>Actual thickness measured (see <a href="/en/guides/sheet-metal-gauge-chart/">Sheet metal gauges</a>)</li><li>First part measured before the run</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>BA = A × (π/180) × (R + K × T).</li><li>OSSB = tan(A/2) × (R + T); BD = 2 × OSSB − BA.</li><li>Flat length = sum of outside flange lengths − BD for each bend.</li><li>Air bending, inside radius ≈ 16% of V in cold-rolled steel: 16 mm V → R ≈ 2.56 mm.</li><li>50 × 50 angle, T = 2, R = 2.56, K = 0.44: BD ≈ 3.72 mm, flat ≈ 96.28 mm.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>T = 2 mm, R = 2 mm, K = 0.4, 90° bend. BA ≈ ?</legend><label class="c-opt"><input type="radio" name="bend-allowance-q1" value="0" data-ok><span>4.40 mm</span></label><label class="c-opt"><input type="radio" name="bend-allowance-q1" value="2"><span>6.28 mm</span></label><label class="c-opt"><input type="radio" name="bend-allowance-q1" value="1"><span>3.14 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>4.40 mm</strong> 90 × π/180 × (2 + 0.8) = 1.5708 × 2.8 ≈ 4.40 mm.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Same bend: OSSB?</legend><label class="c-opt"><input type="radio" name="bend-allowance-q2" value="2"><span>8 mm</span></label><label class="c-opt"><input type="radio" name="bend-allowance-q2" value="0"><span>2 mm</span></label><label class="c-opt"><input type="radio" name="bend-allowance-q2" value="1" data-ok><span>4 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>4 mm</strong> tan 45° × (2 + 2) = 4 mm.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Same bend: BD?</legend><label class="c-opt"><input type="radio" name="bend-allowance-q3" value="0" data-ok><span>≈ 3.60 mm</span></label><label class="c-opt"><input type="radio" name="bend-allowance-q3" value="1"><span>≈ 4.40 mm</span></label><label class="c-opt"><input type="radio" name="bend-allowance-q3" value="2"><span>≈ 8.00 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>≈ 3.60 mm</strong> 2 × 4 − 4.40 = 3.60 mm.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>50 × 50 mm outside angle, BD = 3.72 mm. Flat length?</legend><label class="c-opt"><input type="radio" name="bend-allowance-q4" value="0"><span>100 mm</span></label><label class="c-opt"><input type="radio" name="bend-allowance-q4" value="2"><span>103.72 mm</span></label><label class="c-opt"><input type="radio" name="bend-allowance-q4" value="1" data-ok><span>96.28 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>96.28 mm</strong> 50 + 50 − 3.72 = 96.28 mm.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>Air bending, cold-rolled steel, 16 mm V. Likely inside radius?</legend><label class="c-opt"><input type="radio" name="bend-allowance-q5" value="0"><span>16 mm</span></label><label class="c-opt"><input type="radio" name="bend-allowance-q5" value="2"><span>Whatever the punch radius is</span></label><label class="c-opt"><input type="radio" name="bend-allowance-q5" value="1" data-ok><span>About 2.6 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>About 2.6 mm</strong> 20 percent rule: about 16% of V, i.e. 2.56 mm.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="what-default-k">What default K?</h3>
+<p>SolidWorks’ default K-factor is 0.5; it’s a software starting point, not a measurement. Do a test bend.</p>
 <h3 id="k-factor-or-bend-deduction">K-factor or bend deduction?</h3>
-<p>Both describe the same reality. Deduction is more intuitive on the shop floor; K-factor transfers better to other angles.</p>
+<p>Both describe the same reality. Deduction is more intuitive on the shop floor; K-factor carries over better to other angles.</p>
 <section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Your real bend tables (material, thickness, V, BD).</li><li>A worked example from a real test bend to replace the made-up one.</li></ul>
+<ul><li>Your real bend tables (material, thickness, V, BD).</li><li>An example from a real test bend to replace the made-up one, and your real K (K = 0.44 is an illustration).</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_Bend_Allowance.htm" class="ext" rel="noopener">SolidWorks Help — Bend Allowance</a>, consulted November 26, 2026.</li><li><a href="https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_K-Factor.htm" class="ext" rel="noopener">SolidWorks Help — K-Factor</a>.</li><li><a href="https://www.thefabricator.com/thefabricator/article/bending/six-steps-for-selecting-the-right-die-for-press-brakes" class="ext" rel="noopener">The Fabricator — Six steps for selecting the right die for press brakes (S. Benson)</a>.</li></ul></section>
+<ul><li><a href="https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_Bend_Allowance_and_Bend_Deduction.htm" class="ext" rel="noopener">SolidWorks Help — Bend Allowance and Bend Deduction</a>, consulted November 28, 2026.</li><li><a href="https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_K_Factor.htm" class="ext" rel="noopener">SolidWorks Help — K-Factor</a>, consulted November 28, 2026.</li><li><a href="https://blogs.solidworks.com/products/solidworks/understanding-bend-allowance-options-in-solidworks/" class="ext" rel="noopener">SolidWorks Blog — Understanding Bend Allowance Options in SOLIDWORKS (Innova Systems)</a>: K, BA, BD definitions. Consulted November 28, 2026.</li><li><a href="https://help.bricsys.com/en-us/document/bricscad-mechanical/sheet-metal/k-factor?version=V25" class="ext" rel="noopener">Bricsys — BricsCAD Mechanical Help, K-factor</a>: BA and BD formulas, typical K 0.3–0.5. Consulted November 28, 2026.</li><li><a href="https://www.thefabricator.com/thefabricator/article/bending/six-steps-for-selecting-the-right-die-for-press-brakes" class="ext" rel="noopener">The Fabricator — Six steps for selecting the right die for press brakes (S. Benson)</a>: 20 percent rule. Consulted November 28, 2026.</li></ul></section>
 <aside class="price-cta"><div><p class="price-cta-k">CoupeFab tool</p><p class="price-cta-t">Compare material prices</p><p>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</p></div><a class="btn" href="/en/sheet-prices/">Open the price tool</a></aside>
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/sheet-metal-design-rules-dfm/" rel="prev"><span>← Previous lesson</span><strong>Sheet metal design rules</strong></a><a class="c-pn c-next" href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/" rel="next"><span>Next lesson →</span><strong>SOLIDWORKS sheet metal</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/press-brake-bending/" data-hub="process"><span class="card-meta">Process · forming · Intermediate · 3 min read</span><strong>Press brake: choose the V-die, compute tonnage, predict the radius</strong><span class="card-desc">Air bending, the 8× thickness rule, the 20 percent rule for inside radius, tonnage per foot formula, springback and bend sequence — with Steve Benson’s formulas (The Fabricator).</span></a><a class="gcard" href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/" data-hub="software"><span class="card-meta">Software · CAD · Intermediate · 3 min read</span><strong>SOLIDWORKS sheet metal: bend parameters, flat pattern and a clean DXF for cutting</strong><span class="card-desc">Base flange, K-factor, bend table or deduction, flat pattern, then DXF/DWG export of the flat pattern with bend lines on their own layer: the workflow to send a file that cuts right the first time.</span></a><a class="gcard" href="/en/guides/inventor-sheet-metal-and-cam/" data-hub="software"><span class="card-meta">Software · CAD · Intermediate · 3 min read</span><strong>Autodesk Inventor: sheet metal rules, flat pattern, DXF and Inventor CAM</strong><span class="card-desc">Sheet metal styles and unfold rules (K-factor, bend table), creating the flat pattern, exporting the flat face to DXF with layers, and where Inventor CAM sits compared to Fusion.</span></a><a class="gcard" href="/en/guides/cnc-tolerances/" data-hub="fundamentals"><span class="card-meta">Fundamentals · drawings · Intermediate · 3 min read</span><strong>Tolerances in fabrication: ISO 2768, fits and what each process can hold</strong><span class="card-desc">ISO 2768-1 general tolerances, ISO 286 fits, functional dimensioning and realistic tolerances by process (plasma, laser, bending, machining) — for drawings that cost the right price.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/press-brake-bending/" data-hub="process"><span class="card-meta">Process · forming · Intermediate · 4 min read</span><strong>Press brake: choose the V-die, compute tonnage, predict the radius</strong><span class="card-desc">Air bending, the 8× thickness rule, the 20 percent rule for inside radius, tonnage per foot formula, springback and bend sequence — with Steve Benson’s formulas (The Fabricator).</span></a><a class="gcard" href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/" data-hub="software"><span class="card-meta">Software · CAD · Intermediate · 4 min read</span><strong>SOLIDWORKS sheet metal: bend parameters, flat pattern and a clean DXF for cutting</strong><span class="card-desc">Base flange, K-factor, bend table or deduction, flat pattern, then DXF/DWG export of the flat pattern with bend lines on their own layer: the workflow to send a file that cuts right the first time.</span></a><a class="gcard" href="/en/guides/inventor-sheet-metal-and-cam/" data-hub="software"><span class="card-meta">Software · CAD · Intermediate · 6 min read</span><strong>Autodesk Inventor: sheet metal rules, flat pattern, DXF and Inventor CAM</strong><span class="card-desc">Sheet metal styles and unfold rules (K-factor, bend table), creating the flat pattern, exporting the flat face to DXF with layers, and where Inventor CAM sits compared to Fusion.</span></a><a class="gcard" href="/en/guides/cnc-tolerances/" data-hub="fundamentals"><span class="card-meta">Fundamentals · drawings · Intermediate · 5 min read</span><strong>Tolerances in fabrication: ISO 2768, fits and what each process can hold</strong><span class="card-desc">ISO 2768-1 general tolerances, ISO 286 fits, functional dimensioning and realistic tolerances by process (plasma, laser, bending, machining) — for drawings that cost the right price.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Bending: bend allowance, K-factor and bend deduction, with the formulas", "description": "Get the flat pattern right: formulas for bend allowance (BA), outside setback (OSSB) and bend deduction (BD), back-calculate the real K-factor from a test bend, and enter it in CAD.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/bend-allowance-k-factor/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/bend-allowance-k-factor/", "proficiencyLevel": "Intermediate", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["bend allowance", "bend deduction", "k-factor", "sheet metal", "press brake", "solidworks", "inventor", "flat pattern"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Bending: bend allowance, K-factor and bend deduction, with the formulas", "description": "Get the flat pattern right: formulas for bend allowance (BA), outside setback (OSSB) and bend deduction (BD), back-calculate the real K-factor from a test bend, and enter it in CAD.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Cut a strip of known developed length L (measure it precisely), in the target grade and thickness", "text": "Cut a strip of known developed length L (measure it precisely), in the target grade and thickness."}, {"@type": "HowToStep", "name": "Bend to 90° with production tooling", "text": "Bend to 90° with production tooling."}, {"@type": "HowToStep", "name": "Measure both flanges outside (to the intersection of the extended outside faces)", "text": "Measure both flanges outside (to the intersection of the extended outside faces): a and b. Also measure the real inside radius R (radius gauge)."}, {"@type": "HowToStep", "name": "Compute BD = a + b − L", "text": "Compute BD = a + b − L."}, {"@type": "HowToStep", "name": "Compute BA = 2 × OSSB − BD, with OSSB = tan(45°) × (R + T) = R + T", "text": "Compute BA = 2 × OSSB − BD, with OSSB = tan(45°) × (R + T) = R + T."}, {"@type": "HowToStep", "name": "Compute K = ( BA / (A × π / 180) − R ) / T", "text": "Compute K = ( BA / (A × π / 180) − R ) / T."}, {"@type": "HowToStep", "name": "Enter K (or BD directly) in CAD for that material + thickness + tooling combination, and note the source", "text": "Enter K (or BD directly) in CAD for that material + thickness + tooling combination, and note the source."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What default K should I use?", "acceptedAnswer": {"@type": "Answer", "text": "The SolidWorks default K-factor is 0.5; it is a software starting point, not a measurement. Do a test bend."}}, {"@type": "Question", "name": "K-factor or bend deduction?", "acceptedAnswer": {"@type": "Answer", "text": "Both describe the same reality. Deduction is more intuitive on the shop floor; K-factor transfers better to other angles."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Bending: bend allowance, K-factor and bend deduction, with the formulas", "description": "Get the flat pattern right: formulas for bend allowance (BA), outside setback (OSSB) and bend deduction (BD), back-calculate the real K-factor from a test bend, and enter it in CAD.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/bend-allowance-k-factor/", "mainEntityOfPage": "https://coupefab.ca/en/guides/bend-allowance-k-factor/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — Definitions", "Module 2 — The formulas", "Module 3 — Where does the inside radius come from?", "Module 4 — Finding your real K-factor (test bend)", "Module 5 — Bend tables"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["bend allowance", "bend deduction", "k-factor", "sheet metal", "press brake", "solidworks", "inventor", "flat pattern"], "isPartOf": {"@type": "Course", "name": "Designing and bending sheet metal", "url": "https://coupefab.ca/en/guides/paths/design-and-bend-sheet-metal/", "description": "Gauges, design rules, bend deduction and K-factor, SOLIDWORKS sheet metal, press brake, tolerances, deburring and weld prep.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Bending: bend allowance, K-factor and bend deduction, with the formulas", "description": "Get the flat pattern right: formulas for bend allowance (BA), outside setback (OSSB) and bend deduction (BD), back-calculate the real K-factor from a test bend, and enter it in CAD.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Cut a strip of known flat length L (measure it precisely), in the target grade and thickness", "text": "Cut a strip of known flat length L (measure it precisely), in the target grade and thickness."}, {"@type": "HowToStep", "name": "Bend to 90° with production tooling", "text": "Bend to 90° with production tooling."}, {"@type": "HowToStep", "name": "Measure both flanges outside (to the intersection of the extended outer faces)", "text": "Measure both flanges outside (to the intersection of the extended outer faces): a and b. Also measure the real inside radius R (radius gauge)."}, {"@type": "HowToStep", "name": "Compute BD = a + b − L", "text": "Compute BD = a + b − L."}, {"@type": "HowToStep", "name": "Compute BA = 2 × OSSB − BD, with OSSB = tan 45° × (R + T) = R + T", "text": "Compute BA = 2 × OSSB − BD, with OSSB = tan 45° × (R + T) = R + T."}, {"@type": "HowToStep", "name": "Compute K = (BA ÷ (A × π ÷ 180) − R) ÷ T", "text": "Compute K = (BA ÷ (A × π ÷ 180) − R) ÷ T."}, {"@type": "HowToStep", "name": "Enter K (or BD directly) in CAD for that material + thickness + tooling combination, and note the source", "text": "Enter K (or BD directly) in CAD for that material + thickness + tooling combination, and note the source."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What default K?", "acceptedAnswer": {"@type": "Answer", "text": "SolidWorks’ default K-factor is 0.5; it’s a software starting point, not a measurement. Do a test bend."}}, {"@type": "Question", "name": "K-factor or bend deduction?", "acceptedAnswer": {"@type": "Answer", "text": "Both describe the same reality. Deduction is more intuitive on the shop floor; K-factor carries over better to other angles."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -184,27 +230,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/pliage-k-factor/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/bend-allowance-k-factor/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

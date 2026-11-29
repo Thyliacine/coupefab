@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CNC mill: from setup sheet to the first good part — CoupeFab</title>
 <meta name="description" content="The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/cnc-mill/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/cnc-mill/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/fraiseuse-cnc/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/fraiseuse-cnc/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/cnc-mill/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/cnc-mill/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/fraiseuse-cnc/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/fraiseuse-cnc/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CNC mill: from setup sheet to the first good part — CoupeFab">
 <meta property="og:description" content="The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/cnc-mill/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/cnc-mill/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/fraiseuse-cnc/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/cnc-mill/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,81 +126,122 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">CNC mill</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.vercel.app/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "CNC mill"}]}</script>
-<article class="guide" data-guide="cnc-mill">
-  <header class="guide-head">
-    <p class="kicker">Process · machining</p>
-    <h1>CNC mill: from setup sheet to the first good part</h1>
-    <p class="guide-lede">The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Intermediate</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="cnc-mill" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">CNC mill</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.ca/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "CNC mill"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/machinist-fundamentals/">Path · Machinist fundamentals</a><span class="c-lesson-n">Lesson 8 of 10</span></p>
+        <p class="kicker">Process · machining</p>
+        <h1>CNC mill: from setup sheet to the first good part</h1>
+        <p class="guide-lede">The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>8 min</li><li>8 modules</li><li>Quiz · 5</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — Read the drawing before programming</li><li>Module 2 — Holding the part</li><li>Module 3 — Tools and basic arithmetic</li><li>Module 4 — Programming and simulation</li><li>Module 5 — Setting up the machine</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>mill</li><li>vmc</li><li>machining</li><li>workholding</li><li>vise</li><li>end mill</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/work-offsets-g54/">Work offsets (G54)</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#the-complete-flow">The complete flow</a></li><li><a href="#workholding-simple-rules">Workholding: simple rules</a></li><li><a href="#tools-the-essentials">Tools: the essentials</a></li><li><a href="#pre-cycle-checklist">Pre-cycle checklist</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 8 modules</p><ol class="c-toc-mods"><li><a href="#module-1-read-the-drawing-before-programming" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Read the drawing before programming</span></a></li><li><a href="#module-2-holding-the-part" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Holding the part</span></a></li><li><a href="#module-3-tools-and-basic-arithmetic" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Tools and basic arithmetic</span></a></li><li><a href="#module-4-programming-and-simulation" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Programming and simulation</span></a></li><li><a href="#module-5-setting-up-the-machine" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Setting up the machine</span></a></li><li><a href="#module-6-first-part-and-the-run" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Module 6 — First part and the run</span></a></li><li><a href="#common-mistakes" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist-before-cycle-start" data-toc-mod="8"><span class="c-tn">8</span><span class="c-tt">Checklist before cycle start</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#quebec-shops"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Quebec shops offering this service</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>A CNC mill (or vertical machining centre) removes material with a rotating tool, in 3 or more axes. The difference between a good first part and a crash almost always comes down to <strong>preparation</strong>: setup sheet, measured tools, verified offsets, cautious prove-out.</p>
-<h2 id="the-complete-flow">The complete flow</h2>
-<ol class="steps"><li><strong>Read the drawing</strong>: critical dimensions, tolerances, finish, material. See <a href="/en/guides/cnc-tolerances/">Tolerances</a>.</li><li><strong>Choose workholding</strong>: vise, soft jaws, dedicated fixture. The part must be held firmly and the tool must never cross the fixture.</li><li><strong>Program in CAM</strong> (Mastercam, Fusion, SolidWorks CAM…): constant-engagement roughing, finishing, drilling, chamfers. See <a href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/">Mastercam 2D</a> and <a href="/en/guides/fusion-cam-getting-started/">Fusion</a>.</li><li><strong>Simulate</strong> with the real stock, fixture and holder.</li><li><strong>Post</strong> with the machine’s post (<a href="/en/guides/post-processors/">Post processors</a>).</li><li><strong>Print the setup sheet</strong>: zero, fixture, tool list with minimum stick-out, cycle time.</li><li><strong>Prepare tools</strong>: assemble, measure lengths, enter in the tool table.</li><li><strong>Mount the part</strong> and set zero (<a href="/en/guides/work-offsets-g54/">Work offsets</a>).</li><li><strong>Dry run</strong>: Z raised or single block, rapids and feed reduced.</li><li><strong>First article</strong>: hand on the E-stop, listen, inspect dimensions before running the batch.</li></ol>
-<h2 id="workholding-simple-rules">Workholding: simple rules</h2>
-<ul><li>Clamp on parallel faces; keep the part as low in the vise as possible.</li><li>Machined soft jaws hold shaped parts and give repeatability.</li><li>A fixed stop makes following parts identical without re-picking zero.</li></ul>
-<h2 id="tools-the-essentials">Tools: the essentials</h2>
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">On a CNC mill, the part is mostly made before you press Cycle Start: reading the print, choosing the fixturing, simulating, preparing the setup sheet. When those steps are done, the first part is a check, not a gamble.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Put each tool’s minimum stick-out on the setup sheet: it prevents crashes and chatter.</li><li>For the first pass, raise Z by 25 mm in the offset and watch the toolpath cut air.</li></ul></div></section>
+<p>A CNC mill (or vertical machining centre) removes material with a rotating tool, in 3 or more axes. Between a good first part and a crash, the difference rarely lies in the program itself: it lies in the <strong>preparation</strong>. Drawing read properly, rigid workholding, measured tools, verified origin, cautious first pass. This guide follows a part from drawing to first good part, with the basic arithmetic and the checks that prevent nasty surprises.</p>
+<h2 id="module-1-read-the-drawing-before-programming" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Read the drawing before programming</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Question</th><th>Why</th></tr></thead><tbody>
+<tr><td>Which dimensions are critical, and to what tolerance?</td><td>They decide the order of operations and the finishing</td></tr>
+<tr><td>What surface finish?</td><td>A fine Ra needs a dedicated finishing pass</td></tr>
+<tr><td>What material, what condition (annealed, heat-treated)?</td><td>Tools, speeds, coolant</td></tr>
+<tr><td>What datums?</td><td>Workholding must locate on them</td></tr>
+<tr><td>How many parts?</td><td>A dedicated fixture pays off on runs, not on one part</td></tr>
+</tbody></table></div>
+<p>See <a href="/en/guides/reading-drawings-gdt/">Reading drawings and GD&amp;T</a> and <a href="/en/guides/cnc-tolerances/">Tolerances</a>.</p>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Highlight toleranced dimensions and datums on a copy of the drawing. They become the first-part inspection list.</p></aside>
+<h2 id="module-2-holding-the-part" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Holding the part</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Workholding</th><th>For</th><th>Key point</th></tr></thead><tbody>
+<tr><td>Vise</td><td>Prismatic parts</td><td>Clamp on parallel faces, part seated on parallels</td></tr>
+<tr><td>Machined soft jaws</td><td>Shaped parts, second ops</td><td>Machined in place: repeatable</td></tr>
+<tr><td>Strap clamps on the table</td><td>Large parts, plates</td><td>Clamp nearly level, support close to the part</td></tr>
+<tr><td>Dedicated fixture</td><td>Runs</td><td>3-2-1 locating, stops, foolproofing</td></tr>
+<tr><td>Vacuum table</td><td>Thin plates, plastics</td><td>Sealed surface; small contours lose vacuum</td></tr>
+</tbody></table></div>
+<ul><li>Keep the part as low in the vise as you can: vibration rises fast with overhang.</li><li>A fixed <strong>stop</strong> makes the next parts identical without re-indicating.</li><li>Check that no toolpath crosses jaws, clamps or bolts.</li></ul>
+<p>See <a href="/en/guides/fixturing-workholding-vise-soft-jaws/">Fixturing and workholding</a> and <a href="/en/guides/3d-printed-jigs-fixtures/">3D-printed jigs and fixtures</a>.</p>
+<h2 id="module-3-tools-and-basic-arithmetic" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Tools and basic arithmetic</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Tool</th><th>Use</th></tr></thead><tbody>
-<tr><td>2–3 flute carbide end mill</td><td>Aluminum (big chip room)</td></tr>
-<tr><td>4+ flute carbide end mill</td><td>Steels, stainless</td></tr>
-<tr><td>Spot drill</td><td>Locate holes</td></tr>
-<tr><td>Drill, tap, reamer</td><td>Holes and threads</td></tr>
+<tr><td>2–3 flute carbide end mill</td><td>Aluminium: big flutes to clear chips</td></tr>
+<tr><td>4+ flute carbide end mill</td><td>Steels, stainless, finishing</td></tr>
+<tr><td>Face mill</td><td>Large faces</td></tr>
+<tr><td>Spot drill</td><td>Locating holes</td></tr>
+<tr><td>Drill, tap, reamer</td><td>Holes and threads; see <a href="/en/guides/drilling-reaming-tap-drills/">Drilling, reaming and tap drills</a></td></tr>
 <tr><td>Chamfer mill</td><td>Programmed deburring</td></tr>
 </tbody></table></div>
-<p>Speeds and feeds come from the tool maker (<a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a>).</p>
-<h2 id="pre-cycle-checklist">Pre-cycle checklist</h2>
-<ul class="checklist"><li>Program simulated with fixture and holders</li><li>Tools measured, <code>T</code> and <code>H</code> numbers consistent</li><li>Zero set in the right offset</li><li>Coolant aimed, chips evacuated</li><li>Rapids and feed reduced for the first pass</li></ul>
-<h2 id="common-mistakes">Common mistakes</h2>
-<ul><li>Not enough tool stick-out: the holder hits the part.</li><li>Wrong offset or length comp — see <a href="/en/guides/work-offsets-g54/">Work offsets</a>.</li><li>Neglected chip evacuation in a deep pocket: recutting, breakage. See <a href="/en/guides/milling-troubleshooting-chatter/">Milling troubleshooting</a>.</li></ul>
-<h2 id="faq">FAQ</h2>
+<p>Speeds come from the tool maker. The formulas never change (Sandvik Coromant):</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>n (RPM) = Vc × 1,000 ÷ (π × D)  ·  Vf (mm/min) = fz × z × n</p></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Ø 10 mm carbide end mill, 3 flutes, aluminium.</strong> Starting values from the tool maker (here, for illustration): Vc = 300 m/min, fz = 0.05 mm.</p>
+<ul><li>n = 300 × 1,000 ÷ (π × 10) ≈ <strong>9,549 RPM</strong>.</li><li>Vf = 0.05 × 3 × 9,549 ≈ <strong>1,432 mm/min</strong>.</li><li>If the spindle tops out at 8,000 RPM, keep fz: Vf = 0.05 × 3 × 8,000 = 1,200 mm/min. Lower speed <strong>and</strong> feed together, not just one of them.</li></ul>
+<p>See <a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a>.</p></aside>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p><strong>Stick-out.</strong> An end mill behaves like a cantilever beam: deflection grows with the <strong>cube</strong> of stick-out. Doubling stick-out multiplies deflection by about 8 at the same load. Extend the tool just enough for the depth and holder clearance.</p></aside>
+<h2 id="module-4-programming-and-simulation" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Programming and simulation</h2>
+<ol class="steps"><li><strong>CAM</strong>: <a href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/">Mastercam 2D</a>, <a href="/en/guides/fusion-cam-getting-started/">Fusion CAM</a>, <a href="/en/guides/solidworks-drawings-and-cam/">SOLIDWORKS CAM and drawings</a> or another.</li><li><strong>Constant-engagement roughing</strong> (Dynamic, Adaptive): small stepover, big depth, less heat and wear.</li><li><strong>Finishing</strong>: a dedicated pass on critical walls and floors.</li><li><strong>Holes</strong>: spot, drill, tap or ream; see <a href="/en/guides/canned-cycles-g81-g83/">Canned cycles G81–G89</a>.</li><li><strong>Programmed chamfers</strong> for deburring.</li><li><strong>Simulate</strong> with the stock, fixture and <strong>real holders</strong>.</li><li><strong>Post</strong> with the machine’s post; see <a href="/en/guides/post-processors/">Post processors</a>.</li></ol>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>A simulation without holders will not see the holder hit the jaw. Model holders and fixture, even roughly.</p></aside>
+<h2 id="module-5-setting-up-the-machine" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Setting up the machine</h2>
+<ol class="steps"><li><strong>Setup sheet</strong>: origin, workholding, tool list with number, minimum stick-out, cycle time.</li><li><strong>Tools</strong>: load, measure lengths (presetter or probe), enter in the table. <code>T</code> and <code>H</code> matching.</li><li><strong>Part</strong>: load, set the origin in the right offset; see <a href="/en/guides/work-offsets-g54/">Work offsets (G54)</a> and <a href="/en/guides/on-machine-probing/">On-machine probing</a>.</li><li><strong>Dry run</strong>: Z raised (temporary offset) or single block, rapids and feed reduced.</li><li><strong>First part</strong>: hand near feed hold, listen, watch distance-to-go.</li></ol>
+<h2 id="module-6-first-part-and-the-run" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Module 6 — First part and the run</h2>
+<ul><li>Measure <strong>every</strong> highlighted dimension before starting the run; see <a href="/en/guides/measuring-inspection-caliper-micrometer/">Measuring and inspection</a>.</li><li>Correct with <strong>wear offsets</strong>, not by editing the program.</li><li>Write corrections on the setup sheet for next time.</li><li>During the run: inspection at a fixed frequency (for example one part in ten, set according to tolerance), watch tool wear; see <a href="/en/guides/tool-life-wear/">Tool life</a>.</li></ul>
+<h2 id="common-mistakes" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Not enough stick-out</td><td>Holder hits the part</td><td>Minimum stick-out on the setup sheet</td></tr>
+<tr><td>Too much stick-out</td><td>Chatter, dimensions out</td><td>Only what is needed</td></tr>
+<tr><td>Wrong offset or <code>H</code> ≠ <code>T</code></td><td>Crash</td><td>Check active offsets</td></tr>
+<tr><td>Chips not cleared in deep pockets</td><td>Recutting, breakage</td><td>Air or aimed coolant, constant-engagement roughing</td></tr>
+<tr><td>Correction made in the program</td><td>Program no longer matches the model</td><td>Wear offsets</td></tr>
+<tr><td>Part not seated in the vise</td><td>Faces not parallel</td><td>Parallels, dead-blow mallet, paper check</td></tr>
+</tbody></table></div>
+<h2 id="checklist-before-cycle-start" class="c-mod" data-mod="8"><span class="c-mod-n">Module 8</span>Checklist before cycle start</h2>
+<ul class="checklist"><li>Critical dimensions highlighted</li><li>Rigid workholding, no toolpath crosses it</li><li>Program simulated with fixture and holders</li><li>Tools measured, <code>T</code> and <code>H</code> matching</li><li>Origin set in the right offset</li><li>Coolant aimed, chip clearing planned</li><li>Rapids and feed reduced for the first pass</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Ten steps: print, fixturing, CAM, simulation, post, setup sheet, tools, offset, dry run, first part.</li><li>Simulate with the real stock, real fixture and real holder.</li><li>First part: hand on the e-stop, rapids reduced, check dimensions before the run.</li><li>n = Vc × 1,000 ÷ (π × D); Vf = fz × z × n.</li><li>End mill deflection grows with the cube of stick-out.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>When do you do the dry run?</legend><label class="c-opt"><input type="radio" name="cnc-mill-q1" value="2"><span>Never, simulation is enough</span></label><label class="c-opt"><input type="radio" name="cnc-mill-q1" value="0"><span>After the run</span></label><label class="c-opt"><input type="radio" name="cnc-mill-q1" value="1" data-ok><span>After setting the offset, before the first part</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>After setting the offset, before the first part</strong> The dry run checks the real machine: offset, lengths, fixture.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>How many flutes for a carbide end mill in aluminum?</legend><label class="c-opt"><input type="radio" name="cnc-mill-q2" value="1"><span>6 or more</span></label><label class="c-opt"><input type="radio" name="cnc-mill-q2" value="0" data-ok><span>2 to 3</span></label><label class="c-opt"><input type="radio" name="cnc-mill-q2" value="2"><span>It doesn’t matter</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>2 to 3</strong> Fewer flutes leave more room to clear aluminum chips.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>What goes on the setup sheet?</legend><label class="c-opt"><input type="radio" name="cnc-mill-q3" value="0"><span>Just the program name</span></label><label class="c-opt"><input type="radio" name="cnc-mill-q3" value="1" data-ok><span>Origin, fixturing, tool list with stick-out, and cycle time</span></label><label class="c-opt"><input type="radio" name="cnc-mill-q3" value="2"><span>The part price</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Origin, fixturing, tool list with stick-out, and cycle time</strong> It’s the document that lets anyone repeat the same setup.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Ø 10 mm end mill, 3 flutes, Vc 300 m/min, fz 0.05 mm. Approximate feed?</legend><label class="c-opt"><input type="radio" name="cnc-mill-q4" value="2"><span>9,549 mm/min</span></label><label class="c-opt"><input type="radio" name="cnc-mill-q4" value="0"><span>477 mm/min</span></label><label class="c-opt"><input type="radio" name="cnc-mill-q4" value="1" data-ok><span>1,432 mm/min</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>1,432 mm/min</strong> n ≈ 9,549 RPM; Vf = 0.05 × 3 × 9,549 ≈ 1,432 mm/min.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>You double tool stick-out. Deflection at the same load?</legend><label class="c-opt"><input type="radio" name="cnc-mill-q5" value="1" data-ok><span>Is multiplied by about 8</span></label><label class="c-opt"><input type="radio" name="cnc-mill-q5" value="0"><span>Doubles</span></label><label class="c-opt"><input type="radio" name="cnc-mill-q5" value="2"><span>Does not change</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Is multiplied by about 8</strong> Cantilever beam: deflection proportional to the cube of length.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="3-axis-3-2-or-5-axis">3-axis, 3+2 or 5-axis?</h3>
-<p>Most parts are made in 3 axes with several setups. 3+2 (positioning) reduces setups; continuous 5-axis is for complex shapes.</p>
-<section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://linuxcnc.org/docs/stable/html/gcode/coordinates.html" class="ext" rel="noopener">LinuxCNC — Coordinate systems</a>, consulted November 26, 2026.</li><li><a href="https://www.sandvik.coromant.com/en-us/knowledge/machining-formulas-definitions/milling-formulas-definitions" class="ext" rel="noopener">Sandvik Coromant — Milling formulas</a>.</li></ul></section>
+<p>Most parts are made in 3 axes with several setups. 3+2 (positioning) cuts setups; continuous 5-axis is for complex shapes. See <a href="/en/guides/five-axis-machining/">5-axis machining</a>.</p>
+<h3 id="why-is-my-wall-not-square">Why is my wall not square?</h3>
+<p>Tool deflection, a worn tool or too much stick-out. A light full-depth finishing pass with a short, sharp tool fixes most cases. See <a href="/en/guides/milling-troubleshooting-chatter/">Milling troubleshooting</a>.</p>
+<h3 id="climb-or-conventional">Climb or conventional?</h3>
+<p>On a backlash-free CNC, <strong>climb</strong> milling is the norm: better finish, less wear. Conventional still helps on hard scale or a machine with backlash.</p>
+<section class="shops"><h2 id="quebec-shops">Quebec shops offering this service</h2><ul class="shop-grid"><li class="shop"><div class="shop-h"><strong>G.M. Précision</strong></div><p class="shop-city">Saint-Jean-sur-Richelieu, QC</p><p class="shop-d">Contract CNC machining: milling, turning, 5-axis and Swiss turning; AS9100D.</p><a class="shop-link" href="https://gmprecision.ca/sous-traitance-usinage/" rel="noopener" target="_blank">gmprecision.ca <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>Machinerie MAG</strong></div><p class="shop-city">Drummondville, QC</p><p class="shop-d">Precision machine shop: turning and milling.</p><a class="shop-link" href="https://machineriemag.com/" rel="noopener" target="_blank">machineriemag.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>MG Metal MFG</strong></div><p class="shop-city">Québec, QC</p><p class="shop-d">Milling, turning, wire EDM, CMM inspection and finishing.</p><a class="shop-link" href="https://www.mgmetalmfg.com/" rel="noopener" target="_blank">mgmetalmfg.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>Patt</strong></div><p class="shop-city">Saint-Eustache, QC</p><p class="shop-d">Wire EDM, grinding, CNC milling and turning of large parts.</p><a class="shop-link" href="https://patt-technologies.com/fr/usinage-precision/" rel="noopener" target="_blank">patt-technologies.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>SMF Mécanique (Services Mécanique Fabrication)</strong></div><p class="shop-city">Berthierville, QC</p><p class="shop-d">CNC machining (turning, milling, drilling, large parts), TIG/MIG/stick welding in shop or on site, custom fabrication and surface finishing.</p><a class="shop-link" href="https://smfmecanique.com/services-offerts/" rel="noopener" target="_blank">smfmecanique.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>Usimétal</strong></div><p class="shop-city">Drummondville, QC</p><p class="shop-d">CNC machining: turning and milling.</p><a class="shop-link" href="https://usimetal.ca/usinage-cnc/" rel="noopener" target="_blank">usimetal.ca <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li></ul><p class="shop-note">Shops are listed free of charge and in no order of preference (alphabetical). Services checked on each shop’s official website on November 26, 2026; confirm capacity and lead time before ordering.</p></section><section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>The in-run inspection frequency you use by tolerance.</li><li>Your tool length measuring method.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://www.sandvik.coromant.com/en-us/knowledge/machining-formulas-definitions/milling-formulas-definitions" class="ext" rel="noopener">Sandvik Coromant — Milling formulas</a>, consulted November 28, 2026.</li><li><a href="https://www.harveyperformance.com/in-the-loupe/how-to-optimize-results-while-machining-with-miniature-end-mills/" class="ext" rel="noopener">Harvey Performance — In The Loupe: optimized machining with miniature end mills (stick-out, deflection, climb milling)</a>, consulted November 28, 2026.</li><li><a href="https://www.mmc-carbide.com/permanent/courses/70/length-of-cut.html" class="ext" rel="noopener">Mitsubishi Materials — Length of cut (deflection proportional to overhang cubed)</a>, consulted November 28, 2026.</li><li><a href="https://linuxcnc.org/docs/stable/html/gcode/coordinates.html" class="ext" rel="noopener">LinuxCNC — Coordinate systems</a>.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/drilling-reaming-tap-drills/" rel="prev"><span>← Previous lesson</span><strong>Drilling, reaming and tap drills</strong></a><a class="c-pn c-next" href="/en/guides/g-code-m-code-reference/" rel="next"><span>Next lesson →</span><strong>G-code &amp; M-code</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/work-offsets-g54/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Beginner · 3 min read</span><strong>Work offsets (G54–G59) and tool lengths, without mistakes</strong><span class="card-desc">Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.</span></a><a class="gcard" href="/en/guides/feeds-and-speeds/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Intermediate · 3 min read</span><strong>Feeds and speeds: the formulas, the method, and where the numbers come from</strong><span class="card-desc">Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.</span></a><a class="gcard" href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/" data-hub="software"><span class="card-meta">Software · CAM · Intermediate · 3 min read</span><strong>Mastercam: 2D toolpaths and dynamic milling (Dynamic Motion) done right</strong><span class="card-desc">Machine definition, stock, chaining, Dynamic Mill, Peel Mill, Dynamic Contour, Face and verification: the Mastercam 2D workflow, licence levels and the most common chaining pitfalls.</span></a><a class="gcard" href="/en/guides/milling-troubleshooting-chatter/" data-hub="troubleshooting"><span class="card-meta">Troubleshooting · machining · Intermediate · 3 min read</span><strong>Machining troubleshooting: chatter, tool breakage, poor finish, drifting sizes</strong><span class="card-desc">Symptom → cause → fix for milling and routing: vibration, broken tools, built-up edge, poor surface finish, chip recutting and sizes that change during a run.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/work-offsets-g54/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Beginner · 6 min read</span><strong>Work offsets (G54–G59) and tool lengths, without mistakes</strong><span class="card-desc">Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.</span></a><a class="gcard" href="/en/guides/feeds-and-speeds/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Intermediate · 7 min read</span><strong>Feeds and speeds: the formulas, the method, and where the numbers come from</strong><span class="card-desc">Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.</span></a><a class="gcard" href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/" data-hub="software"><span class="card-meta">Software · CAM · Intermediate · 4 min read</span><strong>Mastercam: 2D toolpaths and dynamic milling (Dynamic Motion) done right</strong><span class="card-desc">Machine definition, stock, chaining, Dynamic Mill, Peel Mill, Dynamic Contour, Face and verification: the Mastercam 2D workflow, licence levels and the most common chaining pitfalls.</span></a><a class="gcard" href="/en/guides/milling-troubleshooting-chatter/" data-hub="troubleshooting"><span class="card-meta">Troubleshooting · machining · Intermediate · 6 min read</span><strong>Machining troubleshooting: chatter, tool breakage, poor finish, drifting sizes</strong><span class="card-desc">Symptom → cause → fix for milling and routing: vibration, broken tools, built-up edge, poor surface finish, chip recutting and sizes that change during a run.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CNC mill: from setup sheet to the first good part", "description": "The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/cnc-mill/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/cnc-mill/", "proficiencyLevel": "Intermediate", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["mill", "vmc", "machining", "workholding", "vise", "end mill", "adaptive", "mastercam", "fusion", "setup sheet"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "CNC mill: from setup sheet to the first good part", "description": "The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Read the drawing ", "text": "Read the drawing : critical dimensions, tolerances, finish, material. See Tolerances ."}, {"@type": "HowToStep", "name": "Choose workholding ", "text": "Choose workholding : vise, soft jaws, dedicated fixture. The part must be held firmly and the tool must never cross the fixture."}, {"@type": "HowToStep", "name": "Program in CAM (Mastercam, Fusion, SolidWorks CAM…)", "text": "Program in CAM (Mastercam, Fusion, SolidWorks CAM…): constant-engagement roughing, finishing, drilling, chamfers. See Mastercam 2D and Fusion ."}, {"@type": "HowToStep", "name": "Simulate with the real stock, fixture and holder", "text": "Simulate with the real stock, fixture and holder."}, {"@type": "HowToStep", "name": "Post with the machine’s post ( Post processors )", "text": "Post with the machine’s post ( Post processors )."}, {"@type": "HowToStep", "name": "Print the setup sheet ", "text": "Print the setup sheet : zero, fixture, tool list with minimum stick-out, cycle time."}, {"@type": "HowToStep", "name": "Prepare tools ", "text": "Prepare tools : assemble, measure lengths, enter in the tool table."}, {"@type": "HowToStep", "name": "Mount the part and set zero ( Work offsets )", "text": "Mount the part and set zero ( Work offsets )."}, {"@type": "HowToStep", "name": "Dry run ", "text": "Dry run : Z raised or single block, rapids and feed reduced."}, {"@type": "HowToStep", "name": "First article ", "text": "First article : hand on the E-stop, listen, inspect dimensions before running the batch."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "3-axis, 3+2 or 5-axis?", "acceptedAnswer": {"@type": "Answer", "text": "Most parts are made in 3 axes with several setups. 3+2 (positioning) reduces setups; continuous 5-axis is for complex shapes."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CNC mill: from setup sheet to the first good part", "description": "The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/cnc-mill/", "mainEntityOfPage": "https://coupefab.ca/en/guides/cnc-mill/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT8M", "teaches": ["Module 1 — Read the drawing before programming", "Module 2 — Holding the part", "Module 3 — Tools and basic arithmetic", "Module 4 — Programming and simulation", "Module 5 — Setting up the machine"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["mill", "vmc", "machining", "workholding", "vise", "end mill", "adaptive", "mastercam", "fusion", "setup sheet"], "isPartOf": {"@type": "Course", "name": "Machinist fundamentals", "url": "https://coupefab.ca/en/guides/paths/machinist-fundamentals/", "description": "Safety, shop math, print reading, measuring, materials, drilling and tapping, then your first CNC programs with the right offsets.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "CNC mill: from setup sheet to the first good part", "description": "The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "CAM ", "text": "CAM : Mastercam 2D , Fusion CAM , SOLIDWORKS CAM and drawings or another."}, {"@type": "HowToStep", "name": "Constant-engagement roughing (Dynamic, Adaptive)", "text": "Constant-engagement roughing (Dynamic, Adaptive): small stepover, big depth, less heat and wear."}, {"@type": "HowToStep", "name": "Finishing ", "text": "Finishing : a dedicated pass on critical walls and floors."}, {"@type": "HowToStep", "name": "Holes ", "text": "Holes : spot, drill, tap or ream; see Canned cycles G81–G89 ."}, {"@type": "HowToStep", "name": "Programmed chamfers for deburring", "text": "Programmed chamfers for deburring."}, {"@type": "HowToStep", "name": "Simulate with the stock, fixture and real holders ", "text": "Simulate with the stock, fixture and real holders ."}, {"@type": "HowToStep", "name": "Post with the machine’s post; see Post processors ", "text": "Post with the machine’s post; see Post processors ."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "3-axis, 3+2 or 5-axis?", "acceptedAnswer": {"@type": "Answer", "text": "Most parts are made in 3 axes with several setups. 3+2 (positioning) cuts setups; continuous 5-axis is for complex shapes. See 5-axis machining ."}}, {"@type": "Question", "name": "Why is my wall not square?", "acceptedAnswer": {"@type": "Answer", "text": "Tool deflection, a worn tool or too much stick-out. A light full-depth finishing pass with a short, sharp tool fixes most cases. See Milling troubleshooting ."}}, {"@type": "Question", "name": "Climb or conventional?", "acceptedAnswer": {"@type": "Answer", "text": "On a backlash-free CNC, climb milling is the norm: better finish, less wear. Conventional still helps on hard scale or a machine with backlash."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -173,27 +252,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/fraiseuse-cnc/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/cnc-mill/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

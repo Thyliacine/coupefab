@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CNC router: wood, plastics and aluminum, from workholding to the first file — CoupeFab</title>
 <meta name="description" content="How a CNC router works, choosing bits, holding the work (vacuum table, spoilboard, clamps), setting zero, computing chip load and avoiding burns and moving parts.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/cnc-router/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/cnc-router/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/routeur-cnc/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/routeur-cnc/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/cnc-router/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/cnc-router/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/routeur-cnc/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/routeur-cnc/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CNC router: wood, plastics and aluminum, from workholding to the first file — CoupeFab">
 <meta property="og:description" content="How a CNC router works, choosing bits, holding the work (vacuum table, spoilboard, clamps), setting zero, computing chip load and avoiding burns and moving parts.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/cnc-router/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/cnc-router/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/routeur-cnc/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/cnc-router/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,91 +126,107 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">CNC router</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.vercel.app/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "CNC router"}]}</script>
-<article class="guide" data-guide="cnc-router">
-  <header class="guide-head">
-    <p class="kicker">Process · machining</p>
-    <h1>CNC router: wood, plastics and aluminum, from workholding to the first file</h1>
-    <p class="guide-lede">How a CNC router works, choosing bits, holding the work (vacuum table, spoilboard, clamps), setting zero, computing chip load and avoiding burns and moving parts.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Beginner</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="cnc-router" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">CNC router</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.ca/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "CNC router"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/cnc-router-wood-plastics/">Path · CNC router: wood and plastics</a><span class="c-lesson-n">Lesson 1 of 5</span></p>
+        <p class="kicker">Process · machining</p>
+        <h1>CNC router: wood, plastics and aluminum, from workholding to the first file</h1>
+        <p class="guide-lede">How a CNC router works, choosing bits, holding the work (vacuum table, spoilboard, clamps), setting zero, computing chip load and avoiding burns and moving parts.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Beginner</li><li>7 min</li><li>8 modules</li><li>Quiz · 4</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — The typical chain</li><li>Module 2 — Choosing the bit</li><li>Module 3 — Holding the part</li><li>Module 4 — Chip load, feed and burning</li><li>Module 5 — Z zero and through cuts</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>router</li><li>cnc router</li><li>wood</li><li>aluminum</li><li>plastics</li><li>spoilboard</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/work-offsets-g54/">Work offsets (G54)</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#the-typical-chain">The typical chain</a></li><li><a href="#choosing-the-bit">Choosing the bit</a></li><li><a href="#holding-the-work">Holding the work</a></li><li><a href="#chip-load-and-burning">Chip load and burning</a></li><li><a href="#aluminum-on-a-router">Aluminum on a router</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 8 modules</p><ol class="c-toc-mods"><li><a href="#module-1-the-typical-chain" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — The typical chain</span></a></li><li><a href="#module-2-choosing-the-bit" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Choosing the bit</span></a></li><li><a href="#module-3-holding-the-part" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Holding the part</span></a></li><li><a href="#module-4-chip-load-feed-and-burning" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Chip load, feed and burning</span></a></li><li><a href="#module-5-z-zero-and-through-cuts" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Z zero and through cuts</span></a></li><li><a href="#module-6-aluminium-on-a-router" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Module 6 — Aluminium on a router</span></a></li><li><a href="#common-mistakes" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="8"><span class="c-tn">8</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#quebec-shops"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Quebec shops offering this service</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>A CNC router is a gantry machine with a fast spindle, built for large panels: wood, MDF, plywood, plastics, composites and — carefully — aluminum. It is less rigid than a mill: you compensate with lighter engagement and good chip control.</p>
-<h2 id="the-typical-chain">The typical chain</h2>
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">On a router, half the quality comes from the bit and the workholding. An up-cut bit tears the top of plywood; a down-cut leaves it clean but packs chips in the slot. Pick the spiral by material and depth, calculate feed from chip load, then hold the part so it can’t move on the last pass.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Leave tabs or a 0.3 to 0.5 mm onion skin for small parts, or use vacuum.</li><li>Set Z zero on the same surface as in CAM: top of part or table.</li></ul></div></section>
+<p>A CNC router is a gantry machine with a fast spindle, built for large panels: wood, MDF, plywood, plastics, composites and, with care, aluminium. It is less rigid than a mill: you compensate with lighter engagement and good chip management. Half the quality comes from the choice of bit and how the part is held; the other half from a feed calculated from chip load. This guide follows that order.</p>
+<h2 id="module-1-the-typical-chain" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — The typical chain</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Step</th><th>Common tools</th></tr></thead><tbody>
-<tr><td>Drawing and toolpaths</td><td>Vectric VCarve/Aspire, Fusion, Carbide Create, FreeCAD CAM</td></tr>
-<tr><td>Sending G-code</td><td>The machine’s control, UGS (grbl), Mach4, LinuxCNC</td></tr>
+<tr><td>Design and toolpaths</td><td>Vectric VCarve/Aspire, Fusion, Carbide Create, FreeCAD CAM</td></tr>
+<tr><td>Sending G-code</td><td>Machine control, UGS (grbl), Mach4, LinuxCNC, Masso</td></tr>
 <tr><td>Zero and tools</td><td>Touch plate, probe, tool setter</td></tr>
 </tbody></table></div>
-<p>See <a href="/en/guides/vectric-vcarve-aspire/">Vectric</a>, <a href="/en/guides/ugs-grbl/">UGS and grbl</a>, <a href="/en/guides/fusion-cam-getting-started/">Fusion</a>.</p>
-<h2 id="choosing-the-bit">Choosing the bit</h2>
+<p>See <a href="/en/guides/vectric-vcarve-aspire/">Vectric VCarve / Aspire</a>, <a href="/en/guides/ugs-grbl/">UGS / grbl</a>, <a href="/en/guides/fusion-cam-getting-started/">Fusion CAM</a> and <a href="/en/guides/masso-g3-pc-less-controller/">Masso G3</a>.</p>
+<h2 id="module-2-choosing-the-bit" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Choosing the bit</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Type</th><th>Effect</th><th>When</th></tr></thead><tbody>
-<tr><td>Up-cut spiral</td><td>Lifts chips out; slightly tears the top</td><td>Deep slots, aluminum</td></tr>
-<tr><td>Down-cut spiral</td><td>Clean top; pushes chips down</td><td>Plywood, melamine, shallow cuts</td></tr>
-<tr><td>Compression</td><td>Clean top and bottom</td><td>Veneered panels, through cuts</td></tr>
-<tr><td>Single “O-flute”</td><td>Big chip evacuation</td><td>Plastics, aluminum</td></tr>
+<tr><td>Up-cut spiral</td><td>Lifts chips out; slightly tears the top</td><td>Deep slots, aluminium</td></tr>
+<tr><td>Down-cut spiral</td><td>Clean top; pushes chips down</td><td>Plywood, melamine, shallow depths</td></tr>
+<tr><td>Compression</td><td>Clean top and bottom</td><td>Veneered panels, through cuts (depth ≥ up-cut portion)</td></tr>
+<tr><td>Single-flute “O-flute”</td><td>Big chip clearance</td><td>Plastics, aluminium</td></tr>
 <tr><td>V-bit</td><td>Engraving, V-carving</td><td>Lettering, chamfers</td></tr>
 </tbody></table></div>
-<h2 id="holding-the-work">Holding the work</h2>
-<ol class="steps"><li><strong>Spoilboard</strong> surfaced parallel to the axes.</li><li><strong>Vacuum table</strong> for panels: effective on large parts, less on small parts that break free at the end.</li><li><strong>Clamps, screws, double-sided tape</strong> for single parts — away from the path.</li><li><strong>Tabs</strong> in CAM to hold parts until the end.</li></ol>
+<p>See <a href="/en/guides/router-tear-out-chipping/">Router tear-out</a> for tear-out and choosing the spiral by visible face.</p>
+<h2 id="module-3-holding-the-part" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Holding the part</h2>
+<ol class="steps"><li><strong>Spoilboard</strong> surfaced parallel to the axes.</li><li><strong>Vacuum table</strong> for panels: effective on large parts, less so on small ones that break free at the end.</li><li><strong>Clamps, screws, double-sided tape</strong> for single parts, away from the toolpath.</li><li><strong>Tabs</strong> in CAM, or an <strong>onion skin</strong> of 0.3 to 0.5 mm, to hold parts until the end.</li></ol>
 <aside class="callout callout-warn"><p class="callout-label">Caution</p><p>A part that breaks free at the end of a cut can be thrown. Tabs, cut order and safety glasses, always.</p></aside>
-<h2 id="chip-load-and-burning">Chip load and burning</h2>
-<p>Bit makers (Onsrud, Amana, Harvey…) give a <strong>chip load</strong> by diameter and material. Feed = rpm × flutes × chip load (<a href="/en/guides/feeds-and-speeds/">formulas</a>). Burn marks on wood almost always mean a feed too <strong>slow</strong> for the rpm, or a dull bit — not too fast a feed.</p>
-<h2 id="aluminum-on-a-router">Aluminum on a router</h2>
-<p>Possible with: a 1- or 2-flute aluminum bit, shallow depth or reduced engagement (adaptive path), mist or air, and a rigid machine. Start conservatively and listen.</p>
-<h2 id="common-mistakes">Common mistakes</h2>
-<ul><li>Z zero on top of a part of varying thickness for a through cut (prefer the spoilboard top, <code>G55</code> for example).</li><li>Sharp inside corners drawn while the bit leaves its radius — see <a href="/en/guides/dxf-best-practices/">DXF</a>.</li><li>No tabs: parts move and get gouged.</li><li>Fine dust without collection: health and fire risk.</li></ul>
-<h2 id="faq">FAQ</h2>
+<h2 id="module-4-chip-load-feed-and-burning" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Chip load, feed and burning</h2>
+<p>Bit makers (Amana, Onsrud, Harvey…) publish a <strong>chip load</strong> by diameter and material.</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>feed = RPM × number of flutes × chip load</p></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>1/4 in (6.35 mm) straight bit, 2 flutes, 18,000 RPM, plywood</strong> (Amana chart).</p>
+<ul><li>Chip load: 0.0031 in (≈ 0.079 mm) per tooth.</li><li>Feed: 18,000 × 2 × 0.0031 ≈ <strong>112 in/min</strong> (Amana rounds to 110 in/min, ≈ 2,800 mm/min).</li><li>Same bit, same RPM, at 50 in/min: chip load = 50 ÷ (18,000 × 2) ≈ <strong>0.0014 in</strong>, less than half. The tool rubs and heats: <strong>burning</strong>.</li><li>At 2 × D depth, Amana and Onsrud recommend cutting feed (or chip load) by <strong>25%</strong>; at 3 × D, by <strong>50%</strong>.</li></ul></aside>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p>Burn marks on wood almost always mean a feed too <strong>slow</strong> for the RPM, or a dull bit, not a feed too fast. Before lowering RPM, raise the feed. See <a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a> and chip thinning at light stepover in <a href="/en/guides/milling-troubleshooting-chatter/">Milling troubleshooting</a>.</p></aside>
+<h2 id="module-5-z-zero-and-through-cuts" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Z zero and through cuts</h2>
+<ul><li>For <strong>engraving</strong> or a pocket: Z zero on the <strong>top of the part</strong>.</li><li>For a <strong>through cut</strong> in a panel of variable thickness: Z zero on the <strong>top of the spoilboard</strong> (in <code>G55</code>, for example) and depth a few tenths below zero. The panel’s real thickness no longer matters.</li><li>Set Z zero on the <strong>same surface</strong> chosen in CAM.</li></ul>
+<h2 id="module-6-aluminium-on-a-router" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Module 6 — Aluminium on a router</h2>
+<p>Possible with: a 1- or 2-flute aluminium bit, shallow depth or reduced engagement (adaptive toolpath), mist or air, and a rigid machine. Start cautiously and listen. See <a href="/en/guides/aluminum-5052-6061-6063/">Aluminum: 5052, 6061, 6063</a>.</p>
+<h2 id="common-mistakes" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Z zero on top of a variable panel for a through cut</td><td>Incomplete cut or spoilboard gouged</td><td>Zero on the spoilboard</td></tr>
+<tr><td>Sharp inside corners drawn</td><td>The bit leaves its radius</td><td>Radii in the drawing; see <a href="/en/guides/dxf-best-practices/">DXF best practices</a></td></tr>
+<tr><td>No tabs</td><td>Parts shift and get cut into</td><td>Tabs or onion skin</td></tr>
+<tr><td>Feed too slow</td><td>Burning, worn bit</td><td>Feed = RPM × flutes × chip load</td></tr>
+<tr><td>Fine dust with no extraction</td><td>Health, fire risk</td><td>Extraction running; see <a href="/en/guides/cnc-shop-safety/">Safety and CNESST</a></td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="8"><span class="c-mod-n">Module 8</span>Checklist</h2>
+<ul class="checklist"><li>Spoilboard surfaced and parallel to the axes</li><li>Bit suited (up-cut, down-cut, compression, O-flute, V) to material and cut</li><li>Feed calculated from the bit maker’s chip load, reduced at deep cuts</li><li>Part held (vacuum, clamps, screws, tape) away from the toolpath; tabs in CAM</li><li>Z zero in the right place (spoilboard top for a through cut)</li><li>Dust extraction running</li><li>Safety glasses</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Upcut: good evacuation, torn top; downcut: clean top; compression: both faces clean.</li><li>Chain: design and toolpaths → G-code sender → origin and tools.</li><li>A chip load that’s too light burns wood: raise the feed before lowering rpm.</li><li>Feed = RPM × flutes × chip load; cut it 25% at 2 × D depth, 50% at 3 × D (Amana).</li><li>Through cut: Z zero on the spoilboard, not on the panel.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">4 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Which bit for a clean melamine top at shallow depth?</legend><label class="c-opt"><input type="radio" name="cnc-router-q1" value="1" data-ok><span>Downcut</span></label><label class="c-opt"><input type="radio" name="cnc-router-q1" value="0"><span>Upcut</span></label><label class="c-opt"><input type="radio" name="cnc-router-q1" value="2"><span>Single-flute upcut</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Downcut</strong> The downcut pushes fibres down.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>The wood is burning. First move?</legend><label class="c-opt"><input type="radio" name="cnc-router-q2" value="1"><span>Lower the feed</span></label><label class="c-opt"><input type="radio" name="cnc-router-q2" value="2"><span>Add a finishing pass</span></label><label class="c-opt"><input type="radio" name="cnc-router-q2" value="0" data-ok><span>Raise the chip load (more feed)</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Raise the chip load (more feed)</strong> A chip that’s too thin rubs and heats.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Two-sided veneered panel, through cut. Which bit?</legend><label class="c-opt"><input type="radio" name="cnc-router-q3" value="0"><span>Upcut</span></label><label class="c-opt"><input type="radio" name="cnc-router-q3" value="2" data-ok><span>Compression</span></label><label class="c-opt"><input type="radio" name="cnc-router-q3" value="1"><span>Downcut</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Compression</strong> It compresses both faces toward the centre.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>2-flute bit at 18,000 RPM, 0.0031 in chip load. Feed?</legend><label class="c-opt"><input type="radio" name="cnc-router-q4" value="2"><span>310 in/min</span></label><label class="c-opt"><input type="radio" name="cnc-router-q4" value="0"><span>56 in/min</span></label><label class="c-opt"><input type="radio" name="cnc-router-q4" value="1" data-ok><span>About 112 in/min</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>About 112 in/min</strong> 18,000 × 2 × 0.0031 ≈ 112 in/min.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="can-a-router-cut-steel">Can a router cut steel?</h3>
-<p>Not as a normal mode of work. For steel, look at plasma, laser, waterjet or a mill.</p>
+<p>Not as normal work. For steel, look at plasma, laser, waterjet or a mill.</p>
 <h3 id="vacuum-table-or-clamps">Vacuum table or clamps?</h3>
-<p>Vacuum for repetitive panels; clamps for one-off thick parts. Many shops combine both.</p>
-<section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.vectric.com/products/vcarve/" class="ext" rel="noopener">Vectric — VCarve</a>, consulted November 26, 2026.</li><li><a href="https://www.harveyperformance.com/in-the-loupe/combat-chip-thinning/" class="ext" rel="noopener">Harvey Performance — Chip thinning</a>.</li><li><a href="https://github.com/gnea/grbl/wiki" class="ext" rel="noopener">grbl — Wiki</a>.</li></ul></section>
+<p>Vacuum for repetitive panels; clamps for single, thick parts. Many shops combine both.</p>
+<h3 id="my-max-rpm-is-12-000-not-18-000-what-now">My max RPM is 12,000, not 18,000. What now?</h3>
+<p>Keep the same chip load and recalculate the feed: 12,000 × 2 × 0.0031 ≈ 74 in/min for the example above.</p>
+<section class="shops"><h2 id="quebec-shops">Quebec shops offering this service</h2><ul class="shop-grid"><li class="shop"><div class="shop-h"><strong>Amicx</strong></div><p class="shop-city">Boucherville, QC</p><p class="shop-d">CNC routing plus CO2 laser cutting/engraving of plastics and wood; prototypes and runs.</p><a class="shop-link" href="https://amicx.ca/fr/service/decoupage-cnc/" rel="noopener" target="_blank">amicx.ca <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>LaDécoupe</strong></div><p class="shop-city">Saint-Prosper, QC</p><p class="shop-d">Waterjet cutting (6 × 10 ft) and CNC cutting of plastics, wood and aluminum.</p><a class="shop-link" href="https://ladecoupeinc.com/nos-services/" rel="noopener" target="_blank">ladecoupeinc.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>Plastiver</strong></div><p class="shop-city">Québec, QC</p><p class="shop-d">Waterjet cutting (OMAX) and CNC cutting/engraving.</p><a class="shop-link" href="https://www.plastiver.com/decoupe-cnc" rel="noopener" target="_blank">plastiver.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>uMake</strong></div><p class="shop-city">Montréal, QC</p><p class="shop-d">Online factory: laser, waterjet, CNC routing and bending with instant quotes.</p><a class="shop-link" href="https://www.umake.ca/fr/cnc-routeur-quebec" rel="noopener" target="_blank">umake.ca <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li></ul><p class="shop-note">Shops are listed free of charge and in no order of preference (alphabetical). Services checked on each shop’s official website on November 26, 2026; confirm capacity and lead time before ordering.</p></section><section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Bits and chip loads we use by material.</li><li>Preferred workholding (vacuum, clamps, tape).</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://www.amanatool.com/pub/media/productattachments/Solid-Carbide-and-Carbide-Tipped-Straight-Plunge-Speed-Chart.pdf" class="ext" rel="noopener">Amana Tool — Solid carbide straight plunge router bits, speed chart (PDF)</a>: 18,000 RPM, chip loads by material, formulas. Consulted November 28, 2026.</li><li><a href="https://www.amanatool.com/pub/media/productattachments/Spektra-Spiral-Ball-Nose-Speed-Chart-v11.pdf" class="ext" rel="noopener">Amana Tool — Spektra spiral ball nose speed chart (PDF)</a>: feed reduction at 2 × D and 3 × D.</li><li><a href="https://onsrud.com/images/Soft%20Wood.pdf" class="ext" rel="noopener">Onsrud — Data recommendations, softwood (PDF)</a>: chip-load formulas, 25% reduction at 2 × D and 50% at 3 × D. Consulted November 28, 2026.</li><li><a href="https://www.vectric.com/products/vcarve/" class="ext" rel="noopener">Vectric — VCarve</a>, consulted November 28, 2026.</li><li><a href="https://www.harveyperformance.com/in-the-loupe/combat-chip-thinning/" class="ext" rel="noopener">Harvey Performance — How to combat chip thinning</a>.</li><li><a href="https://github.com/gnea/grbl/wiki" class="ext" rel="noopener">grbl — Wiki</a>.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Path"><span class="c-pn c-empty"></span><a class="c-pn c-next" href="/en/guides/vectric-vcarve-aspire/" rel="next"><span>Next lesson →</span><strong>Vectric VCarve / Aspire</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/feeds-and-speeds/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Intermediate · 3 min read</span><strong>Feeds and speeds: the formulas, the method, and where the numbers come from</strong><span class="card-desc">Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.</span></a><a class="gcard" href="/en/guides/vectric-vcarve-aspire/" data-hub="software"><span class="card-meta">Software · router CAM · Beginner · 3 min read</span><strong>Vectric VCarve and Aspire: picking the edition and getting router toolpaths right</strong><span class="card-desc">VCarve Desktop, VCarve Pro or Aspire: what sets them apart (job size, 3D), job setup, profile, pocket and V-carving toolpaths, and choosing the post for your router.</span></a><a class="gcard" href="/en/guides/ugs-grbl/" data-hub="software"><span class="card-meta">Open source · control · Beginner · 3 min read</span><strong>UGS and grbl: connect, set up and run a job on a small CNC router</strong><span class="card-desc">Universal Gcode Sender with grbl or grblHAL: connecting, setup wizard, $$ settings, homing, jogging, work zero, probing and sending the program.</span></a><a class="gcard" href="/en/guides/work-offsets-g54/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Beginner · 3 min read</span><strong>Work offsets (G54–G59) and tool lengths, without mistakes</strong><span class="card-desc">Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/feeds-and-speeds/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Intermediate · 7 min read</span><strong>Feeds and speeds: the formulas, the method, and where the numbers come from</strong><span class="card-desc">Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.</span></a><a class="gcard" href="/en/guides/vectric-vcarve-aspire/" data-hub="software"><span class="card-meta">Software · router CAM · Beginner · 6 min read</span><strong>Vectric VCarve and Aspire: picking the edition and getting router toolpaths right</strong><span class="card-desc">VCarve Desktop, VCarve Pro or Aspire: what sets them apart (job size, 3D), job setup, profile, pocket and V-carving toolpaths, and choosing the post for your router.</span></a><a class="gcard" href="/en/guides/ugs-grbl/" data-hub="software"><span class="card-meta">Open source · control · Beginner · 6 min read</span><strong>UGS and grbl: connect, set up and run a job on a small CNC router</strong><span class="card-desc">Universal Gcode Sender with grbl or grblHAL: connecting, setup wizard, $$ settings, homing, jogging, work zero, probing and sending the program.</span></a><a class="gcard" href="/en/guides/work-offsets-g54/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Beginner · 6 min read</span><strong>Work offsets (G54–G59) and tool lengths, without mistakes</strong><span class="card-desc">Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CNC router: wood, plastics and aluminum, from workholding to the first file", "description": "How a CNC router works, choosing bits, holding the work (vacuum table, spoilboard, clamps), setting zero, computing chip load and avoiding burns and moving parts.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/cnc-router/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/cnc-router/", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["router", "cnc router", "wood", "aluminum", "plastics", "spoilboard", "vacuum table", "vectric", "ugs", "grbl", "chip load"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a router cut steel?", "acceptedAnswer": {"@type": "Answer", "text": "Not as a normal mode of work. For steel, look at plasma, laser, waterjet or a mill."}}, {"@type": "Question", "name": "Vacuum table or clamps?", "acceptedAnswer": {"@type": "Answer", "text": "Vacuum for repetitive panels; clamps for one-off thick parts. Many shops combine both."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CNC router: wood, plastics and aluminum, from workholding to the first file", "description": "How a CNC router works, choosing bits, holding the work (vacuum table, spoilboard, clamps), setting zero, computing chip load and avoiding burns and moving parts.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/cnc-router/", "mainEntityOfPage": "https://coupefab.ca/en/guides/cnc-router/", "proficiencyLevel": "Beginner", "educationalLevel": "Beginner", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — The typical chain", "Module 2 — Choosing the bit", "Module 3 — Holding the part", "Module 4 — Chip load, feed and burning", "Module 5 — Z zero and through cuts"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["router", "cnc router", "wood", "aluminum", "plastics", "spoilboard", "vacuum table", "vectric", "ugs", "grbl", "chip load"], "isPartOf": {"@type": "Course", "name": "CNC router: wood and plastics", "url": "https://coupefab.ca/en/guides/paths/cnc-router-wood-plastics/", "description": "The router, VCarve/Aspire, Grbl and UGS, feeds and speeds by chip load, and how to stop tear-out.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a router cut steel?", "acceptedAnswer": {"@type": "Answer", "text": "Not as normal work. For steel, look at plasma, laser, waterjet or a mill."}}, {"@type": "Question", "name": "Vacuum table or clamps?", "acceptedAnswer": {"@type": "Answer", "text": "Vacuum for repetitive panels; clamps for single, thick parts. Many shops combine both."}}, {"@type": "Question", "name": "My max RPM is 12,000, not 18,000. What now?", "acceptedAnswer": {"@type": "Answer", "text": "Keep the same chip load and recalculate the feed: 12,000 × 2 × 0.0031 ≈ 74 in/min for the example above."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -183,27 +237,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/routeur-cnc/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/cnc-router/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
