@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entretien préventif : calendrier pour centre d’usinage, plasma et laser fibre — CoupeFab</title>
+<meta name="description" content="Quoi vérifier chaque jour, chaque semaine, chaque mois, aux six mois et chaque année sur un centre d’usinage Haas, une source plasma Powermax et une tête laser fibre, d’après les calendriers publiés par les fabricants.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/guides/entretien-preventif-cnc-plasma-laser/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/entretien-preventif-cnc-plasma-laser/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/preventive-maintenance-cnc-plasma-laser/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/entretien-preventif-cnc-plasma-laser/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Entretien préventif : calendrier pour centre d’usinage, plasma et laser fibre — CoupeFab">
+<meta property="og:description" content="Quoi vérifier chaque jour, chaque semaine, chaque mois, aux six mois et chaque année sur un centre d’usinage Haas, une source plasma Powermax et une tête laser fibre, d’après les calendriers publiés par les fabricants.">
+<meta property="og:url" content="https://coupefab.ca/guides/entretien-preventif-cnc-plasma-laser/">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — guides CNC et prix des tôles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-fr.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="fr" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/" aria-label="CoupeFab — Accueil"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Navigation principale">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/guides/logiciels/">Par logiciel</a></p>
+            <ul class="mega-list two"><li><a href="/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/guides/debuter-sheetcam/">SheetCam</a></li><li><a href="/guides/solidworks-tolerie-dxf/">SOLIDWORKS tôlerie</a></li><li><a href="/guides/autocad-nettoyer-dxf/">AutoCAD (DXF)</a></li><li><a href="/guides/fusion-fao-debuter/">Fusion (FAO)</a></li><li><a href="/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/guides/bricscad-dxf/">BricsCAD → DXF</a></li><li><a href="/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/guides/inventor-tolerie-cam/">Inventor</a></li><li><a href="/guides/mastercam-parcours-2d-dynamic/">Mastercam 2D</a></li><li><a href="/guides/mastercam-post-tour/">Mastercam post et tour</a></li><li><a href="/guides/camworks-fao-solidworks/">CAMWorks</a></li><li><a href="/guides/fusion-plasma-post-par-table/">Fusion plasma : posts par table</a></li><li><a href="/guides/esprit-cam-multitache/">ESPRIT CAM</a></li><li><a href="/guides/onshape-tolerie-cam/">Onshape</a></li><li><a href="/guides/solidworks-mises-en-plan-cam/">SOLIDWORKS CAM et mises en plan</a></li><li><a href="/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/guides/gibbscam-fao/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/guides/logiciels/">Tous les logiciels →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/guides/procedes/">Par procédé</a></p>
+            <ul class="mega-list"><li><a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a></li><li><a href="/guides/laser-fibre/">Laser fibre</a></li><li><a href="/guides/jet-d-eau/">Jet d’eau</a></li><li><a href="/guides/routeur-cnc/">Routeur CNC</a></li><li><a href="/guides/fraiseuse-cnc/">Fraiseuse CNC</a></li><li><a href="/guides/tour-cnc/">Tour CNC</a></li><li><a href="/guides/presse-plieuse/">Presse plieuse</a></li><li><a href="/guides/fraiseuse-tour-conventionnels/">Fraiseuse et tour conventionnels</a></li><li><a href="/guides/plasma-biseau-chanfrein/">Plasma biseau (chanfrein)</a></li><li><a href="/guides/oxycoupage/">Oxycoupage</a></li><li><a href="/guides/electroerosion-fil-enfoncage/">Électroérosion (fil et enfonçage)</a></li><li><a href="/guides/usinage-5-axes/">Usinage 5 axes</a></li><li><a href="/guides/tour-fraiseur-decolleteuse-suisse/">Tour-fraiseur et décolleteuse suisse</a></li><li><a href="/guides/preparation-soudure-chanfrein/">Préparation de soudure</a></li><li><a href="/guides/ebavurage-finition/">Ébavurage et finition</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/guides/fondamentaux/">Par sujet</a></p>
+            <ul class="mega-list"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li><li><a href="/guides/avances-vitesses/">Avances et vitesses</a></li><li><a href="/guides/kerf-qualite-coupe/">Kerf et qualité de coupe</a></li><li><a href="/guides/pliage-k-factor/">Pliage : K-factor et déduction</a></li><li><a href="/guides/nuances-metaux/">Grades de métaux</a></li><li><a href="/guides/dxf-bonnes-pratiques/">DXF : bonnes pratiques</a></li><li class="more"><a href="/guides/fondamentaux/">Fondamentaux CNC →</a></li><li class="more"><a href="/guides/materiaux/">Matériaux, grades et alliages →</a></li><li class="more"><a href="/guides/depannage/">Dépannage →</a></li><li class="more"><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation →</a></li><li class="more"><a href="/codes-erreur/">Codes d’erreur et alarmes →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/prix/">
+              <span class="feature-k">Outil</span>
+              <strong>Prix des tôles</strong>
+              <span>Tôle, plaque, barre et tube : prix publiés chez les fournisseurs qui livrent au Québec, mis à jour chaque jour ouvrable.</span>
+            </a>
+            <a class="feature-card" href="/outils/calculateur-liquide-de-coupe/">
+              <span class="feature-k">Outil</span>
+              <strong>Calculateur de liquide de coupe</strong>
+              <span>Concentré, eau et réfractomètre pour votre machine</span>
+            </a>
+            <a class="mega-allguides" href="/guides/">Tous les guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/prix/"><span class="nav-short">Prix des métaux</span><span class="nav-full">Prix des métaux</span></a></li>
+    <li><a class="nav-link" href="/occasions/"><span class="nav-short">Occasions</span><span class="nav-full">Occasions</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/pieces/">Pièces</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outillage/">Outillage</a></li>
+    <li><a class="nav-link" href="/fournisseurs/">Fournisseurs</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outils/">Outils</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">Plus<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/pieces/">Pièces</a></li>
+          <li><a href="/outillage/">Outillage</a></li>
+          <li><a href="/outils/">Outils</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Rechercher</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Langue">
+        <a href="/guides/entretien-preventif-cnc-plasma-laser/" hreflang="fr-CA" lang="fr-CA" aria-current="true">FR</a><a href="/en/guides/preventive-maintenance-cnc-plasma-laser/" hreflang="en-CA" lang="en-CA">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/infolettre/">Infolettre</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Rechercher">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Rechercher un guide (ex. SheetCam, K-factor, scories)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Fermer</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>Aucun guide trouvé. Essayez un autre mot (logiciel, procédé, matériau).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="preventive-maintenance" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li><li aria-current="page">Entretien préventif</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://coupefab.ca/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/guides/"}, {"@type": "ListItem", "position": 3, "name": "Atelier : sécurité, soumissions, métrologie, formation", "item": "https://coupefab.ca/guides/atelier/"}, {"@type": "ListItem", "position": 4, "name": "Entretien préventif"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/guides/parcours/gerer-entretenir-atelier/">Parcours · Gérer et entretenir l’atelier</a><span class="c-lesson-n">Leçon 2 de 9</span></p>
+        <p class="kicker">Atelier · entretien</p>
+        <h1>Entretien préventif : calendrier pour centre d’usinage, plasma et laser fibre</h1>
+        <p class="guide-lede">Quoi vérifier chaque jour, chaque semaine, chaque mois, aux six mois et chaque année sur un centre d’usinage Haas, une source plasma Powermax et une tête laser fibre, d’après les calendriers publiés par les fabricants.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Débutant</li><li>9 min</li><li>7 modules</li><li>Quiz · 5</li><li>Point de vue : mécanicien d’atelier</li></ul>
+        <p class="c-rev">Révisé le <time datetime="2026-11-28">28 novembre 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="Ce que vous allez apprendre">
+        <p class="c-card-h">Ce que vous allez apprendre</p>
+        <ul class="c-learn"><li>Module 1 — Centre d’usinage (Haas VMC)</li><li>Module 2 — Source plasma (Hypertherm Powermax SYNC)</li><li>Module 3 — Tête laser fibre (exemple Raytools BM110)</li><li>Module 4 — Exemple : quand le registre parle</li><li>Module 5 — Mettre en place un registre simple</li></ul>
+        <p class="c-card-h">Compétences</p>
+        <ul class="c-skills"><li>entretien</li><li>maintenance</li><li>preventive maintenance</li><li>calendrier</li><li>schedule</li><li>haas</li></ul>
+        <p class="c-card-h">Préalables</p>
+        <ul class="c-pre"><li><a href="/guides/cadenassage-machines-cnc/">Cadenassage (CNESST)</a></li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="Sur cette page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">Sur cette page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % lu · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-centre-d-usinage-haas-vmc" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Centre d’usinage (Haas VMC)</span></a></li><li><a href="#module-2-source-plasma-hypertherm-powermax-sync" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Source plasma (Hypertherm Powermax SYNC)</span></a></li><li><a href="#module-3-tete-laser-fibre-exemple-raytools-bm110" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Tête laser fibre (exemple Raytools BM110)</span></a></li><li><a href="#module-4-exemple-quand-le-registre-parle" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Exemple : quand le registre parle</span></a></li><li><a href="#module-5-mettre-en-place-un-registre-simple" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Mettre en place un registre simple</span></a></li><li><a href="#liste-de-verification" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Liste de vérification</span></a></li><li><a href="#erreurs-frequentes" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Erreurs fréquentes</span></a></li></ol><p class="c-toc-app">Annexes</p><ol class="c-toc-apps"><li><a href="#a-retenir"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À retenir</span></a></li><li><a href="#verifiez-vos-acquis"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Vérifiez vos acquis</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#a-valider-en-atelier-michael"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À valider en atelier (Michaël)</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="Le mot du mécanicien"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>Le mot du mécanicien</p><p class="c-voice-t">Une machine qui casse en pleine commande coûte toujours plus cher que l’heure d’entretien sautée. Le calendrier du fabricant se suit chaque jour, chaque semaine et chaque mois, et chaque tâche se note. C’est le registre qui permet de voir une usure avant la panne.</p><div class="c-floor"><p class="c-floor-h">Sur le plancher</p><ul><li>Une liste plastifiée sur la machine, cochée et datée, vaut mieux qu’un logiciel que personne n’ouvre.</li><li>Notez les bruits et les fuites dès qu’ils apparaissent : ce sont les premiers signes.</li></ul></div></section>
+<p>La plupart des alarmes « mystérieuses » viennent d’un entretien sauté : réservoir de lubrification vide, filtre d’armoire bouché, air humide dans la source plasma, vitre de protection sale sur la tête laser. Ce guide reprend les <strong>calendriers publiés par les fabricants</strong> et les regroupe par fréquence. Le manuel de la machine a toujours le dernier mot. Un exemple chiffré montre comment un registre d’entretien signale un problème tôt.</p>
+<aside class="callout callout-warn"><p class="callout-label">Attention</p><p>Avant tout entretien dans la zone dangereuse d’une machine : cadenassage ou méthode équivalente (voir <a href="/guides/cadenassage-machines-cnc/">Cadenassage (CNESST)</a>).</p></aside>
+<h2 id="module-1-centre-d-usinage-haas-vmc" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Centre d’usinage (Haas VMC)</h2>
+<p>Haas publie un calendrier d’entretien pour ses centres d’usinage verticaux (document RD0080). En voici l’essentiel, regroupé par fréquence :</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Fréquence</th><th>Point d’entretien (Haas)</th></tr></thead><tbody>
+<tr><td>Chaque jour</td><td>Inspecter les vitres de l’enceinte (dommages) ; vérifier le fonctionnement du verrouillage de porte</td></tr>
+<tr><td>Chaque semaine</td><td>Enlever les copeaux du changeur d’outil ; vérifier le niveau et la <strong>concentration</strong> du liquide de coupe (registre) ; vérifier la pression du régulateur d’air de la broche</td></tr>
+<tr><td>Chaque mois</td><td>Niveau du réservoir de lubrification des axes ; niveau du réservoir de lubrification de broche ; nettoyer les évents et filtres d’air du variateur (armoire électrique) ; inspecter et lubrifier les soufflets/capots de glissières ; pression de l’équilibreur (contrepoids) ; niveau d’huile de la boîte de vitesses</td></tr>
+<tr><td>Aux six mois</td><td>Test de lubrification des axes et de la broche ; inspecter les boyaux (fissures) ; vider et nettoyer complètement le bac et remplacer le liquide de coupe ; nettoyer le filtre du liquide de coupe ; vérifier piles et étalonnage du palpeur</td></tr>
+<tr><td>Chaque année</td><td>Graisser les cames du changeur d’outil (SMTC) ; remplacer l’huile de la boîte de vitesses ; nettoyer l’électrovanne de purge d’air ; mesurer la force de la barre de tirage (<em>drawbar</em>)</td></tr>
+<tr><td>Au besoin</td><td>Nettoyer et lubrifier le cône de broche ; graisser les tirettes (<em>pull studs</em>) ; nettoyer le tamis du liquide de coupe</td></tr>
+</tbody></table></div>
+<aside class="callout callout-tip"><p class="callout-label">Astuce d’atelier</p><p>Une alarme de lubrification ou de basse pression d’air sur Haas pointe souvent vers un point de cette liste. Le numéro se cherche dans la <a href="/codes-erreur/?b=haas">recherche de codes d’erreur</a>.</p></aside>
+<p>Les autres fabricants (Fanuc-based, Doosan, Okuma, Mazak…) publient des calendriers semblables dans le manuel d’entretien de la machine : ce sont eux qui s’appliquent, les intervalles diffèrent.</p>
+<h2 id="module-2-source-plasma-hypertherm-powermax-sync" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Source plasma (Hypertherm Powermax SYNC)</h2>
+<p>Le manuel de l’opérateur des Powermax65/85/105 SYNC (810470) donne ces tâches régulières :</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Fréquence</th><th>Point d’entretien (Hypertherm)</th></tr></thead><tbody>
+<tr><td>À chaque utilisation</td><td>Lire les voyants de la source et corriger tout défaut (voir les codes) ; examiner la cartouche : bien installée, usure</td></tr>
+<tr><td>À chaque changement de cartouche ou chaque semaine (le plus fréquent des deux)</td><td>Tester le <strong>commutateur de verrouillage de la torche</strong> : verrouillé, la torche ne doit pas s’allumer ; déverrouillé, elle doit s’allumer (torche machine : commande START/STOP depuis la CNC)</td></tr>
+<tr><td>Aux trois mois</td><td>Examiner le cordon et la fiche d’alimentation ; les étiquettes ; la gâchette (torche manuelle) ; le corps de torche (fissures, fils exposés) ; le faisceau de torche</td></tr>
+<tr><td>Régulièrement</td><td>Bol et élément du <strong>filtre à air</strong> : sans huile ni saleté, joint torique en bon état ; remplacer l’élément quand il est sale, surtout en milieu poussiéreux, chaud ou humide</td></tr>
+</tbody></table></div>
+<p>Hypertherm insiste sur un <strong>air propre et sec</strong> : l’huile, l’eau et la saleté endommagent les composants internes et réduisent la qualité de coupe et la durée des consommables. Une matière jaune dans le bol indique souvent de l’huile dans la conduite d’air.</p>
+<aside class="callout callout-warn"><p class="callout-label">Attention</p><p>Gants isolants pour changer les cartouches (chaudes, et risque de choc si la source est sous tension et la torche non verrouillée). Torches à allumage instantané : source hors tension <strong>ou</strong> commutateur en position verrouillée avant le changement.</p></aside>
+<h2 id="module-3-tete-laser-fibre-exemple-raytools-bm110" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Tête laser fibre (exemple Raytools BM110)</h2>
+<p>Le manuel de la tête Raytools BM110 recommande :</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Fréquence</th><th>Point d’entretien (Raytools)</th></tr></thead><tbody>
+<tr><td>Chaque semaine</td><td>Nettoyer la <strong>vitre de protection</strong> (<em>cover glass</em>)</td></tr>
+<tr><td>Aux 2 à 3 mois</td><td>Nettoyer les lentilles de collimation et de focalisation</td></tr>
+</tbody></table></div>
+<p>Outils indiqués par Raytools : gants ou doigtiers antipoussière, coton-tige en polyester, éthanol absolu, poire à air (air comprimé pur). Le manuel signale aussi que les impuretés du gaz de coupe (hydrocarbures, vapeur d’eau) peuvent endommager la lentille et faire varier la puissance. Sur un laser de production, on inspecte la vitre bien plus souvent (souvent à chaque quart) : c’est une pratique d’atelier, pas une exigence du manuel.</p>
+<h2 id="module-4-exemple-quand-le-registre-parle" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Exemple : quand le registre parle</h2>
+<aside class="callout callout-example"><p class="callout-label">Exemple résolu</p><p><strong>Réservoir de lubrification des axes d’un centre d’usinage</strong> (valeurs illustratives ; la consommation normale vient du registre de la machine).</p>
+<ul><li>Registre des six derniers mois : environ <strong>0,5 L par mois</strong>, vérifié au contrôle mensuel du calendrier Haas.</li><li>Ce mois-ci : <strong>1,5 L en 2 semaines</strong>, soit l’équivalent de 3 L par mois, <strong>6 fois</strong> la consommation normale.</li><li>Conclusion : on ne se contente pas de remplir. On cherche une fuite, un boyau fissuré (point du contrôle aux six mois) ou un réglage de pompe modifié.</li><li>Même logique pour la tête laser Raytools BM110 : vitre de protection chaque semaine (52 nettoyages par an) et lentilles aux 2 à 3 mois (4 à 6 par an). Une vitre qui se salit plus vite que d’habitude signale souvent un gaz ou un air contaminé.</li></ul></aside>
+<h2 id="module-5-mettre-en-place-un-registre-simple" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Mettre en place un registre simple</h2>
+<ol class="steps"><li><strong>Une fiche par machine</strong>, affichée près de la commande : tâche, fréquence, initiales, date.</li><li><strong>Lier aux alarmes</strong> : quand une alarme revient, noter la date dans la même fiche ; on voit vite si c’est un entretien en retard.</li><li><strong>Stock minimal</strong> : filtres, huile de lubrification, cartouches ou consommables, vitres de protection.</li><li><strong>Réviser</strong> les intervalles après six mois selon l’usage réel (matériaux poussiéreux, deux quarts, etc.).</li></ol>
+<h2 id="liste-de-verification" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Liste de vérification</h2>
+<ul class="checklist"><li>Calendrier du fabricant téléchargé pour chaque machine</li><li>Fiche d’entretien affichée et tenue à jour</li><li>Niveaux de lubrification vérifiés chaque mois (ou selon le manuel)</li><li>Concentration du liquide de coupe mesurée chaque semaine</li><li>Filtre d’air de la source plasma inspecté</li><li>Vitre de protection laser nettoyée selon le manuel</li><li>Pièces d’usure en stock</li></ul>
+<h2 id="erreurs-frequentes" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Erreurs fréquentes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Erreur</th><th>Conséquence</th><th>Correction</th></tr></thead><tbody>
+<tr><td>Remplir le réservoir de lubrification sans chercher pourquoi il se vide vite</td><td>Fuite ou boyau fissuré non trouvé</td><td>Comparer au registre ; chercher la fuite</td></tr>
+<tr><td>Ignorer la concentration du liquide de coupe</td><td>Corrosion, odeur, mauvaise durée d’outil (voir <a href="/guides/arrosage-fluides-de-coupe/">Arrosage et fluides de coupe</a>)</td><td>Réfractomètre chaque semaine</td></tr>
+<tr><td>Air comprimé non filtré vers la source plasma</td><td>Consommables usés vite, défauts de pression</td><td>Filtre et sécheur, bol inspecté</td></tr>
+<tr><td>Nettoyer une lentille avec un chiffon ordinaire</td><td>Rayures, lentille à remplacer</td><td>Coton-tige polyester et éthanol absolu, selon le manuel</td></tr>
+</tbody></table></div>
+<section class="c-key" aria-labelledby="a-retenir"><h2 id="a-retenir">À retenir</h2><ul><li>Cadenassage ou méthode équivalente avant tout entretien dans la zone dangereuse.</li><li>Suivez les fréquences du fabricant (exemple Haas : chaque jour, semaine, mois, six mois).</li><li>Vérifiez la concentration du liquide de coupe chaque semaine, pas seulement le niveau.</li><li>Une consommation de lubrifiant qui grimpe (0,5 L par mois devenu 3 L par mois) appelle une recherche de fuite, pas un simple remplissage.</li><li>Hypertherm exige un air propre et sec ; une matière jaune dans le bol du filtre indique souvent de l’huile dans la conduite.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="verifiez-vos-acquis"><h2 id="verifiez-vos-acquis">Vérifiez vos acquis</h2><p class="c-quiz-d">5 questions · corrigé instantané, rien n’est envoyé</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>À quelle fréquence Haas recommande-t-il de vérifier la concentration du liquide de coupe ?</legend><label class="c-opt"><input type="radio" name="preventive-maintenance-q1" value="0"><span>Chaque année</span></label><label class="c-opt"><input type="radio" name="preventive-maintenance-q1" value="2"><span>Jamais</span></label><label class="c-opt"><input type="radio" name="preventive-maintenance-q1" value="1" data-ok><span>Chaque semaine</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Chaque semaine</strong> Avec le niveau, chaque semaine.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Avant de nettoyer le changeur d’outil, que faire ?</legend><label class="c-opt"><input type="radio" name="preventive-maintenance-q2" value="2"><span>Appuyer sur RESET</span></label><label class="c-opt"><input type="radio" name="preventive-maintenance-q2" value="1"><span>Rien, la porte est ouverte</span></label><label class="c-opt"><input type="radio" name="preventive-maintenance-q2" value="0" data-ok><span>Cadenasser ou appliquer une méthode équivalente</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Cadenasser ou appliquer une méthode équivalente</strong> Toute intervention dans la zone dangereuse demande le contrôle des énergies.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Pourquoi tenir un registre d’entretien ?</legend><label class="c-opt"><input type="radio" name="preventive-maintenance-q3" value="0"><span>Pour la décoration</span></label><label class="c-opt"><input type="radio" name="preventive-maintenance-q3" value="2"><span>C’est inutile</span></label><label class="c-opt"><input type="radio" name="preventive-maintenance-q3" value="1" data-ok><span>Pour repérer l’usure avant la panne</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Pour repérer l’usure avant la panne</strong> L’historique montre les tendances.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Le registre montre 0,5 L de lubrifiant d’axes par mois, puis 1,5 L en deux semaines. Que faire ?</legend><label class="c-opt"><input type="radio" name="preventive-maintenance-q4" value="1" data-ok><span>Chercher une fuite, un boyau fissuré ou un réglage de pompe modifié</span></label><label class="c-opt"><input type="radio" name="preventive-maintenance-q4" value="2"><span>Passer à une huile plus épaisse</span></label><label class="c-opt"><input type="radio" name="preventive-maintenance-q4" value="0"><span>Remplir le réservoir et continuer</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Chercher une fuite, un boyau fissuré ou un réglage de pompe modifié</strong> La consommation est six fois la normale (3 L par mois) : il faut trouver la cause avant de remplir.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>Selon le manuel Raytools BM110, à quelle fréquence nettoyer la vitre de protection ?</legend><label class="c-opt"><input type="radio" name="preventive-maintenance-q5" value="0"><span>Chaque année</span></label><label class="c-opt"><input type="radio" name="preventive-maintenance-q5" value="1"><span>Aux 2 à 3 mois</span></label><label class="c-opt"><input type="radio" name="preventive-maintenance-q5" value="2" data-ok><span>Chaque semaine</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Chaque semaine</strong> La vitre de protection se nettoie chaque semaine ; les lentilles de collimation et de focalisation aux 2 à 3 mois.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Vérifier mes réponses</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Recommencer</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="les-intervalles-haas-s-appliquent-ils-a-une-machine-d-une-au">Les intervalles Haas s’appliquent-ils à une machine d’une autre marque ?</h3>
+<p>Non, ils servent d’exemple de ce qu’il faut surveiller. Les intervalles et les produits (huile, graisse) viennent du manuel de la machine.</p>
+<h3 id="faut-il-un-logiciel-de-gmao">Faut-il un logiciel de GMAO ?</h3>
+<p>Pas pour commencer. Une fiche papier ou un tableur bien tenu suffit ; l’important est la régularité.</p>
+<section class="review-box"><h2 id="a-valider-en-atelier-michael">À valider en atelier (Michaël)</h2>
+<ul><li>Les intervalles réellement suivis par machine.</li><li>Les produits (huiles, graisses, filtres) utilisés à l’atelier.</li><li>La consommation de lubrifiant de l’exemple (0,5 L par mois) est illustrative.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://haascnc.com/service/troubleshooting-and-how-to/reference-documents/vmc-maintenance-schedule.html" class="ext" rel="noopener">Haas — VMC Maintenance Schedule (RD0080, rév. C)</a>. Consulté le 28 novembre 2026.</li><li><a href="https://xnet.hypertherm.com/Xnet/library/download/?file=HYP254734" class="ext" rel="noopener">Hypertherm — Powermax65/85/105 SYNC Operator Manual (810470), chapitre 7 « Complete Regular Maintenance Tasks »</a>. Consulté le 28 novembre 2026.</li><li><a href="https://www.empower.cn/uploads/upload/20250208/User%20Manual-BM110_3.3KW%20Auto%20Focus%20Laser%20Cutting%20Head_2023.11.pdf" class="ext" rel="noopener">Raytools — BM110 Auto Focus Laser Cutting Head, User Manual (PDF)</a> : section 5.1 « Cleaning Lens ». Consulté le 28 novembre 2026.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Parcours"><a class="c-pn c-prev" href="/guides/cadenassage-machines-cnc/" rel="prev"><span>← Leçon précédente</span><strong>Cadenassage (CNESST)</strong></a><a class="c-pn c-next" href="/guides/alarme-collision-premiers-gestes/" rel="next"><span>Leçon suivante →</span><strong>Alarme ou collision : premiers gestes</strong></a></nav>
+      <p class="report"><a href="/a-propos/#contact">Une erreur, un ajout ? Écrivez-nous →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Guides connexes</h2><div class="gcards" data-pager="24"><a class="gcard" href="/guides/cadenassage-machines-cnc/" data-hub="shop"><span class="card-meta">Atelier · sécurité · Débutant · 7 min de lecture</span><strong>Cadenassage des machines CNC au Québec : ce que le RSST demande, en clair</strong><span class="card-desc">Quand cadenasser une fraiseuse, un tour, une table plasma, un laser ou une presse plieuse, qui pose son cadenas, ce que doit contenir la fiche de cadenassage et les énergies qu’on oublie (air, hydraulique, gravité). D’après le guide de la CNESST.</span></a><a class="gcard" href="/guides/arrosage-fluides-de-coupe/" data-hub="fundamentals"><span class="card-meta">Fondamentaux · arrosage · Intermédiaire · 6 min de lecture</span><strong>Arrosage et fluides de coupe : émulsion, MQL, haute pression et où viser</strong><span class="card-desc">Les trois rôles du fluide de coupe, les types (émulsion, huile, air, MQL, cryogénie), arrosage dessus ou dessous en tournage, et les plages de pression utiles selon Sandvik Coromant.</span></a><a class="gcard" href="/guides/consommables-plasma-canada/" data-hub="shop"><span class="card-meta">Atelier · plasma · Débutant · 5 min de lecture</span><strong>Consommables plasma : inspection, remplacement et achat au Canada</strong><span class="card-desc">Électrode, buse, anneau de turbulence, bouclier ou cartouche : quand remplacer selon Hypertherm, comment inspecter, et où acheter au Canada — sans prix inventés ni liens d’affiliation.</span></a><a class="gcard" href="/guides/depannage-laser-scories-brulures/" data-hub="troubleshooting"><span class="card-meta">Dépannage · laser fibre · Intermédiaire · 7 min de lecture</span><strong>Dépannage laser fibre : scories, bavures, brûlures et coupe incomplète</strong><span class="card-desc">Symptôme → cause → correctif pour la découpe laser fibre : scories adhérentes, bavure, brûlure des coins, stries, coupe qui ne traverse pas. Buse, centrage, focale, gaz, fenêtre de protection, dans le bon ordre.</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">Un guide par semaine, en français d’abord</p><p>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</p></div>
+    <p><a class="btn" href="/infolettre/">Infolettre →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Entretien préventif : calendrier pour centre d’usinage, plasma et laser fibre", "description": "Quoi vérifier chaque jour, chaque semaine, chaque mois, aux six mois et chaque année sur un centre d’usinage Haas, une source plasma Powermax et une tête laser fibre, d’après les calendriers publiés par les fabricants.", "inLanguage": "fr-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/guides/entretien-preventif-cnc-plasma-laser/", "mainEntityOfPage": "https://coupefab.ca/guides/entretien-preventif-cnc-plasma-laser/", "proficiencyLevel": "Beginner", "educationalLevel": "Débutant", "learningResourceType": "Lesson", "timeRequired": "PT9M", "teaches": ["Module 1 — Centre d’usinage (Haas VMC)", "Module 2 — Source plasma (Hypertherm Powermax SYNC)", "Module 3 — Tête laser fibre (exemple Raytools BM110)", "Module 4 — Exemple : quand le registre parle", "Module 5 — Mettre en place un registre simple"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["entretien", "maintenance", "preventive maintenance", "calendrier", "schedule", "haas", "vmc", "lubrification", "lubrication", "liquide de coupe", "coolant", "filtre à air", "air filter", "powermax", "hypertherm", "laser", "lentille", "cover glass", "vitre de protection", "raytools"], "isPartOf": {"@type": "Course", "name": "Gérer et entretenir l’atelier", "url": "https://coupefab.ca/guides/parcours/gerer-entretenir-atelier/", "description": "Cadenassage, entretien préventif, réaction après une collision, achat de machine, taux horaires, soumissions, formation au Québec et méthodes de travail efficaces.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Entretien préventif : calendrier pour centre d’usinage, plasma et laser fibre", "description": "Quoi vérifier chaque jour, chaque semaine, chaque mois, aux six mois et chaque année sur un centre d’usinage Haas, une source plasma Powermax et une tête laser fibre, d’après les calendriers publiés par les fabricants.", "inLanguage": "fr-CA", "step": [{"@type": "HowToStep", "name": "Une fiche par machine , affichée près de la commande ", "text": "Une fiche par machine , affichée près de la commande : tâche, fréquence, initiales, date."}, {"@type": "HowToStep", "name": "Lier aux alarmes ", "text": "Lier aux alarmes : quand une alarme revient, noter la date dans la même fiche ; on voit vite si c’est un entretien en retard."}, {"@type": "HowToStep", "name": "Stock minimal ", "text": "Stock minimal : filtres, huile de lubrification, cartouches ou consommables, vitres de protection."}, {"@type": "HowToStep", "name": "Réviser les intervalles après six mois selon l’usage réel (matériaux poussiéreux, deux quarts, etc", "text": "Réviser les intervalles après six mois selon l’usage réel (matériaux poussiéreux, deux quarts, etc.)."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Les intervalles Haas s’appliquent-ils à une machine d’une autre marque ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, ils servent d’exemple de ce qu’il faut surveiller. Les intervalles et les produits (huile, graisse) viennent du manuel de la machine."}}, {"@type": "Question", "name": "Faut-il un logiciel de GMAO ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas pour commencer. Une fiche papier ou un tableur bien tenu suffit ; l’important est la régularité."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>La référence francophone de la découpe CNC et de la fabrication métallique : guides vérifiés, prix des tôles comparés, occasions au Québec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/guides/logiciels/">Logiciels CAO / FAO et commandes</a></li>
+        <li><a href="/guides/procedes/">Procédés de coupe et d’usinage</a></li>
+        <li><a href="/guides/fondamentaux/">Fondamentaux CNC</a></li>
+        <li><a href="/guides/materiaux/">Matériaux, grades et alliages</a></li>
+        <li><a href="/guides/depannage/">Dépannage</a></li>
+        <li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li>
+        <li><a href="/codes-erreur/">Codes d’erreur</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explorer</p>
+      <ul>
+        <li><a href="/prix/">Prix des métaux</a></li>
+        <li><a href="/occasions/">Occasions</a></li>
+        <li><a href="/pieces/">Pièces</a></li>
+        <li><a href="/outillage/">Outillage</a></li>
+        <li><a href="/outils/calculateur-liquide-de-coupe/">Calculateur de liquide de coupe</a></li>
+        <li><a href="/fournisseurs/">Fournisseurs</a></li>
+        <li><a href="/outils/">Outils</a></li>
+        <li><a href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        <li><a href="/nouvelles/">Nouvelles</a></li>
+        <li><a href="/infolettre/">Infolettre</a></li>
+        <li><a href="/annoncer/">Annoncer</a></li>
+        <li><a href="/a-propos/">À propos</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Mentions</p>
+      <ul>
+        <li><a href="/divulgation/">Divulgation (aucune affiliation)</a></li>
+        <li><a href="/confidentialite/">Confidentialité (Loi 25)</a></li>
+        <li><a href="/conditions/">Conditions d’utilisation</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Québec, Canada. Aucun lien d’affiliation ni publicité payante. Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre descriptif. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="Navigation de l’app"><a class="cf-tab" href="/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Accueil</span></a><a class="cf-tab" href="/fournisseurs/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Fournisseurs</span></a><a class="cf-tab" href="/prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Prix des métaux</span></a><a class="cf-tab" href="/outils/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Outils</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">Plus</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">Plus</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/ajouter-vos-prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Ajouter vos prix</b><small>Fournisseurs : publiez vos prix gratuitement</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAO/FAO, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/occasions/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Occasions<small>Machines au Québec</small></span></a></li><li><a class="cf-tile" href="/pieces/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Pièces<small>Consommables, pièces</small></span></a></li><li><a class="cf-tile" href="/outillage/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Outillage<small>Fraises, forets, inserts</small></span></a></li><li><a class="cf-tile" href="/nouvelles/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>Nouvelles<small>CNC dans le monde</small></span></a></li><li><a class="cf-tile" href="/codes-erreur/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Codes d’erreur<small>Alarmes Fanuc, Haas…</small></span></a></li><li><a class="cf-tile" href="/outils/calculateur-liquide-de-coupe/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Liquide de coupe<small>Calculateur</small></span></a></li><li><a class="cf-tile" href="/annoncer/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Annoncer<small>Visibilité fournisseurs</small></span></a></li><li><a class="cf-tile" href="/a-propos/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>À propos<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Rechercher<small>Guides et machines</small></span></button></li></ul>
+    <a class="cf-news" href="/infolettre/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Infolettre</b><small>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Langue"><a href="/guides/entretien-preventif-cnc-plasma-laser/" hreflang="fr-CA" lang="fr-CA" aria-current="true">Français</a><a href="/en/guides/preventive-maintenance-cnc-plasma-laser/" hreflang="en-CA" lang="en-CA">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Installer l’app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Installer l’app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Installer l’app</b><span>Plein écran, depuis l’écran d’accueil</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Installer</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Plus tard"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Ajouter CoupeFab à l’écran d’accueil</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Touchez <b>Partager</b> dans la barre de Safari.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choisissez <b>Sur l’écran d’accueil</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Touchez <b>Ajouter</b> : CoupeFab s’ouvre ensuite en plein écran, comme une app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

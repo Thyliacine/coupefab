@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fraiseuse et tour conventionnels : les gestes de base qui font un bon machiniste, même en CNC — CoupeFab</title>
+<meta name="description" content="Aligner la tête et l’étau, prendre une arête, lire un DRO, centrer au mandrin 4 mors, aligner la contre-poupée, fileter au chariot supérieur, et les règles de sécurité qui ne se négocient pas.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/guides/fraiseuse-tour-conventionnels/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/fraiseuse-tour-conventionnels/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/manual-mill-and-lathe/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/fraiseuse-tour-conventionnels/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fraiseuse et tour conventionnels : les gestes de base qui font un bon machiniste, même en CNC — CoupeFab">
+<meta property="og:description" content="Aligner la tête et l’étau, prendre une arête, lire un DRO, centrer au mandrin 4 mors, aligner la contre-poupée, fileter au chariot supérieur, et les règles de sécurité qui ne se négocient pas.">
+<meta property="og:url" content="https://coupefab.ca/guides/fraiseuse-tour-conventionnels/">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — guides CNC et prix des tôles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-fr.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="fr" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/" aria-label="CoupeFab — Accueil"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Navigation principale">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/guides/logiciels/">Par logiciel</a></p>
+            <ul class="mega-list two"><li><a href="/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/guides/debuter-sheetcam/">SheetCam</a></li><li><a href="/guides/solidworks-tolerie-dxf/">SOLIDWORKS tôlerie</a></li><li><a href="/guides/autocad-nettoyer-dxf/">AutoCAD (DXF)</a></li><li><a href="/guides/fusion-fao-debuter/">Fusion (FAO)</a></li><li><a href="/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/guides/bricscad-dxf/">BricsCAD → DXF</a></li><li><a href="/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/guides/inventor-tolerie-cam/">Inventor</a></li><li><a href="/guides/mastercam-parcours-2d-dynamic/">Mastercam 2D</a></li><li><a href="/guides/mastercam-post-tour/">Mastercam post et tour</a></li><li><a href="/guides/camworks-fao-solidworks/">CAMWorks</a></li><li><a href="/guides/fusion-plasma-post-par-table/">Fusion plasma : posts par table</a></li><li><a href="/guides/esprit-cam-multitache/">ESPRIT CAM</a></li><li><a href="/guides/onshape-tolerie-cam/">Onshape</a></li><li><a href="/guides/solidworks-mises-en-plan-cam/">SOLIDWORKS CAM et mises en plan</a></li><li><a href="/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/guides/gibbscam-fao/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/guides/logiciels/">Tous les logiciels →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/guides/procedes/">Par procédé</a></p>
+            <ul class="mega-list"><li><a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a></li><li><a href="/guides/laser-fibre/">Laser fibre</a></li><li><a href="/guides/jet-d-eau/">Jet d’eau</a></li><li><a href="/guides/routeur-cnc/">Routeur CNC</a></li><li><a href="/guides/fraiseuse-cnc/">Fraiseuse CNC</a></li><li><a href="/guides/tour-cnc/">Tour CNC</a></li><li><a href="/guides/presse-plieuse/">Presse plieuse</a></li><li><a href="/guides/fraiseuse-tour-conventionnels/">Fraiseuse et tour conventionnels</a></li><li><a href="/guides/plasma-biseau-chanfrein/">Plasma biseau (chanfrein)</a></li><li><a href="/guides/oxycoupage/">Oxycoupage</a></li><li><a href="/guides/electroerosion-fil-enfoncage/">Électroérosion (fil et enfonçage)</a></li><li><a href="/guides/usinage-5-axes/">Usinage 5 axes</a></li><li><a href="/guides/tour-fraiseur-decolleteuse-suisse/">Tour-fraiseur et décolleteuse suisse</a></li><li><a href="/guides/preparation-soudure-chanfrein/">Préparation de soudure</a></li><li><a href="/guides/ebavurage-finition/">Ébavurage et finition</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/guides/fondamentaux/">Par sujet</a></p>
+            <ul class="mega-list"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li><li><a href="/guides/avances-vitesses/">Avances et vitesses</a></li><li><a href="/guides/kerf-qualite-coupe/">Kerf et qualité de coupe</a></li><li><a href="/guides/pliage-k-factor/">Pliage : K-factor et déduction</a></li><li><a href="/guides/nuances-metaux/">Grades de métaux</a></li><li><a href="/guides/dxf-bonnes-pratiques/">DXF : bonnes pratiques</a></li><li class="more"><a href="/guides/fondamentaux/">Fondamentaux CNC →</a></li><li class="more"><a href="/guides/materiaux/">Matériaux, grades et alliages →</a></li><li class="more"><a href="/guides/depannage/">Dépannage →</a></li><li class="more"><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation →</a></li><li class="more"><a href="/codes-erreur/">Codes d’erreur et alarmes →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/prix/">
+              <span class="feature-k">Outil</span>
+              <strong>Prix des tôles</strong>
+              <span>Tôle, plaque, barre et tube : prix publiés chez les fournisseurs qui livrent au Québec, mis à jour chaque jour ouvrable.</span>
+            </a>
+            <a class="feature-card" href="/outils/calculateur-liquide-de-coupe/">
+              <span class="feature-k">Outil</span>
+              <strong>Calculateur de liquide de coupe</strong>
+              <span>Concentré, eau et réfractomètre pour votre machine</span>
+            </a>
+            <a class="mega-allguides" href="/guides/">Tous les guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/prix/"><span class="nav-short">Prix des métaux</span><span class="nav-full">Prix des métaux</span></a></li>
+    <li><a class="nav-link" href="/occasions/"><span class="nav-short">Occasions</span><span class="nav-full">Occasions</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/pieces/">Pièces</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outillage/">Outillage</a></li>
+    <li><a class="nav-link" href="/fournisseurs/">Fournisseurs</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outils/">Outils</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">Plus<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/pieces/">Pièces</a></li>
+          <li><a href="/outillage/">Outillage</a></li>
+          <li><a href="/outils/">Outils</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Rechercher</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Langue">
+        <a href="/guides/fraiseuse-tour-conventionnels/" hreflang="fr-CA" lang="fr-CA" aria-current="true">FR</a><a href="/en/guides/manual-mill-and-lathe/" hreflang="en-CA" lang="en-CA">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/infolettre/">Infolettre</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Rechercher">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Rechercher un guide (ex. SheetCam, K-factor, scories)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Fermer</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>Aucun guide trouvé. Essayez un autre mot (logiciel, procédé, matériau).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="manual-machining" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/procedes/">Procédés de coupe et d’usinage</a></li><li aria-current="page">Fraiseuse et tour conventionnels</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://coupefab.ca/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/guides/"}, {"@type": "ListItem", "position": 3, "name": "Procédés de coupe et d’usinage", "item": "https://coupefab.ca/guides/procedes/"}, {"@type": "ListItem", "position": 4, "name": "Fraiseuse et tour conventionnels"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/guides/parcours/machiniste-les-bases/">Parcours · Machiniste : les bases</a><span class="c-lesson-n">Leçon 6 de 10</span></p>
+        <p class="kicker">Procédés · usinage conventionnel</p>
+        <h1>Fraiseuse et tour conventionnels : les gestes de base qui font un bon machiniste, même en CNC</h1>
+        <p class="guide-lede">Aligner la tête et l’étau, prendre une arête, lire un DRO, centrer au mandrin 4 mors, aligner la contre-poupée, fileter au chariot supérieur, et les règles de sécurité qui ne se négocient pas.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Débutant</li><li>8 min</li><li>6 modules</li><li>Quiz · 3</li><li>Point de vue : machiniste</li></ul>
+        <p class="c-rev">Révisé le <time datetime="2026-11-28">28 novembre 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="Ce que vous allez apprendre">
+        <p class="c-card-h">Ce que vous allez apprendre</p>
+        <ul class="c-learn"><li>Appliquer les règles de sécurité non négociables au tour et à la fraiseuse</li><li>Aligner la tête et l’étau, prendre une arête et compenser le rayon du chercheur</li><li>Centrer au mandrin 4 mors et aligner la contre-poupée</li><li>Fileter au chariot supérieur et tenir compte du jeu des vis</li></ul>
+        <p class="c-card-h">Compétences</p>
+        <ul class="c-skills"><li>tour conventionnel</li><li>fraiseuse conventionnelle</li><li>Bridgeport</li><li>DRO</li><li>alignement de la tête</li><li>étau</li></ul>
+        <p class="c-card-h">Préalables</p>
+        <ul class="c-pre"><li><a href="/guides/securite-cnc-cnesst/">Sécurité et CNESST</a></li><li><a href="/guides/mesure-controle-pied-a-coulisse-micrometre/">Mesure et contrôle</a></li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="Sur cette page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">Sur cette page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % lu · 6 modules</p><ol class="c-toc-mods"><li><a href="#securite-d-abord" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Sécurité d’abord</span></a></li><li><a href="#la-fraiseuse-preparer-avant-de-couper" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">La fraiseuse : préparer avant de couper</span></a></li><li><a href="#le-tour-centrer-et-aligner" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Le tour : centrer et aligner</span></a></li><li><a href="#fileter-au-tour-conventionnel" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Fileter au tour conventionnel</span></a></li><li><a href="#bien-lire-ses-cadrans" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Bien lire ses cadrans</span></a></li><li><a href="#erreurs-frequentes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Erreurs fréquentes</span></a></li></ol><p class="c-toc-app">Annexes</p><ol class="c-toc-apps"><li><a href="#a-retenir"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À retenir</span></a></li><li><a href="#verifiez-vos-acquis"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Vérifiez vos acquis</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#a-valider-en-atelier-michael"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À valider en atelier (Michaël)</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="Le mot du machiniste"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Le mot du machiniste</p><p class="c-voice-t">La fraiseuse à tête orientable et le tour conventionnel restent la meilleure école. C’est là qu’on apprend à aligner, à centrer, à lire un comparateur et à respecter une machine qui ne pardonne pas. Tout ça sert ensuite devant la CNC.</p><div class="c-floor"><p class="c-floor-h">Sur le plancher</p><ul><li>Revérifiez l’alignement de la tête après l’avoir serrée : le serrage la fait souvent bouger.</li><li>Faites un filet d’essai sur une chute chaque fois que vous changez de pas.</li></ul></div></section>
+<p>On apprend encore le métier sur des machines conventionnelles au DEP, et ce n’est pas par nostalgie. Sur un tour ou une fraiseuse manuelle, on <strong>sent</strong> la coupe : on entend l’outil qui frotte, on voit le copeau changer de couleur, on comprend pourquoi un montage vibre. Ces réflexes-là servent tous les jours devant une CNC. Et pour une pièce unique, une réparation ou une reprise rapide, la conventionnelle est souvent plus rapide que de programmer.</p>
+<h2 id="securite-d-abord" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Sécurité d’abord</h2>
+<aside class="callout callout-warn"><p class="callout-label">Attention</p><p>Règles qui ne se négocient pas, sur un tour comme sur une fraiseuse :</p>
+<ul><li><strong>Jamais de gants</strong>, de manches amples, de bijoux ou de cheveux longs détachés près d’une pièce ou d’un outil en rotation.</li><li><strong>La clé de mandrin ne reste jamais dans le mandrin.</strong> Main sur la clé tant qu’elle y est. Les protecteurs de mandrin modernes empêchent le démarrage si la clé est présente, ou utilisent une clé à ressort.</li><li>Protecteur de mandrin en place et fonctionnel ; arrêt d’urgence accessible.</li><li>Lunettes de sécurité en tout temps ; on enlève les copeaux <strong>machine arrêtée</strong>, au crochet ou à la brosse, jamais à la main ni à l’air comprimé vers soi.</li><li>On ne mesure pas une pièce en rotation.</li></ul></aside>
+<p>Voir aussi <a href="/guides/securite-cnc-cnesst/">Sécurité et CNESST</a> et <a href="/guides/cadenassage-machines-cnc/">Cadenassage (CNESST)</a>.</p>
+<h2 id="la-fraiseuse-preparer-avant-de-couper" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>La fraiseuse : préparer avant de couper</h2>
+<h3 id="aligner-la-tete-tramming">Aligner la tête (tramming)</h3>
+<p>Sur une fraiseuse à tête orientable, la broche doit être perpendiculaire à la table, sinon le surfaçage laisse des marches.</p>
+<ol class="steps"><li>Fixez un comparateur dans la broche avec un bras qui balaie un grand cercle (le plus grand possible).</li><li>Touchez la table (ou une cale rectifiée) à l’avant et à l’arrière, puis à gauche et à droite, en tournant la broche <strong>à la main</strong>.</li><li>Ajustez la tête jusqu’à ce que les lectures soient égales dans les deux sens, puis resserrez et revérifiez : le serrage fait souvent bouger la tête.</li></ol>
+<h3 id="aligner-l-etau">Aligner l’étau</h3>
+<ol class="steps"><li>Comparateur dans la broche, palpeur contre la mâchoire fixe.</li><li>Déplacez la table le long de la mâchoire et notez l’écart d’un bout à l’autre.</li><li>Tapotez l’étau au maillet doux jusqu’à une lecture constante, serrez, revérifiez.</li></ol>
+<aside class="callout callout-tip"><p class="callout-label">Astuce d’atelier</p><p>Vérifiez l’étau à chaque montage important, même s’il « n’a pas bougé ». Ça prend deux minutes et ça évite une pièce hors équerre.</p></aside>
+<h3 id="prendre-une-arete">Prendre une arête</h3>
+<ul><li><strong>Chercheur d’arête mécanique</strong> : broche à basse vitesse (l’ordre de quelques centaines de tr/min selon le fabricant), on approche jusqu’à ce que la pointe « saute ». La position de l’arête est alors au <strong>rayon</strong> du palpeur (lisez le diamètre gravé : par exemple 0,200 po chez Starrett, soit 0,100 po de rayon, ou 6 mm en métrique, soit 3 mm).</li><li><strong>Lecture du DRO</strong> : remettez l’axe à zéro, puis décalez du rayon du palpeur dans le bon sens. Vérifiez le sens : c’est l’erreur classique.</li></ul>
+<h2 id="le-tour-centrer-et-aligner" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Le tour : centrer et aligner</h2>
+<h3 id="mandrin-3-mors-ou-4-mors">Mandrin 3 mors ou 4 mors ?</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mandrin</th><th>Avantage</th><th>Limite</th></tr></thead><tbody>
+<tr><td>3 mors universel</td><td>Rapide : les mors bougent ensemble</td><td>Concentricité limitée par le mandrin ; pièces rondes ou hexagonales</td></tr>
+<tr><td>4 mors indépendants</td><td>Centrage très précis, pièces carrées ou décentrées</td><td>Plus long à régler</td></tr>
+<tr><td>Pince</td><td>Excellente concentricité, petites barres</td><td>Plage de serrage étroite</td></tr>
+</tbody></table></div>
+<h3 id="centrer-au-mandrin-4-mors">Centrer au mandrin 4 mors</h3>
+<ol class="steps"><li>Serrez légèrement les quatre mors, la pièce à peu près au centre.</li><li>Comparateur sur la pièce, tournez <strong>à la main</strong>.</li><li>Repérez le point le plus haut, desserrez le mors opposé d’un peu et resserrez celui du point haut de la <strong>moitié</strong> de l’écart.</li><li>Répétez sur l’autre paire de mors, puis affinez jusqu’à la lecture voulue. Serrez progressivement en croix.</li></ol>
+<h3 id="aligner-la-contre-poupee">Aligner la contre-poupée</h3>
+<p>Une contre-poupée décalée fait un cône quand on tourne entre pointes ou avec la pièce supportée. Tournez une barre d’essai, mesurez les deux bouts au micromètre, et décalez la contre-poupée de la <strong>moitié</strong> de la différence de diamètre.</p>
+<h2 id="fileter-au-tour-conventionnel" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Fileter au tour conventionnel</h2>
+<p>Pour un filet à 60° (métrique ou unifié), la méthode classique consiste à incliner le chariot supérieur à <strong>29° à 29,5°</strong> par rapport à la perpendiculaire à l’axe (selon la graduation de votre chariot, le cadran affichera 29–29,5° ou 60,5–61°) et à avancer avec lui : l’outil coupe surtout sur un flanc, ce qui donne un copeau plus propre et moins d’effort.</p>
+<ol class="steps"><li>Réglez la boîte de vitesses pour le pas voulu (tableau de la machine).</li><li>Alignez l’outil à 60° avec une jauge de filetage (fish tail) bien perpendiculaire à la pièce.</li><li>Prenez des passes de plus en plus petites, avec l’embrayage du chariot sur le même repère de l’indicateur de filetage (ou en laissant l’écrou embrayé et en inversant la broche pour un pas métrique sur un tour impérial).</li><li>Contrôlez à la bague, au peigne ou avec la méthode des trois fils.</li></ol>
+<aside class="callout callout-tip"><p class="callout-label">Astuce d’atelier</p><p>Faites toujours un filet d’essai sur une chute avant la vraie pièce quand vous changez de pas. C’est là qu’on se rend compte qu’un levier de la boîte n’est pas à la bonne place.</p></aside>
+<h2 id="bien-lire-ses-cadrans" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Bien lire ses cadrans</h2>
+<ul><li><strong>Diamètre ou rayon</strong> : sur beaucoup de tours, le cadran du chariot transversal est gradué au <strong>diamètre</strong> (une graduation enlève deux fois sa valeur au rayon). Vérifiez votre machine.</li><li><strong>Jeu (backlash)</strong> : approchez toujours la cote dans le même sens ; si vous dépassez, revenez en arrière au-delà du jeu, puis repartez.</li><li><strong>DRO</strong> : il lit la position réelle de la table, sans le jeu des vis, mais il ne voit pas la flexion de l’outil.</li></ul>
+<h2 id="erreurs-frequentes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Erreurs fréquentes</h2>
+<ul><li>Laisser la clé dans le mandrin.</li><li>Prendre l’arête sans compenser le rayon du chercheur, ou dans le mauvais sens.</li><li>Surfacer avec une tête mal alignée : surface en marches.</li><li>Oublier le jeu des vis en revenant sur une cote.</li><li>Confondre graduation au diamètre et au rayon.</li></ul>
+<section class="c-key" aria-labelledby="a-retenir"><h2 id="a-retenir">À retenir</h2><ul><li>Jamais de gants près de la rotation ; la clé ne reste jamais dans le mandrin.</li><li>Chercheur d’arête : l’arête est au <strong>rayon</strong> du palpeur, dans le bon sens.</li><li>Au mandrin 4 mors, on corrige de la moitié de l’écart lu.</li><li>On approche toujours une cote dans le même sens pour éliminer le jeu.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="verifiez-vos-acquis"><h2 id="verifiez-vos-acquis">Vérifiez vos acquis</h2><p class="c-quiz-d">3 questions · corrigé instantané, rien n’est envoyé</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Le comparateur lit 0,10 mm d’écart total au mandrin 4 mors. De combien resserrer le mors du point haut ?</legend><label class="c-opt"><input type="radio" name="manual-machining-q1" value="0"><span>0,10 mm</span></label><label class="c-opt"><input type="radio" name="manual-machining-q1" value="2"><span>0,20 mm</span></label><label class="c-opt"><input type="radio" name="manual-machining-q1" value="1" data-ok><span>0,05 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>0,05 mm</strong> On corrige de la moitié de l’écart total lu, puisque la lecture compte le décentrage des deux côtés.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Où se trouve l’arête quand le chercheur de Ø6 mm « saute » ?</legend><label class="c-opt"><input type="radio" name="manual-machining-q2" value="2"><span>À 6 mm du centre de la broche</span></label><label class="c-opt"><input type="radio" name="manual-machining-q2" value="1" data-ok><span>À 3 mm du centre de la broche</span></label><label class="c-opt"><input type="radio" name="manual-machining-q2" value="0"><span>Au centre de la broche</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>À 3 mm du centre de la broche</strong> L’arête est à un rayon du palpeur : 6 / 2 = 3 mm.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Que faire si vous dépassez une cote en tournant la manivelle ?</legend><label class="c-opt"><input type="radio" name="manual-machining-q3" value="1" data-ok><span>Revenir au-delà du jeu, puis réapprocher dans le même sens</span></label><label class="c-opt"><input type="radio" name="manual-machining-q3" value="2"><span>Continuer et corriger à la passe suivante</span></label><label class="c-opt"><input type="radio" name="manual-machining-q3" value="0"><span>Revenir doucement de la différence</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Revenir au-delà du jeu, puis réapprocher dans le même sens</strong> Revenir directement laisse le jeu de la vis fausser la position.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Vérifier mes réponses</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Recommencer</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="pourquoi-apprendre-la-conventionnelle-si-l-atelier-est-tout-">Pourquoi apprendre la conventionnelle si l’atelier est tout CNC ?</h3>
+<p>Parce qu’on comprend mieux la coupe, le montage et la mesure. Et parce qu’une pièce unique ou une réparation se fait souvent plus vite à la main que par la programmation. Voir <a href="/guides/metiers-cnc-formation-quebec/">Métiers CNC et formation au Québec</a> pour la formation au Québec.</p>
+<section class="review-box"><h2 id="a-valider-en-atelier-michael">À valider en atelier (Michaël)</h2>
+<ul><li>Les machines conventionnelles de l’atelier (marque, cadran au diamètre ou au rayon) à donner en exemple.</li><li>Les vitesses de chercheur d’arête recommandées pour le modèle utilisé.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://www.inrs.fr/dam/inrs/CataloguePapier/ED/TI-ED-912.pdf" class="ext" rel="noopener">INRS — Le tour (ED 912), fiche de sécurité (PDF)</a>, consulté le 28 novembre 2026.</li><li><a href="https://share.polymtl.ca/alfresco/service/api/path/content;cm:content/workspace/SpacesStore/Company%20Home/Sites/sante-et-securite-au-travail-web/documentLibrary/sante_securite_web/risques_SST/securite_machines/02_references_externes_securite_machines/fiche_securite_tours_conventionnels.pdf?guest=true" class="ext" rel="noopener">Polytechnique Montréal — Fiche de sécurité : tours conventionnels (PDF)</a>.</li><li><a href="https://www.cnesst.gouv.qc.ca/sites/default/files/documents/securite-machines-phenomenes-dangereux.pdf" class="ext" rel="noopener">CNESST — Guide : protecteurs fixes et distances de sécurité (PDF)</a>.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Parcours"><a class="c-pn c-prev" href="/guides/nuances-metaux/" rel="prev"><span>← Leçon précédente</span><strong>Grades de métaux</strong></a><a class="c-pn c-next" href="/guides/percage-alesoir-foret-taraudage/" rel="next"><span>Leçon suivante →</span><strong>Perçage, alésoir et forets de taraudage</strong></a></nav>
+      <p class="report"><a href="/a-propos/#contact">Une erreur, un ajout ? Écrivez-nous →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Guides connexes</h2><div class="gcards" data-pager="24"><a class="gcard" href="/guides/securite-cnc-cnesst/" data-hub="shop"><span class="card-meta">Atelier · sécurité · Débutant · 7 min de lecture</span><strong>Sécurité en atelier CNC : EPI, fumées, bruit, rayonnement et repères CNESST</strong><span class="card-desc">Les risques propres à la découpe plasma et laser, au routage et au pliage, l’équipement de protection adapté, la captation des fumées à la source et les références CNESST et RSST au Québec.</span></a><a class="gcard" href="/guides/mesure-controle-pied-a-coulisse-micrometre/" data-hub="shop"><span class="card-meta">Atelier · métrologie · Débutant · 6 min de lecture</span><strong>Mesure et contrôle en atelier : pied à coulisse, micromètre et erreurs à éviter</strong><span class="card-desc">Choisir l’instrument selon la tolérance, comprendre le principe d’Abbe, éviter les erreurs de force, de parallaxe et de température, et organiser le contrôle de première pièce.</span></a><a class="gcard" href="/guides/maths-atelier-trigonometrie/" data-hub="fundamentals"><span class="card-meta">Fondamentaux · calculs · Débutant · 6 min de lecture</span><strong>Maths d’atelier : conversions, trigonométrie, cercles de perçage, chanfreins et conicités</strong><span class="card-desc">Les calculs que le machiniste fait tous les jours, avec des exemples résolus : pouces et millimètres, triangle rectangle, coordonnées d’un cercle de perçage, profondeur de chanfrein et de fraisure, barre sinus et conicité.</span></a><a class="gcard" href="/guides/fraiseuse-cnc/" data-hub="process"><span class="card-meta">Procédé · usinage · Intermédiaire · 6 min de lecture</span><strong>Fraiseuse CNC : de la feuille de réglage à la première pièce bonne</strong><span class="card-desc">Le déroulé complet d’un premier programme sur centre d’usinage : FAO, feuille de réglage, montage dans l’étau, outils, origines, essai à blanc, première pièce et contrôle.</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">Un guide par semaine, en français d’abord</p><p>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</p></div>
+    <p><a class="btn" href="/infolettre/">Infolettre →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fraiseuse et tour conventionnels : les gestes de base qui font un bon machiniste, même en CNC", "description": "Aligner la tête et l’étau, prendre une arête, lire un DRO, centrer au mandrin 4 mors, aligner la contre-poupée, fileter au chariot supérieur, et les règles de sécurité qui ne se négocient pas.", "inLanguage": "fr-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-28", "url": "https://coupefab.ca/guides/fraiseuse-tour-conventionnels/", "mainEntityOfPage": "https://coupefab.ca/guides/fraiseuse-tour-conventionnels/", "proficiencyLevel": "Beginner", "educationalLevel": "Débutant", "learningResourceType": "Lesson", "timeRequired": "PT8M", "teaches": ["Appliquer les règles de sécurité non négociables au tour et à la fraiseuse", "Aligner la tête et l’étau, prendre une arête et compenser le rayon du chercheur", "Centrer au mandrin 4 mors et aligner la contre-poupée", "Fileter au chariot supérieur et tenir compte du jeu des vis"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["tour conventionnel", "fraiseuse conventionnelle", "Bridgeport", "DRO", "alignement de la tête", "étau", "chercheur d’arête", "mandrin 4 mors", "filetage au tour", "manual lathe", "manual mill"], "isPartOf": {"@type": "Course", "name": "Machiniste : les bases", "url": "https://coupefab.ca/guides/parcours/machiniste-les-bases/", "description": "Sécurité, maths d’atelier, lecture de plans, mesure, matières, perçage et taraudage, puis vos premiers programmes CNC avec les bons décalages.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Fraiseuse et tour conventionnels : les gestes de base qui font un bon machiniste, même en CNC", "description": "Aligner la tête et l’étau, prendre une arête, lire un DRO, centrer au mandrin 4 mors, aligner la contre-poupée, fileter au chariot supérieur, et les règles de sécurité qui ne se négocient pas.", "inLanguage": "fr-CA", "step": [{"@type": "HowToStep", "name": "Fixez un comparateur dans la broche avec un bras qui balaie un grand cercle (le plus grand possible)", "text": "Fixez un comparateur dans la broche avec un bras qui balaie un grand cercle (le plus grand possible)."}, {"@type": "HowToStep", "name": "Touchez la table (ou une cale rectifiée) à l’avant et à l’arrière, puis à gauche et à droite, en tournant la b", "text": "Touchez la table (ou une cale rectifiée) à l’avant et à l’arrière, puis à gauche et à droite, en tournant la broche à la main ."}, {"@type": "HowToStep", "name": "Ajustez la tête jusqu’à ce que les lectures soient égales dans les deux sens, puis resserrez et revérifiez ", "text": "Ajustez la tête jusqu’à ce que les lectures soient égales dans les deux sens, puis resserrez et revérifiez : le serrage fait souvent bouger la tête."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pourquoi apprendre la conventionnelle si l’atelier est tout CNC ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce qu’on comprend mieux la coupe, le montage et la mesure. Et parce qu’une pièce unique ou une réparation se fait souvent plus vite à la main que par la programmation. Voir Métiers CNC et formation au Québec pour la formation au Québec."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>La référence francophone de la découpe CNC et de la fabrication métallique : guides vérifiés, prix des tôles comparés, occasions au Québec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/guides/logiciels/">Logiciels CAO / FAO et commandes</a></li>
+        <li><a href="/guides/procedes/">Procédés de coupe et d’usinage</a></li>
+        <li><a href="/guides/fondamentaux/">Fondamentaux CNC</a></li>
+        <li><a href="/guides/materiaux/">Matériaux, grades et alliages</a></li>
+        <li><a href="/guides/depannage/">Dépannage</a></li>
+        <li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li>
+        <li><a href="/codes-erreur/">Codes d’erreur</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explorer</p>
+      <ul>
+        <li><a href="/prix/">Prix des métaux</a></li>
+        <li><a href="/occasions/">Occasions</a></li>
+        <li><a href="/pieces/">Pièces</a></li>
+        <li><a href="/outillage/">Outillage</a></li>
+        <li><a href="/outils/calculateur-liquide-de-coupe/">Calculateur de liquide de coupe</a></li>
+        <li><a href="/fournisseurs/">Fournisseurs</a></li>
+        <li><a href="/outils/">Outils</a></li>
+        <li><a href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        <li><a href="/nouvelles/">Nouvelles</a></li>
+        <li><a href="/infolettre/">Infolettre</a></li>
+        <li><a href="/annoncer/">Annoncer</a></li>
+        <li><a href="/a-propos/">À propos</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Mentions</p>
+      <ul>
+        <li><a href="/divulgation/">Divulgation (aucune affiliation)</a></li>
+        <li><a href="/confidentialite/">Confidentialité (Loi 25)</a></li>
+        <li><a href="/conditions/">Conditions d’utilisation</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Québec, Canada. Aucun lien d’affiliation ni publicité payante. Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre descriptif. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="Navigation de l’app"><a class="cf-tab" href="/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Accueil</span></a><a class="cf-tab" href="/fournisseurs/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Fournisseurs</span></a><a class="cf-tab" href="/prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Prix des métaux</span></a><a class="cf-tab" href="/outils/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Outils</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">Plus</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">Plus</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/ajouter-vos-prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Ajouter vos prix</b><small>Fournisseurs : publiez vos prix gratuitement</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAO/FAO, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/occasions/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Occasions<small>Machines au Québec</small></span></a></li><li><a class="cf-tile" href="/pieces/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Pièces<small>Consommables, pièces</small></span></a></li><li><a class="cf-tile" href="/outillage/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Outillage<small>Fraises, forets, inserts</small></span></a></li><li><a class="cf-tile" href="/nouvelles/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>Nouvelles<small>CNC dans le monde</small></span></a></li><li><a class="cf-tile" href="/codes-erreur/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Codes d’erreur<small>Alarmes Fanuc, Haas…</small></span></a></li><li><a class="cf-tile" href="/outils/calculateur-liquide-de-coupe/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Liquide de coupe<small>Calculateur</small></span></a></li><li><a class="cf-tile" href="/annoncer/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Annoncer<small>Visibilité fournisseurs</small></span></a></li><li><a class="cf-tile" href="/a-propos/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>À propos<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Rechercher<small>Guides et machines</small></span></button></li></ul>
+    <a class="cf-news" href="/infolettre/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Infolettre</b><small>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Langue"><a href="/guides/fraiseuse-tour-conventionnels/" hreflang="fr-CA" lang="fr-CA" aria-current="true">Français</a><a href="/en/guides/manual-mill-and-lathe/" hreflang="en-CA" lang="en-CA">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Installer l’app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Installer l’app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Installer l’app</b><span>Plein écran, depuis l’écran d’accueil</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Installer</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Plus tard"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Ajouter CoupeFab à l’écran d’accueil</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Touchez <b>Partager</b> dans la barre de Safari.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choisissez <b>Sur l’écran d’accueil</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Touchez <b>Ajouter</b> : CoupeFab s’ouvre ensuite en plein écran, comme une app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
