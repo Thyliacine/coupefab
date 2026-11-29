@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quoting laser and plasma cut parts: a complete costing method — CoupeFab</title>
 <meta name="description" content="Material with real nesting utilization, cut time (length + pierces), machine hourly rate, consumables, setup, deburring, bending and margin: the step-by-step method with a template worksheet, no made-up numbers.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/quoting-cut-parts/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/quoting-cut-parts/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/soumission-pieces-coupees/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/soumission-pieces-coupees/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/quoting-cut-parts/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/quoting-cut-parts/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/soumission-pieces-coupees/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/soumission-pieces-coupees/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Quoting laser and plasma cut parts: a complete costing method — CoupeFab">
 <meta property="og:description" content="Material with real nesting utilization, cut time (length + pierces), machine hourly rate, consumables, setup, deburring, bending and margin: the step-by-step method with a template worksheet, no made-up numbers.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/quoting-cut-parts/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/quoting-cut-parts/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/soumission-pieces-coupees/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/quoting-cut-parts/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,38 +126,52 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li><li aria-current="page">Quoting cut parts</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Shop: safety, quoting, inspection, training", "item": "https://coupefab.vercel.app/en/guides/shop/"}, {"@type": "ListItem", "position": 4, "name": "Quoting cut parts"}]}</script>
-<article class="guide" data-guide="quoting">
-  <header class="guide-head">
-    <p class="kicker">Shop · costing</p>
-    <h1>Quoting laser and plasma cut parts: a complete costing method</h1>
-    <p class="guide-lede">Material with real nesting utilization, cut time (length + pierces), machine hourly rate, consumables, setup, deburring, bending and margin: the step-by-step method with a template worksheet, no made-up numbers.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Intermediate</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="quoting" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li><li aria-current="page">Quoting cut parts</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Shop: safety, quoting, inspection, training", "item": "https://coupefab.ca/en/guides/shop/"}, {"@type": "ListItem", "position": 4, "name": "Quoting cut parts"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/production-and-tough-materials/">Path · Production and tough materials</a><span class="c-lesson-n">Lesson 11 of 11</span></p>
+        <p class="kicker">Shop · costing</p>
+        <h1>Quoting laser and plasma cut parts: a complete costing method</h1>
+        <p class="guide-lede">Material with real nesting utilization, cut time (length + pierces), machine hourly rate, consumables, setup, deburring, bending and margin: the step-by-step method with a template worksheet, no made-up numbers.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>7 min</li><li>6 modules</li><li>Quiz · 5</li><li>Perspective : shop mechanic</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — The basic formula</li><li>Module 2 — Step by step</li><li>Module 3 — Worked example (no prices)</li><li>Module 4 — Template worksheet (columns)</li><li>Checklist before sending</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>quoting</li><li>quote</li><li>costing</li><li>cost per part</li><li>machine hourly rate</li><li>cut length</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/shop-hourly-rate-quebec/">Shop hourly rates (Quebec)</a></li><li><a href="/en/guides/nesting/">Nesting</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#the-basic-formula">The basic formula</a></li><li><a href="#step-by-step">Step by step</a></li><li><a href="#template-worksheet-columns">Template worksheet (columns)</a></li><li><a href="#checklist-before-sending">Checklist before sending</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 6 modules</p><ol class="c-toc-mods"><li><a href="#module-1-the-basic-formula" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — The basic formula</span></a></li><li><a href="#module-2-step-by-step" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Step by step</span></a></li><li><a href="#module-3-worked-example-no-prices" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Worked example (no prices)</span></a></li><li><a href="#module-4-template-worksheet-columns" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Template worksheet (columns)</span></a></li><li><a href="#checklist-before-sending" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Checklist before sending</span></a></li><li><a href="#common-mistakes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Common mistakes</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>A cut part price isn’t “part weight times the price of steel”. It adds up the <strong>material actually consumed</strong>, <strong>machine time</strong>, <strong>secondary operations</strong> and <strong>setup</strong>, then a <strong>margin</strong>. Specialized quoting software uses the same logic; here it is by hand.</p>
-<h2 id="the-basic-formula">The basic formula</h2>
+<section class="c-voice" aria-label="From the shop mechanic"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>From the shop mechanic</p><p class="c-voice-t">A quote that’s too low you pay for by working free; too high and you don’t win it. The method stays the same, block by block: material, cutting time, machine rate, consumables, setup and secondary operations. The shop’s real numbers are what make the price right.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Log actual job time and compare it to the quote: that’s where you learn.</li><li>State how long the material price is valid in the quote.</li></ul></div></section>
+<p>A cut part price isn’t “part weight times the price of steel”. It adds up the <strong>material actually consumed</strong>, <strong>machine time</strong>, <strong>secondary operations</strong> and <strong>setup</strong>, then a <strong>margin</strong>. Specialized quoting software uses the same logic; here it is by hand. This guide gives the formula, the steps, a worked example without prices, a template worksheet and the mistakes that lose money.</p>
+<h2 id="module-1-the-basic-formula" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — The basic formula</h2>
 <p><strong>Cost per part = material + cut time × machine rate + consumables + (setup ÷ quantity) + secondaries</strong></p>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Block</th><th>How to calculate it</th><th>Where the data comes from</th></tr></thead><tbody>
 <tr><td>Material</td><td>Part area ÷ nesting <strong>utilization</strong> × thickness × density × price per weight</td><td>Real nest (see <a href="/en/guides/nesting/">Nesting</a>); density and published prices in the <a href="/en/sheet-prices/">price comparison tool</a></td></tr>
 <tr><td>Cut time</td><td>Cut length ÷ speed <strong>+</strong> pierce count × pierce time <strong>+</strong> rapid moves</td><td>Cut chart (see <a href="/en/guides/reading-cut-charts/">Reading cut charts</a>) or CAM estimate</td></tr>
-<tr><td>Machine rate</td><td>$/h including depreciation, power, gas, maintenance, operator, overhead</td><td>Your own figures (see <a href="/en/guides/shop-hourly-rate-quebec/">Shop hourly rates (Quebec)</a>)</td></tr>
-<tr><td>Consumables</td><td>Cost per pierce or per arc-hour (plasma), nozzles and windows (laser)</td><td>Your wear records</td></tr>
+<tr><td>Machine rate</td><td>$/h including depreciation, power, gas, maintenance, operator, overhead</td><td>The shop’s own figures (see <a href="/en/guides/shop-hourly-rate-quebec/">Shop hourly rates (Quebec)</a>)</td></tr>
+<tr><td>Consumables</td><td>Cost per pierce or per arc-hour (plasma), nozzles and windows (laser)</td><td>The shop’s wear records</td></tr>
 <tr><td>Setup</td><td>Programming, loading the sheet, adjustment, first article</td><td>Measured actual time</td></tr>
 <tr><td>Secondaries</td><td>Deburring, bending, tapping, welding, paint, packing</td><td>Standard time per operation</td></tr>
 </tbody></table></div>
 <aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>A part has <strong>one pierce per closed contour</strong> (outer profile + each hole). A part with 40 small holes can cost more in pierces than in cut length.</p></aside>
-<h2 id="step-by-step">Step by step</h2>
-<ol class="steps"><li><strong>Read the drawing</strong>: material, grade, thickness (gauge <strong>and</strong> decimal, see <a href="/en/guides/sheet-metal-gauge-chart/">Sheet metal gauges</a>), quantity, tolerances, finish.</li><li><strong>Measure the geometry</strong>: total cut length and contour count (CAM or nesting software provides them).</li><li><strong>Nest</strong> on the real sheet size to get utilization and parts per sheet.</li><li><strong>Price material</strong>: decide whether scrap is billed (often yes, fully or partly); use a <strong>current</strong> supplier price.</li><li><strong>Price time</strong>: chart speed for the thickness, pierce time, allowance for slowdowns (corners, small holes).</li><li><strong>Add consumables, setup, secondaries.</strong></li><li><strong>Apply margin</strong> and sanity-check against the market.</li><li><strong>Write assumptions</strong> on the quote (material supplied or not, tolerances, edge finish, lead time, material price validity).</li></ol>
-<h2 id="template-worksheet-columns">Template worksheet (columns)</h2>
+<h2 id="module-2-step-by-step" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Step by step</h2>
+<ol class="steps"><li><strong>Read the drawing</strong>: material, grade, thickness (gauge <strong>and</strong> decimal, see <a href="/en/guides/sheet-metal-gauge-chart/">Sheet metal gauges</a>), quantity, tolerances, finish.</li><li><strong>Measure the geometry</strong>: total cut length and contour count (CAM or nesting software provides them).</li><li><strong>Nest</strong> on the real sheet size to get utilization and parts per sheet.</li><li><strong>Price material</strong>: decide whether scrap is billed, fully or partly; use a <strong>current</strong> supplier price.</li><li><strong>Price time</strong>: chart speed for the thickness, pierce time, allowance for slowdowns (corners, small holes).</li><li><strong>Add consumables, setup, secondaries.</strong></li><li><strong>Apply margin</strong> and sanity-check against the market.</li><li><strong>Write assumptions</strong> on the quote (material supplied or not, tolerances, edge finish, lead time, material price validity).</li></ol>
+<h2 id="module-3-worked-example-no-prices" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Worked example (no prices)</h2>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>12 × 8 in plate in 1/4 in A36, one outline and 12 holes of Ø3/4 in, 50 parts.</strong> Speed, pierce time, utilization and setup are <strong>illustrative</strong>; prices stay as variables, to be replaced with the shop’s and supplier’s values.</p>
+<ul><li>Net material: 12 × 8 × 0.25 in³ × 0.2836 lb/in³ ≈ <strong>6.81 lb</strong>. At 75% utilization: 6.81 ÷ 0.75 ≈ <strong>9.08 lb</strong> billed per part.</li><li>Cut length: 40 in (outline) + 12 × π × 0.75 ≈ 28.3 in (holes) = <strong>68.3 in</strong>.</li><li>Cut time at 40 in/min: 1.71 min. Pierces: 13 × 0.5 s ≈ 0.11 min. Total ≈ <strong>1.82 min</strong> per part.</li><li>A 30 min setup spread over 50 parts: <strong>0.6 min</strong> per part.</li><li>Cost per part ≈ 9.08 lb × material price + (1.82 + 0.6) ÷ 60 × machine rate + consumables + secondaries, then margin.</li></ul></aside>
+<h2 id="module-4-template-worksheet-columns" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Template worksheet (columns)</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Column</th><th>Example content</th></tr></thead><tbody>
 <tr><td>Part / revision</td><td>P-1024 rev. B</td></tr>
@@ -136,61 +188,46 @@
 <tr><td>Setup per part</td><td>minutes ÷ quantity</td></tr>
 <tr><td>Unit price, total price</td><td>formula + margin</td></tr>
 </tbody></table></div>
-<h2 id="checklist-before-sending">Checklist before sending</h2>
+<h2 id="checklist-before-sending" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Checklist before sending</h2>
 <ul class="checklist"><li>Material price checked <strong>this week</strong> (published prices move; see the <a href="/en/sheet-prices/">price comparison tool</a>)</li><li>Sheet size available from the supplier</li><li>Deburring and edge requirements included (see <a href="/en/guides/deburring-finishing/">Deburring and finishing</a>)</li><li>Minimum quantity or setup charge stated</li><li>Quote validity and shipping terms</li></ul>
-<h2 id="common-mistakes">Common mistakes</h2>
+<h2 id="common-mistakes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Common mistakes</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Mistake</th><th>Effect</th></tr></thead><tbody>
-<tr><td>Material at net part weight</td><td>Scrap unpaid, margin lost</td></tr>
-<tr><td>Ignoring pierces</td><td>Heavily perforated parts underpriced</td></tr>
-<tr><td>Using the chart’s maximum speed</td><td>Time underestimated; the machine slows in details</td></tr>
-<tr><td>Forgetting deburring</td><td>Unbilled labour</td></tr>
-<tr><td>Stale material price</td><td>Loss when price rises between quote and purchase</td></tr>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Material at net part weight</td><td>Scrap unpaid, margin lost</td><td>Divide by the nest utilization</td></tr>
+<tr><td>Ignoring pierces</td><td>Heavily perforated parts underpriced</td><td>One pierce per closed contour in the time</td></tr>
+<tr><td>Using the chart’s maximum speed</td><td>Time underestimated; the machine slows in details</td><td>CAM time estimate or a slowdown allowance</td></tr>
+<tr><td>Forgetting deburring</td><td>Unbilled labour</td><td>Mandatory “secondaries” line</td></tr>
+<tr><td>Stale material price</td><td>Loss when price rises between quote and purchase</td><td>This week’s price and a written validity period</td></tr>
 </tbody></table></div>
-<h2 id="faq">FAQ</h2>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Price = material + cut time × rate + consumables + setup + secondaries.</li><li>Count one pierce per closed contour: 40 small holes can cost more than the outline.</li><li>Nest on the real sheet size to know the utilisation rate.</li><li>Billed material = net weight ÷ utilization: 6.81 lb at 75% → 9.08 lb.</li><li>Setup is spread out: 30 min over 50 parts = 0.6 min per part.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>A part with one outline and 12 holes has how many pierces?</legend><label class="c-opt"><input type="radio" name="quoting-q1" value="0"><span>1</span></label><label class="c-opt"><input type="radio" name="quoting-q1" value="1"><span>12</span></label><label class="c-opt"><input type="radio" name="quoting-q1" value="2" data-ok><span>13</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>13</strong> One per closed contour: the outline plus each hole.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Where should the machine rate come from?</legend><label class="c-opt"><input type="radio" name="quoting-q2" value="1" data-ok><span>Your own cost figures</span></label><label class="c-opt"><input type="radio" name="quoting-q2" value="0"><span>A forum</span></label><label class="c-opt"><input type="radio" name="quoting-q2" value="2"><span>A competitor’s price</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Your own cost figures</strong> Depreciation, power, gas, maintenance, operator and overhead of your shop.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Why nest before pricing material?</legend><label class="c-opt"><input type="radio" name="quoting-q3" value="2"><span>It’s pointless</span></label><label class="c-opt"><input type="radio" name="quoting-q3" value="0" data-ok><span>To know the real sheet utilisation</span></label><label class="c-opt"><input type="radio" name="quoting-q3" value="1"><span>To pick a colour</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>To know the real sheet utilisation</strong> Part area alone underestimates material consumed.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>A 6.81 lb net part, nest at 75% utilization. Material to count?</legend><label class="c-opt"><input type="radio" name="quoting-q4" value="2"><span>6.81 lb</span></label><label class="c-opt"><input type="radio" name="quoting-q4" value="1" data-ok><span>9.08 lb</span></label><label class="c-opt"><input type="radio" name="quoting-q4" value="0"><span>5.11 lb</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>9.08 lb</strong> 6.81 ÷ 0.75 ≈ 9.08 lb: scrap is part of the material consumed.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>A 30 min setup for 50 parts. Share per part?</legend><label class="c-opt"><input type="radio" name="quoting-q5" value="0"><span>30 min</span></label><label class="c-opt"><input type="radio" name="quoting-q5" value="1"><span>1.67 min</span></label><label class="c-opt"><input type="radio" name="quoting-q5" value="2" data-ok><span>0.6 min</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>0.6 min</strong> 30 ÷ 50 = 0.6 min per part; it climbs fast on small runs.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="should-scrap-be-billed">Should scrap be billed?</h3>
-<p>It’s a business decision; many shops bill the full sheet for small runs and a utilization percentage for large ones. Put it in the quote.</p>
-<h3 id="how-do-i-get-my-hourly-rate">How do I get my hourly rate?</h3>
+<p>It’s a business decision. Common options: bill the full sheet, bill material divided by the nest utilization (the example’s method), or bill net weight only. Put the choice in the quote.</p>
+<h3 id="how-is-a-machine-hourly-rate-calculated">How is a machine hourly rate calculated?</h3>
 <p>Divide all annual costs of the machine and its operator by truly billable hours; see <a href="/en/guides/shop-hourly-rate-quebec/">Shop hourly rates (Quebec)</a>.</p>
 <section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Your actual quoting structure (software or Excel sheet).</li><li>Your rules for scrap and minimum setup.</li></ul>
+<ul><li>The shop’s actual quoting structure (software or Excel sheet).</li><li>The rules for scrap and minimum setup.</li><li>The illustrative values in the example (40 in/min, 0.5 s per pierce, 75% utilization, 30 min setup).</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.quotationfactory.com/en/blog/how-to-quote-a-laser-cutting-job" class="ext" rel="noopener">Quotation Factory — How to quote a laser cutting job</a>, consulted November 26, 2026.</li><li><a href="https://quotometry.com/learn/laser-cutting-cost/" class="ext" rel="noopener">Quotometry — How to price laser cutting: cut length, pierces, material and sheet use</a>, consulted November 26, 2026.</li><li><a href="https://xnet.hypertherm.com/Xnet/library/download/?file=HYP254756" class="ext" rel="noopener">Hypertherm — Powermax cut charts (reference speeds)</a>, consulted November 26, 2026.</li></ul></section>
+<ul><li><a href="https://www.quotationfactory.com/en/blog/how-to-quote-a-laser-cutting-job" class="ext" rel="noopener">Quotation Factory — How to quote a laser cutting job</a>, consulted November 28, 2026.</li><li><a href="https://quotometry.com/learn/laser-cutting-cost/" class="ext" rel="noopener">Quotometry — How to price laser cutting: cut length, pierces, material and sheet use</a>, consulted November 28, 2026.</li><li><a href="https://xnet.hypertherm.com/Xnet/library/download/?file=HYP254756" class="ext" rel="noopener">Hypertherm — Powermax cut charts (reference speeds)</a>, consulted November 28, 2026.</li></ul></section>
 <aside class="price-cta"><div><p class="price-cta-k">CoupeFab tool</p><p class="price-cta-t">Compare material prices</p><p>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</p></div><a class="btn" href="/en/sheet-prices/">Open the price tool</a></aside>
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/edm-wire-sinker/" rel="prev"><span>← Previous lesson</span><strong>EDM (wire and sinker)</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/nesting/" data-hub="fundamentals"><span class="card-meta">Fundamentals · sheet metal · Intermediate · 3 min read</span><strong>Nesting: more parts per sheet without risking the cut</strong><span class="card-desc">Spacing, edge margin, rotation, reusable remnants, common-line cutting and cut order: the method to use every sheet better, in SheetCam, ProNest or another CAM.</span></a><a class="gcard" href="/en/guides/shop-hourly-rate-quebec/" data-hub="shop"><span class="card-meta">Shop · costing · Intermediate · 3 min read</span><strong>Calculating your shop hourly rate in Quebec (machine + labour), with honest sourcing</strong><span class="card-desc">A method to build a machine and labour hourly rate: wages published by Job Bank (NOC 72100), payroll burden, depreciation, power, maintenance, overhead and truly billable hours. Why no published “market rate” is reliable.</span></a><a class="gcard" href="/en/guides/deburring-finishing/" data-hub="process"><span class="card-meta">Process · after cutting · Beginner · 3 min read</span><strong>Deburring and finishing cut parts: dross, burrs, edges and oxide</strong><span class="card-desc">What to remove (dross, burr, sharp edge, cutting oxide), in what order, with which method (hammer, belt sander, brushes, tumbling, wide-belt machine), and how to specify it on a drawing.</span></a><a class="gcard" href="/en/guides/sheet-metal-gauge-chart/" data-hub="materials"><span class="card-meta">Materials · reference · Beginner · 4 min read</span><strong>Sheet metal gauge chart: steel, galvanized, stainless and aluminum in inches and mm</strong><span class="card-desc">The same gauge isn’t the same thickness across materials: 16 ga = 0.0598 in steel, 0.0635 in galvanized, 0.0625 in stainless and 0.0508 in aluminum. Full chart, pitfalls and ordering tips.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/nesting/" data-hub="fundamentals"><span class="card-meta">Fundamentals · sheet metal · Intermediate · 4 min read</span><strong>Nesting: more parts per sheet without risking the cut</strong><span class="card-desc">Spacing, edge margin, rotation, reusable remnants, common-line cutting and cut order: the method to use every sheet better, in SheetCam, ProNest or another CAM.</span></a><a class="gcard" href="/en/guides/shop-hourly-rate-quebec/" data-hub="shop"><span class="card-meta">Shop · costing · Intermediate · 4 min read</span><strong>Calculating your shop hourly rate in Quebec (machine + labour), with honest sourcing</strong><span class="card-desc">A method to build a machine and labour hourly rate: wages published by Job Bank (NOC 72100), payroll burden, depreciation, power, maintenance, overhead and truly billable hours. Why no published “market rate” is reliable.</span></a><a class="gcard" href="/en/guides/deburring-finishing/" data-hub="process"><span class="card-meta">Process · after cutting · Beginner · 4 min read</span><strong>Deburring and finishing cut parts: dross, burrs, edges and oxide</strong><span class="card-desc">What to remove (dross, burr, sharp edge, cutting oxide), in what order, with which method (hammer, belt sander, brushes, tumbling, wide-belt machine), and how to specify it on a drawing.</span></a><a class="gcard" href="/en/guides/sheet-metal-gauge-chart/" data-hub="materials"><span class="card-meta">Materials · reference · Beginner · 5 min read</span><strong>Sheet metal gauge chart: steel, galvanized, stainless and aluminum in inches and mm</strong><span class="card-desc">The same gauge isn’t the same thickness across materials: 16 ga = 0.0598 in steel, 0.0635 in galvanized, 0.0625 in stainless and 0.0508 in aluminum. Full chart, pitfalls and ordering tips.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Quoting laser and plasma cut parts: a complete costing method", "description": "Material with real nesting utilization, cut time (length + pierces), machine hourly rate, consumables, setup, deburring, bending and margin: the step-by-step method with a template worksheet, no made-up numbers.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/quoting-cut-parts/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/quoting-cut-parts/", "proficiencyLevel": "Intermediate", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["quoting", "quote", "costing", "cost per part", "machine hourly rate", "cut length", "pierce count", "nesting utilization", "material cost", "setup", "deburring", "margin", "laser", "plasma"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Quoting laser and plasma cut parts: a complete costing method", "description": "Material with real nesting utilization, cut time (length + pierces), machine hourly rate, consumables, setup, deburring, bending and margin: the step-by-step method with a template worksheet, no made-up numbers.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Read the drawing ", "text": "Read the drawing : material, grade, thickness (gauge and decimal, see Sheet metal gauges ), quantity, tolerances, finish."}, {"@type": "HowToStep", "name": "Measure the geometry ", "text": "Measure the geometry : total cut length and contour count (CAM or nesting software provides them)."}, {"@type": "HowToStep", "name": "Nest on the real sheet size to get utilization and parts per sheet", "text": "Nest on the real sheet size to get utilization and parts per sheet."}, {"@type": "HowToStep", "name": "Price material ", "text": "Price material : decide whether scrap is billed (often yes, fully or partly); use a current supplier price."}, {"@type": "HowToStep", "name": "Price time ", "text": "Price time : chart speed for the thickness, pierce time, allowance for slowdowns (corners, small holes)."}, {"@type": "HowToStep", "name": "Add consumables, setup, secondaries", "text": "Add consumables, setup, secondaries."}, {"@type": "HowToStep", "name": "Apply margin and sanity-check against the market", "text": "Apply margin and sanity-check against the market."}, {"@type": "HowToStep", "name": "Write assumptions on the quote (material supplied or not, tolerances, edge finish, lead time, material price v", "text": "Write assumptions on the quote (material supplied or not, tolerances, edge finish, lead time, material price validity)."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should scrap be billed?", "acceptedAnswer": {"@type": "Answer", "text": "It’s a business decision; many shops bill the full sheet for small runs and a utilization percentage for large ones. Put it in the quote."}}, {"@type": "Question", "name": "How do I get my hourly rate?", "acceptedAnswer": {"@type": "Answer", "text": "Divide all annual costs of the machine and its operator by truly billable hours; see Shop hourly rates (Quebec) ."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Quoting laser and plasma cut parts: a complete costing method", "description": "Material with real nesting utilization, cut time (length + pierces), machine hourly rate, consumables, setup, deburring, bending and margin: the step-by-step method with a template worksheet, no made-up numbers.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/quoting-cut-parts/", "mainEntityOfPage": "https://coupefab.ca/en/guides/quoting-cut-parts/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — The basic formula", "Module 2 — Step by step", "Module 3 — Worked example (no prices)", "Module 4 — Template worksheet (columns)", "Checklist before sending"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["quoting", "quote", "costing", "cost per part", "machine hourly rate", "cut length", "pierce count", "nesting utilization", "material cost", "setup", "deburring", "margin", "laser", "plasma"], "isPartOf": {"@type": "Course", "name": "Production and tough materials", "url": "https://coupefab.ca/en/guides/paths/production-and-tough-materials/", "description": "5-axis, Swiss-type turning, post processors, heat treatment, stainless, Inconel, 17-4 PH, EDM and quoting.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Quoting laser and plasma cut parts: a complete costing method", "description": "Material with real nesting utilization, cut time (length + pierces), machine hourly rate, consumables, setup, deburring, bending and margin: the step-by-step method with a template worksheet, no made-up numbers.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Read the drawing ", "text": "Read the drawing : material, grade, thickness (gauge and decimal, see Sheet metal gauges ), quantity, tolerances, finish."}, {"@type": "HowToStep", "name": "Measure the geometry ", "text": "Measure the geometry : total cut length and contour count (CAM or nesting software provides them)."}, {"@type": "HowToStep", "name": "Nest on the real sheet size to get utilization and parts per sheet", "text": "Nest on the real sheet size to get utilization and parts per sheet."}, {"@type": "HowToStep", "name": "Price material ", "text": "Price material : decide whether scrap is billed, fully or partly; use a current supplier price."}, {"@type": "HowToStep", "name": "Price time ", "text": "Price time : chart speed for the thickness, pierce time, allowance for slowdowns (corners, small holes)."}, {"@type": "HowToStep", "name": "Add consumables, setup, secondaries", "text": "Add consumables, setup, secondaries."}, {"@type": "HowToStep", "name": "Apply margin and sanity-check against the market", "text": "Apply margin and sanity-check against the market."}, {"@type": "HowToStep", "name": "Write assumptions on the quote (material supplied or not, tolerances, edge finish, lead time, material price v", "text": "Write assumptions on the quote (material supplied or not, tolerances, edge finish, lead time, material price validity)."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should scrap be billed?", "acceptedAnswer": {"@type": "Answer", "text": "It’s a business decision. Common options: bill the full sheet, bill material divided by the nest utilization (the example’s method), or bill net weight only. Put the choice in the quote."}}, {"@type": "Question", "name": "How is a machine hourly rate calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Divide all annual costs of the machine and its operator by truly billable hours; see Shop hourly rates (Quebec) ."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -201,27 +238,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/soumission-pieces-coupees/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/quoting-cut-parts/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sheet metal gauge chart: steel, galvanized, stainless and aluminum in inches and mm — CoupeFab</title>
 <meta name="description" content="The same gauge isn’t the same thickness across materials: 16 ga = 0.0598 in steel, 0.0635 in galvanized, 0.0625 in stainless and 0.0508 in aluminum. Full chart, pitfalls and ordering tips.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/sheet-metal-gauge-chart/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/sheet-metal-gauge-chart/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/calibres-tole-jauges/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/calibres-tole-jauges/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/sheet-metal-gauge-chart/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/sheet-metal-gauge-chart/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/calibres-tole-jauges/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/calibres-tole-jauges/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sheet metal gauge chart: steel, galvanized, stainless and aluminum in inches and mm — CoupeFab">
 <meta property="og:description" content="The same gauge isn’t the same thickness across materials: 16 ga = 0.0598 in steel, 0.0635 in galvanized, 0.0625 in stainless and 0.0508 in aluminum. Full chart, pitfalls and ordering tips.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/sheet-metal-gauge-chart/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/sheet-metal-gauge-chart/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/calibres-tole-jauges/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/sheet-metal-gauge-chart/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,24 +126,35 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/materials/">Materials and grades</a></li><li aria-current="page">Sheet metal gauges</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Materials and grades", "item": "https://coupefab.vercel.app/en/guides/materials/"}, {"@type": "ListItem", "position": 4, "name": "Sheet metal gauges"}]}</script>
-<article class="guide" data-guide="sheet-gauges">
-  <header class="guide-head">
-    <p class="kicker">Materials · reference</p>
-    <h1>Sheet metal gauge chart: steel, galvanized, stainless and aluminum in inches and mm</h1>
-    <p class="guide-lede">The same gauge isn’t the same thickness across materials: 16 ga = 0.0598 in steel, 0.0635 in galvanized, 0.0625 in stainless and 0.0508 in aluminum. Full chart, pitfalls and ordering tips.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>4 min read</span>
-      <span>Level : Beginner</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="sheet-gauges" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/materials/">Materials and grades</a></li><li aria-current="page">Sheet metal gauges</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Materials and grades", "item": "https://coupefab.ca/en/guides/materials/"}, {"@type": "ListItem", "position": 4, "name": "Sheet metal gauges"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/design-and-bend-sheet-metal/">Path · Designing and bending sheet metal</a><span class="c-lesson-n">Lesson 1 of 8</span></p>
+        <p class="kicker">Materials · reference</p>
+        <h1>Sheet metal gauge chart: steel, galvanized, stainless and aluminum in inches and mm</h1>
+        <p class="guide-lede">The same gauge isn’t the same thickness across materials: 16 ga = 0.0598 in steel, 0.0635 in galvanized, 0.0625 in stainless and 0.0508 in aluminum. Full chart, pitfalls and ordering tips.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Beginner</li><li>7 min</li><li>5 modules</li><li>Quiz · 5</li><li>Perspective : shop mechanic</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module — Common gauge chart</li><li>Remember</li><li>Module — What a table mix-up costs</li><li>Ordering without mistakes</li><li>Common mistakes</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>gauge</li><li>calibre</li><li>jauge</li><li>sheet metal</li><li>manufacturers standard gauge</li><li>galvanized</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li>None: we start from scratch.</li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#common-gauge-chart">Common gauge chart</a></li><li><a href="#remember">Remember</a></li><li><a href="#ordering-without-mistakes">Ordering without mistakes</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 5 modules</p><ol class="c-toc-mods"><li><a href="#module-common-gauge-chart" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module — Common gauge chart</span></a></li><li><a href="#remember" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Remember</span></a></li><li><a href="#module-what-a-table-mix-up-costs" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module — What a table mix-up costs</span></a></li><li><a href="#ordering-without-mistakes" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Ordering without mistakes</span></a></li><li><a href="#common-mistakes" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Common mistakes</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p><strong>Gauge</strong> is an old convention: the <strong>bigger</strong> the number, the <strong>thinner</strong> the sheet. Most importantly, <strong>each material family has its own table</strong>. That is the number one source of ordering and quoting errors. This is the table our <a href="/en/sheet-prices/">price comparison tool</a> uses to convert gauges published by suppliers.</p>
-<h2 id="common-gauge-chart">Common gauge chart</h2>
+<section class="c-voice" aria-label="From the shop mechanic"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>From the shop mechanic</p><p class="c-voice-t">“10 gauge” means nothing until you know which material you’re talking about. In steel, stainless and aluminum, the same gauge isn’t the same thickness. Hence the rule: always write the decimal thickness on the purchase order.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Mic the sheet you receive: the real thickness drives bending.</li><li>Keep the gauge table posted by the brake.</li></ul></div></section>
+<p><strong>Gauge</strong> is an old convention: the <strong>bigger</strong> the number, the <strong>thinner</strong> the sheet. Most importantly, <strong>each material family has its own table</strong>. That is the number one source of ordering and quoting errors. This guide gives the chart (the one our <a href="/en/sheet-prices/">price comparison tool</a> uses to convert supplier gauges), works out what a table mix-up costs and offers an ordering method.</p>
+<h2 id="module-common-gauge-chart" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module — Common gauge chart</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Gauge</th><th>Carbon steel (Manufacturers’ Standard Gauge)</th><th>Galvanized steel</th><th>Stainless</th><th>Aluminum (Brown &amp; Sharpe)</th></tr></thead><tbody>
 <tr><td>7</td><td>0.1793 in · 4.55 mm</td><td>—</td><td>0.1875 in · 4.76 mm</td><td>0.1443 in · 3.67 mm</td></tr>
@@ -123,62 +172,51 @@
 <tr><td>26</td><td>0.0179 in · 0.45 mm</td><td>0.0217 in · 0.55 mm</td><td>0.0188 in · 0.48 mm</td><td>0.0159 in · 0.40 mm</td></tr>
 </tbody></table></div>
 <p>Nominal values. Millimetre conversions rounded to two decimals.</p>
-<h2 id="remember">Remember</h2>
+<h2 id="remember" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Remember</h2>
 <ul><li><strong>Galvanized</strong>: steel thickness plus the zinc coating, hence values slightly above black steel.</li><li><strong>Aluminum</strong>: Brown &amp; Sharpe table (the same as AWG wire); many suppliers sell aluminum in <strong>decimals</strong> instead (0.040, 0.063, 0.080, 0.125 in).</li><li><strong>Tolerance</strong>: actual thickness varies around nominal per the product standard (ASTM A1008/A1011 for steel, etc.); for a critical part, measure with a micrometer.</li><li><strong>Beyond about 3/16 in</strong>, it’s <strong>plate</strong> and is ordered by fraction or decimal, not gauge.</li></ul>
-<h2 id="ordering-without-mistakes">Ordering without mistakes</h2>
+<h2 id="module-what-a-table-mix-up-costs" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module — What a table mix-up costs</h2>
+<p>Continental Steel’s weight chart gives, for <strong>14 ga</strong>: steel 0.0747 in and <strong>3.125 lb/ft²</strong>; stainless 0.0781 in and 3.15 lb/ft²; aluminum 0.0641 in and <strong>0.905 lb/ft²</strong>. For stainless, that figure assumes a density of about 0.28 lb/in³; with the usual 304 density (8.0 g/cm³, or 0.289 lb/in³), it comes closer to 3.25 lb/ft², or about 104 lb for a 4 × 8 sheet.</p>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>4 × 8 ft sheet (32 ft²) in 14 ga.</strong></p>
+<ul><li>Steel: 32 × 3.125 = <strong>100 lb</strong>. Stainless: 32 × 3.15 ≈ <strong>101 lb</strong>. Aluminum: 32 × 0.905 ≈ <strong>29 lb</strong>.</li><li>Classic mistake: ordering “14 ga” aluminum by reading the steel table (0.0747 in instead of 0.0641 in). The sheet is 0.0747 ÷ 0.0641 ≈ <strong>16.5% thicker</strong> than intended: weight, price, bending and kerf are all wrong.</li><li>Sources don’t always agree to the ten-thousandth (14 ga galvanized: 0.0785 in at Allied, 0.079 in at Continental): another reason to write the decimal.</li></ul></aside>
+<h2 id="ordering-without-mistakes" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Ordering without mistakes</h2>
 <ul class="checklist"><li>Always write <strong>gauge + decimal</strong> on the PO (“14 ga (0.0747 in) A1011”)</li><li>Specify material and grade (hot-rolled pickled, cold-rolled, G90 galvanized, 304 2B…)</li><li>Check thickness on receipt (micrometer or caliper)</li><li>Use the <strong>same actual thickness</strong> in CAM (K-factor, kerf) — see <a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li></ul>
-<h2 id="common-mistakes">Common mistakes</h2>
+<h2 id="common-mistakes" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Common mistakes</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Mistake</th><th>Consequence</th></tr></thead><tbody>
-<tr><td>Using the steel table for aluminum</td><td>14 ga aluminum ordered at 0.0747 in instead of 0.0641 in</td></tr>
-<tr><td>Confusing sheet gauge with wire gauge</td><td>Different thicknesses</td></tr>
-<tr><td>Weight calculated from the wrong thickness</td><td>Wrong quote; use the calculator in the <a href="/en/sheet-prices/">price comparison tool</a></td></tr>
-<tr><td>Bends calculated on nominal thickness of an off-tolerance sheet</td><td>Bent dimensions out of tolerance</td></tr>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Using the steel table for aluminum</td><td>14 ga aluminum ordered at 0.0747 in instead of 0.0641 in</td><td>Brown &amp; Sharpe table, or order by decimal</td></tr>
+<tr><td>Confusing sheet gauge with wire gauge</td><td>Different thicknesses</td><td>Write the decimal thickness</td></tr>
+<tr><td>Weight calculated from the wrong thickness</td><td>Wrong quote</td><td>Weight per ft² of the right material; calculator in the <a href="/en/sheet-prices/">price comparison tool</a></td></tr>
+<tr><td>Bends calculated on nominal thickness of an off-tolerance sheet</td><td>Bent dimensions out of tolerance</td><td>Measure with a micrometer and use actual thickness</td></tr>
 </tbody></table></div>
-<h2 id="faq">FAQ</h2>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Gauge depends on material: steel, galvanised, stainless and aluminum have different tables.</li><li>Steel 10 ga ≈ 3.42 mm (0.1345 in); aluminum 10 ga ≈ 2.59 mm (0.1019 in).</li><li>Write gauge and decimal thickness.</li><li>4 × 8 sheet in 14 ga: steel 100 lb (3.125 lb/ft²), aluminum about 29 lb (0.905 lb/ft²).</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Are 10 ga steel and aluminum the same thickness?</legend><label class="c-opt"><input type="radio" name="sheet-gauges-q1" value="2"><span>Only in metric</span></label><label class="c-opt"><input type="radio" name="sheet-gauges-q1" value="1" data-ok><span>No</span></label><label class="c-opt"><input type="radio" name="sheet-gauges-q1" value="0"><span>Yes</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>No</strong> Tables differ: about 3.42 mm steel vs 2.59 mm aluminum.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>What goes on the PO?</legend><label class="c-opt"><input type="radio" name="sheet-gauges-q2" value="2"><span>Colour</span></label><label class="c-opt"><input type="radio" name="sheet-gauges-q2" value="0" data-ok><span>Gauge and decimal thickness</span></label><label class="c-opt"><input type="radio" name="sheet-gauges-q2" value="1"><span>Gauge only</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Gauge and decimal thickness</strong> Decimal thickness removes any ambiguity.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Steel 11 ga ≈ ?</legend><label class="c-opt"><input type="radio" name="sheet-gauges-q3" value="1" data-ok><span>3.04 mm</span></label><label class="c-opt"><input type="radio" name="sheet-gauges-q3" value="2"><span>4.55 mm</span></label><label class="c-opt"><input type="radio" name="sheet-gauges-q3" value="0"><span>2.28 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>3.04 mm</strong> Manufacturers’ Standard Gauge: 0.1196 in, 3.04 mm.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>4 × 8 ft sheet in 14 ga steel (3.125 lb/ft²). Weight?</legend><label class="c-opt"><input type="radio" name="sheet-gauges-q4" value="1" data-ok><span>100 lb</span></label><label class="c-opt"><input type="radio" name="sheet-gauges-q4" value="2"><span>125 lb</span></label><label class="c-opt"><input type="radio" name="sheet-gauges-q4" value="0"><span>29 lb</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>100 lb</strong> 32 ft² × 3.125 lb/ft² = 100 lb.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>“14 ga” aluminum ordered from the steel table (0.0747 in instead of 0.0641 in). Thickness difference?</legend><label class="c-opt"><input type="radio" name="sheet-gauges-q5" value="2" data-ok><span>About 16.5% thicker</span></label><label class="c-opt"><input type="radio" name="sheet-gauges-q5" value="1"><span>About 5% thinner</span></label><label class="c-opt"><input type="radio" name="sheet-gauges-q5" value="0"><span>None</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>About 16.5% thicker</strong> 0.0747 ÷ 0.0641 ≈ 1.165.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="why-is-11-ga-stainless-exactly-1-8-in">Why is 11 ga stainless exactly 1/8 in?</h3>
 <p>The stainless table uses round fractions for some gauges (11 ga = 0.1250 in), while the carbon steel table historically derives from weight per square foot.</p>
 <h3 id="how-do-i-compare-prices-published-in-different-gauges">How do I compare prices published in different gauges?</h3>
 <p>Bring everything back to <strong>price per pound</strong> or per square foot at actual thickness: that’s what the <a href="/en/sheet-prices/">price comparison tool</a> does.</p>
 <section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>The gauges you actually stock and your measured thicknesses on receipt.</li></ul>
+<ul><li>The gauges you actually stock and your measured thicknesses on receipt.</li><li>Which galvanized table to use when sources differ (0.0785 or 0.079 in at 14 ga).</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.alliedtitanium.com/technical/gauges/Standard_Sheet_Metal_Gauges.pdf" class="ext" rel="noopener">Allied Titanium — Standard Sheet Metal Gauges (PDF)</a>, consulted November 26, 2026.</li><li><a href="https://www.continentalsteel.com/wp-content/uploads/continental-steel-gauge-and-weight-chart-tabloid-1.pdf" class="ext" rel="noopener">Continental Steel — Gauge and weight chart (PDF)</a>, consulted November 26, 2026.</li><li><a href="https://www.noramark.com/resources/charts/sheet-metal-gauge-chart/" class="ext" rel="noopener">Noramark — Sheet metal gauge thickness chart</a>, consulted November 26, 2026.</li></ul></section>
+<ul><li><a href="https://www.alliedtitanium.com/technical/gauges/Standard_Sheet_Metal_Gauges.pdf" class="ext" rel="noopener">Allied Titanium — Standard Sheet Metal Gauges (PDF)</a>, consulted November 28, 2026.</li><li><a href="https://www.continentalsteel.com/wp-content/uploads/continental-steel-gauge-and-weight-chart-tabloid-1.pdf" class="ext" rel="noopener">Continental Steel — Gauge and weight chart (PDF)</a>, consulted November 28, 2026.</li><li><a href="https://www.noramark.com/resources/charts/sheet-metal-gauge-chart/" class="ext" rel="noopener">Noramark — Sheet metal gauge thickness chart</a>, consulted November 28, 2026.</li></ul></section>
 <aside class="price-cta"><div><p class="price-cta-k">CoupeFab tool</p><p class="price-cta-t">Compare material prices</p><p>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</p></div><a class="btn" href="/en/sheet-prices/">Open the price tool</a></aside>
+<nav class="c-lessons" aria-label="Path"><span class="c-pn c-empty"></span><a class="c-pn c-next" href="/en/guides/sheet-metal-design-rules-dfm/" rel="next"><span>Next lesson →</span><strong>Sheet metal design rules</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/metal-grades/" data-hub="materials"><span class="card-meta">Fundamentals · materials · Beginner · 3 min read</span><strong>Metal grades in the shop: steel, stainless, aluminum, copper, brass, bronze</strong><span class="card-desc">A36, 44W, 1018, 4140, A500, 304, 316, 17-4PH, 5052, 6061, C110, C360, C932: what each grade is for, how it cuts, bends, welds and machines, linked to published prices.</span></a><a class="gcard" href="/en/guides/mild-steel-a36-44w-1018/" data-hub="materials"><span class="card-meta">Materials · carbon steel · Beginner · 3 min read</span><strong>Mild steel in the shop: A36, 44W, 1018, hot- or cold-rolled, and how to cut it</strong><span class="card-desc">The most-cut steel in Quebec: A36 and CSA G40.21 44W/50W, hot-rolled, pickled (HRPO) or cold-rolled sheet, mill scale, plasma/laser/oxyfuel cutting, bending and welding, linked to published prices.</span></a><a class="gcard" href="/en/guides/stainless-steel-303-304-316/" data-hub="materials"><span class="card-meta">Materials · stainless · Beginner · 3 min read</span><strong>Stainless steel in the shop: 303, 304 and 316, work hardening, machining, cutting and finish</strong><span class="card-desc">303 for machining, 304 for general use, 316 for corrosion: differences, sheet finishes (2B, #4), work hardening and how to avoid it, nitrogen laser and plasma cutting, dedicated tools, linked to published prices.</span></a><a class="gcard" href="/en/guides/aluminum-5052-6061-6063/" data-hub="materials"><span class="card-meta">Materials · aluminum · Beginner · 3 min read</span><strong>Aluminum in the shop: 5052, 6061 and 6063, tempers (T6, H32) and how to cut, bend, weld and machine them</strong><span class="card-desc">Which grade for which part: 5052-H32 for bent sheet, 6061-T6 for machining and structure, 6063 for extrusions. Temper designations, bending, welding, plasma/laser cutting and machining, linked to published prices.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/metal-grades/" data-hub="materials"><span class="card-meta">Fundamentals · materials · Beginner · 5 min read</span><strong>Metal grades in the shop: steel, stainless, aluminum, copper, brass, bronze</strong><span class="card-desc">A36, 44W, 1018, 4140, A500, 304, 316, 17-4PH, 5052, 6061, C110, C360, C932: what each grade is for, how it cuts, bends, welds and machines, linked to published prices.</span></a><a class="gcard" href="/en/guides/mild-steel-a36-44w-1018/" data-hub="materials"><span class="card-meta">Materials · carbon steel · Beginner · 4 min read</span><strong>Mild steel in the shop: A36, 44W, 1018, hot- or cold-rolled, and how to cut it</strong><span class="card-desc">The most-cut steel in Quebec: A36 and CSA G40.21 44W/50W, hot-rolled, pickled (HRPO) or cold-rolled sheet, mill scale, plasma/laser/oxyfuel cutting, bending and welding, linked to published prices.</span></a><a class="gcard" href="/en/guides/stainless-steel-303-304-316/" data-hub="materials"><span class="card-meta">Materials · stainless · Beginner · 4 min read</span><strong>Stainless steel in the shop: 303, 304 and 316, work hardening, machining, cutting and finish</strong><span class="card-desc">303 for machining, 304 for general use, 316 for corrosion: differences, sheet finishes (2B, #4), work hardening and how to avoid it, nitrogen laser and plasma cutting, dedicated tools, linked to published prices.</span></a><a class="gcard" href="/en/guides/aluminum-5052-6061-6063/" data-hub="materials"><span class="card-meta">Materials · aluminum · Beginner · 6 min read</span><strong>Aluminum in the shop: 5052, 6061 and 6063, tempers (T6, H32) and how to cut, bend, weld and machine them</strong><span class="card-desc">Which grade for which part: 5052-H32 for bent sheet, 6061-T6 for machining and structure, 6063 for extrusions. Temper designations, bending, welding, plasma/laser cutting and machining, linked to published prices.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Sheet metal gauge chart: steel, galvanized, stainless and aluminum in inches and mm", "description": "The same gauge isn’t the same thickness across materials: 16 ga = 0.0598 in steel, 0.0635 in galvanized, 0.0625 in stainless and 0.0508 in aluminum. Full chart, pitfalls and ordering tips.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/sheet-metal-gauge-chart/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/sheet-metal-gauge-chart/", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["gauge", "calibre", "jauge", "sheet metal", "manufacturers standard gauge", "galvanized", "stainless", "aluminum", "brown and sharpe", "thickness", "10ga", "11ga", "14ga", "16ga", "18ga"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is 11 ga stainless exactly 1/8 in?", "acceptedAnswer": {"@type": "Answer", "text": "The stainless table uses round fractions for some gauges (11 ga = 0.1250 in), while the carbon steel table historically derives from weight per square foot."}}, {"@type": "Question", "name": "How do I compare prices published in different gauges?", "acceptedAnswer": {"@type": "Answer", "text": "Bring everything back to price per pound or per square foot at actual thickness: that’s what the price comparison tool does."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Sheet metal gauge chart: steel, galvanized, stainless and aluminum in inches and mm", "description": "The same gauge isn’t the same thickness across materials: 16 ga = 0.0598 in steel, 0.0635 in galvanized, 0.0625 in stainless and 0.0508 in aluminum. Full chart, pitfalls and ordering tips.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/sheet-metal-gauge-chart/", "mainEntityOfPage": "https://coupefab.ca/en/guides/sheet-metal-gauge-chart/", "proficiencyLevel": "Beginner", "educationalLevel": "Beginner", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module — Common gauge chart", "Remember", "Module — What a table mix-up costs", "Ordering without mistakes", "Common mistakes"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["gauge", "calibre", "jauge", "sheet metal", "manufacturers standard gauge", "galvanized", "stainless", "aluminum", "brown and sharpe", "thickness", "10ga", "11ga", "14ga", "16ga", "18ga"], "isPartOf": {"@type": "Course", "name": "Designing and bending sheet metal", "url": "https://coupefab.ca/en/guides/paths/design-and-bend-sheet-metal/", "description": "Gauges, design rules, bend deduction and K-factor, SOLIDWORKS sheet metal, press brake, tolerances, deburring and weld prep.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is 11 ga stainless exactly 1/8 in?", "acceptedAnswer": {"@type": "Answer", "text": "The stainless table uses round fractions for some gauges (11 ga = 0.1250 in), while the carbon steel table historically derives from weight per square foot."}}, {"@type": "Question", "name": "How do I compare prices published in different gauges?", "acceptedAnswer": {"@type": "Answer", "text": "Bring everything back to price per pound or per square foot at actual thickness: that’s what the price comparison tool does."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -189,27 +227,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/calibres-tole-jauges/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/sheet-metal-gauge-chart/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

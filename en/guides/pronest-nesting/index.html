@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ProNest: production nesting for plasma, laser, oxyfuel and waterjet — CoupeFab</title>
 <meta name="description" content="What a production nesting package such as Hypertherm’s ProNest does, the difference between ProNest and ProNest LT, and when it beats a simpler package such as SheetCam.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/pronest-nesting/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/pronest-nesting/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/pronest-imbrication/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/pronest-imbrication/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/pronest-nesting/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/pronest-nesting/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/pronest-imbrication/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/pronest-imbrication/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ProNest: production nesting for plasma, laser, oxyfuel and waterjet — CoupeFab">
 <meta property="og:description" content="What a production nesting package such as Hypertherm’s ProNest does, the difference between ProNest and ProNest LT, and when it beats a simpler package such as SheetCam.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/pronest-nesting/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/pronest-nesting/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/pronest-imbrication/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/pronest-nesting/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,87 +126,111 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/software/">CAD/CAM software and controls</a></li><li aria-current="page">ProNest</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CAD/CAM software and controls", "item": "https://coupefab.vercel.app/en/guides/software/"}, {"@type": "ListItem", "position": 4, "name": "ProNest"}]}</script>
-<article class="guide" data-guide="pronest">
-  <header class="guide-head">
-    <p class="kicker">Software · nesting</p>
-    <h1>ProNest: production nesting for plasma, laser, oxyfuel and waterjet</h1>
-    <p class="guide-lede">What a production nesting package such as Hypertherm’s ProNest does, the difference between ProNest and ProNest LT, and when it beats a simpler package such as SheetCam.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Advanced</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="pronest" data-course data-level="avance">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/software/">CAD/CAM software and controls</a></li><li aria-current="page">ProNest</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CAD/CAM software and controls", "item": "https://coupefab.ca/en/guides/software/"}, {"@type": "ListItem", "position": 4, "name": "ProNest"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/software/">CAD/CAM software and controls</a></p>
+        <p class="kicker">Software · nesting</p>
+        <h1>ProNest: production nesting for plasma, laser, oxyfuel and waterjet</h1>
+        <p class="guide-lede">What a production nesting package such as Hypertherm’s ProNest does, the difference between ProNest and ProNest LT, and when it beats a simpler package such as SheetCam.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-avance">Advanced</li><li>8 min</li><li>7 modules</li><li>Quiz · 4</li><li>Perspective : shop mechanic</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — What production nesting software changes in the shop</li><li>Module 2 — ProNest or ProNest LT</li><li>Module 3 — Hypertherm technologies (SureCut)</li><li>Module 4 — Cutting techniques that save pierces and time</li><li>Module 5 — Run the numbers: does it pay?</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>pronest</li><li>pronest lt</li><li>hypertherm</li><li>nesting</li><li>true hole</li><li>surecut</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/nesting/">Nesting</a></li><li><a href="/en/guides/quoting-cut-parts/">Quoting cut parts</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#what-a-production-nesting-package-brings">What a production nesting package brings</a></li><li><a href="#pronest-or-pronest-lt">ProNest or ProNest LT</a></li><li><a href="#when-to-move-from-sheetcam-to-pronest">When to move from SheetCam to ProNest</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-what-production-nesting-software-changes-in-the-sho" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — What production nesting software changes in the shop</span></a></li><li><a href="#module-2-pronest-or-pronest-lt" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — ProNest or ProNest LT</span></a></li><li><a href="#module-3-hypertherm-technologies-surecut" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Hypertherm technologies (SureCut)</span></a></li><li><a href="#module-4-cutting-techniques-that-save-pierces-and-time" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Cutting techniques that save pierces and time</span></a></li><li><a href="#module-5-run-the-numbers-does-it-pay" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Run the numbers: does it pay?</span></a></li><li><a href="#module-6-getting-started-right" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Module 6 — Getting started right</span></a></li><li><a href="#common-mistakes" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Common mistakes</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p><strong>ProNest</strong> is Hypertherm’s CAM and nesting software for production sheet cutting. Where a package like <a href="/en/guides/getting-started-sheetcam/">SheetCam</a> mainly prepares toolpaths, ProNest also manages <strong>sheet utilization</strong>, <strong>remnants</strong>, <strong>orders</strong> and <strong>cost estimating</strong>.</p>
-<h2 id="what-a-production-nesting-package-brings">What a production nesting package brings</h2>
+<section class="c-voice" aria-label="From the shop mechanic"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>From the shop mechanic</p><p class="c-voice-t">ProNest is for when nesting becomes a production issue: several sheets a day, remnants to manage, quotes to turn around fast. Advanced auto-nesting and the maker’s process parameters pay off most when the volume is there.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Measure your current utilisation before the trial: it’s your baseline.</li><li>Start with remnant management: often the quickest win.</li></ul></div></section>
+<p><strong>ProNest</strong> is Hypertherm’s CAM and nesting software for production sheet and plate cutting: plasma, laser, oxyfuel, waterjet. Where <a href="/en/guides/getting-started-sheetcam/">SheetCam</a> mostly prepares toolpaths, ProNest also manages <strong>plate utilization</strong>, <strong>remnants</strong>, <strong>work orders</strong> and <strong>costs</strong>. Judge it the way you’d judge a machine: it pays for itself in plate and programming hours saved, not in its feature list.</p>
+<h2 id="module-1-what-production-nesting-software-changes-in-the-sho" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — What production nesting software changes in the shop</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Feature</th><th>Benefit</th></tr></thead><tbody>
-<tr><td>Advanced automatic nesting</td><td>Better sheet use — see <a href="/en/guides/nesting/">Nesting</a></td></tr>
-<tr><td>Built-in process parameters (maker cut charts)</td><td>Speed, height, leads by material and thickness</td></tr>
-<tr><td>Hole-quality technologies specific to Hypertherm sources</td><td>Rounder holes in plasma</td></tr>
-<tr><td>Common-line cutting, bridging, chaining</td><td>Fewer pierces, less time</td></tr>
-<tr><td>Remnant and sheet inventory management</td><td>Reuse, traceability</td></tr>
-<tr><td>Time and cost estimating</td><td>More accurate quotes</td></tr>
+<thead><tr><th>Area</th><th>Without</th><th>With ProNest</th></tr></thead><tbody>
+<tr><td><strong>Programming</strong></td><td>Part by part, manual nesting</td><td>Automatic nesting, automatic CAD file correction, CAD layers mapped to processes (cut, mark)</td></tr>
+<tr><td><strong>Cut parameters</strong></td><td>Copied from the cut chart</td><td>Maker’s parameters by material, grade and thickness: spacing, kerf, feed rate, lead-in and lead-out style</td></tr>
+<tr><td><strong>Plate</strong></td><td>Remnants forgotten in the corner</td><td>Irregular remnants defined and reused, plate inventory (module)</td></tr>
+<tr><td><strong>Quoting</strong></td><td>Cut time guessed</td><td>Reports, costing and quotes</td></tr>
 </tbody></table></div>
-<h2 id="pronest-or-pronest-lt">ProNest or ProNest LT</h2>
+<p>See <a href="/en/guides/nesting/">Nesting</a> for nesting principles and <a href="/en/guides/quoting-cut-parts/">Quoting cut parts</a> for quotes.</p>
+<h2 id="module-2-pronest-or-pronest-lt" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — ProNest or ProNest LT</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th></th><th>ProNest</th><th>ProNest LT</th></tr></thead><tbody>
-<tr><td>Audience</td><td>Industrial production</td><td>Light industrial use</td></tr>
-<tr><td>Processes</td><td>Including high-definition plasma (XPR, HyPerformance), bevel waterjet</td><td>Conventional plasma (Powermax, MAXPRO), oxyfuel, conventional waterjet, select lasers</td></tr>
-<tr><td>Licence model</td><td>Per Hypertherm’s offer (ask a distributor)</td><td>Monthly <strong>subscription</strong>, 7-day trial</td></tr>
-<tr><td>Advanced features</td><td>Optional modules (advanced nesting, inventory, ERP integration…)</td><td>Reduced set</td></tr>
+<tr><td>Audience</td><td>Heavy industrial production, enterprise</td><td>Light industrial, mechanized production cutting</td></tr>
+<tr><td>Plasma</td><td>Conventional <strong>and</strong> high definition (XPR, HPR, HyPerformance)</td><td>Conventional air/oxygen (Powermax, MAXPRO)</td></tr>
+<tr><td>Waterjet</td><td>Including <strong>bevel</strong> (OMAX)</td><td>Straight cutting only</td></tr>
+<tr><td>Laser</td><td>Yes</td><td>Select machines only (depends on the control)</td></tr>
+<tr><td>Oxyfuel</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>SureCut technologies (True Hole, Rapid Part, PlateSaver, True Bevel)</td><td><strong>Yes</strong></td><td>No</td></tr>
+<tr><td>Licence</td><td>Perpetual, subscription or network, depending on the offer</td><td><strong>Subscription</strong>, 7-day free trial</td></tr>
 </tbody></table></div>
-<p>Exact modules and prices vary: ask a distributor for a demo and compare on your own parts.</p>
-<h2 id="when-to-move-from-sheetcam-to-pronest">When to move from SheetCam to ProNest</h2>
-<ul class="checklist"><li>Several hours a day of programming or nesting</li><li>Significant sheet cost (stainless, thick aluminum): every percent of utilization counts</li><li>Need to track remnants and inventory</li><li>High-definition plasma whose hole-quality features you want to use</li><li>Frequent quotes needing reliable cut times</li></ul>
-<aside class="callout callout-note"><p class="callout-label">Good to know</p><p>Very tight nesting only helps if the machine cuts it without distortion or collisions with tipped parts. Validate on your table.</p></aside>
-<h2 id="faq">FAQ</h2>
+<p>Modules and prices vary: ask a distributor for a demo and test <strong>on your own parts</strong>.</p>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Before the demo, prepare three real shop jobs (a simple one, a mixed one, a hard one) with their current utilization and programming time. That’s the only comparison that matters.</p></aside>
+<h2 id="module-3-hypertherm-technologies-surecut" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Hypertherm technologies (SureCut)</h2>
+<p>They only work with the right plasma source + control + ProNest combination, and are applied automatically, without operator intervention:</p>
+<ul><li><strong>True Hole</strong>: a patented process for <strong>mild steel</strong> that virtually eliminates hole taper and improves roundness. It combines gas, flow, amperage, pierce method, lead-in and lead-out, varying speeds around the hole and arc termination. Holes are then often bolt-ready without drilling.</li><li><strong>Rapid Part</strong>: cuts time between cuts (shorter paths, fewer full Z raises to clear tipped parts).</li><li><strong>PlateSaver</strong> (XPR sources): shorter leads and a moving pierce to place parts closer. Hypertherm’s example on square parts goes from 40 parts (56% utilization) to 50 parts (70%).</li><li><strong>True Bevel</strong>: reduces bevel setup time. See <a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a>.</li></ul>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>These technologies have hardware and software requirements (source, torch, control, version). Check your exact setup with the distributor before counting on them in a quote.</p></aside>
+<h2 id="module-4-cutting-techniques-that-save-pierces-and-time" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Cutting techniques that save pierces and time</h2>
+<p>In ProNest they’re grouped in an optional module (Advanced Productivity Pack):</p>
+<ul><li><strong>Common line cutting</strong>: two neighbouring parts share one cut. Fewer pierces and less cut length, but it needs straight-edged parts and an accurate kerf setting.</li><li><strong>Chain and bridge cutting</strong>: several parts linked with a single pierce. Piercing is where consumables wear most: fewer pierces, longer nozzle and electrode life.</li><li><strong>Skeleton cut-up</strong>: the leftover sheet is cut into manageable pieces at the end.</li><li><strong>Micro-joints</strong> and <strong>fly cutting</strong> (laser).</li></ul>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p>A very tight nest is only useful if the machine cuts it without distortion or collisions with tipped parts. Validate on a production sheet first, watching the operator work.</p></aside>
+<h2 id="module-5-run-the-numbers-does-it-pay" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Run the numbers: does it pay?</h2>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>What one utilization point is worth.</strong> A 4 × 8 ft sheet of 1/4 in mild steel (1,220 × 2,440 × 6.35 mm) weighs about 0.0189 m³ × 7,850 kg/m³ ≈ <strong>148 kg</strong>.</p>
+<ul><li>Each utilization point gained on that sheet = about <strong>1.5 kg</strong> of steel that becomes parts instead of scrap.</li><li>At 56% utilization, about 65 kg of scrap is left; at 70%, about 45 kg.</li></ul>
+<p>Multiply by sheets per week and your real price per kilo: that’s the material gain. Add programming hours saved. Compare with the software’s yearly cost.</p></aside>
+<p>Checklist for moving from SheetCam to ProNest:</p>
+<ul class="checklist"><li>Several hours a day of programming or nesting</li><li>Expensive material (stainless, thick aluminium): every utilization point counts</li><li>Need to track remnants and plate inventory</li><li>High-definition source whose True Hole and other technologies you want to use</li><li>Frequent quotes that need reliable cut times</li></ul>
+<p>See also <a href="/en/guides/hypertherm-edge-connect-phoenix/">Hypertherm EDGE / Phoenix</a> for the control, and <a href="/en/guides/getting-started-sheetcam/">SheetCam</a> for the simpler option.</p>
+<h2 id="module-6-getting-started-right" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Module 6 — Getting started right</h2>
+<ol class="steps"><li><strong>Machine configuration</strong>: ProNest supports most makes and models. The post and configuration must match your control exactly; that’s the distributor’s job at the start, so check it on a simple program.</li><li><strong>Material database</strong>: material, grade, thickness. Process parameters depend on it; a wrong grade gives wrong parameters.</li><li><strong>Remnants</strong>: define them from day one, or they’ll never be used.</li><li><strong>First jobs</strong>: compare the cut to the cut charts (<a href="/en/guides/reading-cut-charts/">Reading cut charts</a>) and measure the parts.</li></ol>
+<h2 id="common-mistakes" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Buying on a demo run with the vendor’s parts</td><td>Real gain lower than expected</td><td>Test on your jobs</td></tr>
+<tr><td>Wrong grade or thickness in the database</td><td>Wrong parameters, poor finish</td><td>Keep the material database current</td></tr>
+<tr><td>Nest too tight</td><td>Tipped parts, collisions, distortion</td><td>Maker’s spacing, real test</td></tr>
+<tr><td>Counting on True Hole without the right setup</td><td>Tapered holes, drilling needed</td><td>Check source, torch, control</td></tr>
+<tr><td>Remnants not recorded</td><td>Plate wasted</td><td>Enter remnants every job</td></tr>
+</tbody></table></div>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Advanced automatic nesting for better sheet use.</li><li>Built-in process parameters and hole-quality technologies for Hypertherm supplies.</li><li>Common-line, bridging and chaining: fewer pierces; remnant and inventory management.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">4 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>What does common-line cutting give you?</legend><label class="c-opt"><input type="radio" name="pronest-q1" value="2"><span>Nothing</span></label><label class="c-opt"><input type="radio" name="pronest-q1" value="0" data-ok><span>Fewer pierces and less time</span></label><label class="c-opt"><input type="radio" name="pronest-q1" value="1"><span>Better finish only</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Fewer pierces and less time</strong> Two parts share one cut.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Where do ProNest cut parameters come from?</legend><label class="c-opt"><input type="radio" name="pronest-q2" value="1" data-ok><span>Built-in maker cut charts</span></label><label class="c-opt"><input type="radio" name="pronest-q2" value="2"><span>The customer</span></label><label class="c-opt"><input type="radio" name="pronest-q2" value="0"><span>A forum</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Built-in maker cut charts</strong> Speed, height and lead-ins by material and thickness.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>When is software like ProNest justified?</legend><label class="c-opt"><input type="radio" name="pronest-q3" value="1"><span>For one part a month</span></label><label class="c-opt"><input type="radio" name="pronest-q3" value="2"><span>Never</span></label><label class="c-opt"><input type="radio" name="pronest-q3" value="0" data-ok><span>When sheet and remnant volume is significant</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>When sheet and remnant volume is significant</strong> The gain grows with volume.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Which material does True Hole apply to?</legend><label class="c-opt"><input type="radio" name="pronest-q4" value="2"><span>Aluminium</span></label><label class="c-opt"><input type="radio" name="pronest-q4" value="0"><span>Stainless</span></label><label class="c-opt"><input type="radio" name="pronest-q4" value="1" data-ok><span>Mild steel</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Mild steel</strong> True Hole is a patented process for mild steel, with the right source and control.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="does-pronest-work-with-non-hypertherm-tables">Does ProNest work with non-Hypertherm tables?</h3>
-<p>ProNest supports many machines and controls from different makers through machine configurations. Check yours with a distributor.</p>
+<p>Yes: ProNest supports most major machine brands through machine configurations. SureCut technologies still need a compatible source and control.</p>
+<h3 id="is-pronest-lt-enough-for-a-table-with-a-powermax">Is ProNest LT enough for a table with a Powermax?</h3>
+<p>Conventional plasma with a Powermax or MAXPRO source is exactly ProNest LT’s target. True Hole and the other SureCut technologies need ProNest.</p>
 <section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Your ProNest experience (or customers’) and the volume threshold that justifies it.</li></ul>
+<ul><li>Your ProNest experience (or customers’) and the volume at which it pays off.</li><li>The price per kilo of plate to use in the module 5 calculation.</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.hypertherm.com/solutions/about-our-products/pronest-nesting-software/" class="ext" rel="noopener">Hypertherm — ProNest</a>, consulted November 26, 2026.</li><li><a href="https://www.hypertherm.com/hypertherm/pronest/pronest-lt-cadcam-nesting-software/" class="ext" rel="noopener">Hypertherm — ProNest LT</a>.</li><li><a href="https://www.hypertherm.com/solutions/about-our-products/pronest-nesting-software/nesting-software-comparison/" class="ext" rel="noopener">Hypertherm — ProNest vs ProNest LT comparison</a>.</li></ul></section>
+<ul><li><a href="https://www.hypertherm.com/solutions/about-our-products/pronest-nesting-software/" class="ext" rel="noopener">Hypertherm — ProNest nesting software (ProNest and ProNest LT)</a>, accessed November 28, 2026.</li><li><a href="https://www.hypertherm.com/hypertherm/pronest/pronest-cadcam-nesting-software/" class="ext" rel="noopener">Hypertherm — ProNest (features and modules)</a>, consulted November 28, 2026.</li><li><a href="https://www.hypertherm.com/hypertherm/pronest/pronest-lt-cadcam-nesting-software/" class="ext" rel="noopener">Hypertherm — ProNest LT</a>, consulted November 28, 2026.</li><li><a href="https://www.hypertherm.com/solutions/about-our-products/pronest-nesting-software/nesting-software-comparison/" class="ext" rel="noopener">Hypertherm — ProNest and ProNest LT comparison</a>, consulted November 28, 2026.</li><li><a href="https://www.hypertherm.com/solutions/about-our-products/surecut-technology/true-hole/" class="ext" rel="noopener">Hypertherm — True Hole</a>, <a href="https://www.hypertherm.com/solutions/about-our-products/surecut-technology/platesaver/" class="ext" rel="noopener">PlateSaver</a> and <a href="https://www.hypertherm.com/solutions/about-our-products/surecut-technology/rapid-part-technology/" class="ext" rel="noopener">Rapid Part</a>, consulted November 28, 2026.</li><li><a href="https://www.thefabricator.com/thefabricator/article/plasmacutting/what-is-high-precision-plasma-cutting-exactly-" class="ext" rel="noopener">The Fabricator — What is high-precision plasma cutting, exactly?</a>: “bolt-ready” holes, minimal taper on mild steel from 10 ga. to 1 in. Consulted November 28, 2026.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/lightburn-laser/" rel="prev"><span>← Previous lesson</span><strong>LightBurn</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/nesting/" data-hub="fundamentals"><span class="card-meta">Fundamentals · sheet metal · Intermediate · 3 min read</span><strong>Nesting: more parts per sheet without risking the cut</strong><span class="card-desc">Spacing, edge margin, rotation, reusable remnants, common-line cutting and cut order: the method to use every sheet better, in SheetCam, ProNest or another CAM.</span></a><a class="gcard" href="/en/guides/getting-started-sheetcam/" data-hub="software"><span class="card-meta">Software · plasma CAM · Beginner · 4 min read</span><strong>Getting started with SheetCam: from DXF to plasma G-code</strong><span class="card-desc">Units, job, DXF import, plasma tool, operation, nesting and post processor: the SheetCam workflow step by step, with the pitfalls the SheetCam team documents itself.</span></a><a class="gcard" href="/en/guides/cnc-plasma-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 3 min read</span><strong>CNC plasma cutting: how it works and how to start right</strong><span class="card-desc">How the plasma arc works, air versus high-definition plasma, torch height control (THC), water or downdraft table, software chain and settings: the overview to choose well and nail your first cuts.</span></a><a class="gcard" href="/en/guides/plasma-consumables-canada/" data-hub="shop"><span class="card-meta">Shop · plasma · Beginner · 3 min read</span><strong>Plasma consumables: inspection, replacement and buying in Canada</strong><span class="card-desc">Electrode, nozzle, swirl ring, shield or cartridge: when to replace per Hypertherm, how to inspect, and where to buy in Canada — no invented prices, no affiliate links.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/nesting/" data-hub="fundamentals"><span class="card-meta">Fundamentals · sheet metal · Intermediate · 4 min read</span><strong>Nesting: more parts per sheet without risking the cut</strong><span class="card-desc">Spacing, edge margin, rotation, reusable remnants, common-line cutting and cut order: the method to use every sheet better, in SheetCam, ProNest or another CAM.</span></a><a class="gcard" href="/en/guides/getting-started-sheetcam/" data-hub="software"><span class="card-meta">Software · plasma CAM · Beginner · 5 min read</span><strong>Getting started with SheetCam: from DXF to plasma G-code</strong><span class="card-desc">Units, job, DXF import, plasma tool, operation, nesting and post processor: the SheetCam workflow step by step, with the pitfalls the SheetCam team documents itself.</span></a><a class="gcard" href="/en/guides/cnc-plasma-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 7 min read</span><strong>CNC plasma cutting: how it works and how to start right</strong><span class="card-desc">How the plasma arc works, air versus high-definition plasma, torch height control (THC), water or downdraft table, software chain and settings: the overview to choose well and nail your first cuts.</span></a><a class="gcard" href="/en/guides/plasma-consumables-canada/" data-hub="shop"><span class="card-meta">Shop · plasma · Beginner · 5 min read</span><strong>Plasma consumables: inspection, replacement and buying in Canada</strong><span class="card-desc">Electrode, nozzle, swirl ring, shield or cartridge: when to replace per Hypertherm, how to inspect, and where to buy in Canada — no invented prices, no affiliate links.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "ProNest: production nesting for plasma, laser, oxyfuel and waterjet", "description": "What a production nesting package such as Hypertherm’s ProNest does, the difference between ProNest and ProNest LT, and when it beats a simpler package such as SheetCam.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/pronest-nesting/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/pronest-nesting/", "proficiencyLevel": "Expert", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["pronest", "hypertherm", "nesting", "true hole", "cut charts", "plasma", "laser", "oxyfuel", "waterjet", "production"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does ProNest work with non-Hypertherm tables?", "acceptedAnswer": {"@type": "Answer", "text": "ProNest supports many machines and controls from different makers through machine configurations. Check yours with a distributor."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "ProNest: production nesting for plasma, laser, oxyfuel and waterjet", "description": "What a production nesting package such as Hypertherm’s ProNest does, the difference between ProNest and ProNest LT, and when it beats a simpler package such as SheetCam.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/pronest-nesting/", "mainEntityOfPage": "https://coupefab.ca/en/guides/pronest-nesting/", "proficiencyLevel": "Expert", "educationalLevel": "Advanced", "learningResourceType": "Lesson", "timeRequired": "PT8M", "teaches": ["Module 1 — What production nesting software changes in the shop", "Module 2 — ProNest or ProNest LT", "Module 3 — Hypertherm technologies (SureCut)", "Module 4 — Cutting techniques that save pierces and time", "Module 5 — Run the numbers: does it pay?"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["pronest", "pronest lt", "hypertherm", "nesting", "true hole", "surecut", "rapid part", "plate saver", "common line", "bridge cutting", "skeleton cut-up", "remnants", "plate inventory", "cut charts", "plasma", "laser", "oxyfuel", "waterjet", "production"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does ProNest work with non-Hypertherm tables?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: ProNest supports most major machine brands through machine configurations. SureCut technologies still need a compatible source and control."}}, {"@type": "Question", "name": "Is ProNest LT enough for a table with a Powermax?", "acceptedAnswer": {"@type": "Answer", "text": "Conventional plasma with a Powermax or MAXPRO source is exactly ProNest LT’s target. True Hole and the other SureCut technologies need ProNest."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -179,27 +241,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/pronest-imbrication/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/pronest-nesting/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

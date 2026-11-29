@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop math: conversions, trigonometry, bolt circles, chamfers and tapers — CoupeFab</title>
+<meta name="description" content="The calculations a machinist does every day, with worked examples: inches and millimetres, right triangles, bolt-circle coordinates, chamfer and countersink depth, sine bar and taper.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/en/guides/shop-math-trigonometry/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/shop-math-trigonometry/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/maths-atelier-trigonometrie/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/maths-atelier-trigonometrie/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shop math: conversions, trigonometry, bolt circles, chamfers and tapers — CoupeFab">
+<meta property="og:description" content="The calculations a machinist does every day, with worked examples: inches and millimetres, right triangles, bolt-circle coordinates, chamfer and countersink depth, sine bar and taper.">
+<meta property="og:url" content="https://coupefab.ca/en/guides/shop-math-trigonometry/">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Main navigation">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/en/guides/software/">By software</a></p>
+            <ul class="mega-list two"><li><a href="/en/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/en/guides/getting-started-sheetcam/">SheetCam</a></li><li><a href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/">SOLIDWORKS sheet metal</a></li><li><a href="/en/guides/autocad-dxf-cleanup/">AutoCAD (DXF)</a></li><li><a href="/en/guides/fusion-cam-getting-started/">Fusion CAM</a></li><li><a href="/en/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/en/guides/bricscad-to-clean-dxf/">BricsCAD → DXF</a></li><li><a href="/en/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/en/guides/inventor-sheet-metal-and-cam/">Inventor</a></li><li><a href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/">Mastercam 2D</a></li><li><a href="/en/guides/mastercam-posts-and-lathe/">Mastercam posts and lathe</a></li><li><a href="/en/guides/camworks-cam-solidworks/">CAMWorks</a></li><li><a href="/en/guides/fusion-plasma-posts-per-table/">Fusion plasma: posts per table</a></li><li><a href="/en/guides/esprit-cam-multitasking/">ESPRIT CAM</a></li><li><a href="/en/guides/onshape-sheet-metal-cam/">Onshape</a></li><li><a href="/en/guides/solidworks-drawings-and-cam/">SOLIDWORKS CAM and drawings</a></li><li><a href="/en/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/en/guides/gibbscam-cam/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/en/guides/software/">All software →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/en/sheet-prices/">
+              <span class="feature-k">Tool</span>
+              <strong>Sheet prices</strong>
+              <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
+            </a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/guides/maths-atelier-trigonometrie/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/shop-math-trigonometry/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Search guides (e.g. SheetCam, K-factor, dross)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Close</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>No guide found. Try another word (software, process, material).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="shop-math" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">Shop math</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.ca/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "Shop math"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/machinist-fundamentals/">Path · Machinist fundamentals</a><span class="c-lesson-n">Lesson 2 of 10</span></p>
+        <p class="kicker">Fundamentals · calculations</p>
+        <h1>Shop math: conversions, trigonometry, bolt circles, chamfers and tapers</h1>
+        <p class="guide-lede">The calculations a machinist does every day, with worked examples: inches and millimetres, right triangles, bolt-circle coordinates, chamfer and countersink depth, sine bar and taper.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Beginner</li><li>8 min</li><li>8 modules</li><li>Quiz · 3</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Convert inches, thousandths and millimetres without factor-of-ten errors</li><li>Solve a right triangle with SOH CAH TOA</li><li>Work out and check bolt-circle coordinates</li><li>Find countersink depth, sine-bar block height and taper angle</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>maths d’atelier</li><li>conversions</li><li>trigonométrie</li><li>cercle de perçage</li><li>chanfrein</li><li>barre sinus</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li>None: we start from scratch.</li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 8 modules</p><ol class="c-toc-mods"><li><a href="#inches-millimetres-and-fractions" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Inches, millimetres and fractions</span></a></li><li><a href="#the-right-triangle-the-base-of-everything" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">The right triangle: the base of everything</span></a></li><li><a href="#bolt-circles" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Bolt circles</span></a></li><li><a href="#chamfers-and-countersinks" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Chamfers and countersinks</span></a></li><li><a href="#sine-bar-and-precise-angles" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Sine bar and precise angles</span></a></li><li><a href="#tapers" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Tapers</span></a></li><li><a href="#cutting-formulas-the-short-version" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Cutting formulas, the short version</span></a></li><li><a href="#common-mistakes" data-toc-mod="8"><span class="c-tn">8</span><span class="c-tt">Common mistakes</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">Shop math isn’t algebra: it’s half a dozen formulas you end up knowing by heart. They’re used to check what CAM gives you, to find a dimension that isn’t on the print, and to set up a manual machine without a program.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Check a bolt circle with the distance between neighbouring holes: 2 × R × sin(180° / n).</li><li>Keep four decimals to the final result, then round to the machine’s resolution.</li></ul></div></section>
+<p>You don’t need to have been good at math in school. In the shop you don’t need much, but you need to know a handful of formulas <strong>well</strong>: unit conversion, right triangles, bolt circles, chamfers, tapers. With those and a scientific calculator you can work out most dimensions that aren’t written directly on the print.</p>
+<h2 id="inches-millimetres-and-fractions" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Inches, millimetres and fractions</h2>
+<p>The inch is <strong>exactly 25.4 mm</strong> by definition (NIST). Multiply to go to millimetres, divide to go back to inches.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Inches (fraction)</th><th>Inches (decimal)</th><th>Millimetres</th></tr></thead><tbody>
+<tr><td>1/64</td><td>0.015625</td><td>0.397</td></tr>
+<tr><td>1/32</td><td>0.03125</td><td>0.794</td></tr>
+<tr><td>1/16</td><td>0.0625</td><td>1.588</td></tr>
+<tr><td>1/8</td><td>0.125</td><td>3.175</td></tr>
+<tr><td>1/4</td><td>0.250</td><td>6.350</td></tr>
+<tr><td>3/8</td><td>0.375</td><td>9.525</td></tr>
+<tr><td>1/2</td><td>0.500</td><td>12.700</td></tr>
+<tr><td>3/4</td><td>0.750</td><td>19.050</td></tr>
+<tr><td>1</td><td>1.000</td><td>25.400</td></tr>
+</tbody></table></div>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>In an imperial shop we talk in thousandths (“thou”): 0.001 in ≈ 0.025 mm. So a hundredth of a millimetre is about four tenths of a thou (0.0004 in). Keeping that order of magnitude in your head stops factor-of-ten mistakes.</p></aside>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Don’t mix units in a program. Check G20 (inch) or G21 (mm) at the top of the program and on the control before the first cycle. See <a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a>.</p></aside>
+<h2 id="the-right-triangle-the-base-of-everything" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>The right triangle: the base of everything</h2>
+<p>Most “hidden” dimensions come down to a right triangle. With hypotenuse h, opposite side o and adjacent side a at angle θ:</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>sin θ = o / h · cos θ = a / h · tan θ = o / a · and h² = a² + o² (Pythagoras)</p></aside>
+<p>Memory aid: <strong>SOH CAH TOA</strong>. Set the calculator to <strong>degrees</strong> (DEG), not radians.</p>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p>A 30° chamfer must take 5 mm off the face. What length along the axis? tan 30° = 5 / a, so a = 5 / tan 30° = 5 / 0.5774 ≈ 8.66 mm.</p></aside>
+<h2 id="bolt-circles" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Bolt circles</h2>
+<p>For n equally spaced holes on a circle of radius R centred at the origin, hole k (starting at 0°) sits at θ = k × 360° / n, and:</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>X = R × cos θ · Y = R × sin θ</p></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p>6 holes on a Ø100 mm circle (R = 50), first hole at 0°:</p>
+<ul><li>Hole 1 (0°): X 50.000, Y 0.000</li><li>Hole 2 (60°): X 25.000, Y 43.301</li><li>Hole 3 (120°): X −25.000, Y 43.301</li><li>Hole 4 (180°): X −50.000, Y 0.000</li><li>Hole 5 (240°): X −25.000, Y −43.301</li><li>Hole 6 (300°): X 25.000, Y −43.301</li></ul></aside>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>If the print offsets the first hole (say to 30°), just add that offset to every angle. And always check that the distance between two neighbouring holes equals 2 × R × sin(180° / n): here 2 × 50 × sin 30° = 50 mm. If it doesn’t, one coordinate is wrong.</p></aside>
+<p>Many controls have a bolt-circle cycle (or CAM works it out), but doing it by hand lets you check the program.</p>
+<h2 id="chamfers-and-countersinks" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Chamfers and countersinks</h2>
+<p>For a chamfer or countersink made with a pointed tool, the relationship between the edge diameter and the depth depends on the tool’s half angle.</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>depth = (target diameter − starting diameter) / 2 / tan(tool angle / 2)</p></aside>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Tool angle</th><th>Depth per 1 mm of extra diameter</th></tr></thead><tbody>
+<tr><td>90°</td><td>0.500 mm</td></tr>
+<tr><td>82° (imperial flat-head screws)</td><td>≈ 0.575 mm</td></tr>
+<tr><td>100°</td><td>≈ 0.420 mm</td></tr>
+<tr><td>120°</td><td>≈ 0.289 mm</td></tr>
+</tbody></table></div>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p>90° countersink to Ø12 mm on a Ø6.6 mm hole: depth = (12 − 6.6) / 2 / tan 45° = 2.7 mm below the surface. With a chamfer mill, also account for the tool tip if it isn’t sharp.</p></aside>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Imperial flat-head screws are <strong>82°</strong>, ISO metric ones <strong>90°</strong>. A countersink at the wrong angle leaves the head bearing on a single ring.</p></aside>
+<h2 id="sine-bar-and-precise-angles" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Sine bar and precise angles</h2>
+<p>A sine bar of length L (between roller centres) set on a gauge-block stack of height H gives an angle θ:</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>H = L × sin θ</p></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p>5 in sine bar for 15°: H = 5 × sin 15° = 5 × 0.2588 = 1.2941 in of blocks.</p></aside>
+<h2 id="tapers" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Tapers</h2>
+<p>A taper is described by the difference in diameters over a length. Imperial shops often talk about <strong>taper per foot</strong> (TPF) or per inch.</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>half angle = arctan( (D − d) / (2 × L) ) · taper per foot = (D − d) × 12 / L (in inches)</p></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p>A part goes from Ø30 mm to Ø26 mm over 40 mm: half angle = arctan(4 / 80) = arctan 0.05 ≈ 2.86°. That’s the angle to set on the compound of a manual lathe.</p></aside>
+<h2 id="cutting-formulas-the-short-version" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Cutting formulas, the short version</h2>
+<p>Details are in <a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a>, but two shortcuts are worth memorising:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Need</th><th>Formula</th><th>Shortcut</th></tr></thead><tbody>
+<tr><td>Metric rpm</td><td>n = Vc × 1000 / (π × D)</td><td>n ≈ 318 × Vc / D</td></tr>
+<tr><td>Imperial rpm</td><td>n = SFM × 12 / (π × D)</td><td>n ≈ 3.82 × SFM / D</td></tr>
+<tr><td>Milling feed</td><td>vf = n × z × fz</td><td>—</td></tr>
+<tr><td>Rigid tapping</td><td>F = pitch × n</td><td>—</td></tr>
+</tbody></table></div>
+<h2 id="common-mistakes" class="c-mod" data-mod="8"><span class="c-mod-n">Module 8</span>Common mistakes</h2>
+<ul><li>Calculator in radians instead of degrees.</li><li>Using the diameter instead of the radius in bolt-circle coordinates.</li><li>Forgetting that a countersink angle is the <strong>included</strong> angle: halve it for the tangent.</li><li>Rounding too early: keep four decimals to the final result, then round to the machine’s resolution.</li><li>Mixing up taper on the diameter and taper on the radius.</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>1 in = 25.4 mm exactly; 0.001 in ≈ 0.025 mm.</li><li>Bolt circle: X = R cos θ, Y = R sin θ, using the <strong>radius</strong>, calculator in degrees.</li><li>Countersink depth = half the diameter difference ÷ tan(half angle).</li><li>Sine bar: H = L × sin θ.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">3 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>How many millimetres is 0.375 in?</legend><label class="c-opt"><input type="radio" name="shop-math-q1" value="0"><span>9.375 mm</span></label><label class="c-opt"><input type="radio" name="shop-math-q1" value="1" data-ok><span>9.525 mm</span></label><label class="c-opt"><input type="radio" name="shop-math-q1" value="2"><span>3.75 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>9.525 mm</strong> 0.375 × 25.4 = 9.525 mm.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>4 holes on a Ø80 mm circle, first hole at 45°. What is the first hole’s X?</legend><label class="c-opt"><input type="radio" name="shop-math-q2" value="2"><span>40.000</span></label><label class="c-opt"><input type="radio" name="shop-math-q2" value="0"><span>56.569</span></label><label class="c-opt"><input type="radio" name="shop-math-q2" value="1" data-ok><span>28.284</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>28.284</strong> R = 40; X = 40 × cos 45° ≈ 28.284.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>What block height for a 100 mm sine bar at 30°?</legend><label class="c-opt"><input type="radio" name="shop-math-q3" value="1" data-ok><span>50.00 mm</span></label><label class="c-opt"><input type="radio" name="shop-math-q3" value="2"><span>57.74 mm</span></label><label class="c-opt"><input type="radio" name="shop-math-q3" value="0"><span>86.60 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>50.00 mm</strong> H = 100 × sin 30° = 50 mm.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="which-calculator-should-i-use">Which calculator should I use?</h3>
+<p>Any scientific calculator with sin, cos, tan and their inverses. Many CNC controls also have a built-in calculator with triangles and bolt circles.</p>
+<h3 id="should-i-memorise-drill-and-tap-charts">Should I memorise drill and tap charts?</h3>
+<p>No: keep a laminated chart by the machine. But remember the metric rule “drill = diameter − pitch” for coarse threads; see <a href="/en/guides/drilling-reaming-tap-drills/">Drilling, reaming and tap drills</a>.</p>
+<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Add the calculations used most often at SMF Mécanique (for example a real bolt-circle or sine-bar case).</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://www.nist.gov/pml/special-publication-811" class="ext" rel="noopener">NIST — Special Publication 811, Guide for the Use of the International System of Units</a> (inch defined as exactly 25.4 mm), consulted November 28, 2026.</li><li><a href="https://www.sandvik.coromant.com/en-us/knowledge/machining-formulas-definitions/milling-formulas-definitions" class="ext" rel="noopener">Sandvik Coromant — Milling formulas and definitions</a>, consulted November 28, 2026.</li><li><a href="https://www.sandvik.coromant.com/en-us/knowledge/machining-formulas-definitions/turning-formulas-definitions" class="ext" rel="noopener">Sandvik Coromant — Turning formulas and definitions</a>, consulted November 28, 2026.</li><li><a href="https://laws-lois.justice.gc.ca/eng/acts/w-6/page-7.html" class="ext" rel="noopener">Government of Canada — Weights and Measures Act, Schedule II</a>: yard = 0.9144 m, inch = 1/36 yard (exactly 25.4 mm). Consulted November 28, 2026.</li><li><a href="https://www.noramark.com/resources/charts/countersink-dimensions/" class="ext" rel="noopener">NORAMARK — Countersink dimensions for flat head screws</a>: 82° (inch screws) and 90° (metric screws) countersinks. Consulted November 28, 2026.</li><li><a href="https://www.eugenefast.com/home/page/resources/flat-head-socket-screw-countersink-guide" class="ext" rel="noopener">Eugene Fastener — Flat head socket screw countersink guide (82° vs 90°)</a>: ASME B18.3 at 82°, ISO 10642 at 90°. Consulted November 28, 2026.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/cnc-shop-safety/" rel="prev"><span>← Previous lesson</span><strong>Safety and CNESST</strong></a><a class="c-pn c-next" href="/en/guides/reading-drawings-gdt/" rel="next"><span>Next lesson →</span><strong>Reading drawings and GD&amp;T</strong></a></nav>
+      <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/feeds-and-speeds/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Intermediate · 7 min read</span><strong>Feeds and speeds: the formulas, the method, and where the numbers come from</strong><span class="card-desc">Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.</span></a><a class="gcard" href="/en/guides/reading-drawings-gdt/" data-hub="fundamentals"><span class="card-meta">Fundamentals · drawings · Intermediate · 6 min read</span><strong>Reading an engineering drawing and GD&amp;T: title block, datums, feature control frames</strong><span class="card-desc">What to read before programming or quoting: title block, projection, general tolerances, datums, feature control frames, position at MMC, ASME Y14.5 vs ISO differences. In plain words, with worked numbers.</span></a><a class="gcard" href="/en/guides/drilling-reaming-tap-drills/" data-hub="fundamentals"><span class="card-meta">Fundamentals · holemaking · Beginner · 6 min read</span><strong>Drilling, reaming and tap drills: straight, on-size holes the first time</strong><span class="card-desc">Spot, drill, peck, ream: point angles, tip length, choosing the cycle (G81, G82, G83, G73), metric and imperial tap drill charts, and the traps that break drills.</span></a><a class="gcard" href="/en/guides/efficient-machinist/" data-hub="shop"><span class="card-meta">Shop · work methods · Intermediate · 10 min read</span><strong>The efficient machinist: plan, set up fast, get the first part right, and last</strong><span class="card-desc">Setup reduction, job planning, first-article checks, tool management, documentation, quick shop math and ergonomics: the habits that save hours without rushing.</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Shop math: conversions, trigonometry, bolt circles, chamfers and tapers", "description": "The calculations a machinist does every day, with worked examples: inches and millimetres, right triangles, bolt-circle coordinates, chamfer and countersink depth, sine bar and taper.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-28", "url": "https://coupefab.ca/en/guides/shop-math-trigonometry/", "mainEntityOfPage": "https://coupefab.ca/en/guides/shop-math-trigonometry/", "proficiencyLevel": "Beginner", "educationalLevel": "Beginner", "learningResourceType": "Lesson", "timeRequired": "PT8M", "teaches": ["Convert inches, thousandths and millimetres without factor-of-ten errors", "Solve a right triangle with SOH CAH TOA", "Work out and check bolt-circle coordinates", "Find countersink depth, sine-bar block height and taper angle"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["maths d’atelier", "conversions", "trigonométrie", "cercle de perçage", "chanfrein", "barre sinus", "conicité", "shop math"], "isPartOf": {"@type": "Course", "name": "Machinist fundamentals", "url": "https://coupefab.ca/en/guides/paths/machinist-fundamentals/", "description": "Safety, shop math, print reading, measuring, materials, drilling and tapping, then your first CNC programs with the right offsets.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which calculator should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Any scientific calculator with sin, cos, tan and their inverses. Many CNC controls also have a built-in calculator with triangles and bolt circles."}}, {"@type": "Question", "name": "Should I memorise drill and tap charts?", "acceptedAnswer": {"@type": "Answer", "text": "No: keep a laminated chart by the machine. But remember the metric rule “drill = diameter − pitch” for coarse threads; see Drilling, reaming and tap drills ."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/en/guides/software/">CAD/CAM software and controls</a></li>
+        <li><a href="/en/guides/processes/">Cutting and machining processes</a></li>
+        <li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li>
+        <li><a href="/en/guides/materials/">Materials and grades</a></li>
+        <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explore</p>
+      <ul>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
+        <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
+        <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Legal</p>
+      <ul>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/maths-atelier-trigonometrie/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/shop-math-trigonometry/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

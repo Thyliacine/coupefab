@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reading an engineering drawing and GD&amp;T: title block, datums, feature control frames — CoupeFab</title>
+<meta name="description" content="What to read before programming or quoting: title block, projection, general tolerances, datums, feature control frames, position at MMC, ASME Y14.5 vs ISO differences. In plain words, with worked numbers.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/en/guides/reading-drawings-gdt/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/reading-drawings-gdt/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/lire-un-dessin-gdt/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/lire-un-dessin-gdt/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reading an engineering drawing and GD&amp;T: title block, datums, feature control frames — CoupeFab">
+<meta property="og:description" content="What to read before programming or quoting: title block, projection, general tolerances, datums, feature control frames, position at MMC, ASME Y14.5 vs ISO differences. In plain words, with worked numbers.">
+<meta property="og:url" content="https://coupefab.ca/en/guides/reading-drawings-gdt/">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Main navigation">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/en/guides/software/">By software</a></p>
+            <ul class="mega-list two"><li><a href="/en/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/en/guides/getting-started-sheetcam/">SheetCam</a></li><li><a href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/">SOLIDWORKS sheet metal</a></li><li><a href="/en/guides/autocad-dxf-cleanup/">AutoCAD (DXF)</a></li><li><a href="/en/guides/fusion-cam-getting-started/">Fusion CAM</a></li><li><a href="/en/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/en/guides/bricscad-to-clean-dxf/">BricsCAD → DXF</a></li><li><a href="/en/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/en/guides/inventor-sheet-metal-and-cam/">Inventor</a></li><li><a href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/">Mastercam 2D</a></li><li><a href="/en/guides/mastercam-posts-and-lathe/">Mastercam posts and lathe</a></li><li><a href="/en/guides/camworks-cam-solidworks/">CAMWorks</a></li><li><a href="/en/guides/fusion-plasma-posts-per-table/">Fusion plasma: posts per table</a></li><li><a href="/en/guides/esprit-cam-multitasking/">ESPRIT CAM</a></li><li><a href="/en/guides/onshape-sheet-metal-cam/">Onshape</a></li><li><a href="/en/guides/solidworks-drawings-and-cam/">SOLIDWORKS CAM and drawings</a></li><li><a href="/en/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/en/guides/gibbscam-cam/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/en/guides/software/">All software →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/en/sheet-prices/">
+              <span class="feature-k">Tool</span>
+              <strong>Sheet prices</strong>
+              <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
+            </a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/guides/lire-un-dessin-gdt/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/reading-drawings-gdt/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Search guides (e.g. SheetCam, K-factor, dross)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Close</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>No guide found. Try another word (software, process, material).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="reading-drawings-gdt" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">Reading drawings and GD&amp;T</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.ca/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "Reading drawings and GD&T"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/machinist-fundamentals/">Path · Machinist fundamentals</a><span class="c-lesson-n">Lesson 3 of 10</span></p>
+        <p class="kicker">Fundamentals · drawings</p>
+        <h1>Reading an engineering drawing and GD&amp;T: title block, datums, feature control frames</h1>
+        <p class="guide-lede">What to read before programming or quoting: title block, projection, general tolerances, datums, feature control frames, position at MMC, ASME Y14.5 vs ISO differences. In plain words, with worked numbers.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>9 min</li><li>9 modules</li><li>Quiz · 5</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — Title block first</li><li>Module 2 — Datums</li><li>Module 3 — The feature control frame</li><li>Module 4 — Families of controls</li><li>Module 5 — Position at MMC: a worked example</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>dessin technique</li><li>engineering drawing</li><li>gd&amp;t</li><li>gps</li><li>asme y14.5</li><li>iso 1101</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/shop-math-trigonometry/">Shop math</a></li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 9 modules</p><ol class="c-toc-mods"><li><a href="#module-1-title-block-first" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Title block first</span></a></li><li><a href="#module-2-datums" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Datums</span></a></li><li><a href="#module-3-the-feature-control-frame" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — The feature control frame</span></a></li><li><a href="#module-4-families-of-controls" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Families of controls</span></a></li><li><a href="#module-5-position-at-mmc-a-worked-example" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Position at MMC: a worked example</span></a></li><li><a href="#module-6-asme-vs-iso-the-default-rule-that-changes-everythin" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Module 6 — ASME vs ISO: the default rule that changes everything</span></a></li><li><a href="#module-7-surface-finish" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Module 7 — Surface finish</span></a></li><li><a href="#checklist-before-programming-or-quoting" data-toc-mod="8"><span class="c-tn">8</span><span class="c-tt">Checklist before programming or quoting</span></a></li><li><a href="#common-mistakes" data-toc-mod="9"><span class="c-tn">9</span><span class="c-tt">Common mistakes</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">Before touching the machine, read the title block. The standard, units, revision and general tolerance prevent more rejected parts than any tool. Only then come datums and feature control frames, with one question: how will inspection measure the part?</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Highlight critical dimensions and feature control frames before programming: they drive the fixturing.</li><li>Locate the part on its datums, in order, whenever you can.</li></ul></div></section>
+<p>A drawing is a contract: it says what the part must <strong>do</strong>, not how to make it. Reading it well avoids two classic money losers: a quote that is too low (a forgotten tolerance or treatment) and a rejected part (a misunderstood datum). This guide complements <a href="/en/guides/cnc-tolerances/">Tolerances</a>: here, the focus is on <strong>reading</strong> what is written, including GD&amp;T (geometric dimensioning and tolerancing).</p>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p>Two families of standards: in North America, mostly <strong>ASME Y14.5</strong> (2018 edition current); in Europe and with many international customers, the <strong>ISO GPS</strong> system (ISO 1101 for symbols, ISO 8015 for principles). The symbols look alike, but some default rules differ: check the standard named in the title block.</p></aside>
+<h2 id="module-1-title-block-first" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Title block first</h2>
+<p>Before any dimension, the title block gets read:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Field</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Standard (ASME Y14.5-2018, ISO 8015…)</td><td>Changes the default rules (see below)</td></tr>
+<tr><td>Units (in or mm)</td><td>Classic quoting and programming mistake</td></tr>
+<tr><td>General tolerance</td><td>Applies to every dimension without its own tolerance (e.g. ±0.005 in, ISO 2768-m)</td></tr>
+<tr><td>Material, grade and temper</td><td>E.g. 6061-T6, 304L, A36; affects price and process</td></tr>
+<tr><td>Finish, treatment, paint</td><td>Cost and outside processing to plan</td></tr>
+<tr><td>Revision</td><td>Making the wrong revision = rejected part</td></tr>
+<tr><td>Projection</td><td>Third angle (usual in North America) or first angle (usual in Europe): the symbol is in the title block</td></tr>
+</tbody></table></div>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>“Do not scale drawing”: a missing dimension is asked from the customer, never measured off the paper or PDF.</p></aside>
+<h2 id="module-2-datums" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Datums</h2>
+<p>A <strong>datum</strong> (letter in a box: A, B, C) is a real surface or axis on the part used as a starting point. Order matters:</p>
+<ol class="steps"><li><strong>Primary datum</strong>: the part rests on it first (for a plane, at least 3 contact points).</li><li><strong>Secondary</strong>: next (2 points).</li><li><strong>Tertiary</strong>: last (1 point).</li></ol>
+<p>That is the 3-2-1 principle used in fixturing (see <a href="/en/guides/fixturing-workholding-vise-soft-jaws/">Fixturing and workholding</a>): whenever possible, <strong>hold the part on its datums</strong> and set the work offset from them. That way errors don’t stack up.</p>
+<h2 id="module-3-the-feature-control-frame" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — The feature control frame</h2>
+<p>A feature control frame reads left to right:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Cell</th><th>Example</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Symbol</td><td>⌖ (position)</td><td>Which control</td></tr>
+<tr><td>Tolerance</td><td>⌀0.1 Ⓜ</td><td>Cylindrical zone 0.1 mm in diameter, at maximum material condition</td></tr>
+<tr><td>Datums</td><td>A B C</td><td>Measured relative to A, then B, then C</td></tr>
+</tbody></table></div>
+<p><strong>Basic dimensions</strong> (boxed; “theoretically exact dimensions” in ISO) give the perfect location; the tolerance comes from the frame, not from a ±.</p>
+<h2 id="module-4-families-of-controls" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Families of controls</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Family</th><th>Controls</th><th>Datum?</th></tr></thead><tbody>
+<tr><td>Form</td><td>Straightness, flatness, circularity, cylindricity</td><td>Never</td></tr>
+<tr><td>Orientation</td><td>Perpendicularity, parallelism, angularity</td><td>Yes</td></tr>
+<tr><td>Location</td><td>Position</td><td>Yes</td></tr>
+<tr><td>Profile</td><td>Profile of a line, profile of a surface</td><td>Often</td></tr>
+<tr><td>Runout</td><td>Circular runout, total runout</td><td>Yes (axis)</td></tr>
+</tbody></table></div>
+<p><strong>ASME Y14.5-2018 removed concentricity and symmetry</strong>; position, runout or profile are used instead. ISO 1101 keeps them. If a recent ASME drawing shows those symbols, it is probably an old or ISO drawing: ask the customer.</p>
+<h2 id="module-5-position-at-mmc-a-worked-example" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Position at MMC: a worked example</h2>
+<p>Hole ⌀10.0–10.2 mm, position ⌀0.1 Ⓜ relative to A B C.</p>
+<ul><li>A hole’s <strong>maximum material condition</strong> (MMC) is the <strong>smallest</strong> hole: ⌀10.0.</li><li>At ⌀10.0, the position tolerance is ⌀0.1.</li><li>The further the hole departs from MMC, the more tolerance is gained (<strong>bonus</strong>): at ⌀10.2, the tolerance becomes ⌀0.1 + 0.2 = <strong>⌀0.3</strong>.</li></ul>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Inspecting a real hole</strong> (illustrative measurements, same ⌀10.0–10.2 hole, position ⌀0.1 Ⓜ relative to A B C).</p>
+<ul><li>Measurements: diameter <strong>⌀10.15</strong>; offsets from the true centre <strong>X 0.06</strong> and <strong>Y 0.08</strong> mm, measured from the datums.</li><li>Position deviation expressed as a diameter: 2 × √(0.06² + 0.08²) = 2 × 0.10 = <strong>⌀0.20</strong>.</li><li>Allowed tolerance: ⌀0.1 + bonus (10.15 − 10.0 = 0.15) = <strong>⌀0.25</strong>. 0.20 ≤ 0.25: <strong>good part</strong>.</li><li>Without the Ⓜ (RFS), the tolerance stays ⌀0.1: the same part would be <strong>rejected</strong>. That is the “ignoring the Ⓜ” mistake in the table below.</li></ul></aside>
+<p>For a shaft it is the opposite: MMC is the <strong>largest</strong> diameter. The Ⓛ modifier (least material condition) works the same way in reverse. With no modifier, the tolerance is fixed whatever the actual size (RFS).</p>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>When quoting, a ⌀0.05 position with no Ⓜ on dowel holes does not cost the same as a ⌀0.2 Ⓜ position on clearance holes. See <a href="/en/guides/quoting-cut-parts/">Quoting cut parts</a>.</p></aside>
+<h2 id="module-6-asme-vs-iso-the-default-rule-that-changes-everythin" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Module 6 — ASME vs ISO: the default rule that changes everything</h2>
+<ul><li><strong>ASME Y14.5 — Rule #1 (envelope)</strong>: size limits also control form. At MMC, the part must have perfect form. A part within its size limits but too bowed to fit the envelope is out of tolerance. The rule can be lifted with the ⓘ (independency) symbol.</li><li><strong>ISO 8015 — independency principle</strong> by default: size and form are controlled separately. To require the envelope, the drawing must show Ⓔ.</li></ul>
+<p>On a long bar, a cut sheet part or a thin part, the difference is real: the standard in the title block decides.</p>
+<h2 id="module-7-surface-finish" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Module 7 — Surface finish</h2>
+<p>The √ symbol with a value gives roughness, usually <strong>Ra</strong> in µm (ISO) or µin (North American practice). Conversion landmarks: Ra 3.2 µm ≈ 125 µin; Ra 1.6 µm ≈ 63 µin; Ra 0.8 µm ≈ 32 µin. On the design side, it should only be specified where it matters.</p>
+<h2 id="checklist-before-programming-or-quoting" class="c-mod" data-mod="8"><span class="c-mod-n">Module 8</span>Checklist before programming or quoting</h2>
+<ul class="checklist"><li>Standard, units and revision read in the title block</li><li>General tolerance noted</li><li>Material, grade, temper, finish and treatments noted</li><li>Projection identified (first or third angle)</li><li>Datums A/B/C located on the part and in the fixture</li><li>Every feature control frame read: symbol, zone, modifier, datums</li><li>Tight tolerances identified and an inspection method planned (see <a href="/en/guides/measuring-inspection-caliper-micrometer/">Measuring and inspection</a>)</li><li>Questions sent to the customer for any missing or conflicting dimension</li></ul>
+<h2 id="common-mistakes" class="c-mod" data-mod="9"><span class="c-mod-n">Module 9</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Setting the offset on any corner instead of the datums</td><td>Positions out of tolerance even though each dimension “looks” right</td><td>Offset on A, B, C, in order</td></tr>
+<tr><td>Ignoring the Ⓜ</td><td>Good parts rejected, or overly costly inspection</td><td>Add the measured bonus to the tolerance</td></tr>
+<tr><td>Applying the ASME rule to an ISO drawing (or vice versa)</td><td>Parts wrongly accepted or rejected</td><td>Read the standard in the title block</td></tr>
+<tr><td>Scaling a missing dimension off the PDF</td><td>Wrong part, shop liability</td><td>Ask the customer for it, in writing</td></tr>
+</tbody></table></div>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Title block first: standard, units, general tolerance, material, revision, projection.</li><li>Datums apply in order: primary (3 points), secondary (2), tertiary (1).</li><li>A missing dimension is asked of the customer; it is never scaled from the drawing.</li><li>Position deviation as a diameter is 2 × √(ΔX² + ΔY²): X 0.06 and Y 0.08 give ⌀0.20.</li><li>With Ⓜ, a hole’s tolerance grows with its actual size: ⌀10.15 against an MMC of ⌀10.0 gives ⌀0.1 + 0.15 = ⌀0.25.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>A dimension is missing from the print. What should be done?</legend><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q1" value="1" data-ok><span>Ask the customer</span></label><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q1" value="2"><span>Quietly use the model’s value</span></label><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q1" value="0"><span>Scale it off the PDF</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Ask the customer</strong> “Do not scale drawing”: a missing dimension is confirmed with the customer.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Minimum contact points for a flat primary datum?</legend><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q2" value="1"><span>2</span></label><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q2" value="0"><span>1</span></label><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q2" value="2" data-ok><span>3</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>3</strong> Primary 3 points, secondary 2, tertiary 1.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>What does ⌀0.1 Ⓜ mean in a position frame?</legend><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q3" value="0" data-ok><span>A cylindrical zone 0.1 mm in diameter, at maximum material condition</span></label><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q3" value="1"><span>A 0.1 mm radius</span></label><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q3" value="2"><span>0.1 mm flatness</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>A cylindrical zone 0.1 mm in diameter, at maximum material condition</strong> ⌀ means a cylindrical zone; Ⓜ means maximum material condition.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>A hole is off its true position by X 0.06 and Y 0.08 mm. What is the position deviation expressed as a diameter?</legend><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q4" value="2" data-ok><span>⌀0.20</span></label><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q4" value="1"><span>⌀0.14</span></label><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q4" value="0"><span>⌀0.10</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>⌀0.20</strong> 2 × √(0.06² + 0.08²) = 2 × 0.10 = ⌀0.20.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>Hole ⌀10.0–10.2, position ⌀0.1 Ⓜ. The hole measures ⌀10.15 and the position deviation is ⌀0.20. Is the part good?</legend><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q5" value="1" data-ok><span>Yes, the tolerance becomes ⌀0.25 with the bonus</span></label><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q5" value="0"><span>No, ⌀0.20 exceeds ⌀0.1</span></label><label class="c-opt"><input type="radio" name="reading-drawings-gdt-q5" value="2"><span>Can’t tell without a CMM</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Yes, the tolerance becomes ⌀0.25 with the bonus</strong> Bonus = 10.15 − 10.0 = 0.15; tolerance = 0.1 + 0.15 = ⌀0.25 ≥ ⌀0.20. Without Ⓜ, the part would be rejected.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="is-a-cmm-needed-for-gd-t">Is a CMM needed for GD&amp;T?</h3>
+<p>Not always. Many controls can be checked on a surface plate with indicators and functional gauges. A CMM pays off as datums and positions multiply.</p>
+<h3 id="what-if-the-drawing-and-the-3d-model-disagree">What if the drawing and the 3D model disagree?</h3>
+<p>Ask the customer which one governs and get it in writing. The shop does not decide alone.</p>
+<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Anonymized customer drawing examples to add.</li><li>The shop’s inspection methods for position and flatness.</li><li>The measurements in the inspection example (⌀10.15, X 0.06, Y 0.08) are illustrative.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing" class="ext" rel="noopener">ASME — Y14.5 Dimensioning and Tolerancing (2018, reaffirmed 2024)</a>. Consulted November 28, 2026.</li><li><a href="https://www.iso.org/standard/66777.html" class="ext" rel="noopener">ISO 1101:2017 — Geometrical product specifications (GPS), geometrical tolerancing</a>. Consulted November 28, 2026.</li><li><a href="https://www.iso.org/standard/55979.html" class="ext" rel="noopener">ISO 8015:2011 — GPS, fundamental concepts, principles and rules</a>. Consulted November 28, 2026.</li><li><a href="https://www.gdandtbasics.com/concentricity-and-asme2018/" class="ext" rel="noopener">GD&amp;T Basics — Concentricity: elimination from ASME Y14.5-2018</a>. Consulted November 28, 2026.</li><li><a href="https://www.gdandtbasics.com/asme-2009-vs-2018/" class="ext" rel="noopener">GD&amp;T Basics — ASME Y14.5 2009 vs 2018</a>. Consulted November 28, 2026.</li><li><a href="https://www.tec-ease.com/14-gdt-symbols.php" class="ext" rel="noopener">Tec-Ease — GD&amp;T symbols (symbols removed in Y14.5-2018)</a>: concentricity and symmetry removed in 2018. Consulted November 28, 2026.</li><li><a href="https://www.gdandtbasics.com/envelope_requirement/" class="ext" rel="noopener">GD&amp;T Basics — Envelope requirement (Ⓔ, ISO)</a>: Ⓔ per ISO 8015, equivalent to ASME Rule #1. Consulted November 28, 2026.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/shop-math-trigonometry/" rel="prev"><span>← Previous lesson</span><strong>Shop math</strong></a><a class="c-pn c-next" href="/en/guides/measuring-inspection-caliper-micrometer/" rel="next"><span>Next lesson →</span><strong>Measuring and inspection</strong></a></nav>
+      <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/cnc-tolerances/" data-hub="fundamentals"><span class="card-meta">Fundamentals · drawings · Intermediate · 5 min read</span><strong>Tolerances in fabrication: ISO 2768, fits and what each process can hold</strong><span class="card-desc">ISO 2768-1 general tolerances, ISO 286 fits, functional dimensioning and realistic tolerances by process (plasma, laser, bending, machining) — for drawings that cost the right price.</span></a><a class="gcard" href="/en/guides/measuring-inspection-caliper-micrometer/" data-hub="shop"><span class="card-meta">Shop · inspection · Beginner · 5 min read</span><strong>Shop measuring and inspection: calipers, micrometers and the errors to avoid</strong><span class="card-desc">Choosing the instrument for the tolerance, understanding Abbe’s principle, avoiding force, parallax and temperature errors, and organizing first-article inspection.</span></a><a class="gcard" href="/en/guides/fixturing-workholding-vise-soft-jaws/" data-hub="shop"><span class="card-meta">Shop · workholding · Intermediate · 5 min read</span><strong>Fixturing and workholding: vises, soft jaws and stops for repeatable parts</strong><span class="card-desc">Clamping correctly in a vise (centering, height, dummy part), using parallels and soft jaws, adding stops for repeatability, and preparing a fixture for 5-axis work.</span></a><a class="gcard" href="/en/guides/quoting-cut-parts/" data-hub="shop"><span class="card-meta">Shop · costing · Intermediate · 4 min read</span><strong>Quoting laser and plasma cut parts: a complete costing method</strong><span class="card-desc">Material with real nesting utilization, cut time (length + pierces), machine hourly rate, consumables, setup, deburring, bending and margin: the step-by-step method with a template worksheet, no made-up numbers.</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Reading an engineering drawing and GD&T: title block, datums, feature control frames", "description": "What to read before programming or quoting: title block, projection, general tolerances, datums, feature control frames, position at MMC, ASME Y14.5 vs ISO differences. In plain words, with worked numbers.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/reading-drawings-gdt/", "mainEntityOfPage": "https://coupefab.ca/en/guides/reading-drawings-gdt/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT9M", "teaches": ["Module 1 — Title block first", "Module 2 — Datums", "Module 3 — The feature control frame", "Module 4 — Families of controls", "Module 5 — Position at MMC: a worked example"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["dessin technique", "engineering drawing", "gd&t", "gps", "asme y14.5", "iso 1101", "iso 8015", "datum", "référence", "cadre de tolérance", "feature control frame", "position", "planéité", "flatness", "perpendicularité", "profil", "faux-rond", "runout", "mmc", "lmc", "cote encadrée", "basic dimension", "cartouche", "title block", "projection"], "isPartOf": {"@type": "Course", "name": "Machinist fundamentals", "url": "https://coupefab.ca/en/guides/paths/machinist-fundamentals/", "description": "Safety, shop math, print reading, measuring, materials, drilling and tapping, then your first CNC programs with the right offsets.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a CMM needed for GD&amp;T?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. Many controls can be checked on a surface plate with indicators and functional gauges. A CMM pays off as datums and positions multiply."}}, {"@type": "Question", "name": "What if the drawing and the 3D model disagree?", "acceptedAnswer": {"@type": "Answer", "text": "Ask the customer which one governs and get it in writing. The shop does not decide alone."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/en/guides/software/">CAD/CAM software and controls</a></li>
+        <li><a href="/en/guides/processes/">Cutting and machining processes</a></li>
+        <li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li>
+        <li><a href="/en/guides/materials/">Materials and grades</a></li>
+        <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explore</p>
+      <ul>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
+        <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
+        <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Legal</p>
+      <ul>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/lire-un-dessin-gdt/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/reading-drawings-gdt/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
