@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Waterjet cutting: abrasive, taper, costs and when to choose it — CoupeFab</title>
 <meta name="description" content="Pure or abrasive waterjet, no heat-affected zone, taper and edge quality, running costs and possible materials: when waterjet beats plasma and laser.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/waterjet-cutting/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/waterjet-cutting/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/jet-d-eau/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/jet-d-eau/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/waterjet-cutting/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/waterjet-cutting/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/jet-d-eau/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/jet-d-eau/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Waterjet cutting: abrasive, taper, costs and when to choose it — CoupeFab">
 <meta property="og:description" content="Pure or abrasive waterjet, no heat-affected zone, taper and edge quality, running costs and possible materials: when waterjet beats plasma and laser.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/waterjet-cutting/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/waterjet-cutting/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/jet-d-eau/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/waterjet-cutting/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,88 +126,145 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">Waterjet</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.vercel.app/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "Waterjet"}]}</script>
-<article class="guide" data-guide="waterjet">
-  <header class="guide-head">
-    <p class="kicker">Process · cold cutting</p>
-    <h1>Waterjet cutting: abrasive, taper, costs and when to choose it</h1>
-    <p class="guide-lede">Pure or abrasive waterjet, no heat-affected zone, taper and edge quality, running costs and possible materials: when waterjet beats plasma and laser.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Beginner</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="waterjet" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/processes/">Cutting and machining processes</a></li><li aria-current="page">Waterjet</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting and machining processes", "item": "https://coupefab.ca/en/guides/processes/"}, {"@type": "ListItem", "position": 4, "name": "Waterjet"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/cut-quality-troubleshooting/">Path · Cut quality and troubleshooting</a><span class="c-lesson-n">Lesson 7 of 8</span></p>
+        <p class="kicker">Process · cold cutting</p>
+        <h1>Waterjet cutting: abrasive, taper, costs and when to choose it</h1>
+        <p class="guide-lede">Pure or abrasive waterjet, no heat-affected zone, taper and edge quality, running costs and possible materials: when waterjet beats plasma and laser.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Beginner</li><li>9 min</li><li>8 modules</li><li>Quiz · 4</li><li>Perspective : shop mechanic</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — How it cuts</li><li>Module 2 — Abrasive</li><li>Module 3 — Taper and stream lag</li><li>Module 4 — Piercing and cutting difficult materials</li><li>Module 5 — When to choose waterjet</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>waterjet</li><li>abrasive</li><li>garnet</li><li>taper</li><li>cold cutting</li><li>haz</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li>None: we start from scratch.</li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#pure-or-abrasive">Pure or abrasive</a></li><li><a href="#strengths-and-limits">Strengths and limits</a></li><li><a href="#taper-and-quality">Taper and quality</a></li><li><a href="#piercing-brittle-materials">Piercing brittle materials</a></li><li><a href="#when-to-choose-waterjet">When to choose waterjet</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 8 modules</p><ol class="c-toc-mods"><li><a href="#module-1-how-it-cuts" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — How it cuts</span></a></li><li><a href="#module-2-abrasive" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Abrasive</span></a></li><li><a href="#module-3-taper-and-stream-lag" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Taper and stream lag</span></a></li><li><a href="#module-4-piercing-and-cutting-difficult-materials" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Piercing and cutting difficult materials</span></a></li><li><a href="#module-5-when-to-choose-waterjet" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — When to choose waterjet</span></a></li><li><a href="#module-6-drawing-and-ordering-a-waterjet-part" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Module 6 — Drawing and ordering a waterjet part</span></a></li><li><a href="#common-mistakes" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="8"><span class="c-tn">8</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#quebec-shops"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Quebec shops offering this service</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>Waterjet cuts with water at very high pressure, pure or carrying abrasive (usually garnet). It is a <strong>cold</strong> process: no heat-affected zone, no edge hardening, almost any material.</p>
-<h2 id="pure-or-abrasive">Pure or abrasive</h2>
+<section class="c-voice" aria-label="From the shop mechanic"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>From the shop mechanic</p><p class="c-voice-t">Waterjet is what you send when heat is off-limits: hardened parts, reflective materials, composites, stone, glass. It is slower than plasma on thin steel and abrasive is expensive, but there is no heat-affected zone and no dross. What you manage: taper, stream lag in corners, and piercing brittle materials.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Mark the datum face on the drawing: taper runs one way.</li><li>Pierce glass, stone and composites at low pressure or from a pre-drilled hole.</li><li>If quality drifts, weigh the abrasive flow and measure the focusing tube exit.</li></ul></div></section>
+<p>Waterjet is the machine you call when heat is off-limits. A pump pushes water to 4,000 bar and beyond, a jewel orifice turns it into a very fine jet, and for hard materials abrasive is added (almost always garnet). No heat-affected zone, no hardened edge, and nearly any material goes through. In exchange: it is slower than plasma and laser on thin steel, the cut is slightly tapered, and abrasive is expensive. This guide explains how the process works, what drives edge quality, and how to draw and order a waterjet part.</p>
+<h2 id="module-1-how-it-cuts" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — How it cuts</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Part</th><th>Job</th><th>What wears</th></tr></thead><tbody>
+<tr><td>High-pressure pump (intensifier or direct drive)</td><td>Brings water to cutting pressure</td><td>Seals, check valves, high-pressure cylinders</td></tr>
+<tr><td>Orifice (sapphire, ruby or diamond)</td><td>Turns pressure into velocity</td><td>The orifice itself; a chip changes the jet</td></tr>
+<tr><td>Mixing chamber</td><td>Draws abrasive into the jet</td><td>Slow wear</td></tr>
+<tr><td>Focusing tube (carbide)</td><td>Aligns and focuses the water + abrasive</td><td>Exit diameter grows with hours</td></tr>
+<tr><td>Catcher tank</td><td>Absorbs the jet’s energy under the part</td><td>Slats and sludge to clean out</td></tr>
+</tbody></table></div>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p>Figures published by Flow: most “standard” pumps run at 55,000–60,000 psi (about 3,800–4,100 bar); “HyperPressure” pumps reach 94,000 psi (6,500 bar). In an intensifier, oil pushes a piston whose face is about 20 times larger than the water-side plunger: 3,000 psi of oil gives about 60,000 psi of water.</p></aside>
+<h3 id="pure-or-abrasive">Pure or abrasive</h3>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th></th><th>Pure waterjet</th><th>Abrasive waterjet</th></tr></thead><tbody>
-<tr><td>Materials</td><td>Foam, rubber, gaskets, food, textiles</td><td>Metals, stone, glass, ceramics, composites</td></tr>
-<tr><td>Main consumable</td><td>Orifice</td><td>Abrasive, focusing tube, orifice</td></tr>
-<tr><td>Speed</td><td>Fast on soft materials</td><td>Slower, depending on material and thickness</td></tr>
+<tr><td>Materials</td><td>Foam, rubber, gaskets, textiles, food, thin plastics</td><td>Metals, stone, glass, ceramics, composites, thick plastics</td></tr>
+<tr><td>Consumables</td><td>Orifice</td><td>Abrasive, focusing tube, orifice</td></tr>
+<tr><td>Kerf</td><td>Very fine</td><td>About the focusing tube bore</td></tr>
+<tr><td>Speed</td><td>Fast on soft materials</td><td>Depends heavily on material and thickness</td></tr>
 </tbody></table></div>
-<h2 id="strengths-and-limits">Strengths and limits</h2>
+<h2 id="module-2-abrasive" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Abrasive</h2>
+<p>Garnet is the most used: it balances speed, cost, tube wear and low silica content. The most common size is <strong>80 mesh</strong>.</p>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Strengths</th><th>Limits</th></tr></thead><tbody>
-<tr><td>No heat: no hardening, no thermal distortion</td><td>Slower than plasma and laser on thin steel</td></tr>
-<tr><td>Any material, including reflective (copper) and non-conductive</td><td>Abrasive and high-pressure maintenance costs</td></tr>
-<tr><td>Dross-free edge</td><td>Taper that depends on speed</td></tr>
-<tr><td>Thin sheets can be stacked</td><td>Abrasive sludge to manage</td></tr>
+<thead><tr><th>Choice</th><th>Effect</th></tr></thead><tbody>
+<tr><td>Coarser (e.g. 50 mesh)</td><td>More aggressive on thick stock; more tube wear and more risk of plugging</td></tr>
+<tr><td>80 mesh</td><td>General purpose</td></tr>
+<tr><td>Finer (e.g. 120 mesh)</td><td>Narrower kerf, less chipping on glass; more taper according to OMAX</td></tr>
 </tbody></table></div>
-<h2 id="taper-and-quality">Taper and quality</h2>
-<p>The faster you cut, the more the jet lags and the more tapered and striated the edge. Waterjet software offers quality levels (from fastest to finest); taper-compensating heads tilt the jet to keep a straight edge. State the <strong>datum face</strong> on your drawing if taper matters.</p>
-<h2 id="piercing-brittle-materials">Piercing brittle materials</h2>
-<p>Glass, stone and laminated composites can crack or delaminate when pierced at full pressure: pierce at low pressure, on the move, or from a pre-drilled hole, per the machine maker’s guidance.</p>
-<h2 id="when-to-choose-waterjet">When to choose waterjet</h2>
-<ul><li>Heat-sensitive material (heat-treated steels, titanium, aerospace alloys).</li><li>Non-metallic or reflective materials.</li><li>Thicknesses where plasma taper or laser power become a problem.</li><li>Parts to be machined afterward without a hardened zone.</li></ul>
-<h2 id="faq">FAQ</h2>
-<h3 id="is-waterjet-accurate">Is waterjet accurate?</h3>
-<p>Yes, often more than plasma, provided you choose a suitable quality level and, if needed, taper compensation. Ask for the shop’s published capability.</p>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>The cutting software computes speed from the declared abrasive flow. If the abrasive changes (supplier, mesh) or the real flow is not what the settings say, the computed speed is wrong. Weigh the actual flow when quality drifts.</p></aside>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Damp abrasive plugs the hopper and the nozzle. Keep bags dry and never put abrasive that took on moisture back in the hopper.</p></aside>
+<h2 id="module-3-taper-and-stream-lag" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Taper and stream lag</h2>
+<p>The jet loses energy as it goes down through the material. Two defects follow:</p>
+<ul><li><strong>Taper</strong>: the kerf is not the same width at the top and bottom.</li><li><strong>Stream lag</strong>: the jet exits behind where it enters. In corners and small radii, the bottom of the part is rounded or washed out.</li></ul>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Shape</th><th>When</th><th>Usual cause</th></tr></thead><tbody>
+<tr><td>V (wider at top)</td><td>Most common</td><td>High speed</td></tr>
+<tr><td>Reverse (wider at bottom)</td><td>Thin material, slow cut</td><td>Too much jet energy for the thickness</td></tr>
+<tr><td>Barrel (wider in the middle)</td><td>Thick material</td><td>Jet lingering in the cut</td></tr>
+</tbody></table></div>
+<p>Slowing down reduces both defects without eliminating them. Flow states that a conventional head must drop to about 15% of maximum speed to hold ±0.005 in (±0.13 mm) on stock up to about 3 in thick. Tilting heads (for example Flow’s Dynamic Waterjet) lean the jet up to about ten degrees to push the taper to the scrap side and compensate for lag; they cut faster at the same accuracy.</p>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Reading taper.</strong> 25 mm plate. Measured kerf: 1.20 mm at the top, 0.90 mm at the bottom (illustrative values).</p>
+<ul><li>Total difference: 1.20 − 0.90 = 0.30 mm, so <strong>0.15 mm per side</strong>.</li><li>Angle per side: arctan(0.15 ÷ 25) ≈ <strong>0.34°</strong>.</li><li>On the part, the top face is about 0.15 mm smaller than the bottom face on each side, if the taper runs into the part.</li></ul>
+<p>If that difference exceeds the tolerance, you need a slower quality, a compensating head, or a machining pass.</p></aside>
+<aside class="callout callout-key"><p class="callout-label">Key takeaway</p><p>On the drawing, mark the <strong>datum face</strong> (the one that must be on size) when taper matters. The shop will place the part datum face up or down depending on its machine.</p></aside>
+<h2 id="module-4-piercing-and-cutting-difficult-materials" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Piercing and cutting difficult materials</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Material</th><th>Risk</th><th>Common method</th></tr></thead><tbody>
+<tr><td>Glass, ceramic</td><td>Cracking on pierce</td><td>Low-pressure pierce, start from outside, or pre-drilled hole</td></tr>
+<tr><td>Stone</td><td>Chipping on exit</td><td>Low pressure on pierce, continuous support under the part</td></tr>
+<tr><td>Laminated composites</td><td>Delamination on pierce</td><td>Low pressure, moving pierce, pre-drilled hole</td></tr>
+<tr><td>Thin sheet</td><td>Vibration, parts dropping</td><td>Good slats, small tabs (micro-joints), sheet clamped</td></tr>
+<tr><td>Thick metal</td><td>Long pierce, splash-back</td><td>Dynamic (moving) pierce depending on the machine</td></tr>
+</tbody></table></div>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>The jet cuts flesh as easily as steel. Water injected under the skin is a medical emergency, even if the wound looks small. Nobody puts a hand under the head while the pump is pressurised.</p></aside>
+<h2 id="module-5-when-to-choose-waterjet" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — When to choose waterjet</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Situation</th><th>Waterjet</th><th>Plasma</th><th>Fiber laser</th></tr></thead><tbody>
+<tr><td>Hardened part, titanium, heat-sensitive alloy</td><td>Yes, no affected zone</td><td>Heat-affected zone</td><td>Thin heat-affected zone</td></tr>
+<tr><td>Glass, stone, rubber, foam, composite</td><td>Yes</td><td>No</td><td>Depends on material, often no</td></tr>
+<tr><td>Copper and brass</td><td>Yes</td><td>Possible</td><td>Possible with the right source, reflective</td></tr>
+<tr><td>Thin mild steel, high volume</td><td>Slow and expensive</td><td>Fast</td><td>Fastest</td></tr>
+<tr><td>Part to be machined or tapped afterward</td><td>Good: no hard edge</td><td>Hard edge to clean up</td><td>Slightly hardened edge</td></tr>
+<tr><td>Stacking thin sheets</td><td>Possible, well clamped</td><td>No</td><td>No</td></tr>
+</tbody></table></div>
+<p>See also <a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a> and <a href="/en/guides/fiber-laser-cutting/">Fiber laser</a>.</p>
+<h2 id="module-6-drawing-and-ordering-a-waterjet-part" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Module 6 — Drawing and ordering a waterjet part</h2>
+<ol class="steps"><li><strong>Clean DXF</strong>, 1:1 scale, closed contours, no duplicates. See <a href="/en/guides/dxf-best-practices/">DXF best practices</a>.</li><li><strong>Exact material and thickness</strong>: they set the speed and therefore the price.</li><li><strong>Realistic tolerances</strong>: ask for the shop’s published capability; tight tolerances cost cutting time.</li><li><strong>Datum face</strong> if taper matters.</li><li><strong>Small holes</strong>: a hole smaller than the thickness pierces poorly in some materials; plan to drill or ream it afterward if the size matters.</li><li><strong>Sharp inside corners</strong>: impossible; the minimum radius is about the jet’s.</li></ol>
+<aside class="callout callout-shop"><p class="callout-label">To confirm in the shop</p><p>Waterjet price depends mostly on <strong>cutting time</strong> (length × speed for the material and quality requested) and the <strong>number of pierces</strong>. A part drawn with fewer pierces and a quality matched to its use costs less.</p></aside>
+<h2 id="common-mistakes" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Asking for the finest quality everywhere</td><td>Much longer cut (Flow cites about 15% of maximum speed for tight tolerances), high price</td><td>Fine quality only on functional faces</td></tr>
+<tr><td>Forgetting the datum face</td><td>Taper on the wrong side</td><td>Mark the dimensioned face</td></tr>
+<tr><td>Damp abrasive or wrong declared flow</td><td>Plugging, wrong computed speed</td><td>Dry abrasive, weighed flow</td></tr>
+<tr><td>Worn focusing tube</td><td>Wider kerf, rough edge</td><td>Measure the exit bore, replace</td></tr>
+<tr><td>Glass pierced at full pressure</td><td>Cracking</td><td>Low pressure or pre-drilled hole</td></tr>
+<tr><td>Worn slats under thin sheet</td><td>Parts tipping, collisions</td><td>Good slats, micro-joints</td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="8"><span class="c-mod-n">Module 8</span>Checklist</h2>
+<ul class="checklist"><li>Material and thickness confirmed</li><li>DXF closed, 1:1, no duplicates</li><li>Cut quality chosen per face</li><li>Datum face marked</li><li>Pierce method for brittle materials</li><li>Abrasive dry, flow checked</li><li>Nobody near the head under pressure</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Pure jet: foam, rubber, gaskets. Abrasive jet (garnet, often 80 mesh): metals, stone, glass, composites.</li><li>No heat: no hardening, no thermal distortion, edge easy to machine.</li><li>Taper and stream lag drop when you slow down; a tilting head compensates for them.</li><li>Price follows cutting time and pierce count.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">4 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>A rubber gasket. Which jet?</legend><label class="c-opt"><input type="radio" name="waterjet-q1" value="0" data-ok><span>Pure waterjet</span></label><label class="c-opt"><input type="radio" name="waterjet-q1" value="1"><span>Abrasive jet</span></label><label class="c-opt"><input type="radio" name="waterjet-q1" value="2"><span>Plasma</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Pure waterjet</strong> Soft materials cut without abrasive.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Why waterjet for a hardened part?</legend><label class="c-opt"><input type="radio" name="waterjet-q2" value="1" data-ok><span>It doesn’t heat the part, so hardness is unchanged</span></label><label class="c-opt"><input type="radio" name="waterjet-q2" value="2"><span>It’s cheaper</span></label><label class="c-opt"><input type="radio" name="waterjet-q2" value="0"><span>It’s faster</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>It doesn’t heat the part, so hardness is unchanged</strong> No heat-affected zone.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>What reduces V-taper on a conventional head?</legend><label class="c-opt"><input type="radio" name="waterjet-q3" value="1" data-ok><span>Slowing the cut</span></label><label class="c-opt"><input type="radio" name="waterjet-q3" value="2"><span>Moving the DXF to another layer</span></label><label class="c-opt"><input type="radio" name="waterjet-q3" value="0"><span>Cutting faster</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Slowing the cut</strong> V-taper comes from high speed; slowing down reduces it without removing it.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Kerf 1.20 mm at the top and 0.90 mm at the bottom on 25 mm. How much per side?</legend><label class="c-opt"><input type="radio" name="waterjet-q4" value="0"><span>0.30 mm</span></label><label class="c-opt"><input type="radio" name="waterjet-q4" value="2"><span>0.03 mm</span></label><label class="c-opt"><input type="radio" name="waterjet-q4" value="1" data-ok><span>0.15 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>0.15 mm</strong> (1.20 − 0.90) ÷ 2 = 0.15 mm per side.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="is-waterjet-more-accurate-than-plasma">Is waterjet more accurate than plasma?</h3>
+<p>Generally yes, especially with a slow quality or a compensating head. Flow publishes about ±0.13–0.4 mm for a conventional head and ±0.03–0.08 mm for its compensating head. Ask the cutting shop for its capability.</p>
+<h3 id="why-is-the-bottom-of-my-part-striated">Why is the bottom of my part striated?</h3>
+<p>Those are stream-lag marks. The faster the cut, the higher they climb up the edge. A slower quality reduces them.</p>
 <h3 id="can-abrasive-be-reused">Can abrasive be reused?</h3>
-<p>Recycling systems exist; whether they pay depends on volume. Check with the maker.</p>
-<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Quebec waterjet shops that take subcontract work (with their agreement).</li></ul>
+<p>Recycling systems exist. Whether they pay depends on how much you use; check with the maker.</p>
+<h3 id="does-waterjet-rust-steel">Does waterjet rust steel?</h3>
+<p>Mild steel stays wet after cutting and can mark on the surface. Dry and protect parts if they will sit.</p>
+<section class="shops"><h2 id="quebec-shops">Quebec shops offering this service</h2><ul class="shop-grid"><li class="shop"><div class="shop-h"><strong>LaDécoupe</strong></div><p class="shop-city">Saint-Prosper, QC</p><p class="shop-d">Waterjet cutting (6 × 10 ft) and CNC cutting of plastics, wood and aluminum.</p><a class="shop-link" href="https://ladecoupeinc.com/nos-services/" rel="noopener" target="_blank">ladecoupeinc.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>Plastiver</strong></div><p class="shop-city">Québec, QC</p><p class="shop-d">Waterjet cutting (OMAX) and CNC cutting/engraving.</p><a class="shop-link" href="https://www.plastiver.com/decoupe-jet-eau" rel="noopener" target="_blank">plastiver.com <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li><li class="shop"><div class="shop-h"><strong>uMake</strong></div><p class="shop-city">Montréal, QC</p><p class="shop-d">Online factory: laser, waterjet, CNC routing and bending with instant quotes.</p><a class="shop-link" href="https://www.umake.ca/fr/decoupe-jet-d-eau-quebec" rel="noopener" target="_blank">umake.ca <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li></ul><p class="shop-note">Shops are listed free of charge and in no order of preference (alphabetical). Services checked on each shop’s official website on November 26, 2026; confirm capacity and lead time before ordering.</p></section><section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Quebec waterjet shops that take subcontract work (with their agreement).</li><li>The shop rule for the smallest hole cut on the waterjet for a given thickness.</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.hypertherm.com/products/waterjet/" class="ext" rel="noopener">Hypertherm — Waterjet cutting systems</a>, consulted November 26, 2026.</li><li><a href="https://www.hypertherm.com/solutions/about-our-products/pronest-nesting-software/nesting-software-comparison/" class="ext" rel="noopener">Hypertherm — ProNest nesting software comparison (supported waterjet processes)</a>.</li></ul></section>
+<ul><li><a href="https://www.flowwaterjet.com/explore/waterjet-basics/waterjet-dictionary" class="ext" rel="noopener">Flow — Waterjet Dictionary (pressure, intensifier, taper, stream lag)</a>, consulted November 28, 2026.</li><li><a href="https://www.flowwaterjet.com/getmedia/459c7f09-0440-40c6-8a22-821f2eb9e74b/selecting-the-right-waterjet.pdf" class="ext" rel="noopener">Flow — Selecting the Right Waterjet for Your Operation (PDF, accuracy by head type)</a>.</li><li><a href="https://www.flowwaterjet.com/waterjet-products/dynamic-waterjet" class="ext" rel="noopener">Flow — Dynamic Waterjet</a>.</li><li><a href="https://www.omax.com/en/media-center/tips/not-all-abrasive/" class="ext" rel="noopener">OMAX — Not All Abrasive Is the Same</a>.</li><li><a href="https://gmagarnet.com/news-and-events/managing-taper-in-abrasive-waterjet-cutting" class="ext" rel="noopener">GMA Garnet — Managing taper in abrasive waterjet cutting</a>.</li></ul></section>
 <aside class="price-cta"><div><p class="price-cta-k">CoupeFab tool</p><p class="price-cta-t">Compare material prices</p><p>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</p></div><a class="btn" href="/en/sheet-prices/">Open the price tool</a></aside>
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/oxyfuel-cutting/" rel="prev"><span>← Previous lesson</span><strong>Oxyfuel cutting</strong></a><a class="c-pn c-next" href="/en/guides/plasma-bevel-cutting/" rel="next"><span>Next lesson →</span><strong>Plasma bevel cutting</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/cnc-plasma-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 3 min read</span><strong>CNC plasma cutting: how it works and how to start right</strong><span class="card-desc">How the plasma arc works, air versus high-definition plasma, torch height control (THC), water or downdraft table, software chain and settings: the overview to choose well and nail your first cuts.</span></a><a class="gcard" href="/en/guides/fiber-laser-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 3 min read</span><strong>Fiber laser cutting: assist gas, thicknesses, safety and choosing</strong><span class="card-desc">How a fiber laser cuts, oxygen versus nitrogen versus compressed air, what makes edge quality, class 4 laser safety and how it differs from plasma — to decide with your eyes open.</span></a><a class="gcard" href="/en/guides/nesting/" data-hub="fundamentals"><span class="card-meta">Fundamentals · sheet metal · Intermediate · 3 min read</span><strong>Nesting: more parts per sheet without risking the cut</strong><span class="card-desc">Spacing, edge margin, rotation, reusable remnants, common-line cutting and cut order: the method to use every sheet better, in SheetCam, ProNest or another CAM.</span></a><a class="gcard" href="/en/guides/cnc-tolerances/" data-hub="fundamentals"><span class="card-meta">Fundamentals · drawings · Intermediate · 3 min read</span><strong>Tolerances in fabrication: ISO 2768, fits and what each process can hold</strong><span class="card-desc">ISO 2768-1 general tolerances, ISO 286 fits, functional dimensioning and realistic tolerances by process (plasma, laser, bending, machining) — for drawings that cost the right price.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/cnc-plasma-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 7 min read</span><strong>CNC plasma cutting: how it works and how to start right</strong><span class="card-desc">How the plasma arc works, air versus high-definition plasma, torch height control (THC), water or downdraft table, software chain and settings: the overview to choose well and nail your first cuts.</span></a><a class="gcard" href="/en/guides/fiber-laser-cutting/" data-hub="process"><span class="card-meta">Process · thermal cutting · Beginner · 5 min read</span><strong>Fiber laser cutting: assist gas, thicknesses, safety and choosing</strong><span class="card-desc">How a fiber laser cuts, oxygen versus nitrogen versus compressed air, what makes edge quality, class 4 laser safety and how it differs from plasma — to decide with your eyes open.</span></a><a class="gcard" href="/en/guides/nesting/" data-hub="fundamentals"><span class="card-meta">Fundamentals · sheet metal · Intermediate · 4 min read</span><strong>Nesting: more parts per sheet without risking the cut</strong><span class="card-desc">Spacing, edge margin, rotation, reusable remnants, common-line cutting and cut order: the method to use every sheet better, in SheetCam, ProNest or another CAM.</span></a><a class="gcard" href="/en/guides/cnc-tolerances/" data-hub="fundamentals"><span class="card-meta">Fundamentals · drawings · Intermediate · 5 min read</span><strong>Tolerances in fabrication: ISO 2768, fits and what each process can hold</strong><span class="card-desc">ISO 2768-1 general tolerances, ISO 286 fits, functional dimensioning and realistic tolerances by process (plasma, laser, bending, machining) — for drawings that cost the right price.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Waterjet cutting: abrasive, taper, costs and when to choose it", "description": "Pure or abrasive waterjet, no heat-affected zone, taper and edge quality, running costs and possible materials: when waterjet beats plasma and laser.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/waterjet-cutting/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/waterjet-cutting/", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["waterjet", "abrasive", "garnet", "taper", "cold cutting", "haz", "stone", "glass", "composites"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is waterjet accurate?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, often more than plasma, provided you choose a suitable quality level and, if needed, taper compensation. Ask for the shop’s published capability."}}, {"@type": "Question", "name": "Can abrasive be reused?", "acceptedAnswer": {"@type": "Answer", "text": "Recycling systems exist; whether they pay depends on volume. Check with the maker."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Waterjet cutting: abrasive, taper, costs and when to choose it", "description": "Pure or abrasive waterjet, no heat-affected zone, taper and edge quality, running costs and possible materials: when waterjet beats plasma and laser.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/waterjet-cutting/", "mainEntityOfPage": "https://coupefab.ca/en/guides/waterjet-cutting/", "proficiencyLevel": "Beginner", "educationalLevel": "Beginner", "learningResourceType": "Lesson", "timeRequired": "PT9M", "teaches": ["Module 1 — How it cuts", "Module 2 — Abrasive", "Module 3 — Taper and stream lag", "Module 4 — Piercing and cutting difficult materials", "Module 5 — When to choose waterjet"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["waterjet", "abrasive", "garnet", "taper", "cold cutting", "haz", "stone", "glass", "composites"], "isPartOf": {"@type": "Course", "name": "Cut quality and troubleshooting", "url": "https://coupefab.ca/en/guides/paths/cut-quality-troubleshooting/", "description": "Dross, bevel, THC hunting, nesting, fiber laser, oxyfuel and waterjet: diagnose and pick the right process.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is waterjet more accurate than plasma?", "acceptedAnswer": {"@type": "Answer", "text": "Generally yes, especially with a slow quality or a compensating head. Flow publishes about ±0.13–0.4 mm for a conventional head and ±0.03–0.08 mm for its compensating head. Ask the cutting shop for its capability."}}, {"@type": "Question", "name": "Why is the bottom of my part striated?", "acceptedAnswer": {"@type": "Answer", "text": "Those are stream-lag marks. The faster the cut, the higher they climb up the edge. A slower quality reduces them."}}, {"@type": "Question", "name": "Can abrasive be reused?", "acceptedAnswer": {"@type": "Answer", "text": "Recycling systems exist. Whether they pay depends on how much you use; check with the maker."}}, {"@type": "Question", "name": "Does waterjet rust steel?", "acceptedAnswer": {"@type": "Answer", "text": "Mild steel stays wet after cutting and can mark on the surface. Dry and protect parts if they will sit."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -180,27 +275,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/jet-d-eau/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/waterjet-cutting/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

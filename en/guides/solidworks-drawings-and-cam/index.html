@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SOLIDWORKS: shop-ready drawings and SOLIDWORKS CAM (Standard or Professional) — CoupeFab</title>
 <meta name="description" content="What a drawing must contain for machining and bending, the difference between SOLIDWORKS CAM Standard and Professional, feature-based machining and the technology database.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/solidworks-drawings-and-cam/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/solidworks-drawings-and-cam/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/solidworks-mises-en-plan-cam/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/solidworks-mises-en-plan-cam/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/solidworks-drawings-and-cam/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/solidworks-drawings-and-cam/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/solidworks-mises-en-plan-cam/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/solidworks-mises-en-plan-cam/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SOLIDWORKS: shop-ready drawings and SOLIDWORKS CAM (Standard or Professional) — CoupeFab">
 <meta property="og:description" content="What a drawing must contain for machining and bending, the difference between SOLIDWORKS CAM Standard and Professional, feature-based machining and the technology database.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/solidworks-drawings-and-cam/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/solidworks-drawings-and-cam/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/solidworks-mises-en-plan-cam/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/solidworks-drawings-and-cam/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,96 +126,126 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/software/">CAD/CAM software and controls</a></li><li aria-current="page">SOLIDWORKS CAM and drawings</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CAD/CAM software and controls", "item": "https://coupefab.vercel.app/en/guides/software/"}, {"@type": "ListItem", "position": 4, "name": "SOLIDWORKS CAM and drawings"}]}</script>
-<article class="guide" data-guide="solidworks-drawings-cam">
-  <header class="guide-head">
-    <p class="kicker">Software · CAM</p>
-    <h1>SOLIDWORKS: shop-ready drawings and SOLIDWORKS CAM (Standard or Professional)</h1>
-    <p class="guide-lede">What a drawing must contain for machining and bending, the difference between SOLIDWORKS CAM Standard and Professional, feature-based machining and the technology database.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Intermediate</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="solidworks-drawings-cam" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/software/">CAD/CAM software and controls</a></li><li aria-current="page">SOLIDWORKS CAM and drawings</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CAD/CAM software and controls", "item": "https://coupefab.ca/en/guides/software/"}, {"@type": "ListItem", "position": 4, "name": "SOLIDWORKS CAM and drawings"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/from-drawing-to-gcode/">Path · From drawing to G-code</a><span class="c-lesson-n">Lesson 6 of 7</span></p>
+        <p class="kicker">Software · CAM</p>
+        <h1>SOLIDWORKS: shop-ready drawings and SOLIDWORKS CAM (Standard or Professional)</h1>
+        <p class="guide-lede">What a drawing must contain for machining and bending, the difference between SOLIDWORKS CAM Standard and Professional, feature-based machining and the technology database.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>8 min</li><li>7 modules</li><li>Quiz · 5</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — The shop-ready drawing</li><li>Module 2 — Drawing traps</li><li>Module 3 — SOLIDWORKS CAM editions</li><li>Module 4 — How SOLIDWORKS CAM thinks</li><li>Module 5 — Programming workflow</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>solidworks</li><li>solidworks cam</li><li>camworks</li><li>drawings</li><li>mbd</li><li>technology database</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/reading-drawings-gdt/">Reading drawings and GD&amp;T</a></li><li><a href="/en/guides/cnc-tolerances/">Tolerances</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#a-shop-ready-drawing">A shop-ready drawing</a></li><li><a href="#solidworks-cam-standard-or-professional">SOLIDWORKS CAM: Standard or Professional</a></li><li><a href="#how-solidworks-cam-thinks">How SOLIDWORKS CAM thinks</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-the-shop-ready-drawing" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — The shop-ready drawing</span></a></li><li><a href="#module-2-drawing-traps" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Drawing traps</span></a></li><li><a href="#module-3-solidworks-cam-editions" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — SOLIDWORKS CAM editions</span></a></li><li><a href="#module-4-how-solidworks-cam-thinks" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — How SOLIDWORKS CAM thinks</span></a></li><li><a href="#module-5-programming-workflow" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Programming workflow</span></a></li><li><a href="#common-mistakes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>SOLIDWORKS does two jobs in a shop: produce <strong>drawings</strong> the shop can read without calling the designer, and, with <strong>SOLIDWORKS CAM</strong>, program machining straight from the model.</p>
-<h2 id="a-shop-ready-drawing">A shop-ready drawing</h2>
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">A shop-ready drawing answers the machinist’s questions before they are asked: material, grade, general tolerance, revision, deburring. Done right, you program straight away; otherwise an email goes out and the job waits. On the CAM side, SOLIDWORKS CAM becomes fast the day its TechDB holds your tools and your sequences.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Add a deburring note (radius or chamfer): it prevents returns.</li><li>For sheet metal, include the flat view and bend table.</li></ul></div></section>
+<p>In a shop, SOLIDWORKS does two jobs. First, it produces <strong>drawings</strong> a machinist can read without calling the designer: material, tolerances, revision, notes. Second, with <strong>SOLIDWORKS CAM</strong> (powered by CAMWorks), it programs machining straight from the model, with rules that pick operations from features and tolerances. This guide covers both: what a shop-ready drawing must contain, then how SOLIDWORKS CAM works and what to set up so it becomes fast.</p>
+<h2 id="module-1-the-shop-ready-drawing" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — The shop-ready drawing</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Item</th><th>Why</th></tr></thead><tbody>
-<tr><td>Material, grade, thickness, finish</td><td>Purchasing and parameter choice — see <a href="/en/guides/metal-grades/">Metal grades</a></td></tr>
-<tr><td>General tolerance (e.g., ISO 2768-m)</td><td>Avoids tolerancing every dimension — see <a href="/en/guides/cnc-tolerances/">Tolerances</a></td></tr>
-<tr><td>Tight tolerances on functional dimensions only</td><td>Tight is expensive</td></tr>
-<tr><td>Flat view and bend table (sheet metal)</td><td>Angle, direction, radius, order</td></tr>
-<tr><td>Revision and date</td><td>The shop must know which version it is making</td></tr>
-<tr><td>Deburr, sharp edges</td><td>A note avoids returns</td></tr>
+<tr><td>Material, grade, condition, thickness</td><td>Purchasing and cutting parameters; see <a href="/en/guides/metal-grades/">Metal grades</a></td></tr>
+<tr><td>General tolerance in the title block (e.g. ISO 2768-m)</td><td>Covers every dimension without its own tolerance; see <a href="/en/guides/cnc-tolerances/">Tolerances</a></td></tr>
+<tr><td>Tight tolerances only on functional dimensions</td><td>Every tight tolerance costs machine and inspection time</td></tr>
+<tr><td>Datums and useful geometric tolerances</td><td>Fixturing and inspection; see <a href="/en/guides/reading-drawings-gdt/">Reading drawings and GD&amp;T</a></td></tr>
+<tr><td>Surface finish (Ra) where it matters</td><td>Otherwise the shop chooses</td></tr>
+<tr><td>Hole callouts (Hole Wizard)</td><td>Diameter, depth, thread, counterbore with no ambiguity</td></tr>
+<tr><td>Flat pattern and bend table (sheet metal)</td><td>Angle, direction, radius, order; see <a href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/">SOLIDWORKS sheet metal</a></td></tr>
+<tr><td>Revision, date, author</td><td>The shop must know which version it is making</td></tr>
+<tr><td>Deburr and edge notes</td><td>“Break edges 0.2–0.5 × 45°” prevents rejects</td></tr>
+<tr><td>Treatment and finish</td><td>Anodising, paint, zinc: the order of operations depends on it</td></tr>
 </tbody></table></div>
-<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>A dimension without a tolerance is not “exact”: it falls under the general tolerance in the title block. Without a general tolerance, the shop guesses.</p></aside>
-<h2 id="solidworks-cam-standard-or-professional">SOLIDWORKS CAM: Standard or Professional</h2>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>A dimension with no tolerance is not “exact”: it falls under the title block’s general tolerance. With no general tolerance, the shop guesses, and so does inspection.</p></aside>
+<h3 id="what-iso-2768-m-means">What ISO 2768-m means</h3>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th></th><th>Standard</th><th>Professional</th></tr></thead><tbody>
-<tr><td>Availability</td><td>Included with an active SOLIDWORKS subscription</td><td>Separate purchase</td></tr>
-<tr><td>2.5-axis milling</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>3-axis milling, high-speed machining (VoluMill)</td><td>—</td><td>Yes</td></tr>
-<tr><td>Turning</td><td>—</td><td>Yes</td></tr>
-<tr><td>Assembly machining, 3+2</td><td>—</td><td>Yes</td></tr>
+<thead><tr><th>Size range (mm)</th><th>Class f (fine)</th><th>Class m (medium)</th></tr></thead><tbody>
+<tr><td>0.5 to 3</td><td>±0.05</td><td>±0.1</td></tr>
+<tr><td>&gt; 3 to 6</td><td>±0.05</td><td>±0.1</td></tr>
+<tr><td>&gt; 6 to 30</td><td>±0.1</td><td>±0.2</td></tr>
+<tr><td>&gt; 30 to 120</td><td>±0.15</td><td>±0.3</td></tr>
+<tr><td>&gt; 120 to 400</td><td>±0.2</td><td>±0.5</td></tr>
+<tr><td>&gt; 400 to 1,000</td><td>±0.3</td><td>±0.8</td></tr>
 </tbody></table></div>
-<p>SOLIDWORKS CAM is powered by <strong>CAMWorks</strong> technology; HCL also sells CAMWorks as a separate product with more options.</p>
-<h2 id="how-solidworks-cam-thinks">How SOLIDWORKS CAM thinks</h2>
-<ol class="steps"><li><strong>Feature recognition</strong>: the software identifies pockets, holes, bosses and contours in the model.</li><li><strong>Technology database (TechDB)</strong>: rules map each feature type to operations, tools and parameters.</li><li><strong>Tolerance-based machining</strong> (TBM): model tolerances and surface finishes drive operation choice (for example boring instead of drilling).</li><li>Toolpath generation, simulation, posting.</li></ol>
-<aside class="callout callout-note"><p class="callout-label">Good to know</p><p>Result quality depends mostly on the TechDB. Spending a few days entering your tools, materials and strategies is what makes the software fast afterwards.</p></aside>
-<h2 id="common-mistakes">Common mistakes</h2>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Reading the general tolerance.</strong> Title block “ISO 2768-m”. An 85 mm dimension with no tolerance of its own falls in the 30–120 range: <strong>85 ± 0.3 mm</strong>. A 12 mm dimension: 12 ± 0.2. If the customer wants 85 ± 0.05 on a bore centre distance, that dimension must carry its own tolerance; otherwise the shop machines it to ±0.3 and it is in spec.</p></aside>
+<h2 id="module-2-drawing-traps" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Drawing traps</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Mistake</th><th>Fix</th></tr></thead><tbody>
-<tr><td>Default TechDB never adapted</td><td>Enter your tools and feeds</td></tr>
-<tr><td>Wrong machine or post</td><td>Pick the machine before generating</td></tr>
-<tr><td>Drawing without a general tolerance</td><td>Add the standard in the title block</td></tr>
+<thead><tr><th>Trap</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Dual dimensioning (mm and in) with no primary</td><td>Conflicting rounding</td><td>One primary unit, the other in brackets</td></tr>
+<tr><td>Chain dimensions on a critical feature</td><td>Tolerance stack-up</td><td>Dimension from the datum</td></tr>
+<tr><td>Drawing of an old model revision</td><td>Non-conforming part</td><td>Revision tied to the model, dated PDF</td></tr>
+<tr><td>Tapped hole shown as a plain circle</td><td>Diameter and thread guessed</td><td>Full hole callout</td></tr>
+<tr><td>Tight tolerance everywhere “to be safe”</td><td>Price and lead time go up</td><td>Tighten only what is functional</td></tr>
 </tbody></table></div>
-<h2 id="faq">FAQ</h2>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p><strong>MBD</strong> (Model Based Definition) puts dimensions and tolerances directly in the 3D model (DimXpert). It helps if your shop and CAM read them; otherwise a PDF drawing remains the simplest contractual reference.</p></aside>
+<h2 id="module-3-solidworks-cam-editions" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — SOLIDWORKS CAM editions</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Edition</th><th>What it does</th></tr></thead><tbody>
+<tr><td><strong>Standard</strong></td><td>Milling of single parts and configurations, rules-based machining, tolerance-based machining (TBM)</td></tr>
+<tr><td><strong>Professional</strong></td><td>Standard + high-speed machining (VoluMill), assemblies, <strong>turning</strong>, 3+2 programming</td></tr>
+<tr><td><strong>Machinist Standard / Professional</strong></td><td>Same capabilities, with a limited SOLIDWORKS environment for shops that import customer models (and assemblies for Professional)</td></tr>
+</tbody></table></div>
+<p>SOLIDWORKS CAM Standard has been offered to SOLIDWORKS subscribers on maintenance; confirm the current offer with your reseller. HCL also sells <strong>CAMWorks</strong> as a separate product with more options (see <a href="/en/guides/camworks-cam-solidworks/">CAMWorks</a>).</p>
+<h2 id="module-4-how-solidworks-cam-thinks" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — How SOLIDWORKS CAM thinks</h2>
+<ol class="steps"><li><strong>Automatic feature recognition</strong> (AFR): pockets, holes, bosses, and turning features in Professional.</li><li><strong>Knowledge-based machining</strong> (KBM): the technology database (<strong>TechDB</strong>) maps each feature type to a sequence of operations, tools and parameters.</li><li><strong>Tolerance-based machining</strong> (TBM): the model’s tolerances and finishes steer the choice (for example, ream rather than drill for a tight hole).</li><li>Toolpath generation, simulation, post-processing.</li></ol>
+<aside class="callout callout-key"><p class="callout-label">Key takeaway</p><p>Result quality depends mostly on the <strong>TechDB</strong>. While it holds default tools and strategies, SOLIDWORKS CAM proposes “average” operations. Once it holds <strong>your</strong> tools, materials and sequences, it proposes what you would have done.</p></aside>
+<h3 id="preparing-the-techdb">Preparing the TechDB</h3>
+<ul class="checklist"><li>Your real tools (diameters, lengths, flute count, holders)</li><li>Your materials with starting feeds and speeds</li><li>Your standard sequences: tapped hole, reamed hole, pocket, contour</li><li>TBM rules: at what tolerance drilling becomes reaming</li><li>Your machine and post</li></ul>
+<h2 id="module-5-programming-workflow" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Programming workflow</h2>
+<ol class="steps"><li>Pick the <strong>machine</strong> and post first.</li><li>Define <strong>stock</strong> and <strong>fixturing</strong> (assembly in Professional: real vise and clamps).</li><li>Run <strong>feature recognition</strong>; fix or add what is missing.</li><li><strong>Generate the operation plan</strong>; check order and tools.</li><li><strong>Generate toolpaths</strong>, simulate with the fixture.</li><li><strong>Post</strong>, read the code, dry run. See <a href="/en/guides/post-processors/">Post processors</a>.</li></ol>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>A model change updates recognised features, but always check operations after a revision: a moved feature can keep an old tool or an old depth.</p></aside>
+<h2 id="common-mistakes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Default TechDB never adapted</td><td>Generic operations, redone by hand</td><td>Enter your tools, materials, sequences</td></tr>
+<tr><td>Wrong machine or post</td><td>Unusable code</td><td>Machine chosen before generating</td></tr>
+<tr><td>Drawing with no general tolerance</td><td>Shop guesses</td><td>Standard in the title block</td></tr>
+<tr><td>No tolerances in the model</td><td>TBM does nothing</td><td>Tolerances in the model (DimXpert)</td></tr>
+<tr><td>Fixture not modelled</td><td>Crash into the vise</td><td>Assembly with fixture (Professional)</td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Checklist</h2>
+<ul class="checklist"><li>Drawing: material, general tolerance, revision, edge and finish notes</li><li>Critical dimensions toleranced from datums</li><li>Full hole callouts</li><li>TechDB up to date for your tools and materials</li><li>Machine and post chosen</li><li>Simulation with fixture, program read</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Material, grade, thickness, finish, general tolerance and revision on every drawing.</li><li>Tighten only functional dimensions.</li><li>A dimension without its own tolerance falls under the general tolerance; it isn’t “exact”.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">5 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Is a dimension with no tolerance of its own exact?</legend><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q1" value="1" data-ok><span>No, it falls under the general tolerance</span></label><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q1" value="0"><span>Yes</span></label><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q1" value="2"><span>Only in inches</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>No, it falls under the general tolerance</strong> The title-block general tolerance applies.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Why show revision and date?</legend><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q2" value="0" data-ok><span>So the shop knows which version it is making</span></label><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q2" value="1"><span>Looks</span></label><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q2" value="2"><span>For invoicing</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>So the shop knows which version it is making</strong> Making the wrong revision means a rejected part.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>What do you include for a sheet-metal part?</legend><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q3" value="2"><span>Nothing</span></label><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q3" value="0"><span>A photo render</span></label><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q3" value="1" data-ok><span>The flat view and bend table</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>The flat view and bend table</strong> Angle, direction, radius and bend order.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Title block ISO 2768-m, an 85 mm dimension with no tolerance of its own. Tolerance?</legend><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q4" value="0"><span>±0.1 mm</span></label><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q4" value="1" data-ok><span>±0.3 mm</span></label><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q4" value="2"><span>±0.8 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>±0.3 mm</strong> 85 mm falls in the 30–120 range: ±0.3 in class m.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>What makes SOLIDWORKS CAM fast and right?</legend><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q5" value="2"><span>The default post</span></label><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q5" value="0"><span>Feature recognition alone</span></label><label class="c-opt"><input type="radio" name="solidworks-drawings-cam-q5" value="1" data-ok><span>A TechDB filled with your tools, materials and sequences</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>A TechDB filled with your tools, materials and sequences</strong> The TechDB decides which operations are proposed.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="does-solidworks-cam-replace-mastercam">Does SOLIDWORKS CAM replace Mastercam?</h3>
-<p>For simple 2.5-axis prismatic parts, it can be enough. For advanced 3-axis, heavy turning or multi-axis, compare with <a href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/">Mastercam</a>.</p>
+<p>For 2.5-axis prismatic parts and simple turning it can be enough, especially when design lives in SOLIDWORKS. For advanced 3-axis, multi-task or continuous 5-axis, compare with <a href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/">Mastercam 2D</a> and <a href="/en/guides/camworks-cam-solidworks/">CAMWorks</a>.</p>
+<h3 id="iso-2768-or-asme-y14-5">ISO 2768 or ASME Y14.5?</h3>
+<p>ISO 2768 gives general tolerances by size range. ASME Y14.5 is the North American dimensioning and geometric tolerancing standard; it does not set a general tolerance, which must then be given in the title block (for example ±0.1 mm, or by number of decimals).</p>
 <section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>The title block template and general notes you recommend.</li></ul>
+<ul><li>The title block template and general notes you recommend.</li><li>The most common general tolerance among your customers (ISO 2768-m or decimal-based).</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.solidworks.com/product/solidworks-cam" class="ext" rel="noopener">SOLIDWORKS — SOLIDWORKS CAM</a>, consulted November 26, 2026.</li><li><a href="https://camworks.com/" class="ext" rel="noopener">HCL CAMWorks</a>.</li><li><a href="https://www.iso.org/standard/7748.html" class="ext" rel="noopener">ISO 2768-1 — General tolerances</a>.</li></ul></section>
+<ul><li><a href="https://www.solidworks.com/product/solidworks-cam" class="ext" rel="noopener">SOLIDWORKS — SOLIDWORKS CAM (editions and features)</a>, consulted November 28, 2026.</li><li><a href="https://camworks.com/" class="ext" rel="noopener">HCL CAMWorks</a>, consulted November 28, 2026.</li><li><a href="https://www.iso.org/standard/7748.html" class="ext" rel="noopener">ISO 2768-1 — General tolerances</a>, consulted November 28, 2026.</li><li><a href="https://www.noramark.com/resources/charts/iso-2768-general-tolerances/" class="ext" rel="noopener">NORAMARK — ISO 2768 General Tolerances Chart</a>: f/m/c/v deviation table. Consulted November 28, 2026.</li><li><a href="https://www.modulusmetal.com/iso-2768-1-and-iso-2768-2-tolerances/" class="ext" rel="noopener">Modulus Metal — ISO 2768-1 and ISO 2768-2 tolerances</a>: ISO 2768-1 table 1. Consulted November 28, 2026.</li><li><a href="https://www.solidworks.com/sw/support/SubscriptionServices.html" class="ext" rel="noopener">SOLIDWORKS — Subscription Services</a>: CAM Standard included with every licence on subscription. Consulted November 28, 2026.</li><li><a href="https://hawkridgesys.com/solidworks-cam" class="ext" rel="noopener">Hawk Ridge Systems (reseller) — SOLIDWORKS CAM</a>: CAM Standard free with an active licence on subscription. Consulted November 28, 2026.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/" rel="prev"><span>← Previous lesson</span><strong>Mastercam 2D</strong></a><a class="c-pn c-next" href="/en/guides/post-processors/" rel="next"><span>Next lesson →</span><strong>Post processors</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/" data-hub="software"><span class="card-meta">Software · CAD · Intermediate · 3 min read</span><strong>SOLIDWORKS sheet metal: bend parameters, flat pattern and a clean DXF for cutting</strong><span class="card-desc">Base flange, K-factor, bend table or deduction, flat pattern, then DXF/DWG export of the flat pattern with bend lines on their own layer: the workflow to send a file that cuts right the first time.</span></a><a class="gcard" href="/en/guides/cnc-tolerances/" data-hub="fundamentals"><span class="card-meta">Fundamentals · drawings · Intermediate · 3 min read</span><strong>Tolerances in fabrication: ISO 2768, fits and what each process can hold</strong><span class="card-desc">ISO 2768-1 general tolerances, ISO 286 fits, functional dimensioning and realistic tolerances by process (plasma, laser, bending, machining) — for drawings that cost the right price.</span></a><a class="gcard" href="/en/guides/post-processors/" data-hub="fundamentals"><span class="card-meta">Fundamentals · CAM · Intermediate · 3 min read</span><strong>Post processors: choose, test and edit without crashing the machine</strong><span class="card-desc">What a post processor does, where to find the right one for your control (Fusion, Mastercam, SheetCam…), how to dry-run it and which edits are safe.</span></a><a class="gcard" href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/" data-hub="software"><span class="card-meta">Software · CAM · Intermediate · 3 min read</span><strong>Mastercam: 2D toolpaths and dynamic milling (Dynamic Motion) done right</strong><span class="card-desc">Machine definition, stock, chaining, Dynamic Mill, Peel Mill, Dynamic Contour, Face and verification: the Mastercam 2D workflow, licence levels and the most common chaining pitfalls.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/" data-hub="software"><span class="card-meta">Software · CAD · Intermediate · 4 min read</span><strong>SOLIDWORKS sheet metal: bend parameters, flat pattern and a clean DXF for cutting</strong><span class="card-desc">Base flange, K-factor, bend table or deduction, flat pattern, then DXF/DWG export of the flat pattern with bend lines on their own layer: the workflow to send a file that cuts right the first time.</span></a><a class="gcard" href="/en/guides/cnc-tolerances/" data-hub="fundamentals"><span class="card-meta">Fundamentals · drawings · Intermediate · 5 min read</span><strong>Tolerances in fabrication: ISO 2768, fits and what each process can hold</strong><span class="card-desc">ISO 2768-1 general tolerances, ISO 286 fits, functional dimensioning and realistic tolerances by process (plasma, laser, bending, machining) — for drawings that cost the right price.</span></a><a class="gcard" href="/en/guides/post-processors/" data-hub="fundamentals"><span class="card-meta">Fundamentals · CAM · Intermediate · 5 min read</span><strong>Post processors: choose, test and edit without crashing the machine</strong><span class="card-desc">What a post processor does, where to find the right one for your control (Fusion, Mastercam, SheetCam…), how to dry-run it and which edits are safe.</span></a><a class="gcard" href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/" data-hub="software"><span class="card-meta">Software · CAM · Intermediate · 4 min read</span><strong>Mastercam: 2D toolpaths and dynamic milling (Dynamic Motion) done right</strong><span class="card-desc">Machine definition, stock, chaining, Dynamic Mill, Peel Mill, Dynamic Contour, Face and verification: the Mastercam 2D workflow, licence levels and the most common chaining pitfalls.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SOLIDWORKS: shop-ready drawings and SOLIDWORKS CAM (Standard or Professional)", "description": "What a drawing must contain for machining and bending, the difference between SOLIDWORKS CAM Standard and Professional, feature-based machining and the technology database.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/solidworks-drawings-and-cam/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/solidworks-drawings-and-cam/", "proficiencyLevel": "Intermediate", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["solidworks", "solidworks cam", "camworks", "drawings", "mbd", "technology database", "tolerance based machining", "setup sheet"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does SOLIDWORKS CAM replace Mastercam?", "acceptedAnswer": {"@type": "Answer", "text": "For simple 2.5-axis prismatic parts, it can be enough. For advanced 3-axis, heavy turning or multi-axis, compare with Mastercam ."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SOLIDWORKS: shop-ready drawings and SOLIDWORKS CAM (Standard or Professional)", "description": "What a drawing must contain for machining and bending, the difference between SOLIDWORKS CAM Standard and Professional, feature-based machining and the technology database.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/solidworks-drawings-and-cam/", "mainEntityOfPage": "https://coupefab.ca/en/guides/solidworks-drawings-and-cam/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT8M", "teaches": ["Module 1 — The shop-ready drawing", "Module 2 — Drawing traps", "Module 3 — SOLIDWORKS CAM editions", "Module 4 — How SOLIDWORKS CAM thinks", "Module 5 — Programming workflow"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["solidworks", "solidworks cam", "camworks", "drawings", "mbd", "technology database", "tolerance based machining", "setup sheet"], "isPartOf": {"@type": "Course", "name": "From drawing to G-code", "url": "https://coupefab.ca/en/guides/paths/from-drawing-to-gcode/", "description": "BricsCAD and AutoCAD for clean DXFs, then Fusion, Mastercam and post processors: the whole chain to the machine.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does SOLIDWORKS CAM replace Mastercam?", "acceptedAnswer": {"@type": "Answer", "text": "For 2.5-axis prismatic parts and simple turning it can be enough, especially when design lives in SOLIDWORKS. For advanced 3-axis, multi-task or continuous 5-axis, compare with Mastercam 2D and CAMWorks ."}}, {"@type": "Question", "name": "ISO 2768 or ASME Y14.5?", "acceptedAnswer": {"@type": "Answer", "text": "ISO 2768 gives general tolerances by size range. ASME Y14.5 is the North American dimensioning and geometric tolerancing standard; it does not set a general tolerance, which must then be given in the title block (for example ±0.1 mm, or by number of decimals)."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -188,27 +256,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/solidworks-mises-en-plan-cam/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/solidworks-drawings-and-cam/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

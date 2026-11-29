@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tapping or thread milling: picking the method and programming without breakage — CoupeFab</title>
+<meta name="description" content="When to tap and when to thread mill, the rigid tapping rule feed = pitch × RPM, a G84 example, and precautions for blind holes and expensive parts.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/en/guides/tapping-thread-milling/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/tapping-thread-milling/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/taraudage-filetage-fraise/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/taraudage-filetage-fraise/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tapping or thread milling: picking the method and programming without breakage — CoupeFab">
+<meta property="og:description" content="When to tap and when to thread mill, the rigid tapping rule feed = pitch × RPM, a G84 example, and precautions for blind holes and expensive parts.">
+<meta property="og:url" content="https://coupefab.ca/en/guides/tapping-thread-milling/">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Main navigation">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/en/guides/software/">By software</a></p>
+            <ul class="mega-list two"><li><a href="/en/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/en/guides/getting-started-sheetcam/">SheetCam</a></li><li><a href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/">SOLIDWORKS sheet metal</a></li><li><a href="/en/guides/autocad-dxf-cleanup/">AutoCAD (DXF)</a></li><li><a href="/en/guides/fusion-cam-getting-started/">Fusion CAM</a></li><li><a href="/en/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/en/guides/bricscad-to-clean-dxf/">BricsCAD → DXF</a></li><li><a href="/en/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/en/guides/inventor-sheet-metal-and-cam/">Inventor</a></li><li><a href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/">Mastercam 2D</a></li><li><a href="/en/guides/mastercam-posts-and-lathe/">Mastercam posts and lathe</a></li><li><a href="/en/guides/camworks-cam-solidworks/">CAMWorks</a></li><li><a href="/en/guides/fusion-plasma-posts-per-table/">Fusion plasma: posts per table</a></li><li><a href="/en/guides/esprit-cam-multitasking/">ESPRIT CAM</a></li><li><a href="/en/guides/onshape-sheet-metal-cam/">Onshape</a></li><li><a href="/en/guides/solidworks-drawings-and-cam/">SOLIDWORKS CAM and drawings</a></li><li><a href="/en/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/en/guides/gibbscam-cam/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/en/guides/software/">All software →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/en/sheet-prices/">
+              <span class="feature-k">Tool</span>
+              <strong>Sheet prices</strong>
+              <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
+            </a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/guides/taraudage-filetage-fraise/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/tapping-thread-milling/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Search guides (e.g. SheetCam, K-factor, dross)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Close</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>No guide found. Try another word (software, process, material).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="threading" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">Tapping and thread milling</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.ca/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "Tapping and thread milling"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/program-and-set-up-cnc/">Path · Programming and setting up a CNC</a><span class="c-lesson-n">Lesson 6 of 14</span></p>
+        <p class="kicker">Fundamentals · threading</p>
+        <h1>Tapping or thread milling: picking the method and programming without breakage</h1>
+        <p class="guide-lede">When to tap and when to thread mill, the rigid tapping rule feed = pitch × RPM, a G84 example, and precautions for blind holes and expensive parts.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermediate</li><li>8 min</li><li>6 modules</li><li>Quiz · 4</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — Comparing methods</li><li>Module 2 — Drill size and depth</li><li>Module 3 — Rigid tapping: feed = pitch × speed</li><li>Module 4 — Thread milling: the feed correction</li><li>Common mistakes</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>tapping</li><li>taraudage</li><li>rigid tapping</li><li>taraudage rigide</li><li>g84</li><li>g74</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/drilling-reaming-tap-drills/">Drilling, reaming and tap drills</a></li><li><a href="/en/guides/canned-cycles-g81-g83/">Canned cycles G81–G89</a></li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 6 modules</p><ol class="c-toc-mods"><li><a href="#module-1-comparing-methods" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Comparing methods</span></a></li><li><a href="#module-2-drill-size-and-depth" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Drill size and depth</span></a></li><li><a href="#module-3-rigid-tapping-feed-pitch-speed" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Rigid tapping: feed = pitch × speed</span></a></li><li><a href="#module-4-thread-milling-the-feed-correction" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Thread milling: the feed correction</span></a></li><li><a href="#common-mistakes" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">A tap broken at the bottom of a nearly finished part is the worst moment of the week. You avoid it by thread milling when the part is expensive or the material difficult, drilling the right size and deep enough, and calculating the rigid-tapping feed rather than guessing it.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Keep a go/no-go gauge for every common thread; it settles things faster than a debate.</li><li>When tapping, check which feed mode (G94 or G95) your control’s cycle expects.</li></ul></div></section>
+<p>Two methods dominate for internal threads on a machining centre: <strong>tapping</strong> (fast, cheap, especially for small threads) and <strong>thread milling</strong> (safer and more flexible). A tap broken at the bottom of a nearly finished part is one of the worst scenarios in machining; the right method, the right drill size and a calculated feed almost always prevent it. This guide compares the methods, gives the drill size, feed and depth calculations, then the feed correction for thread milling.</p>
+<h2 id="module-1-comparing-methods" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Comparing methods</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Criterion</th><th>Tapping</th><th>Thread milling</th></tr></thead><tbody>
+<tr><td>Speed</td><td>Very fast</td><td>Slower (helical interpolation)</td></tr>
+<tr><td>Tools</td><td>One tap per size</td><td>One cutter covers several diameters of the same pitch</td></tr>
+<tr><td>Tool breakage</td><td>Broken tap often hard to remove</td><td>The cutter always comes out of the part</td></tr>
+<tr><td>Chips</td><td>Depends on material and tap</td><td>Interrupted cut, good chip breaking</td></tr>
+<tr><td>Blind hole bottom</td><td>Incomplete threads on the tap’s lead</td><td>Full threads close to the bottom</td></tr>
+<tr><td>Fit</td><td>Set by the tap</td><td>Adjustable through cutter compensation</td></tr>
+<tr><td>Machine</td><td>Any machine, rigid tapping or tapping head</td><td>Simultaneous X, Y, Z interpolation</td></tr>
+</tbody></table></div>
+<p><strong>Simple rule</strong>: lots of holes the same size → tap. Expensive part, difficult material, thin wall, thread near the bottom or large diameter → thread mill. An external thread on a boss can only be milled (or turned).</p>
+<h2 id="module-2-drill-size-and-depth" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Drill size and depth</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Tap type</th><th>Drill size (metric)</th><th>M8 × 1.25 example</th></tr></thead><tbody>
+<tr><td><strong>Cutting</strong></td><td>≈ nominal diameter − pitch</td><td>8 − 1.25 = <strong>6.8 mm</strong></td></tr>
+<tr><td><strong>Forming</strong> (roll)</td><td>Larger, often close to nominal − 0.5 × pitch: <strong>see the maker’s data sheet</strong></td><td>≈ 7.4 mm</td></tr>
+</tbody></table></div>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>A forming tap in a hole drilled for a cutting tap breaks almost every time: the material has nowhere to go.</p></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Blind M8 × 1.25 hole, 12 mm of full thread.</strong></p>
+<ul><li>Tap lead (chamfer): about 3 threads, i.e. 3 × 1.25 = <strong>3.75 mm</strong> of incomplete thread.</li><li>Clearance at the bottom: 1 mm.</li><li>Drill at full diameter: 12 + 3.75 + 1 = <strong>16.75 mm</strong>, plus the 6.8 mm drill’s 118° point (≈ 0.30 × 6.8 ≈ 2.04 mm): drill <code>Z</code> ≈ <strong>−18.8</strong>.</li><li>Tapping <code>Z</code>: <strong>−15.75</strong> (12 + 3.75), so the tap never touches the bottom.</li></ul>
+<p>Check the number of lead threads on the tap’s data sheet (form B, C, E…).</p></aside>
+<h2 id="module-3-rigid-tapping-feed-pitch-speed" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Rigid tapping: feed = pitch × speed</h2>
+<p>In rigid tapping, feed and spindle speed are synchronised:</p>
+<ul><li><strong>Metric</strong>: feed (mm/min) = pitch (mm) × RPM. M8 × 1.25 at 500 RPM → <strong>625 mm/min</strong>.</li><li><strong>Inch</strong>: feed (in/min) = (1 ÷ threads per inch) × RPM. 7/16-14 at 500 RPM → <strong>35.7143 in/min</strong>.</li></ul>
+<pre class="lang-gcode"><code>T18 M06 (TAP 7/16-14)
+G90 G54 G00 X0.625 Y0.625
+S500
+G43 H18 Z1. M08
+G84 G99 Z-0.65 R0.1 F35.7143
+X-0.625 Y-0.625
+G80 G00 Z1. M09</code></pre>
+<p>On Haas, <code>G84</code> starts the spindle itself; <code>G74</code> taps left-hand. See <a href="/en/guides/canned-cycles-g81-g83/">Canned cycles G81–G89</a>.</p>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Write all the feed decimals. Rounding 35.7143 to 36 creates a 0.8% mismatch between spindle and axis: over 10 threads, the tap is pulled or pushed.</p></aside>
+<h2 id="module-4-thread-milling-the-feed-correction" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Thread milling: the feed correction</h2>
+<p>The cutter makes <strong>one helix turn per pitch</strong> and moves down (or up) one pitch per turn. The trap: the programmed feed applies at the tool <strong>centre</strong>, but cutting happens at the <strong>periphery</strong>.</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>internal thread: centre feed = periphery feed × (D − d) ÷ D (D = thread major diameter, d = cutter diameter)</p></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Internal M12 × 1.75, 9.5 mm thread mill</strong> (illustrative values).</p>
+<ul><li>Tool-centre path radius: (12 − 9.5) ÷ 2 = <strong>1.25 mm</strong>.</li><li>Desired periphery feed (tool data sheet): 300 mm/min.</li><li>Feed to program at the centre: 300 × (12 − 9.5) ÷ 12 = <strong>62.5 mm/min</strong>.</li></ul>
+<p>Programming 300 mm/min at the centre would make the periphery cut nearly five times too fast: broken cutter.</p></aside>
+<p>Most CAM systems and threading cycles apply this correction; check it when you write the helix by hand. Final thread fit is set with the <strong>radius offset</strong> (<code>D</code>), checked with a gauge.</p>
+<h2 id="common-mistakes" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Rounding the tapping feed</td><td>Damaged threads, tap straining</td><td>All decimals</td></tr>
+<tr><td>Drilling too shallow in a blind hole</td><td>Tap bottoms out and breaks</td><td>Depth = thread + lead + clearance</td></tr>
+<tr><td>Cutting-tap drill size for a forming tap</td><td>Broken tap</td><td>Data-sheet size</td></tr>
+<tr><td>Uncorrected thread-milling feed</td><td>Broken cutter</td><td>× (D − d) ÷ D</td></tr>
+<tr><td>Tapping a high-value part last with no plan B</td><td>Lost part</td><td>Thread mill</td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Checklist</h2>
+<ul class="checklist"><li>Drill size suited to the tap type (cutting or forming, per the data sheet)</li><li>Drill depth greater than thread depth (blind hole)</li><li>Feed = pitch × RPM (rigid tapping)</li><li>Feed corrected at centre (thread milling)</li><li>Lubrication suited to the material</li><li>Go / no-go plug gauge on the first part</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Rigid tapping: feed = pitch × rpm (metric) or rpm ÷ threads per inch (imperial).</li><li>A thread mill always comes out; a broken tap often doesn’t.</li><li>A thread mill makes full threads near the bottom and adjusts through cutter compensation.</li><li>Drill for a cutting tap ≈ nominal − pitch; for a forming tap, larger, per the data sheet.</li><li>Internal thread milling: centre feed = periphery feed × (D − d) ÷ D.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">4 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>M8 × 1.25 at 500 rpm, rigid tapping. Feed?</legend><label class="c-opt"><input type="radio" name="threading-q1" value="0"><span>400 mm/min</span></label><label class="c-opt"><input type="radio" name="threading-q1" value="2"><span>1,250 mm/min</span></label><label class="c-opt"><input type="radio" name="threading-q1" value="1" data-ok><span>625 mm/min</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>625 mm/min</strong> 1.25 × 500 = 625 mm/min.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>1/4-20 at 600 rpm. Feed?</legend><label class="c-opt"><input type="radio" name="threading-q2" value="2"><span>12 ipm</span></label><label class="c-opt"><input type="radio" name="threading-q2" value="0" data-ok><span>30 ipm</span></label><label class="c-opt"><input type="radio" name="threading-q2" value="1"><span>20 ipm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>30 ipm</strong> 600 ÷ 20 = 30 ipm.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>What’s the advantage of thread milling in an expensive part?</legend><label class="c-opt"><input type="radio" name="threading-q3" value="0"><span>Faster than a tap</span></label><label class="c-opt"><input type="radio" name="threading-q3" value="1" data-ok><span>The tool always comes out of the part if it breaks</span></label><label class="c-opt"><input type="radio" name="threading-q3" value="2"><span>It needs no interpolation</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>The tool always comes out of the part if it breaks</strong> It’s slower, but there’s no risk of a broken tap stuck in the part.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Internal M12 × 1.75, 9.5 mm cutter, 300 mm/min wanted at the periphery. Centre feed?</legend><label class="c-opt"><input type="radio" name="threading-q4" value="2"><span>237.5 mm/min</span></label><label class="c-opt"><input type="radio" name="threading-q4" value="1" data-ok><span>62.5 mm/min</span></label><label class="c-opt"><input type="radio" name="threading-q4" value="0"><span>300 mm/min</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>62.5 mm/min</strong> 300 × (12 − 9.5) ÷ 12 = 62.5 mm/min.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="is-thread-milling-always-slower">Is thread milling always slower?</h3>
+<p>Usually yes for small threads, but it avoids downtime from broken taps and reduces the number of tools in the magazine.</p>
+<h3 id="can-i-cut-external-threads-with-a-thread-mill">Can I cut external threads with a thread mill?</h3>
+<p>Yes, interpolating around a boss, which a tap cannot do. For an external thread, the correction becomes × (D + d) ÷ D.</p>
+<h3 id="what-about-a-broken-tap">What about a broken tap?</h3>
+<p>Depending on material and part value: a finger extractor if the tap sticks out, otherwise EDM (see <a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a>). Hence the value of never getting there.</p>
+<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Our preferred method by material (stainless, aluminium, steel).</li><li>Tap and thread-mill brands we use.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://www.sandvik.coromant.com/en-us/knowledge/threading" class="ext" rel="noopener">Sandvik Coromant — Threading</a>: advantages of tapping and thread milling. Consulted November 28, 2026.</li><li><a href="https://www.sandvik.coromant.com/en-us/knowledge/threading/thread-milling" class="ext" rel="noopener">Sandvik Coromant — What is thread milling?</a>: when thread milling is the right call. Consulted November 28, 2026.</li><li><a href="https://haascnc.com/content/dam/haascnc/en/service/reference/programming-workbooks/mill---programming-workbook.pdf" class="ext" rel="noopener">Haas — Mill Programming Workbook (PDF)</a>: G84, 1/TPI × RPM rule, 7/16-14 example. Consulted November 28, 2026.</li><li><a href="https://cdn.walter-tools.com/files/sitecollectiondocuments/downloads/global/manuals/en-gb/technical-compendium-threading-2024-en.pdf" class="ext" rel="noopener">Walter — Technical Compendium, Threading (PDF)</a>: tap chamfer forms (form B 3.5–5 threads, form C 2–3 threads), drill depth ≥ usable thread + chamfer + margin. Consulted November 28, 2026.</li><li><a href="https://www.jarviscuttingtools.com/forming-tap-drill-sizes" class="ext" rel="noopener">Jarvis Cutting Tools — Forming tap drill sizes</a>: M8 × 1.25 forming, 7.4 mm drill. Consulted November 28, 2026.</li><li><a href="https://harveyperformance.widen.net/content/cmtvmjvfdu/pdf/SF_822700.pdf?u=d9orjt" class="ext" rel="noopener">Harvey Tool — Single form thread milling guide (PDF)</a>: adjusted internal feed = (D − d) ÷ D × linear feed. Consulted November 28, 2026.</li><li><a href="https://res.cloudinary.com/osg-usa-inc/image/upload/v1709319433/Literature/03%20-%20Charts%20and%20Guides/Technical%20Guides/OSG_-_Literature_-_Other_-_Technical_Data_-_Threadmill_-_Vol_1_-_IA.pdf" class="ext" rel="noopener">OSG — Thread mill technical guide (PDF)</a>: Vf = f × z × n × (D ± Dc) ÷ D. Consulted November 28, 2026.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/canned-cycles-g81-g83/" rel="prev"><span>← Previous lesson</span><strong>Canned cycles G81–G89</strong></a><a class="c-pn c-next" href="/en/guides/on-machine-probing/" rel="next"><span>Next lesson →</span><strong>On-machine probing</strong></a></nav>
+      <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/canned-cycles-g81-g83/" data-hub="fundamentals"><span class="card-meta">Fundamentals · G-code · Intermediate · 5 min read</span><strong>Drilling canned cycles (G81, G82, G83, G84…): R planes, G98/G99 and pitfalls</strong><span class="card-desc">How drilling, tapping and boring canned cycles work, the difference between G98 and G99, cancelling with G80, and the mistakes that break tools.</span></a><a class="gcard" href="/en/guides/cnc-mill/" data-hub="process"><span class="card-meta">Process · machining · Intermediate · 5 min read</span><strong>CNC mill: from setup sheet to the first good part</strong><span class="card-desc">The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.</span></a><a class="gcard" href="/en/guides/feeds-and-speeds/" data-hub="fundamentals"><span class="card-meta">Fundamentals · machining · Intermediate · 7 min read</span><strong>Feeds and speeds: the formulas, the method, and where the numbers come from</strong><span class="card-desc">Cutting speed, RPM, chip load, chip thinning, removal rate: the exact formulas in metric and imperial, and how to start from the tool maker’s data.</span></a><a class="gcard" href="/en/guides/haas-cnc-control/" data-hub="software"><span class="card-meta">Machine control · Haas · Intermediate · 5 min read</span><strong>Haas CNC control: G54/G154 offsets, tool lengths, G187 and the settings that catch people out</strong><span class="card-desc">The Haas dialect (close to Fanuc) for mills: G54–G59, G110–G129 and G154 P1–P99 offsets, G43 and Setting 15, G187 contouring accuracy, G47 engraving and a first-part routine.</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tapping or thread milling: picking the method and programming without breakage", "description": "When to tap and when to thread mill, the rigid tapping rule feed = pitch × RPM, a G84 example, and precautions for blind holes and expensive parts.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/tapping-thread-milling/", "mainEntityOfPage": "https://coupefab.ca/en/guides/tapping-thread-milling/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermediate", "learningResourceType": "Lesson", "timeRequired": "PT8M", "teaches": ["Module 1 — Comparing methods", "Module 2 — Drill size and depth", "Module 3 — Rigid tapping: feed = pitch × speed", "Module 4 — Thread milling: the feed correction", "Common mistakes"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["tapping", "taraudage", "rigid tapping", "taraudage rigide", "g84", "g74", "thread milling", "filetage à la fraise", "fraise à fileter", "form tap", "taraud à refouler", "pitch", "pas", "tpi", "blind hole", "trou borgne"], "isPartOf": {"@type": "Course", "name": "Programming and setting up a CNC", "url": "https://coupefab.ca/en/guides/paths/program-and-set-up-cnc/", "description": "Feeds and speeds, tool selection, workholding, canned cycles, threading, probing, turning, surface finish, tolerances, tool wear and troubleshooting. Then work like an efficient machinist.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is thread milling always slower?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes for small threads, but it avoids downtime from broken taps and reduces the number of tools in the magazine."}}, {"@type": "Question", "name": "Can I cut external threads with a thread mill?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, interpolating around a boss, which a tap cannot do. For an external thread, the correction becomes × (D + d) ÷ D."}}, {"@type": "Question", "name": "What about a broken tap?", "acceptedAnswer": {"@type": "Answer", "text": "Depending on material and part value: a finger extractor if the tap sticks out, otherwise EDM (see EDM (wire and sinker) ). Hence the value of never getting there."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/en/guides/software/">CAD/CAM software and controls</a></li>
+        <li><a href="/en/guides/processes/">Cutting and machining processes</a></li>
+        <li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li>
+        <li><a href="/en/guides/materials/">Materials and grades</a></li>
+        <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explore</p>
+      <ul>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
+        <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
+        <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Legal</p>
+      <ul>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/taraudage-filetage-fraise/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/tapping-thread-milling/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
