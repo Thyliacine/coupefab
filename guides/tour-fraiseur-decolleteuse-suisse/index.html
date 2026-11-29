@@ -2,36 +2,53 @@
 <html lang="fr-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tours-fraiseurs et décolleteuses de type suisse : principes, différences et choix — CoupeFab</title>
 <meta name="description" content="Poupée mobile et canon de guidage (suisse), axe B et contre-broche (tour-fraiseur), outils motorisés, axes C et Y : comment fonctionnent ces machines, pour quelles pièces, et ce que ça change en programmation FAO.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/guides/tour-fraiseur-decolleteuse-suisse/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/tour-fraiseur-decolleteuse-suisse/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/turn-mill-swiss-type-lathes/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/tour-fraiseur-decolleteuse-suisse/">
+<link rel="canonical" href="https://coupefab.ca/guides/tour-fraiseur-decolleteuse-suisse/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/tour-fraiseur-decolleteuse-suisse/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/turn-mill-swiss-type-lathes/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/tour-fraiseur-decolleteuse-suisse/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tours-fraiseurs et décolleteuses de type suisse : principes, différences et choix — CoupeFab">
 <meta property="og:description" content="Poupée mobile et canon de guidage (suisse), axe B et contre-broche (tour-fraiseur), outils motorisés, axes C et Y : comment fonctionnent ces machines, pour quelles pièces, et ce que ça change en programmation FAO.">
-<meta property="og:url" content="https://coupefab.vercel.app/guides/tour-fraiseur-decolleteuse-suisse/">
+<meta property="og:url" content="https://coupefab.ca/guides/tour-fraiseur-decolleteuse-suisse/">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — guides CNC et prix des tôles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-fr.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="fr">
+<body data-lang="fr" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/" aria-label="CoupeFab — Accueil"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/" aria-label="CoupeFab — Accueil"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Navigation principale">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/guides/procedes/">Par procédé</a></p>
-            <ul class="mega-list"><li><a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a></li><li><a href="/guides/laser-fibre/">Laser fibre</a></li><li><a href="/guides/jet-d-eau/">Jet d’eau</a></li><li><a href="/guides/routeur-cnc/">Routeur CNC</a></li><li><a href="/guides/fraiseuse-cnc/">Fraiseuse CNC</a></li><li><a href="/guides/tour-cnc/">Tour CNC</a></li><li><a href="/guides/presse-plieuse/">Presse plieuse</a></li><li><a href="/guides/plasma-biseau-chanfrein/">Plasma biseau (chanfrein)</a></li><li><a href="/guides/oxycoupage/">Oxycoupage</a></li><li><a href="/guides/electroerosion-fil-enfoncage/">Électroérosion (fil et enfonçage)</a></li><li><a href="/guides/usinage-5-axes/">Usinage 5 axes</a></li><li><a href="/guides/tour-fraiseur-decolleteuse-suisse/">Tour-fraiseur et décolleteuse suisse</a></li><li><a href="/guides/preparation-soudure-chanfrein/">Préparation de soudure</a></li><li><a href="/guides/ebavurage-finition/">Ébavurage et finition</a></li></ul>
+            <ul class="mega-list"><li><a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a></li><li><a href="/guides/laser-fibre/">Laser fibre</a></li><li><a href="/guides/jet-d-eau/">Jet d’eau</a></li><li><a href="/guides/routeur-cnc/">Routeur CNC</a></li><li><a href="/guides/fraiseuse-cnc/">Fraiseuse CNC</a></li><li><a href="/guides/tour-cnc/">Tour CNC</a></li><li><a href="/guides/presse-plieuse/">Presse plieuse</a></li><li><a href="/guides/fraiseuse-tour-conventionnels/">Fraiseuse et tour conventionnels</a></li><li><a href="/guides/plasma-biseau-chanfrein/">Plasma biseau (chanfrein)</a></li><li><a href="/guides/oxycoupage/">Oxycoupage</a></li><li><a href="/guides/electroerosion-fil-enfoncage/">Électroérosion (fil et enfonçage)</a></li><li><a href="/guides/usinage-5-axes/">Usinage 5 axes</a></li><li><a href="/guides/tour-fraiseur-decolleteuse-suisse/">Tour-fraiseur et décolleteuse suisse</a></li><li><a href="/guides/preparation-soudure-chanfrein/">Préparation de soudure</a></li><li><a href="/guides/ebavurage-finition/">Ébavurage et finition</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/guides/fondamentaux/">Par sujet</a></p>
-            <ul class="mega-list"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li><li><a href="/guides/avances-vitesses/">Avances et vitesses</a></li><li><a href="/guides/kerf-qualite-coupe/">Kerf et qualité de coupe</a></li><li><a href="/guides/pliage-k-factor/">Pliage : K-factor et déduction</a></li><li><a href="/guides/nuances-metaux/">Nuances de métaux</a></li><li><a href="/guides/dxf-bonnes-pratiques/">DXF : bonnes pratiques</a></li><li class="more"><a href="/guides/fondamentaux/">Fondamentaux CNC →</a></li><li class="more"><a href="/guides/materiaux/">Matériaux et nuances →</a></li><li class="more"><a href="/guides/depannage/">Dépannage →</a></li><li class="more"><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation →</a></li></ul>
+            <ul class="mega-list"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li><li><a href="/guides/avances-vitesses/">Avances et vitesses</a></li><li><a href="/guides/kerf-qualite-coupe/">Kerf et qualité de coupe</a></li><li><a href="/guides/pliage-k-factor/">Pliage : K-factor et déduction</a></li><li><a href="/guides/nuances-metaux/">Grades de métaux</a></li><li><a href="/guides/dxf-bonnes-pratiques/">DXF : bonnes pratiques</a></li><li class="more"><a href="/guides/fondamentaux/">Fondamentaux CNC →</a></li><li class="more"><a href="/guides/materiaux/">Matériaux, grades et alliages →</a></li><li class="more"><a href="/guides/depannage/">Dépannage →</a></li><li class="more"><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation →</a></li><li class="more"><a href="/codes-erreur/">Codes d’erreur et alarmes →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/prix/">
@@ -58,22 +75,43 @@
               <strong>Prix des tôles</strong>
               <span>Tôle, plaque, barre et tube : prix publiés chez les fournisseurs qui livrent au Québec, mis à jour chaque jour ouvrable.</span>
             </a>
-            <a class="mega-allguides" href="/guides/">Tous les guides (71) →</a>
+            <a class="feature-card" href="/outils/calculateur-liquide-de-coupe/">
+              <span class="feature-k">Outil</span>
+              <strong>Calculateur de liquide de coupe</strong>
+              <span>Concentré, eau et réfractomètre pour votre machine</span>
+            </a>
+            <a class="mega-allguides" href="/guides/">Tous les guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/prix/">Prix des tôles</a></li>
-    <li><a class="nav-link" href="/occasions/">Occasions</a></li>
-    <li><a class="nav-link" href="/infolettre/">Infolettre</a></li>
+    <li><a class="nav-link nav-prices" href="/prix/"><span class="nav-short">Prix des métaux</span><span class="nav-full">Prix des métaux</span></a></li>
+    <li><a class="nav-link" href="/occasions/"><span class="nav-short">Occasions</span><span class="nav-full">Occasions</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/pieces/">Pièces</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outillage/">Outillage</a></li>
+    <li><a class="nav-link" href="/fournisseurs/">Fournisseurs</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outils/">Outils</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">Plus<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/pieces/">Pièces</a></li>
+          <li><a href="/outillage/">Outillage</a></li>
+          <li><a href="/outils/">Outils</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Rechercher</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Langue">
         <a href="/guides/tour-fraiseur-decolleteuse-suisse/" hreflang="fr-CA" lang="fr-CA" aria-current="true">FR</a><a href="/en/guides/turn-mill-swiss-type-lathes/" hreflang="en-CA" lang="en-CA">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/infolettre/">Infolettre</a>
     </div>
   </div>
 </header>
@@ -88,33 +126,49 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/procedes/">Procédés de coupe et d’usinage</a></li><li aria-current="page">Tour-fraiseur et décolleteuse suisse</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://coupefab.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Procédés de coupe et d’usinage", "item": "https://coupefab.vercel.app/guides/procedes/"}, {"@type": "ListItem", "position": 4, "name": "Tour-fraiseur et décolleteuse suisse"}]}</script>
-<article class="guide" data-guide="swiss-turn-mill">
-  <header class="guide-head">
-    <p class="kicker">Procédé · tournage multitâche</p>
-    <h1>Tours-fraiseurs et décolleteuses de type suisse : principes, différences et choix</h1>
-    <p class="guide-lede">Poupée mobile et canon de guidage (suisse), axe B et contre-broche (tour-fraiseur), outils motorisés, axes C et Y : comment fonctionnent ces machines, pour quelles pièces, et ce que ça change en programmation FAO.</p>
-    <p class="guide-meta">
-      <span>Révisé le <time datetime="2026-11-26">26 novembre 2026</time></span>
-      <span>3 min de lecture</span>
-      <span>Niveau : Avancé</span>
-      <span class="pill pill-draft" tabindex="0" title="Rédigé par CoupeFab à partir des documents officiels cités. Révision technique par Michaël Brassard en attente.">Brouillon<span class="pill-tip" role="tooltip">Rédigé par CoupeFab à partir des documents officiels cités. Révision technique par Michaël Brassard en attente.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="swiss-turn-mill" data-course data-level="avance">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/procedes/">Procédés de coupe et d’usinage</a></li><li aria-current="page">Tour-fraiseur et décolleteuse suisse</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://coupefab.ca/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/guides/"}, {"@type": "ListItem", "position": 3, "name": "Procédés de coupe et d’usinage", "item": "https://coupefab.ca/guides/procedes/"}, {"@type": "ListItem", "position": 4, "name": "Tour-fraiseur et décolleteuse suisse"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/guides/parcours/production-matieres-difficiles/">Parcours · Production et matières difficiles</a><span class="c-lesson-n">Leçon 2 de 11</span></p>
+        <p class="kicker">Procédé · tournage multitâche</p>
+        <h1>Tours-fraiseurs et décolleteuses de type suisse : principes, différences et choix</h1>
+        <p class="guide-lede">Poupée mobile et canon de guidage (suisse), axe B et contre-broche (tour-fraiseur), outils motorisés, axes C et Y : comment fonctionnent ces machines, pour quelles pièces, et ce que ça change en programmation FAO.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-avance">Avancé</li><li>7 min</li><li>7 modules</li><li>Quiz · 4</li><li>Point de vue : machiniste</li></ul>
+        <p class="c-rev">Révisé le <time datetime="2026-11-28">28 novembre 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="Ce que vous allez apprendre">
+        <p class="c-card-h">Ce que vous allez apprendre</p>
+        <ul class="c-learn"><li>Module 1 — Les deux familles</li><li>Module 2 — Pourquoi le canon change tout</li><li>Module 3 — Axes et options à connaître</li><li>Module 4 — Programmation</li><li>Module 5 — Avant d’investir</li></ul>
+        <p class="c-card-h">Compétences</p>
+        <ul class="c-skills"><li>swiss</li><li>swiss-type</li><li>sliding headstock</li><li>guide bushing</li><li>turn-mill</li><li>multitasking</li></ul>
+        <p class="c-card-h">Préalables</p>
+        <ul class="c-pre"><li><a href="/guides/tour-cnc/">Tour CNC</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>Sur cette page</summary><ol><li><a href="#les-deux-familles">Les deux familles</a></li><li><a href="#axes-et-options-a-connaitre">Axes et options à connaître</a></li><li><a href="#programmation">Programmation</a></li><li><a href="#liste-de-verification-avant-d-investir">Liste de vérification avant d’investir</a></li><li><a href="#erreurs-frequentes">Erreurs fréquentes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#a-valider-en-atelier-michael">À valider en atelier (Michaël)</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="Sur cette page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">Sur cette page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % lu · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-les-deux-familles" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Les deux familles</span></a></li><li><a href="#module-2-pourquoi-le-canon-change-tout" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Pourquoi le canon change tout</span></a></li><li><a href="#module-3-axes-et-options-a-connaitre" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Axes et options à connaître</span></a></li><li><a href="#module-4-programmation" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Programmation</span></a></li><li><a href="#module-5-avant-d-investir" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Avant d’investir</span></a></li><li><a href="#erreurs-frequentes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Erreurs fréquentes</span></a></li><li><a href="#liste-de-verification" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Liste de vérification</span></a></li></ol><p class="c-toc-app">Annexes</p><ol class="c-toc-apps"><li><a href="#a-retenir"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À retenir</span></a></li><li><a href="#verifiez-vos-acquis"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Vérifiez vos acquis</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#ateliers-quebec"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Ateliers au Québec qui offrent ce service</span></a></li><li><a href="#a-valider-en-atelier-michael"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À valider en atelier (Michaël)</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>Un tour CNC classique tourne et fait des opérations simples. Dès qu’on ajoute des <strong>outils motorisés</strong>, un <strong>axe C</strong> (indexation de la broche), un <strong>axe Y</strong>, une <strong>contre-broche</strong> ou une <strong>tête B</strong>, on parle de machine <strong>multitâche</strong> : la pièce sort finie en une seule prise (<em>done-in-one</em>). Les décolleteuses <strong>de type suisse</strong> sont une famille particulière, faite pour les pièces longues et fines.</p>
-<h2 id="les-deux-familles">Les deux familles</h2>
+<section class="c-voice" aria-label="Le mot du machiniste"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Le mot du machiniste</p><p class="c-voice-t">Sur une décolleteuse suisse, la barre avance à travers le canon et l’outil coupe à quelques millimètres du support : c’est ce qui permet de faire des pièces longues et fines sans flexion. Mais le réglage est pointu, et une barre mal calibrée suffit à tout gâcher.</p><div class="c-floor"><p class="c-floor-h">Sur le plancher</p><ul><li>Demandez de la barre rectifiée quand le canon l’exige ; l’économie sur la barre se paie en vibrations.</li><li>Testez votre pièce type chez le vendeur avant d’acheter.</li></ul></div></section>
+<p>Un tour CNC classique tourne et fait des opérations simples. Dès qu’on ajoute des <strong>outils motorisés</strong>, un <strong>axe C</strong> (indexation de la broche), un <strong>axe Y</strong>, une <strong>contre-broche</strong> ou une <strong>tête B</strong>, on parle de machine <strong>multitâche</strong> : la pièce sort finie en une seule prise (<em>done-in-one</em>). Les décolleteuses <strong>de type suisse</strong> sont une famille particulière, faite pour les pièces longues et fines : la barre avance à travers un canon de guidage et l’outil coupe à quelques millimètres du support. Ce guide compare les deux familles, chiffre l’avantage du canon, décrit les axes et options, et liste ce qu’il faut vérifier avant d’investir.</p>
+<h2 id="module-1-les-deux-familles" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Les deux familles</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Critère</th><th>Décolleteuse de type suisse</th><th>Tour-fraiseur (turn-mill)</th></tr></thead><tbody>
-<tr><td>Principe</td><td><strong>Poupée mobile</strong> : la barre avance à travers un <strong>canon de guidage</strong> ; l’outil coupe à quelques millimètres du support</td><td>Poupée fixe, la pièce est en porte-à-faux depuis le mandrin</td></tr>
+<thead><tr><th>Critère</th><th>Décolleteuse de type suisse</th><th>Tour-fraiseur (<em>turn-mill</em>)</th></tr></thead><tbody>
+<tr><td>Principe</td><td><strong>Poupée mobile</strong> : la barre avance à travers un <strong>canon de guidage</strong> ; l’outil coupe près du support</td><td>Poupée fixe, la pièce est en porte-à-faux depuis le mandrin</td></tr>
 <tr><td>Pièces idéales</td><td>Longues et fines, petits diamètres, grandes séries (médical, connectique, horlogerie, vis)</td><td>Pièces prismatiques et tournées complexes, plus gros diamètres, petites et moyennes séries</td></tr>
 <tr><td>Points forts</td><td>Pas de flexion de la pièce, cadence, précision</td><td>Tête B (fraisage incliné), grande polyvalence, contre-broche</td></tr>
 <tr><td>Contraintes</td><td>Barre rectifiée souvent nécessaire (tolérance du canon), réglage pointu</td><td>Coût, programmation et simulation exigeantes</td></tr>
 </tbody></table></div>
-<p>Modern Machine Shop résume la distinction : le canon de guidage sert à la <strong>stabilité</strong>, l’axe B à la <strong>flexibilité angulaire</strong> ; certaines suisses récentes ont les deux.</p>
-<h2 id="axes-et-options-a-connaitre">Axes et options à connaître</h2>
+<p>Selon Modern Machine Shop, la poupée mobile et son canon soutiennent la coupe, d’où l’aptitude aux pièces longues de petit diamètre (<strong>stabilité</strong>) ; une broche de fraisage à axe B attaque la pièce sous divers angles (<strong>flexibilité angulaire</strong>). Certaines suisses ont les deux.</p>
+<h2 id="module-2-pourquoi-le-canon-change-tout" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Pourquoi le canon change tout</h2>
+<p>Une pièce en porte-à-faux fléchit comme une poutre encastrée : la flèche sous un même effort croît avec le <strong>cube</strong> de la longueur libre (δ = F × L³ ÷ (3 × E × I)).</p>
+<aside class="callout callout-example"><p class="callout-label">Exemple résolu</p><p><strong>Goupille Ø 3 mm × 40 mm de long</strong> (calcul de principe, même effort de coupe).</p>
+<ul><li>Tour classique, pièce sortie de 40 mm : rapport longueur/diamètre ≈ 13, bien au-delà du seuil de 3:1 au-delà duquel Haas recommande déjà une contre-pointe.</li><li>Suisse, coupe à 3 mm du canon : la longueur libre passe de 40 à 3 mm.</li><li>Flèche relative : (40 ÷ 3)³ ≈ <strong>2 370 fois plus faible</strong>.</li></ul>
+<p>C’est pour cela qu’une suisse tient des tolérances serrées sur des pièces qu’un tour classique ne peut pas usiner sans lunette ni reprises.</p></aside>
+<h2 id="module-3-axes-et-options-a-connaitre" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Axes et options à connaître</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody>
 <tr><td>Outils motorisés (<em>live tooling</em>)</td><td>Percer, fraiser, tarauder hors de l’axe</td></tr>
@@ -124,62 +178,50 @@
 <tr><td>Tête B</td><td>Incliner la broche de fraisage (trous et surfaces inclinés)</td></tr>
 <tr><td>Ravitailleur de barres</td><td>Alimentation continue, production sans surveillance</td></tr>
 </tbody></table></div>
-<h2 id="programmation">Programmation</h2>
-<ul><li>La FAO doit connaître <strong>la machine réelle</strong> (cinématique, canaux, synchronisation des tourelles) : Mastercam Swiss Expert, Esprit, GibbsCAM ou les modules multitâches d’autres FAO (voir <a href="/guides/esprit-cam-multitache/">ESPRIT CAM</a> et <a href="/guides/gibbscam-fao/">GibbsCAM</a>).</li><li><strong>Simulation machine complète</strong> indispensable (collisions entre tourelles, broche et contre-broche).</li><li>Post-processeur certifié pour le modèle exact (voir <a href="/guides/post-processeurs/">Post-processeurs</a>).</li><li>Sur suisse, beaucoup de programmes sont encore écrits ou retouchés à la main par canal.</li></ul>
-<h2 id="liste-de-verification-avant-d-investir">Liste de vérification avant d’investir</h2>
-<ul class="checklist"><li>Famille de pièces (longueur/diamètre, quantités, tolérances)</li><li>Matières (décolletage : 12L14, 303, laiton C360 — voir <a href="/guides/acier-decolletage-12l14-1215/">12L14 et 1215 (décolletage)</a>)</li><li>Barre rectifiée nécessaire ? Coût matière</li><li>FAO et post disponibles pour le modèle</li><li>Compétences de réglage dans l’équipe (voir <a href="/guides/metiers-cnc-formation-quebec/">Métiers CNC et formation au Québec</a>)</li></ul>
-<h2 id="erreurs-frequentes">Erreurs fréquentes</h2>
+<h2 id="module-4-programmation" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Programmation</h2>
+<ul><li>La FAO doit connaître <strong>la machine réelle</strong> (cinématique, canaux, synchronisation des tourelles) : Mastercam Swiss Expert, ESPRIT, GibbsCAM ou les modules multitâches d’autres FAO (voir <a href="/guides/esprit-cam-multitache/">ESPRIT CAM</a> et <a href="/guides/gibbscam-fao/">GibbsCAM</a>).</li><li><strong>Simulation machine complète</strong> indispensable (collisions entre tourelles, broche et contre-broche).</li><li>Post-processeur certifié pour le modèle exact (voir <a href="/guides/post-processeurs/">Post-processeurs</a>).</li><li>Sur suisse, beaucoup de programmes sont encore écrits ou retouchés à la main par canal ; les codes d’attente (synchronisation entre canaux) sont propres à chaque constructeur.</li></ul>
+<aside class="callout callout-warn"><p class="callout-label">Attention</p><p>Une synchronisation de canaux fausse se voit rarement à l’écran sans simulation de la machine réelle : elle se voit à la collision.</p></aside>
+<h2 id="module-5-avant-d-investir" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Avant d’investir</h2>
+<ol class="steps"><li><strong>Famille de pièces</strong> : longueur/diamètre, quantités, tolérances. Une pièce courte et grosse n’a pas besoin d’une suisse.</li><li><strong>Matières</strong> : en décolletage, 12L14, 303, laiton C360 (voir <a href="/guides/acier-decolletage-12l14-1215/">12L14 et 1215 (décolletage)</a>).</li><li><strong>Barre</strong> : rectifiée nécessaire ? Coût matière, longueur de chute en fin de barre.</li><li><strong>FAO et post</strong> disponibles pour le modèle exact.</li><li><strong>Compétences</strong> de réglage dans l’équipe (voir <a href="/guides/metiers-cnc-formation-quebec/">Métiers CNC et formation au Québec</a>).</li></ol>
+<h2 id="erreurs-frequentes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Erreurs fréquentes</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Erreur</th><th>Conséquence</th></tr></thead><tbody>
-<tr><td>Acheter une suisse pour des pièces courtes et grosses</td><td>Machine sous-utilisée, réglage lourd</td></tr>
-<tr><td>Barre hors tolérance dans le canon</td><td>Vibrations, mauvaise précision ou grippage</td></tr>
-<tr><td>Programmer sans simulation de la machine</td><td>Collision entre tourelles</td></tr>
-<tr><td>Post générique</td><td>Synchronisation des canaux fausse</td></tr>
+<thead><tr><th>Erreur</th><th>Conséquence</th><th>Correction</th></tr></thead><tbody>
+<tr><td>Acheter une suisse pour des pièces courtes et grosses</td><td>Machine sous-utilisée, réglage lourd</td><td>Tour-fraiseur ou tour classique</td></tr>
+<tr><td>Barre hors tolérance dans le canon</td><td>Vibrations, mauvaise précision ou grippage</td><td>Barre rectifiée, canon réglé</td></tr>
+<tr><td>Programmer sans simulation de la machine</td><td>Collision entre tourelles</td><td>Simulation complète</td></tr>
+<tr><td>Post générique</td><td>Synchronisation des canaux fausse</td><td>Post certifié pour le modèle</td></tr>
 </tbody></table></div>
-<h2 id="faq">FAQ</h2>
+<h2 id="liste-de-verification" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Liste de vérification</h2>
+<ul class="checklist"><li>Famille de pièces et rapport longueur/diamètre connus</li><li>Matière et état de la barre (rectifiée ou non)</li><li>FAO, post et simulation pour le modèle exact</li><li>Ravitailleur de barres si production sans surveillance</li><li>Régleur formé ou formation prévue</li></ul>
+<section class="c-key" aria-labelledby="a-retenir"><h2 id="a-retenir">À retenir</h2><ul><li>Suisse : poupée mobile et canon de guidage, idéal pour pièces longues et fines en grande série.</li><li>Tour-fraiseur : poupée fixe, tête B, contre-broche, pour pièces complexes en une prise.</li><li>La FAO doit connaître la machine réelle ; la simulation complète est indispensable.</li><li>La flèche d’une pièce en porte-à-faux croît avec le cube de la longueur libre : couper à 3 mm du canon au lieu de 40 mm la divise par environ 2 370.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="verifiez-vos-acquis"><h2 id="verifiez-vos-acquis">Vérifiez vos acquis</h2><p class="c-quiz-d">4 questions · corrigé instantané, rien n’est envoyé</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Pourquoi une décolleteuse suisse fait-elle bien les pièces longues et fines ?</legend><label class="c-opt"><input type="radio" name="swiss-turn-mill-q1" value="0" data-ok><span>L’outil coupe près du canon de guidage, la pièce ne fléchit pas</span></label><label class="c-opt"><input type="radio" name="swiss-turn-mill-q1" value="2"><span>Elle n’a pas de contre-broche</span></label><label class="c-opt"><input type="radio" name="swiss-turn-mill-q1" value="1"><span>La broche tourne plus vite</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>L’outil coupe près du canon de guidage, la pièce ne fléchit pas</strong> La barre est supportée à quelques millimètres de la coupe.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Quel axe permet des trous radiaux et des méplats ?</legend><label class="c-opt"><input type="radio" name="swiss-turn-mill-q2" value="0" data-ok><span>Axe C</span></label><label class="c-opt"><input type="radio" name="swiss-turn-mill-q2" value="2"><span>Ravitailleur de barres</span></label><label class="c-opt"><input type="radio" name="swiss-turn-mill-q2" value="1"><span>Axe Z</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Axe C</strong> L’axe C indexe ou interpole la rotation de la broche.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Pourquoi la barre est-elle souvent rectifiée en suisse ?</legend><label class="c-opt"><input type="radio" name="swiss-turn-mill-q3" value="0"><span>Pour l’esthétique</span></label><label class="c-opt"><input type="radio" name="swiss-turn-mill-q3" value="2"><span>Pour la souder</span></label><label class="c-opt"><input type="radio" name="swiss-turn-mill-q3" value="1" data-ok><span>Pour respecter la tolérance du canon de guidage</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Pour respecter la tolérance du canon de guidage</strong> Le canon guide la barre ; un diamètre irrégulier crée jeu et vibrations.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Longueur libre ramenée de 40 mm à 3 mm, même effort. La flèche est divisée par environ…</legend><label class="c-opt"><input type="radio" name="swiss-turn-mill-q4" value="1"><span>180</span></label><label class="c-opt"><input type="radio" name="swiss-turn-mill-q4" value="0"><span>13</span></label><label class="c-opt"><input type="radio" name="swiss-turn-mill-q4" value="2" data-ok><span>2 370</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>2 370</strong> (40 ÷ 3)³ ≈ 2 370, car la flèche varie avec L³.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Vérifier mes réponses</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Recommencer</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="peut-on-faire-de-la-suisse-sans-canon-de-guidage">Peut-on faire de la suisse sans canon de guidage ?</h3>
-<p>Plusieurs suisses permettent de travailler <strong>sans canon</strong> pour utiliser de la barre non rectifiée et réduire la chute, au prix d’une rigidité moindre sur les pièces longues.</p>
+<p>Oui, sur les modèles dits « convertibles » (Modern Machine Shop, Cutting Tool Engineering) : sans canon, la machine travaille comme un tour à mandrin, accepte de la barre étirée non rectifiée et laisse une chute plus courte (environ 38 mm au lieu d’environ 150 mm, selon Marubeni Citizen-Cincom cité par Cutting Tool Engineering). En contrepartie, on perd le soutien près de la coupe : ce mode convient surtout aux pièces courtes, autour de 3:1 au plus.</p>
 <h3 id="un-tour-avec-outils-motorises-est-il-un-tour-fraiseur">Un tour avec outils motorisés est-il un tour-fraiseur ?</h3>
 <p>Au sens large, oui (machine multitâche) ; on réserve souvent « tour-fraiseur » aux machines avec tête B et capacités de fraisage importantes.</p>
-<section class="review-box"><h2 id="a-valider-en-atelier-michael">À valider en atelier (Michaël)</h2>
+<section class="shops"><h2 id="ateliers-quebec">Ateliers au Québec qui offrent ce service</h2><ul class="shop-grid"><li class="shop"><div class="shop-h"><strong>Argo Machine Tools</strong></div><p class="shop-city">Saint-Léonard (Montréal), QC</p><p class="shop-d">Usinage de précision de type suisse, tournage et fraisage CNC.</p><a class="shop-link" href="https://www.argomachinetools.ca/fr" rel="noopener" target="_blank">argomachinetools.ca <span aria-hidden="true">↗</span><span class="vh"> (nouvel onglet)</span></a></li><li class="shop"><div class="shop-h"><strong>G.M. Précision</strong></div><p class="shop-city">Saint-Jean-sur-Richelieu, QC</p><p class="shop-d">Sous-traitance d’usinage CNC : fraisage, tournage, 5 axes et tournage suisse ; AS9100D.</p><a class="shop-link" href="https://gmprecision.ca/tournage-suisse/" rel="noopener" target="_blank">gmprecision.ca <span aria-hidden="true">↗</span><span class="vh"> (nouvel onglet)</span></a></li></ul><p class="shop-note">Ateliers listés sans frais ni ordre de préférence (ordre alphabétique). Services vérifiés sur le site officiel de chaque atelier le 26 novembre 2026 ; confirmez capacité et délais avant de commander. Peu d’ateliers québécois annoncent publiquement ce service ; nous n’en listons aucun que nous n’avons pas pu vérifier.</p></section><section class="review-box"><h2 id="a-valider-en-atelier-michael">À valider en atelier (Michaël)</h2>
 <ul><li>Les machines multitâches présentes chez vos clients et leurs familles de pièces.</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.mmsonline.com/articles/swiss-types-offer-advantages-beyond-watchmaking" class="ext" rel="noopener">Modern Machine Shop — Swiss-types offer advantages beyond watchmaking</a>, consulté le 26 novembre 2026.</li><li><a href="https://www.mmsonline.com/articles/turn-mills-101" class="ext" rel="noopener">Modern Machine Shop — Turn-mills 101</a>, consulté le 26 novembre 2026.</li><li><a href="https://www.mmsonline.com/articles/turn-mills-being-about-the-b-axis" class="ext" rel="noopener">Modern Machine Shop — Turn-mills: being about the B-axis</a>, consulté le 26 novembre 2026.</li></ul></section>
+<ul><li><a href="https://www.mmsonline.com/articles/swiss-types-offer-advantages-beyond-watchmaking" class="ext" rel="noopener">Modern Machine Shop — Swiss-types offer advantages beyond watchmaking</a>, consulté le 28 novembre 2026.</li><li><a href="https://www.mmsonline.com/articles/turn-mills-101" class="ext" rel="noopener">Modern Machine Shop — Turn-mills 101</a>, consulté le 28 novembre 2026.</li><li><a href="https://www.mmsonline.com/articles/turn-mills-being-about-the-b-axis" class="ext" rel="noopener">Modern Machine Shop — Turn-mills: being about the B-axis</a>, consulté le 28 novembre 2026.</li><li><a href="https://ctemag.com/articles/convertible-headstocks-becoming-norm-swiss-style-machines/" class="ext" rel="noopener">Cutting Tool Engineering — Convertible headstocks becoming the norm on Swiss-style machines</a>, consulté le 28 novembre 2026.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Parcours"><a class="c-pn c-prev" href="/guides/usinage-5-axes/" rel="prev"><span>← Leçon précédente</span><strong>Usinage 5 axes</strong></a><a class="c-pn c-next" href="/guides/post-processeurs/" rel="next"><span>Leçon suivante →</span><strong>Post-processeurs</strong></a></nav>
       <p class="report"><a href="/a-propos/#contact">Une erreur, un ajout ? Écrivez-nous →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Guides connexes</h2><div class="gcards"><a class="gcard" href="/guides/tour-cnc/" data-hub="process"><span class="card-meta">Procédé · usinage · Intermédiaire · 3 min de lecture</span><strong>Tour CNC : vitesse de coupe constante, plaquettes, correcteurs et filetage</strong><span class="card-desc">Les bases du tournage CNC : G96/G97 et limite de régime, mode diamètre, correcteurs d’outil, rayon de bec, choix des plaquettes, mors et filetage, avec les pièges qui coûtent cher.</span></a><a class="gcard" href="/guides/usinage-5-axes/" data-hub="process"><span class="card-meta">Procédé · fraisage avancé · Avancé · 3 min de lecture</span><strong>Usinage 5 axes : 3+2 ou continu, cinématiques, RTCP et plans inclinés</strong><span class="card-desc">La différence entre 5 axes positionnel (3+2) et continu, les cinématiques table-table, tête-tête et tête-table, le RTCP (G43.4) et les plans inclinés (G68.2, CYCLE800), et ce qu’il faut pour réussir : FAO, post, simulation, montage.</span></a><a class="gcard" href="/guides/acier-decolletage-12l14-1215/" data-hub="materials"><span class="card-meta">Matériaux · aciers de décolletage · Intermédiaire · 3 min de lecture</span><strong>Aciers de décolletage 12L14 et 1215 : usinabilité, limites et quand les éviter</strong><span class="card-desc">Pourquoi le 12L14 (au plomb) et le 1215 (resulfuré) s’usinent beaucoup plus vite que le 1018, et pourquoi il ne faut pas les souder ni les utiliser n’importe où. Comparatif et choix.</span></a><a class="gcard" href="/guides/mastercam-post-tour/" data-hub="software"><span class="card-meta">Logiciel · FAO · Avancé · 3 min de lecture</span><strong>Mastercam : définition machine, post-processeur et premiers pas en tournage</strong><span class="card-desc">Comment Mastercam relie définition machine, définition de commande et post-processeur, quoi demander à votre revendeur, et la démarche de base en tournage : brut, mandrin, ébauche, finition, gorge, filetage.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Guides connexes</h2><div class="gcards" data-pager="24"><a class="gcard" href="/guides/tour-cnc/" data-hub="process"><span class="card-meta">Procédé · usinage · Intermédiaire · 5 min de lecture</span><strong>Tour CNC : vitesse de coupe constante, plaquettes, correcteurs et filetage</strong><span class="card-desc">Les bases du tournage CNC : G96/G97 et limite de régime, mode diamètre, correcteurs d’outil, rayon de bec, choix des plaquettes, mors et filetage, avec les pièges qui coûtent cher.</span></a><a class="gcard" href="/guides/usinage-5-axes/" data-hub="process"><span class="card-meta">Procédé · fraisage avancé · Avancé · 5 min de lecture</span><strong>Usinage 5 axes : 3+2 ou continu, cinématiques, RTCP et plans inclinés</strong><span class="card-desc">La différence entre 5 axes positionnel (3+2) et continu, les cinématiques table-table, tête-tête et tête-table, le RTCP (G43.4) et les plans inclinés (G68.2, CYCLE800), et ce qu’il faut pour réussir : FAO, post, simulation, montage.</span></a><a class="gcard" href="/guides/acier-decolletage-12l14-1215/" data-hub="materials"><span class="card-meta">Matériaux · aciers de décolletage · Intermédiaire · 5 min de lecture</span><strong>Aciers de décolletage 12L14 et 1215 : usinabilité, limites et quand les éviter</strong><span class="card-desc">Pourquoi le 12L14 (au plomb) et le 1215 (resulfuré) s’usinent beaucoup plus vite que le 1018, et pourquoi il ne faut pas les souder ni les utiliser n’importe où. Comparatif et choix.</span></a><a class="gcard" href="/guides/mastercam-post-tour/" data-hub="software"><span class="card-meta">Logiciel · FAO · Avancé · 7 min de lecture</span><strong>Mastercam : définition machine, post-processeur et premiers pas en tournage</strong><span class="card-desc">Comment Mastercam relie définition machine, définition de commande et post-processeur, quoi demander à votre revendeur, et la démarche de base en tournage : brut, mandrin, ébauche, finition, gorge, filetage.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">Un guide par semaine, en français d’abord</p><p>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="fr" novalidate>
-  <div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Prénom ou atelier (facultatif)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Courriel
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="oui">
-    <span>J’accepte de recevoir l’infolettre de CoupeFab (guides, digest d’occasions et suivi des prix des tôles). Je peux me désabonner en tout temps. Voir la <a href="/confidentialite/">politique de confidentialité</a>.</span>
-  </label>
-  <button type="submit">S’inscrire</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">Conformité CASL : la case n’est pas précochée. Aucun envoi sans ce consentement exprès.</p>
-
+    <p><a class="btn" href="/infolettre/">Infolettre →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tours-fraiseurs et décolleteuses de type suisse : principes, différences et choix", "description": "Poupée mobile et canon de guidage (suisse), axe B et contre-broche (tour-fraiseur), outils motorisés, axes C et Y : comment fonctionnent ces machines, pour quelles pièces, et ce que ça change en programmation FAO.", "inLanguage": "fr-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/guides/tour-fraiseur-decolleteuse-suisse/", "mainEntityOfPage": "https://coupefab.vercel.app/guides/tour-fraiseur-decolleteuse-suisse/", "proficiencyLevel": "Expert", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["swiss", "swiss-type", "sliding headstock", "guide bushing", "turn-mill", "multitasking", "b-axis", "sub-spindle", "live tooling", "c-axis", "y-axis", "bar feeder", "done-in-one"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Peut-on faire de la suisse sans canon de guidage ?", "acceptedAnswer": {"@type": "Answer", "text": "Plusieurs suisses permettent de travailler sans canon pour utiliser de la barre non rectifiée et réduire la chute, au prix d’une rigidité moindre sur les pièces longues."}}, {"@type": "Question", "name": "Un tour avec outils motorisés est-il un tour-fraiseur ?", "acceptedAnswer": {"@type": "Answer", "text": "Au sens large, oui (machine multitâche) ; on réserve souvent « tour-fraiseur » aux machines avec tête B et capacités de fraisage importantes."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tours-fraiseurs et décolleteuses de type suisse : principes, différences et choix", "description": "Poupée mobile et canon de guidage (suisse), axe B et contre-broche (tour-fraiseur), outils motorisés, axes C et Y : comment fonctionnent ces machines, pour quelles pièces, et ce que ça change en programmation FAO.", "inLanguage": "fr-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/guides/tour-fraiseur-decolleteuse-suisse/", "mainEntityOfPage": "https://coupefab.ca/guides/tour-fraiseur-decolleteuse-suisse/", "proficiencyLevel": "Expert", "educationalLevel": "Avancé", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — Les deux familles", "Module 2 — Pourquoi le canon change tout", "Module 3 — Axes et options à connaître", "Module 4 — Programmation", "Module 5 — Avant d’investir"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["swiss", "swiss-type", "sliding headstock", "guide bushing", "turn-mill", "multitasking", "b-axis", "sub-spindle", "live tooling", "c-axis", "y-axis", "bar feeder", "done-in-one"], "isPartOf": {"@type": "Course", "name": "Production et matières difficiles", "url": "https://coupefab.ca/guides/parcours/production-matieres-difficiles/", "description": "5 axes, tour à poupée mobile, post-processeurs, traitements thermiques, inox, Inconel, 17-4 PH, électroérosion et soumissions.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Peut-on faire de la suisse sans canon de guidage ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, sur les modèles dits « convertibles » (Modern Machine Shop, Cutting Tool Engineering) : sans canon, la machine travaille comme un tour à mandrin, accepte de la barre étirée non rectifiée et laisse une chute plus courte (environ 38 mm au lieu d’environ 150 mm, selon Marubeni Citizen-Cincom cité par Cutting Tool Engineering). En contrepartie, on perd le soutien près de la coupe : ce mode convient surtout aux pièces courtes, autour de 3:1 au plus."}}, {"@type": "Question", "name": "Un tour avec outils motorisés est-il un tour-fraiseur ?", "acceptedAnswer": {"@type": "Answer", "text": "Au sens large, oui (machine multitâche) ; on réserve souvent « tour-fraiseur » aux machines avec tête B et capacités de fraisage importantes."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>La référence francophone de la découpe CNC et de la fabrication métallique : guides vérifiés, prix des tôles comparés, occasions au Québec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -187,30 +229,84 @@
         <li><a href="/guides/logiciels/">Logiciels CAO / FAO et commandes</a></li>
         <li><a href="/guides/procedes/">Procédés de coupe et d’usinage</a></li>
         <li><a href="/guides/fondamentaux/">Fondamentaux CNC</a></li>
-        <li><a href="/guides/materiaux/">Matériaux et nuances</a></li>
+        <li><a href="/guides/materiaux/">Matériaux, grades et alliages</a></li>
         <li><a href="/guides/depannage/">Dépannage</a></li>
         <li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li>
+        <li><a href="/codes-erreur/">Codes d’erreur</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explorer</p>
       <ul>
-        <li><a href="/prix/">Prix des tôles</a></li>
+        <li><a href="/prix/">Prix des métaux</a></li>
         <li><a href="/occasions/">Occasions</a></li>
+        <li><a href="/pieces/">Pièces</a></li>
+        <li><a href="/outillage/">Outillage</a></li>
+        <li><a href="/outils/calculateur-liquide-de-coupe/">Calculateur de liquide de coupe</a></li>
+        <li><a href="/fournisseurs/">Fournisseurs</a></li>
+        <li><a href="/outils/">Outils</a></li>
+        <li><a href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        <li><a href="/nouvelles/">Nouvelles</a></li>
         <li><a href="/infolettre/">Infolettre</a></li>
+        <li><a href="/annoncer/">Annoncer</a></li>
         <li><a href="/a-propos/">À propos</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Mentions</p>
       <ul>
-        <li><a href="/divulgation/">Divulgation (affiliations)</a></li>
-        <li><a href="/confidentialite/">Confidentialité et LCAP</a></li>
+        <li><a href="/divulgation/">Divulgation (aucune affiliation)</a></li>
+        <li><a href="/confidentialite/">Confidentialité (Loi 25)</a></li>
+        <li><a href="/conditions/">Conditions d’utilisation</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Québec, Canada. Aucun lien d’affiliation. Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre descriptif.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Québec, Canada. Aucun lien d’affiliation ni publicité payante. Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre descriptif. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="Navigation de l’app"><a class="cf-tab" href="/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Accueil</span></a><a class="cf-tab" href="/fournisseurs/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Fournisseurs</span></a><a class="cf-tab" href="/prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Prix des métaux</span></a><a class="cf-tab" href="/outils/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Outils</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">Plus</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">Plus</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/ajouter-vos-prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Ajouter vos prix</b><small>Fournisseurs : publiez vos prix gratuitement</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAO/FAO, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/occasions/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Occasions<small>Machines au Québec</small></span></a></li><li><a class="cf-tile" href="/pieces/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Pièces<small>Consommables, pièces</small></span></a></li><li><a class="cf-tile" href="/outillage/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Outillage<small>Fraises, forets, inserts</small></span></a></li><li><a class="cf-tile" href="/nouvelles/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>Nouvelles<small>CNC dans le monde</small></span></a></li><li><a class="cf-tile" href="/codes-erreur/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Codes d’erreur<small>Alarmes Fanuc, Haas…</small></span></a></li><li><a class="cf-tile" href="/outils/calculateur-liquide-de-coupe/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Liquide de coupe<small>Calculateur</small></span></a></li><li><a class="cf-tile" href="/annoncer/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Annoncer<small>Visibilité fournisseurs</small></span></a></li><li><a class="cf-tile" href="/a-propos/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>À propos<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Rechercher<small>Guides et machines</small></span></button></li></ul>
+    <a class="cf-news" href="/infolettre/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Infolettre</b><small>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Langue"><a href="/guides/tour-fraiseur-decolleteuse-suisse/" hreflang="fr-CA" lang="fr-CA" aria-current="true">Français</a><a href="/en/guides/turn-mill-swiss-type-lathes/" hreflang="en-CA" lang="en-CA">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Installer l’app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Installer l’app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Installer l’app</b><span>Plein écran, depuis l’écran d’accueil</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Installer</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Plus tard"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Ajouter CoupeFab à l’écran d’accueil</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Touchez <b>Partager</b> dans la barre de Safari.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choisissez <b>Sur l’écran d’accueil</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Touchez <b>Ajouter</b> : CoupeFab s’ouvre ensuite en plein écran, comme une app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -2,36 +2,53 @@
 <html lang="fr-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calculer son taux horaire d’atelier au Québec (machine + main-d’œuvre), avec des sources honnêtes — CoupeFab</title>
 <meta name="description" content="Méthode pour bâtir un taux horaire machine et main-d’œuvre : salaires publiés par Guichet-Emplois (CNP 72100), charges sociales, amortissement, énergie, entretien, frais généraux et heures réellement facturables. Pourquoi aucun « taux du marché » publié n’est fiable.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/guides/taux-horaire-atelier-quebec/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/taux-horaire-atelier-quebec/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/shop-hourly-rate-quebec/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/taux-horaire-atelier-quebec/">
+<link rel="canonical" href="https://coupefab.ca/guides/taux-horaire-atelier-quebec/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/taux-horaire-atelier-quebec/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/shop-hourly-rate-quebec/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/taux-horaire-atelier-quebec/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Calculer son taux horaire d’atelier au Québec (machine + main-d’œuvre), avec des sources honnêtes — CoupeFab">
 <meta property="og:description" content="Méthode pour bâtir un taux horaire machine et main-d’œuvre : salaires publiés par Guichet-Emplois (CNP 72100), charges sociales, amortissement, énergie, entretien, frais généraux et heures réellement facturables. Pourquoi aucun « taux du marché » publié n’est fiable.">
-<meta property="og:url" content="https://coupefab.vercel.app/guides/taux-horaire-atelier-quebec/">
+<meta property="og:url" content="https://coupefab.ca/guides/taux-horaire-atelier-quebec/">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — guides CNC et prix des tôles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-fr.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="fr">
+<body data-lang="fr" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/" aria-label="CoupeFab — Accueil"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/" aria-label="CoupeFab — Accueil"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Navigation principale">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/guides/procedes/">Par procédé</a></p>
-            <ul class="mega-list"><li><a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a></li><li><a href="/guides/laser-fibre/">Laser fibre</a></li><li><a href="/guides/jet-d-eau/">Jet d’eau</a></li><li><a href="/guides/routeur-cnc/">Routeur CNC</a></li><li><a href="/guides/fraiseuse-cnc/">Fraiseuse CNC</a></li><li><a href="/guides/tour-cnc/">Tour CNC</a></li><li><a href="/guides/presse-plieuse/">Presse plieuse</a></li><li><a href="/guides/plasma-biseau-chanfrein/">Plasma biseau (chanfrein)</a></li><li><a href="/guides/oxycoupage/">Oxycoupage</a></li><li><a href="/guides/electroerosion-fil-enfoncage/">Électroérosion (fil et enfonçage)</a></li><li><a href="/guides/usinage-5-axes/">Usinage 5 axes</a></li><li><a href="/guides/tour-fraiseur-decolleteuse-suisse/">Tour-fraiseur et décolleteuse suisse</a></li><li><a href="/guides/preparation-soudure-chanfrein/">Préparation de soudure</a></li><li><a href="/guides/ebavurage-finition/">Ébavurage et finition</a></li></ul>
+            <ul class="mega-list"><li><a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a></li><li><a href="/guides/laser-fibre/">Laser fibre</a></li><li><a href="/guides/jet-d-eau/">Jet d’eau</a></li><li><a href="/guides/routeur-cnc/">Routeur CNC</a></li><li><a href="/guides/fraiseuse-cnc/">Fraiseuse CNC</a></li><li><a href="/guides/tour-cnc/">Tour CNC</a></li><li><a href="/guides/presse-plieuse/">Presse plieuse</a></li><li><a href="/guides/fraiseuse-tour-conventionnels/">Fraiseuse et tour conventionnels</a></li><li><a href="/guides/plasma-biseau-chanfrein/">Plasma biseau (chanfrein)</a></li><li><a href="/guides/oxycoupage/">Oxycoupage</a></li><li><a href="/guides/electroerosion-fil-enfoncage/">Électroérosion (fil et enfonçage)</a></li><li><a href="/guides/usinage-5-axes/">Usinage 5 axes</a></li><li><a href="/guides/tour-fraiseur-decolleteuse-suisse/">Tour-fraiseur et décolleteuse suisse</a></li><li><a href="/guides/preparation-soudure-chanfrein/">Préparation de soudure</a></li><li><a href="/guides/ebavurage-finition/">Ébavurage et finition</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/guides/fondamentaux/">Par sujet</a></p>
-            <ul class="mega-list"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li><li><a href="/guides/avances-vitesses/">Avances et vitesses</a></li><li><a href="/guides/kerf-qualite-coupe/">Kerf et qualité de coupe</a></li><li><a href="/guides/pliage-k-factor/">Pliage : K-factor et déduction</a></li><li><a href="/guides/nuances-metaux/">Nuances de métaux</a></li><li><a href="/guides/dxf-bonnes-pratiques/">DXF : bonnes pratiques</a></li><li class="more"><a href="/guides/fondamentaux/">Fondamentaux CNC →</a></li><li class="more"><a href="/guides/materiaux/">Matériaux et nuances →</a></li><li class="more"><a href="/guides/depannage/">Dépannage →</a></li><li class="more"><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation →</a></li></ul>
+            <ul class="mega-list"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li><li><a href="/guides/avances-vitesses/">Avances et vitesses</a></li><li><a href="/guides/kerf-qualite-coupe/">Kerf et qualité de coupe</a></li><li><a href="/guides/pliage-k-factor/">Pliage : K-factor et déduction</a></li><li><a href="/guides/nuances-metaux/">Grades de métaux</a></li><li><a href="/guides/dxf-bonnes-pratiques/">DXF : bonnes pratiques</a></li><li class="more"><a href="/guides/fondamentaux/">Fondamentaux CNC →</a></li><li class="more"><a href="/guides/materiaux/">Matériaux, grades et alliages →</a></li><li class="more"><a href="/guides/depannage/">Dépannage →</a></li><li class="more"><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation →</a></li><li class="more"><a href="/codes-erreur/">Codes d’erreur et alarmes →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/prix/">
@@ -58,22 +75,43 @@
               <strong>Prix des tôles</strong>
               <span>Tôle, plaque, barre et tube : prix publiés chez les fournisseurs qui livrent au Québec, mis à jour chaque jour ouvrable.</span>
             </a>
-            <a class="mega-allguides" href="/guides/">Tous les guides (71) →</a>
+            <a class="feature-card" href="/outils/calculateur-liquide-de-coupe/">
+              <span class="feature-k">Outil</span>
+              <strong>Calculateur de liquide de coupe</strong>
+              <span>Concentré, eau et réfractomètre pour votre machine</span>
+            </a>
+            <a class="mega-allguides" href="/guides/">Tous les guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/prix/">Prix des tôles</a></li>
-    <li><a class="nav-link" href="/occasions/">Occasions</a></li>
-    <li><a class="nav-link" href="/infolettre/">Infolettre</a></li>
+    <li><a class="nav-link nav-prices" href="/prix/"><span class="nav-short">Prix des métaux</span><span class="nav-full">Prix des métaux</span></a></li>
+    <li><a class="nav-link" href="/occasions/"><span class="nav-short">Occasions</span><span class="nav-full">Occasions</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/pieces/">Pièces</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outillage/">Outillage</a></li>
+    <li><a class="nav-link" href="/fournisseurs/">Fournisseurs</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outils/">Outils</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">Plus<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/pieces/">Pièces</a></li>
+          <li><a href="/outillage/">Outillage</a></li>
+          <li><a href="/outils/">Outils</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Rechercher</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Langue">
         <a href="/guides/taux-horaire-atelier-quebec/" hreflang="fr-CA" lang="fr-CA" aria-current="true">FR</a><a href="/en/guides/shop-hourly-rate-quebec/" hreflang="en-CA" lang="en-CA">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/infolettre/">Infolettre</a>
     </div>
   </div>
 </header>
@@ -88,24 +126,35 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li><li aria-current="page">Taux horaire d’atelier (Québec)</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://coupefab.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Atelier : sécurité, soumissions, métrologie, formation", "item": "https://coupefab.vercel.app/guides/atelier/"}, {"@type": "ListItem", "position": 4, "name": "Taux horaire d’atelier (Québec)"}]}</script>
-<article class="guide" data-guide="shop-rates-quebec">
-  <header class="guide-head">
-    <p class="kicker">Atelier · prix de revient</p>
-    <h1>Calculer son taux horaire d’atelier au Québec (machine + main-d’œuvre), avec des sources honnêtes</h1>
-    <p class="guide-lede">Méthode pour bâtir un taux horaire machine et main-d’œuvre : salaires publiés par Guichet-Emplois (CNP 72100), charges sociales, amortissement, énergie, entretien, frais généraux et heures réellement facturables. Pourquoi aucun « taux du marché » publié n’est fiable.</p>
-    <p class="guide-meta">
-      <span>Révisé le <time datetime="2026-11-26">26 novembre 2026</time></span>
-      <span>4 min de lecture</span>
-      <span>Niveau : Intermédiaire</span>
-      <span class="pill pill-draft" tabindex="0" title="Rédigé par CoupeFab à partir des documents officiels cités. Révision technique par Michaël Brassard en attente.">Brouillon<span class="pill-tip" role="tooltip">Rédigé par CoupeFab à partir des documents officiels cités. Révision technique par Michaël Brassard en attente.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="shop-rates-quebec" data-course data-level="intermediaire">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li><li aria-current="page">Taux horaire d’atelier (Québec)</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://coupefab.ca/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/guides/"}, {"@type": "ListItem", "position": 3, "name": "Atelier : sécurité, soumissions, métrologie, formation", "item": "https://coupefab.ca/guides/atelier/"}, {"@type": "ListItem", "position": 4, "name": "Taux horaire d’atelier (Québec)"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/guides/parcours/gerer-entretenir-atelier/">Parcours · Gérer et entretenir l’atelier</a><span class="c-lesson-n">Leçon 7 de 9</span></p>
+        <p class="kicker">Atelier · prix de revient</p>
+        <h1>Calculer son taux horaire d’atelier au Québec (machine + main-d’œuvre), avec des sources honnêtes</h1>
+        <p class="guide-lede">Méthode pour bâtir un taux horaire machine et main-d’œuvre : salaires publiés par Guichet-Emplois (CNP 72100), charges sociales, amortissement, énergie, entretien, frais généraux et heures réellement facturables. Pourquoi aucun « taux du marché » publié n’est fiable.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-intermediaire">Intermédiaire</li><li>8 min</li><li>7 modules</li><li>Quiz · 5</li><li>Point de vue : mécanicien d’atelier</li></ul>
+        <p class="c-rev">Révisé le <time datetime="2026-11-28">28 novembre 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="Ce que vous allez apprendre">
+        <p class="c-card-h">Ce que vous allez apprendre</p>
+        <ul class="c-learn"><li>Module 1 — Ce que disent les données publiques (salaires)</li><li>Module 2 — La méthode en 5 blocs</li><li>Module 3 — Feuille type (à remplir)</li><li>Module 4 — Exemple chiffré (valeurs illustratives)</li><li>Module 5 — Taux par machine ou taux unique ?</li></ul>
+        <p class="c-card-h">Compétences</p>
+        <ul class="c-skills"><li>shop rate</li><li>hourly rate</li><li>machine rate</li><li>burden rate</li><li>overhead</li><li>quebec</li></ul>
+        <p class="c-card-h">Préalables</p>
+        <ul class="c-pre"><li><a href="/guides/soumission-pieces-coupees/">Soumission de pièces coupées</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>Sur cette page</summary><ol><li><a href="#ce-que-disent-les-donnees-publiques-salaires">Ce que disent les données publiques (salaires)</a></li><li><a href="#la-methode-en-5-blocs">La méthode en 5 blocs</a></li><li><a href="#exemple-de-feuille-sans-chiffres-inventes">Exemple de feuille (sans chiffres inventés)</a></li><li><a href="#taux-par-machine-ou-taux-unique">Taux par machine ou taux unique ?</a></li><li><a href="#liste-de-verification-annuelle">Liste de vérification annuelle</a></li><li><a href="#erreurs-frequentes">Erreurs fréquentes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#a-valider-en-atelier-michael">À valider en atelier (Michaël)</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="Sur cette page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">Sur cette page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % lu · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-ce-que-disent-les-donnees-publiques-salaires" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Ce que disent les données publiques (salaires)</span></a></li><li><a href="#module-2-la-methode-en-5-blocs" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — La méthode en 5 blocs</span></a></li><li><a href="#module-3-feuille-type-a-remplir" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Feuille type (à remplir)</span></a></li><li><a href="#module-4-exemple-chiffre-valeurs-illustratives" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Exemple chiffré (valeurs illustratives)</span></a></li><li><a href="#module-5-taux-par-machine-ou-taux-unique" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Taux par machine ou taux unique ?</span></a></li><li><a href="#liste-de-verification-annuelle" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Liste de vérification annuelle</span></a></li><li><a href="#erreurs-frequentes" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Erreurs fréquentes</span></a></li></ol><p class="c-toc-app">Annexes</p><ol class="c-toc-apps"><li><a href="#a-retenir"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À retenir</span></a></li><li><a href="#verifiez-vos-acquis"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Vérifiez vos acquis</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#a-valider-en-atelier-michael"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À valider en atelier (Michaël)</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>« Quel est le taux horaire normal d’un atelier d’usinage ou de découpe au Québec ? » Réponse honnête : <strong>il n’existe pas de source publique fiable</strong> des taux facturés par les ateliers québécois. Les chiffres qui circulent viennent de sondages privés, de forums ou d’autres marchés. Ce qui est public et fiable, ce sont les <strong>salaires</strong> ; le reste, vous devez le calculer avec <strong>vos</strong> coûts. Voici la méthode.</p>
-<h2 id="ce-que-disent-les-donnees-publiques-salaires">Ce que disent les données publiques (salaires)</h2>
+<section class="c-voice" aria-label="Le mot du mécanicien"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>Le mot du mécanicien</p><p class="c-voice-t">Le taux horaire d’un atelier, ce n’est pas le salaire du machiniste. C’est le salaire chargé, plus la machine, plus l’exploitation, plus les frais généraux, divisés par les heures qu’on facture vraiment, puis la marge. Le calcul se refait chaque année avec les vrais chiffres de l’atelier.</p><div class="c-floor"><p class="c-floor-h">Sur le plancher</p><ul><li>Comptez les heures facturées de l’an dernier : c’est souvent bien moins que les heures payées.</li><li>Séparez un taux par type de machine plutôt qu’un taux unique pour tout l’atelier.</li></ul></div></section>
+<p>« Quel est le taux horaire normal d’un atelier d’usinage ou de découpe au Québec ? » Réponse honnête : <strong>il n’existe pas de source publique fiable</strong> des taux facturés par les ateliers québécois. Les chiffres qui circulent viennent de sondages privés, de forums ou d’autres marchés. Ce qui est public et fiable, ce sont les <strong>salaires</strong> ; le reste se calcule avec les coûts <strong>de l’atelier</strong>. Ce guide donne les salaires publiés, la méthode en cinq blocs, une feuille type et un exemple chiffré.</p>
+<h2 id="module-1-ce-que-disent-les-donnees-publiques-salaires" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Ce que disent les données publiques (salaires)</h2>
 <p>Guichet-Emplois (gouvernement du Canada) publie les salaires de la profession <strong>CNP 72100 – Machinistes et vérificateurs d’usinage et d’outillage</strong>. Pour la province de Québec, la page mise à jour le 18 novembre 2026 indique (période de référence 2024-2025, Enquête sur la population active de Statistique Canada) :</p>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Niveau</th><th>Salaire horaire</th></tr></thead><tbody>
@@ -113,11 +162,11 @@
 <tr><td><strong>Médian</strong></td><td><strong>31,41 $</strong></td></tr>
 <tr><td>Haut</td><td>40,00 $</td></tr>
 </tbody></table></div>
-<p>Les valeurs régionales varient (par exemple 30,93 $ en Capitale-Nationale, 29,78 $ à Montréal, 31,81 $ en Montérégie, selon la même page). Ce sont des <strong>salaires</strong>, pas des taux facturés : il faut y ajouter charges, machine et frais généraux.</p>
-<h2 id="la-methode-en-5-blocs">La méthode en 5 blocs</h2>
+<p>Les valeurs régionales varient (par exemple 30,93 $ en Capitale-Nationale, 29,78 $ à Montréal, 31,81 $ en Montérégie, selon la même page). La fiche Québec.ca de la même profession (moyenne 2023 à 2025) publie un médian plus bas, 29,20 $ : les deux sources officielles diffèrent par la période et la méthode, et l’exemple ci-dessous retient la plus récente. Ce sont des <strong>salaires</strong>, pas des taux facturés : il faut y ajouter charges, machine et frais généraux.</p>
+<h2 id="module-2-la-methode-en-5-blocs" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — La méthode en 5 blocs</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Bloc</th><th>Contenu</th><th>Comment l’estimer</th></tr></thead><tbody>
-<tr><td>1. Main-d’œuvre chargée</td><td>Salaire + charges de l’employeur (RRQ, AE, RQAP, FSS, CNESST, CNT) + avantages + vacances/fériés</td><td>Salaire × (1 + taux de charges réel de votre paie)</td></tr>
+<tr><td>1. Main-d’œuvre chargée</td><td>Salaire + charges de l’employeur (RRQ, AE, RQAP, FSS, CNESST, CNT) + avantages + vacances/fériés</td><td>Salaire × (1 + taux de charges réel de la paie)</td></tr>
 <tr><td>2. Machine</td><td>Amortissement (prix ÷ durée d’utilisation prévue) ou paiements de financement, intérêts</td><td>Prix réel, durée réaliste</td></tr>
 <tr><td>3. Exploitation</td><td>Électricité, gaz (plasma/laser/oxycoupage), air comprimé, entretien, consommables non facturés</td><td>Factures des 12 derniers mois</td></tr>
 <tr><td>4. Frais généraux</td><td>Loyer, assurances, logiciels (FAO, licences), administration, vente, véhicules</td><td>Budget annuel réparti sur les machines</td></tr>
@@ -125,12 +174,12 @@
 </tbody></table></div>
 <p><strong>Taux horaire (coût) = (main-d’œuvre chargée annuelle + coûts machine annuels + exploitation + part des frais généraux) ÷ heures facturables annuelles</strong></p>
 <p>Puis : <strong>taux facturé = taux coût + marge</strong> visée.</p>
-<h2 id="exemple-de-feuille-sans-chiffres-inventes">Exemple de feuille (sans chiffres inventés)</h2>
+<h2 id="module-3-feuille-type-a-remplir" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Feuille type (à remplir)</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Ligne</th><th>Votre valeur</th></tr></thead><tbody>
-<tr><td>Salaire horaire de l’opérateur</td><td>(votre paie ; repère public : médiane CNP 72100)</td></tr>
+<thead><tr><th>Ligne</th><th>Valeur de l’atelier</th></tr></thead><tbody>
+<tr><td>Salaire horaire de l’opérateur</td><td>(paie ; repère public : médiane CNP 72100)</td></tr>
 <tr><td>Heures payées par an</td><td>(convention, horaire)</td></tr>
-<tr><td>Taux de charges et avantages</td><td>(votre comptable)</td></tr>
+<tr><td>Taux de charges et avantages</td><td>(comptable)</td></tr>
 <tr><td>Prix de la machine et durée d’amortissement</td><td>(facture, politique comptable)</td></tr>
 <tr><td>Électricité et gaz par an</td><td>(factures Hydro-Québec, fournisseur de gaz)</td></tr>
 <tr><td>Entretien et consommables par an</td><td>(registre)</td></tr>
@@ -138,62 +187,50 @@
 <tr><td>Taux d’utilisation</td><td>(heures facturées ÷ heures payées)</td></tr>
 </tbody></table></div>
 <aside class="callout callout-tip"><p class="callout-label">Astuce d’atelier</p><p>L’erreur la plus coûteuse est de diviser par <strong>toutes</strong> les heures payées. Mise en course, attente de matière, entretien, formation et soumissions ne sont pas facturables : un taux d’utilisation réaliste se mesure, il ne se suppose pas.</p></aside>
-<h2 id="taux-par-machine-ou-taux-unique">Taux par machine ou taux unique ?</h2>
-<ul><li><strong>Taux par machine</strong> : un laser fibre récent et une petite fraiseuse n’ont pas le même coût ; un taux par machine évite que l’une subventionne l’autre.</li><li><strong>Taux unique</strong> : plus simple, acceptable si les équipements sont comparables.</li><li>Dans les deux cas, chiffrez séparément les <strong>opérations secondaires</strong> (ébavurage, pliage, soudage) ; voir <a href="/guides/soumission-pieces-coupees/">Soumission de pièces coupées</a>.</li></ul>
-<h2 id="liste-de-verification-annuelle">Liste de vérification annuelle</h2>
+<h2 id="module-4-exemple-chiffre-valeurs-illustratives" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Exemple chiffré (valeurs illustratives)</h2>
+<aside class="callout callout-example"><p class="callout-label">Exemple résolu</p><p><strong>Une table, un opérateur.</strong> Seul le salaire vient d’une source publique (médiane CNP 72100, Québec) ; toutes les autres valeurs sont <strong>illustratives</strong> et ne sont pas des repères.</p>
+<ul><li>Main-d’œuvre : 31,41 $ × (1 + 25 % de charges) ≈ 39,26 $/h × 2 080 h ≈ <strong>81 666 $</strong>.</li><li>Machine : 150 000 $ amortis sur 7 ans ≈ <strong>21 429 $</strong> par an.</li><li>Exploitation : <strong>12 000 $</strong> ; part des frais généraux : <strong>30 000 $</strong>.</li><li>Total annuel ≈ <strong>145 095 $</strong>.</li><li>Divisé par les heures facturables à 65 % d’utilisation (1 352 h) : ≈ <strong>107 $/h</strong> (coût, avant marge).</li><li>Divisé par les 2 080 h payées : ≈ 70 $/h. L’écart de 37 $/h est la perte cachée de l’utilisation supposée à 100 %.</li></ul></aside>
+<h2 id="module-5-taux-par-machine-ou-taux-unique" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Taux par machine ou taux unique ?</h2>
+<ul><li><strong>Taux par machine</strong> : un laser fibre récent et une petite fraiseuse n’ont pas le même coût ; un taux par machine évite que l’une subventionne l’autre.</li><li><strong>Taux unique</strong> : plus simple, acceptable si les équipements sont comparables.</li><li>Dans les deux cas, chiffrer séparément les <strong>opérations secondaires</strong> (ébavurage, pliage, soudage) ; voir <a href="/guides/soumission-pieces-coupees/">Soumission de pièces coupées</a>.</li></ul>
+<h2 id="liste-de-verification-annuelle" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Liste de vérification annuelle</h2>
 <ul class="checklist"><li>Salaires et charges mis à jour (hausses, nouvelles cotisations)</li><li>Factures d’énergie et de gaz des 12 derniers mois</li><li>Taux d’utilisation mesuré sur les feuilles de temps</li><li>Amortissements et financements à jour</li><li>Comparaison du taux avec les soumissions gagnées/perdues</li></ul>
-<h2 id="erreurs-frequentes">Erreurs fréquentes</h2>
+<h2 id="erreurs-frequentes" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Erreurs fréquentes</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Erreur</th><th>Conséquence</th></tr></thead><tbody>
-<tr><td>Copier un « taux du marché » trouvé en ligne</td><td>Taux sans lien avec vos coûts</td></tr>
-<tr><td>Oublier les charges sociales</td><td>Main-d’œuvre sous-évaluée</td></tr>
-<tr><td>Utilisation supposée à 100 %</td><td>Taux trop bas, marge invisible</td></tr>
-<tr><td>Même taux pour toutes les machines</td><td>Laser sous-facturé, petite machine sur-facturée</td></tr>
+<thead><tr><th>Erreur</th><th>Conséquence</th><th>Correction</th></tr></thead><tbody>
+<tr><td>Copier un « taux du marché » trouvé en ligne</td><td>Taux sans lien avec les coûts de l’atelier</td><td>Calcul en cinq blocs avec les coûts réels</td></tr>
+<tr><td>Oublier les charges sociales</td><td>Main-d’œuvre sous-évaluée</td><td>Taux de charges réel de la paie</td></tr>
+<tr><td>Utilisation supposée à 100 %</td><td>Taux trop bas, marge invisible (≈ 70 $/h au lieu de 107 $/h dans l’exemple)</td><td>Utilisation mesurée sur les feuilles de temps</td></tr>
+<tr><td>Même taux pour toutes les machines</td><td>Laser sous-facturé, petite machine sur-facturée</td><td>Un taux par machine</td></tr>
 </tbody></table></div>
-<h2 id="faq">FAQ</h2>
+<section class="c-key" aria-labelledby="a-retenir"><h2 id="a-retenir">À retenir</h2><ul><li>Guichet-Emplois (CNP 72100, Québec, 2024-2025) : médiane de 31,41 $/h ; Québec.ca (moyenne 2023 à 2025) : 29,20 $/h.</li><li>Cinq blocs : main-d’œuvre chargée, machine, exploitation, frais généraux, heures facturables ; la marge s’ajoute au taux coût.</li><li>Divisez par les heures facturables réelles, pas par 40 heures par semaine.</li><li>Exemple illustratif : 145 095 $ par an ÷ 1 352 h facturables (65 %) ≈ 107 $/h de coût.</li><li>Diviser par les 2 080 h payées donnerait ≈ 70 $/h : 37 $/h de perte cachée.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="verifiez-vos-acquis"><h2 id="verifiez-vos-acquis">Vérifiez vos acquis</h2><p class="c-quiz-d">5 questions · corrigé instantané, rien n’est envoyé</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Le taux d’atelier, c’est :</legend><label class="c-opt"><input type="radio" name="shop-rates-quebec-q1" value="2"><span>Le prix du concurrent</span></label><label class="c-opt"><input type="radio" name="shop-rates-quebec-q1" value="0"><span>Le salaire de l’employé</span></label><label class="c-opt"><input type="radio" name="shop-rates-quebec-q1" value="1" data-ok><span>La somme des coûts et de la marge, divisée par les heures facturables</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>La somme des coûts et de la marge, divisée par les heures facturables</strong> Le salaire n’est qu’un des blocs.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Par quoi divise-t-on les coûts annuels ?</legend><label class="c-opt"><input type="radio" name="shop-rates-quebec-q2" value="2"><span>365 jours</span></label><label class="c-opt"><input type="radio" name="shop-rates-quebec-q2" value="0"><span>2 080 heures payées</span></label><label class="c-opt"><input type="radio" name="shop-rates-quebec-q2" value="1" data-ok><span>Les heures réellement facturables</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Les heures réellement facturables</strong> Les heures non facturables doivent être couvertes par celles qui le sont.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Quelle source publique pour les salaires de machinistes au Québec ?</legend><label class="c-opt"><input type="radio" name="shop-rates-quebec-q3" value="1"><span>Un forum américain</span></label><label class="c-opt"><input type="radio" name="shop-rates-quebec-q3" value="2"><span>Aucune</span></label><label class="c-opt"><input type="radio" name="shop-rates-quebec-q3" value="0" data-ok><span>Guichet-Emplois, CNP 72100</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Guichet-Emplois, CNP 72100</strong> Le gouvernement du Canada publie les salaires par profession et par région.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Coûts annuels de 145 095 $, 2 080 h payées, utilisation de 65 %. Taux coût ?</legend><label class="c-opt"><input type="radio" name="shop-rates-quebec-q4" value="0"><span>≈ 70 $/h</span></label><label class="c-opt"><input type="radio" name="shop-rates-quebec-q4" value="2"><span>≈ 145 $/h</span></label><label class="c-opt"><input type="radio" name="shop-rates-quebec-q4" value="1" data-ok><span>≈ 107 $/h</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>≈ 107 $/h</strong> 2 080 × 0,65 = 1 352 h ; 145 095 ÷ 1 352 ≈ 107 $/h.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">5</span>Salaire de 31,41 $/h avec 25 % de charges. Coût horaire de la main-d’œuvre ?</legend><label class="c-opt"><input type="radio" name="shop-rates-quebec-q5" value="1" data-ok><span>≈ 39,26 $</span></label><label class="c-opt"><input type="radio" name="shop-rates-quebec-q5" value="2"><span>≈ 23,56 $</span></label><label class="c-opt"><input type="radio" name="shop-rates-quebec-q5" value="0"><span>31,41 $</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>≈ 39,26 $</strong> 31,41 × 1,25 ≈ 39,26 $ ; le taux de charges réel vient de la paie.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Vérifier mes réponses</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Recommencer</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="ou-trouver-les-taux-de-cotisation-a-jour">Où trouver les taux de cotisation à jour ?</h3>
-<p>Revenu Québec (RRQ, FSS, CNT, RQAP), la CNESST (taux de prime selon l’unité de classification) et l’ARC (AE) publient les taux annuels ; votre comptable les applique à votre paie.</p>
-<h3 id="les-salaires-de-guichet-emplois-sont-ils-representatifs-de-m">Les salaires de Guichet-Emplois sont-ils représentatifs de mon atelier ?</h3>
+<p>Revenu Québec (RRQ, FSS, CNT, RQAP), la CNESST (taux de prime selon l’unité de classification) et l’ARC (AE) publient les taux annuels ; le comptable les applique à la paie.</p>
+<h3 id="les-salaires-de-guichet-emplois-sont-ils-representatifs-d-un">Les salaires de Guichet-Emplois sont-ils représentatifs d’un atelier donné ?</h3>
 <p>Ce sont des données d’enquête par profession et par région : un bon repère, pas un barème. Un programmeur CNC ou un opérateur laser expérimenté peut se situer ailleurs dans la fourchette.</p>
 <section class="review-box"><h2 id="a-valider-en-atelier-michael">À valider en atelier (Michaël)</h2>
-<ul><li>Votre structure de taux réelle (par machine ou unique) et vos taux d’utilisation mesurés.</li></ul>
+<ul><li>La structure de taux réelle (par machine ou unique) et les taux d’utilisation mesurés.</li><li>Toutes les valeurs de l’exemple sauf le salaire médian (25 % de charges, 150 000 $ sur 7 ans, 12 000 $, 30 000 $, 65 %) sont illustratives.</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.guichetemplois.gc.ca/rapportmarche/salaire-profession/16851/QC" class="ext" rel="noopener">Guichet-Emplois — Salaires, machinistes et vérificateurs d’usinage et d’outillage (CNP 72100), Québec</a>, consulté le 26 novembre 2026.</li><li><a href="https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/72100-machinistes-et-verificateurs-verificatrices-dusinage-et-doutillage" class="ext" rel="noopener">Gouvernement du Québec — Machinistes et vérificateurs d’usinage et d’outillage (CNP 72100)</a>, consulté le 26 novembre 2026.</li><li><a href="https://www.revenuquebec.ca/fr/entreprises/retenues-et-cotisations/" class="ext" rel="noopener">Revenu Québec — Retenues et cotisations de l’employeur</a>, consulté le 26 novembre 2026.</li></ul></section>
+<ul><li><a href="https://www.guichetemplois.gc.ca/rapportmarche/salaire-profession/16851/QC" class="ext" rel="noopener">Guichet-Emplois — Salaires, machinistes et vérificateurs d’usinage et d’outillage (CNP 72100), Québec</a>, consulté le 28 novembre 2026.</li><li><a href="https://www.revenuquebec.ca/fr/entreprises/retenues-a-la-source-et-cotisations-de-lemployeur/calcul-des-retenues-et-des-cotisations/" class="ext" rel="noopener">Revenu Québec — Calculer les retenues à la source et les cotisations d’employeur</a> : RRQ, RQAP, FSS, normes du travail, FDRCMO, prime CNESST. Consulté le 28 novembre 2026.</li><li><a href="https://www.accueil.servicesquebec.gouv.qc.ca/fileadmin/fichiers_ServicesQC/guide_mesures_services/02_Generalites/02_2_Charges_sociales_imputees_yeur/2_2_charges_sociales_employeur.pdf" class="ext" rel="noopener">Services Québec — Les charges sociales imputées à l’employeur (PDF)</a>, consulté le 28 novembre 2026.</li><li><a href="https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/72100-machinistes-et-verificateurs-verificatrices-dusinage-et-doutillage" class="ext" rel="noopener">Gouvernement du Québec — Machinistes et vérificateurs d’usinage et d’outillage (CNP 72100)</a>, consulté le 28 novembre 2026.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Parcours"><a class="c-pn c-prev" href="/guides/acheter-cnc-canada/" rel="prev"><span>← Leçon précédente</span><strong>Acheter une CNC au Canada</strong></a><a class="c-pn c-next" href="/guides/soumission-pieces-coupees/" rel="next"><span>Leçon suivante →</span><strong>Soumission de pièces coupées</strong></a></nav>
       <p class="report"><a href="/a-propos/#contact">Une erreur, un ajout ? Écrivez-nous →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Guides connexes</h2><div class="gcards"><a class="gcard" href="/guides/soumission-pieces-coupees/" data-hub="shop"><span class="card-meta">Atelier · prix de revient · Intermédiaire · 4 min de lecture</span><strong>Soumissionner des pièces coupées au laser ou au plasma : méthode de calcul complète</strong><span class="card-desc">Matière avec taux d’utilisation réel, temps de coupe (longueur + perçages), taux horaire machine, consommables, mise en course, ébavurage, pliage et marge : la méthode pas à pas avec une feuille de calcul type, sans chiffres inventés.</span></a><a class="gcard" href="/guides/metiers-cnc-formation-quebec/" data-hub="shop"><span class="card-meta">Atelier · carrière · Débutant · 3 min de lecture</span><strong>Métiers CNC et formation au Québec : DEP Techniques d’usinage, ASP commande numérique, DEC et santé-sécurité</strong><span class="card-desc">Les parcours pour devenir machiniste, opérateur ou programmeur CNC au Québec : DEP 5223 (1 800 h), ASP 5224 (885 h), DEC en génie mécanique, formation en entreprise, obligations de formation en santé-sécurité (CNESST) et salaires publiés.</span></a><a class="gcard" href="/guides/acheter-cnc-canada/" data-hub="shop"><span class="card-meta">Atelier · achat · Débutant · 4 min de lecture</span><strong>Acheter une CNC au Canada : neuve ou usagée, électricité, certification, import</strong><span class="card-desc">Définir le besoin, vérifier la tension et la certification électrique, comparer neuf et usagé, importer des États-Unis sans mauvaise surprise, et la liste de vérification d’une table plasma usagée au Québec.</span></a><a class="gcard" href="/guides/duree-vie-outils-usure/" data-hub="shop"><span class="card-meta">Atelier · outillage · Intermédiaire · 3 min de lecture</span><strong>Durée de vie des outils de coupe : lire l’usure, la prolonger et la gérer</strong><span class="card-desc">Usure en dépouille, cratère, arête rapportée, écaillage, entaille, déformation plastique : comment reconnaître chaque mode, sa cause et son correctif, le rôle dominant de la vitesse de coupe, et un système simple de suivi en atelier.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Guides connexes</h2><div class="gcards" data-pager="24"><a class="gcard" href="/guides/soumission-pieces-coupees/" data-hub="shop"><span class="card-meta">Atelier · prix de revient · Intermédiaire · 5 min de lecture</span><strong>Soumissionner des pièces coupées au laser ou au plasma : méthode de calcul complète</strong><span class="card-desc">Matière avec taux d’utilisation réel, temps de coupe (longueur + perçages), taux horaire machine, consommables, mise en course, ébavurage, pliage et marge : la méthode pas à pas avec une feuille de calcul type, sans chiffres inventés.</span></a><a class="gcard" href="/guides/metiers-cnc-formation-quebec/" data-hub="shop"><span class="card-meta">Atelier · carrière · Débutant · 5 min de lecture</span><strong>Métiers CNC et formation au Québec : DEP Techniques d’usinage, ASP commande numérique, DEC et santé-sécurité</strong><span class="card-desc">Les parcours pour devenir machiniste, opérateur ou programmeur CNC au Québec : DEP 5223 (1 800 h), ASP 5224 (420 h après le DEP), DEC en génie mécanique, formation en entreprise, obligations de formation en santé-sécurité (CNESST) et salaires publiés.</span></a><a class="gcard" href="/guides/acheter-cnc-canada/" data-hub="shop"><span class="card-meta">Atelier · achat · Débutant · 6 min de lecture</span><strong>Acheter une CNC au Canada : neuve ou usagée, électricité, certification, import</strong><span class="card-desc">Définir le besoin, vérifier la tension et la certification électrique, comparer neuf et usagé, importer des États-Unis sans mauvaise surprise, et la liste de vérification d’une table plasma usagée au Québec.</span></a><a class="gcard" href="/guides/duree-vie-outils-usure/" data-hub="shop"><span class="card-meta">Atelier · outillage · Intermédiaire · 5 min de lecture</span><strong>Durée de vie des outils de coupe : lire l’usure, la prolonger et la gérer</strong><span class="card-desc">Usure en dépouille, cratère, arête rapportée, écaillage, entaille, déformation plastique : comment reconnaître chaque mode, sa cause et son correctif, le rôle dominant de la vitesse de coupe, et un système simple de suivi en atelier.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">Un guide par semaine, en français d’abord</p><p>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="fr" novalidate>
-  <div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Prénom ou atelier (facultatif)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Courriel
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="oui">
-    <span>J’accepte de recevoir l’infolettre de CoupeFab (guides, digest d’occasions et suivi des prix des tôles). Je peux me désabonner en tout temps. Voir la <a href="/confidentialite/">politique de confidentialité</a>.</span>
-  </label>
-  <button type="submit">S’inscrire</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">Conformité CASL : la case n’est pas précochée. Aucun envoi sans ce consentement exprès.</p>
-
+    <p><a class="btn" href="/infolettre/">Infolettre →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Calculer son taux horaire d’atelier au Québec (machine + main-d’œuvre), avec des sources honnêtes", "description": "Méthode pour bâtir un taux horaire machine et main-d’œuvre : salaires publiés par Guichet-Emplois (CNP 72100), charges sociales, amortissement, énergie, entretien, frais généraux et heures réellement facturables. Pourquoi aucun « taux du marché » publié n’est fiable.", "inLanguage": "fr-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/guides/taux-horaire-atelier-quebec/", "mainEntityOfPage": "https://coupefab.vercel.app/guides/taux-horaire-atelier-quebec/", "proficiencyLevel": "Intermediate", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["shop rate", "hourly rate", "machine rate", "burden rate", "overhead", "quebec", "salaire machiniste", "cnp 72100", "guichet-emplois", "depreciation", "utilization", "billable hours"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Où trouver les taux de cotisation à jour ?", "acceptedAnswer": {"@type": "Answer", "text": "Revenu Québec (RRQ, FSS, CNT, RQAP), la CNESST (taux de prime selon l’unité de classification) et l’ARC (AE) publient les taux annuels ; votre comptable les applique à votre paie."}}, {"@type": "Question", "name": "Les salaires de Guichet-Emplois sont-ils représentatifs de mon atelier ?", "acceptedAnswer": {"@type": "Answer", "text": "Ce sont des données d’enquête par profession et par région : un bon repère, pas un barème. Un programmeur CNC ou un opérateur laser expérimenté peut se situer ailleurs dans la fourchette."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Calculer son taux horaire d’atelier au Québec (machine + main-d’œuvre), avec des sources honnêtes", "description": "Méthode pour bâtir un taux horaire machine et main-d’œuvre : salaires publiés par Guichet-Emplois (CNP 72100), charges sociales, amortissement, énergie, entretien, frais généraux et heures réellement facturables. Pourquoi aucun « taux du marché » publié n’est fiable.", "inLanguage": "fr-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/guides/taux-horaire-atelier-quebec/", "mainEntityOfPage": "https://coupefab.ca/guides/taux-horaire-atelier-quebec/", "proficiencyLevel": "Intermediate", "educationalLevel": "Intermédiaire", "learningResourceType": "Lesson", "timeRequired": "PT8M", "teaches": ["Module 1 — Ce que disent les données publiques (salaires)", "Module 2 — La méthode en 5 blocs", "Module 3 — Feuille type (à remplir)", "Module 4 — Exemple chiffré (valeurs illustratives)", "Module 5 — Taux par machine ou taux unique ?"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["shop rate", "hourly rate", "machine rate", "burden rate", "overhead", "quebec", "salaire machiniste", "cnp 72100", "guichet-emplois", "depreciation", "utilization", "billable hours"], "isPartOf": {"@type": "Course", "name": "Gérer et entretenir l’atelier", "url": "https://coupefab.ca/guides/parcours/gerer-entretenir-atelier/", "description": "Cadenassage, entretien préventif, réaction après une collision, achat de machine, taux horaires, soumissions, formation au Québec et méthodes de travail efficaces.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Où trouver les taux de cotisation à jour ?", "acceptedAnswer": {"@type": "Answer", "text": "Revenu Québec (RRQ, FSS, CNT, RQAP), la CNESST (taux de prime selon l’unité de classification) et l’ARC (AE) publient les taux annuels ; le comptable les applique à la paie."}}, {"@type": "Question", "name": "Les salaires de Guichet-Emplois sont-ils représentatifs d’un atelier donné ?", "acceptedAnswer": {"@type": "Answer", "text": "Ce sont des données d’enquête par profession et par région : un bon repère, pas un barème. Un programmeur CNC ou un opérateur laser expérimenté peut se situer ailleurs dans la fourchette."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>La référence francophone de la découpe CNC et de la fabrication métallique : guides vérifiés, prix des tôles comparés, occasions au Québec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -201,30 +238,84 @@
         <li><a href="/guides/logiciels/">Logiciels CAO / FAO et commandes</a></li>
         <li><a href="/guides/procedes/">Procédés de coupe et d’usinage</a></li>
         <li><a href="/guides/fondamentaux/">Fondamentaux CNC</a></li>
-        <li><a href="/guides/materiaux/">Matériaux et nuances</a></li>
+        <li><a href="/guides/materiaux/">Matériaux, grades et alliages</a></li>
         <li><a href="/guides/depannage/">Dépannage</a></li>
         <li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li>
+        <li><a href="/codes-erreur/">Codes d’erreur</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explorer</p>
       <ul>
-        <li><a href="/prix/">Prix des tôles</a></li>
+        <li><a href="/prix/">Prix des métaux</a></li>
         <li><a href="/occasions/">Occasions</a></li>
+        <li><a href="/pieces/">Pièces</a></li>
+        <li><a href="/outillage/">Outillage</a></li>
+        <li><a href="/outils/calculateur-liquide-de-coupe/">Calculateur de liquide de coupe</a></li>
+        <li><a href="/fournisseurs/">Fournisseurs</a></li>
+        <li><a href="/outils/">Outils</a></li>
+        <li><a href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        <li><a href="/nouvelles/">Nouvelles</a></li>
         <li><a href="/infolettre/">Infolettre</a></li>
+        <li><a href="/annoncer/">Annoncer</a></li>
         <li><a href="/a-propos/">À propos</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Mentions</p>
       <ul>
-        <li><a href="/divulgation/">Divulgation (affiliations)</a></li>
-        <li><a href="/confidentialite/">Confidentialité et LCAP</a></li>
+        <li><a href="/divulgation/">Divulgation (aucune affiliation)</a></li>
+        <li><a href="/confidentialite/">Confidentialité (Loi 25)</a></li>
+        <li><a href="/conditions/">Conditions d’utilisation</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Québec, Canada. Aucun lien d’affiliation. Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre descriptif.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Québec, Canada. Aucun lien d’affiliation ni publicité payante. Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre descriptif. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="Navigation de l’app"><a class="cf-tab" href="/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Accueil</span></a><a class="cf-tab" href="/fournisseurs/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Fournisseurs</span></a><a class="cf-tab" href="/prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Prix des métaux</span></a><a class="cf-tab" href="/outils/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Outils</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">Plus</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">Plus</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/ajouter-vos-prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Ajouter vos prix</b><small>Fournisseurs : publiez vos prix gratuitement</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAO/FAO, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/occasions/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Occasions<small>Machines au Québec</small></span></a></li><li><a class="cf-tile" href="/pieces/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Pièces<small>Consommables, pièces</small></span></a></li><li><a class="cf-tile" href="/outillage/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Outillage<small>Fraises, forets, inserts</small></span></a></li><li><a class="cf-tile" href="/nouvelles/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>Nouvelles<small>CNC dans le monde</small></span></a></li><li><a class="cf-tile" href="/codes-erreur/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Codes d’erreur<small>Alarmes Fanuc, Haas…</small></span></a></li><li><a class="cf-tile" href="/outils/calculateur-liquide-de-coupe/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Liquide de coupe<small>Calculateur</small></span></a></li><li><a class="cf-tile" href="/annoncer/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Annoncer<small>Visibilité fournisseurs</small></span></a></li><li><a class="cf-tile" href="/a-propos/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>À propos<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Rechercher<small>Guides et machines</small></span></button></li></ul>
+    <a class="cf-news" href="/infolettre/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Infolettre</b><small>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Langue"><a href="/guides/taux-horaire-atelier-quebec/" hreflang="fr-CA" lang="fr-CA" aria-current="true">Français</a><a href="/en/guides/shop-hourly-rate-quebec/" hreflang="en-CA" lang="en-CA">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Installer l’app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Installer l’app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Installer l’app</b><span>Plein écran, depuis l’écran d’accueil</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Installer</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Plus tard"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Ajouter CoupeFab à l’écran d’accueil</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Touchez <b>Partager</b> dans la barre de Safari.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choisissez <b>Sur l’écran d’accueil</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Touchez <b>Ajouter</b> : CoupeFab s’ouvre ensuite en plein écran, comme une app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
