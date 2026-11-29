@@ -2,36 +2,53 @@
 <html lang="fr-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Acier 1018 étiré à froid vs laminé à chaud (et A36) : tolérances, contraintes et usinage — CoupeFab</title>
 <meta name="description" content="Barre 1018 étirée à froid (CRS) ou laminée à chaud (HRS), ou A36 : fini, tolérances, résistance, contraintes résiduelles qui font gauchir les pièces usinées d’un seul côté, cémentation et soudage.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/guides/acier-1018-etire-froid-vs-lamine-chaud/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/acier-1018-etire-froid-vs-lamine-chaud/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/1018-cold-drawn-vs-hot-rolled/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/acier-1018-etire-froid-vs-lamine-chaud/">
+<link rel="canonical" href="https://coupefab.ca/guides/acier-1018-etire-froid-vs-lamine-chaud/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/acier-1018-etire-froid-vs-lamine-chaud/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/1018-cold-drawn-vs-hot-rolled/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/acier-1018-etire-froid-vs-lamine-chaud/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Acier 1018 étiré à froid vs laminé à chaud (et A36) : tolérances, contraintes et usinage — CoupeFab">
 <meta property="og:description" content="Barre 1018 étirée à froid (CRS) ou laminée à chaud (HRS), ou A36 : fini, tolérances, résistance, contraintes résiduelles qui font gauchir les pièces usinées d’un seul côté, cémentation et soudage.">
-<meta property="og:url" content="https://coupefab.vercel.app/guides/acier-1018-etire-froid-vs-lamine-chaud/">
+<meta property="og:url" content="https://coupefab.ca/guides/acier-1018-etire-froid-vs-lamine-chaud/">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — guides CNC et prix des tôles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-fr.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="fr">
+<body data-lang="fr" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/" aria-label="CoupeFab — Accueil"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/" aria-label="CoupeFab — Accueil"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Navigation principale">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/guides/procedes/">Par procédé</a></p>
-            <ul class="mega-list"><li><a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a></li><li><a href="/guides/laser-fibre/">Laser fibre</a></li><li><a href="/guides/jet-d-eau/">Jet d’eau</a></li><li><a href="/guides/routeur-cnc/">Routeur CNC</a></li><li><a href="/guides/fraiseuse-cnc/">Fraiseuse CNC</a></li><li><a href="/guides/tour-cnc/">Tour CNC</a></li><li><a href="/guides/presse-plieuse/">Presse plieuse</a></li><li><a href="/guides/plasma-biseau-chanfrein/">Plasma biseau (chanfrein)</a></li><li><a href="/guides/oxycoupage/">Oxycoupage</a></li><li><a href="/guides/electroerosion-fil-enfoncage/">Électroérosion (fil et enfonçage)</a></li><li><a href="/guides/usinage-5-axes/">Usinage 5 axes</a></li><li><a href="/guides/tour-fraiseur-decolleteuse-suisse/">Tour-fraiseur et décolleteuse suisse</a></li><li><a href="/guides/preparation-soudure-chanfrein/">Préparation de soudure</a></li><li><a href="/guides/ebavurage-finition/">Ébavurage et finition</a></li></ul>
+            <ul class="mega-list"><li><a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a></li><li><a href="/guides/laser-fibre/">Laser fibre</a></li><li><a href="/guides/jet-d-eau/">Jet d’eau</a></li><li><a href="/guides/routeur-cnc/">Routeur CNC</a></li><li><a href="/guides/fraiseuse-cnc/">Fraiseuse CNC</a></li><li><a href="/guides/tour-cnc/">Tour CNC</a></li><li><a href="/guides/presse-plieuse/">Presse plieuse</a></li><li><a href="/guides/fraiseuse-tour-conventionnels/">Fraiseuse et tour conventionnels</a></li><li><a href="/guides/plasma-biseau-chanfrein/">Plasma biseau (chanfrein)</a></li><li><a href="/guides/oxycoupage/">Oxycoupage</a></li><li><a href="/guides/electroerosion-fil-enfoncage/">Électroérosion (fil et enfonçage)</a></li><li><a href="/guides/usinage-5-axes/">Usinage 5 axes</a></li><li><a href="/guides/tour-fraiseur-decolleteuse-suisse/">Tour-fraiseur et décolleteuse suisse</a></li><li><a href="/guides/preparation-soudure-chanfrein/">Préparation de soudure</a></li><li><a href="/guides/ebavurage-finition/">Ébavurage et finition</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/guides/fondamentaux/">Par sujet</a></p>
-            <ul class="mega-list"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li><li><a href="/guides/avances-vitesses/">Avances et vitesses</a></li><li><a href="/guides/kerf-qualite-coupe/">Kerf et qualité de coupe</a></li><li><a href="/guides/pliage-k-factor/">Pliage : K-factor et déduction</a></li><li><a href="/guides/nuances-metaux/">Nuances de métaux</a></li><li><a href="/guides/dxf-bonnes-pratiques/">DXF : bonnes pratiques</a></li><li class="more"><a href="/guides/fondamentaux/">Fondamentaux CNC →</a></li><li class="more"><a href="/guides/materiaux/">Matériaux et nuances →</a></li><li class="more"><a href="/guides/depannage/">Dépannage →</a></li><li class="more"><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation →</a></li></ul>
+            <ul class="mega-list"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li><li><a href="/guides/avances-vitesses/">Avances et vitesses</a></li><li><a href="/guides/kerf-qualite-coupe/">Kerf et qualité de coupe</a></li><li><a href="/guides/pliage-k-factor/">Pliage : K-factor et déduction</a></li><li><a href="/guides/nuances-metaux/">Grades de métaux</a></li><li><a href="/guides/dxf-bonnes-pratiques/">DXF : bonnes pratiques</a></li><li class="more"><a href="/guides/fondamentaux/">Fondamentaux CNC →</a></li><li class="more"><a href="/guides/materiaux/">Matériaux, grades et alliages →</a></li><li class="more"><a href="/guides/depannage/">Dépannage →</a></li><li class="more"><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation →</a></li><li class="more"><a href="/codes-erreur/">Codes d’erreur et alarmes →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/prix/">
@@ -58,22 +75,43 @@
               <strong>Prix des tôles</strong>
               <span>Tôle, plaque, barre et tube : prix publiés chez les fournisseurs qui livrent au Québec, mis à jour chaque jour ouvrable.</span>
             </a>
-            <a class="mega-allguides" href="/guides/">Tous les guides (71) →</a>
+            <a class="feature-card" href="/outils/calculateur-liquide-de-coupe/">
+              <span class="feature-k">Outil</span>
+              <strong>Calculateur de liquide de coupe</strong>
+              <span>Concentré, eau et réfractomètre pour votre machine</span>
+            </a>
+            <a class="mega-allguides" href="/guides/">Tous les guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/prix/">Prix des tôles</a></li>
-    <li><a class="nav-link" href="/occasions/">Occasions</a></li>
-    <li><a class="nav-link" href="/infolettre/">Infolettre</a></li>
+    <li><a class="nav-link nav-prices" href="/prix/"><span class="nav-short">Prix des métaux</span><span class="nav-full">Prix des métaux</span></a></li>
+    <li><a class="nav-link" href="/occasions/"><span class="nav-short">Occasions</span><span class="nav-full">Occasions</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/pieces/">Pièces</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outillage/">Outillage</a></li>
+    <li><a class="nav-link" href="/fournisseurs/">Fournisseurs</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outils/">Outils</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">Plus<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/pieces/">Pièces</a></li>
+          <li><a href="/outillage/">Outillage</a></li>
+          <li><a href="/outils/">Outils</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Rechercher</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Langue">
         <a href="/guides/acier-1018-etire-froid-vs-lamine-chaud/" hreflang="fr-CA" lang="fr-CA" aria-current="true">FR</a><a href="/en/guides/1018-cold-drawn-vs-hot-rolled/" hreflang="en-CA" lang="en-CA">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/infolettre/">Infolettre</a>
     </div>
   </div>
 </header>
@@ -88,94 +126,102 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/materiaux/">Matériaux et nuances</a></li><li aria-current="page">1018 étiré à froid vs laminé à chaud</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://coupefab.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Matériaux et nuances", "item": "https://coupefab.vercel.app/guides/materiaux/"}, {"@type": "ListItem", "position": 4, "name": "1018 étiré à froid vs laminé à chaud"}]}</script>
-<article class="guide" data-guide="steel-1018-hr-cr">
-  <header class="guide-head">
-    <p class="kicker">Matériaux · acier au carbone</p>
-    <h1>Acier 1018 étiré à froid vs laminé à chaud (et A36) : tolérances, contraintes et usinage</h1>
-    <p class="guide-lede">Barre 1018 étirée à froid (CRS) ou laminée à chaud (HRS), ou A36 : fini, tolérances, résistance, contraintes résiduelles qui font gauchir les pièces usinées d’un seul côté, cémentation et soudage.</p>
-    <p class="guide-meta">
-      <span>Révisé le <time datetime="2026-11-26">26 novembre 2026</time></span>
-      <span>3 min de lecture</span>
-      <span>Niveau : Débutant</span>
-      <span class="pill pill-draft" tabindex="0" title="Rédigé par CoupeFab à partir des documents officiels cités. Révision technique par Michaël Brassard en attente.">Brouillon<span class="pill-tip" role="tooltip">Rédigé par CoupeFab à partir des documents officiels cités. Révision technique par Michaël Brassard en attente.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="steel-1018-hr-cr" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/materiaux/">Matériaux, grades et alliages</a></li><li aria-current="page">1018 étiré à froid vs laminé à chaud</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://coupefab.ca/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/guides/"}, {"@type": "ListItem", "position": 3, "name": "Matériaux, grades et alliages", "item": "https://coupefab.ca/guides/materiaux/"}, {"@type": "ListItem", "position": 4, "name": "1018 étiré à froid vs laminé à chaud"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/guides/materiaux/">Matériaux, grades et alliages</a></p>
+        <p class="kicker">Matériaux · acier au carbone</p>
+        <h1>Acier 1018 étiré à froid vs laminé à chaud (et A36) : tolérances, contraintes et usinage</h1>
+        <p class="guide-lede">Barre 1018 étirée à froid (CRS) ou laminée à chaud (HRS), ou A36 : fini, tolérances, résistance, contraintes résiduelles qui font gauchir les pièces usinées d’un seul côté, cémentation et soudage.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Débutant</li><li>7 min</li><li>7 modules</li><li>Quiz · 4</li><li>Point de vue : machiniste</li></ul>
+        <p class="c-rev">Révisé le <time datetime="2026-11-28">28 novembre 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="Ce que vous allez apprendre">
+        <p class="c-card-h">Ce que vous allez apprendre</p>
+        <ul class="c-learn"><li>Module 1 — Comparatif</li><li>Module 2 — Le piège : les contraintes de l’étirage à froid</li><li>Module 3 — Les chiffres qui comptent</li><li>Module 4 — Usinage</li><li>Module 5 — Soudage et cémentation</li></ul>
+        <p class="c-card-h">Compétences</p>
+        <ul class="c-skills"><li>1018</li><li>1020</li><li>a36</li><li>cold drawn</li><li>cold finished</li><li>hot rolled</li></ul>
+        <p class="c-card-h">Préalables</p>
+        <ul class="c-pre"><li><a href="/guides/nuances-metaux/">Grades de métaux</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>Sur cette page</summary><ol><li><a href="#comparatif">Comparatif</a></li><li><a href="#le-piege-les-contraintes-de-l-etirage-a-froid">Le piège : les contraintes de l’étirage à froid</a></li><li><a href="#usinage">Usinage</a></li><li><a href="#cementation-et-soudage">Cémentation et soudage</a></li><li><a href="#liste-de-verification-de-commande">Liste de vérification de commande</a></li><li><a href="#erreurs-frequentes">Erreurs fréquentes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#a-valider-en-atelier-michael">À valider en atelier (Michaël)</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="Sur cette page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">Sur cette page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % lu · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-comparatif" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Comparatif</span></a></li><li><a href="#module-2-le-piege-les-contraintes-de-l-etirage-a-froid" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Le piège : les contraintes de l’étirage à froid</span></a></li><li><a href="#module-3-les-chiffres-qui-comptent" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Les chiffres qui comptent</span></a></li><li><a href="#module-4-usinage" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Usinage</span></a></li><li><a href="#module-5-soudage-et-cementation" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Soudage et cémentation</span></a></li><li><a href="#liste-de-verification-de-commande" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Liste de vérification de commande</span></a></li><li><a href="#erreurs-frequentes" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Erreurs fréquentes</span></a></li></ol><p class="c-toc-app">Annexes</p><ol class="c-toc-apps"><li><a href="#a-retenir"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À retenir</span></a></li><li><a href="#verifiez-vos-acquis"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Vérifiez vos acquis</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#a-valider-en-atelier-michael"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À valider en atelier (Michaël)</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>Le <strong>1018</strong> (SAE/AISI, environ 0,18 % de carbone) est l’acier à barre le plus courant en usinage. Il se vend surtout <strong>étiré à froid</strong> (<em>cold drawn / cold finished</em>, « CRS ») et parfois <strong>laminé à chaud</strong> (« HRS »). L’<strong>A36</strong> est une norme de construction : on le trouve en barres plates et profilés laminés à chaud. Les trois se ressemblent chimiquement, mais pas à l’usinage.</p>
-<h2 id="comparatif">Comparatif</h2>
+<section class="c-voice" aria-label="Le mot du machiniste"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Le mot du machiniste</p><p class="c-voice-t">Le 1018 étiré à froid est pratique : lisse, aux cotes, prêt à couper. Mais il cache des contraintes d’étirage : usinez une longue rainure d’un seul côté d’une barre étirée, et elle peut gauchir comme une banane. Quand on enlève beaucoup de matière, le laminé à chaud ou une détente évitent la surprise.</p><div class="c-floor"><p class="c-floor-h">Sur le plancher</p><ul><li>Enlevez la matière des deux côtés en alternance sur une barre CR.</li><li>Choisissez HR (ou une détente) pour une pièce très usinée ou soudée.</li></ul></div></section>
+<p>Le <strong>1018</strong> (SAE/AISI, 0,15 à 0,20 % de carbone) est l’acier à barre le plus courant en usinage. Il se vend surtout <strong>étiré à froid</strong> (<em>cold drawn / cold finished</em>, « CRS ») et parfois <strong>laminé à chaud</strong> (« HRS »). L’<strong>A36</strong> est une norme de construction définie par une limite élastique minimale : on le trouve en plaques et profilés laminés à chaud. Les trois se ressemblent chimiquement, mais pas à l’usinage, et l’étiré à froid cache des contraintes qui font gauchir les pièces. Ce guide compare les trois, explique ce piège et comment l’éviter, puis couvre usinage, soudage, cémentation et commande.</p>
+<h2 id="module-1-comparatif" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Comparatif</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Critère</th><th>1018 étiré à froid</th><th>1018 laminé à chaud</th><th>A36 laminé à chaud</th></tr></thead><tbody>
+<tr><td>Défini par</td><td>Composition (SAE J403), barre ASTM A108</td><td>Composition, barre ASTM A576</td><td>Propriétés mécaniques minimales (ASTM A36)</td></tr>
 <tr><td>Surface</td><td>Lisse, propre</td><td>Calamine</td><td>Calamine</td></tr>
 <tr><td>Tolérances dimensionnelles</td><td>Serrées (barre prête à l’emploi)</td><td>Larges</td><td>Larges</td></tr>
-<tr><td>Résistance</td><td>Plus élevée (écrouissage de l’étirage)</td><td>Plus basse</td><td>Spécifiée par la norme A36</td></tr>
+<tr><td>Limite élastique typique</td><td>~370 MPa (54 ksi)</td><td>~220 MPa (32 ksi)</td><td>250 MPa (36 ksi) <strong>minimum</strong></td></tr>
+<tr><td>Résistance à la traction typique</td><td>~440 MPa</td><td>~400 MPa</td><td>400–550 MPa</td></tr>
+<tr><td>Allongement typique</td><td>~15 %</td><td>~25 %</td><td>20–23 %</td></tr>
 <tr><td>Contraintes résiduelles</td><td><strong>Élevées</strong></td><td>Faibles</td><td>Faibles</td></tr>
-<tr><td>Composition</td><td>Encadrée par SAE 1018</td><td>Idem</td><td>La norme A36 encadre surtout les propriétés mécaniques</td></tr>
-<tr><td>Usages</td><td>Arbres, goupilles, pièces usinées précises</td><td>Pièces à usiner beaucoup, soudées</td><td>Structure, fabrication soudée</td></tr>
+<tr><td>Usages</td><td>Arbres, goupilles, entretoises, pièces usinées</td><td>Pièces très usinées, soudées</td><td>Plaques, structures, mécano-soudure</td></tr>
 </tbody></table></div>
-<h2 id="le-piege-les-contraintes-de-l-etirage-a-froid">Le piège : les contraintes de l’étirage à froid</h2>
-<p>L’étirage laisse des <strong>contraintes internes</strong>. Quand on enlève de la matière <strong>d’un seul côté</strong> (rainure de clavette, poche, surfaçage dissymétrique), la barre se <strong>cintre</strong>. Solutions courantes :</p>
-<ol class="steps"><li>Ébaucher des deux côtés, laisser reposer (ou faire <strong>détendre</strong> thermiquement), puis finir.</li><li>Usiner symétriquement quand c’est possible.</li><li>Choisir du <strong>laminé à chaud</strong> ou de l’<strong>A36</strong> pour les pièces très évidées, ou de la barre détendue / rectifiée.</li></ol>
-<h2 id="usinage">Usinage</h2>
-<ul><li>Le 1018 étiré à froid s’usine correctement mais peut être <strong>collant</strong> (copeaux longs) ; le décolletage en série préfère les aciers resulfurés (voir <a href="/guides/acier-decolletage-12l14-1215/">12L14 et 1215 (décolletage)</a>).</li><li>Indices d’usinabilité publiés (référence B1112 = 100) : de l’ordre de 70–78 % pour le 1018, selon les tableaux de distributeurs.</li><li>Brise-copeaux, avance suffisante et arrosage améliorent le contrôle des copeaux.</li></ul>
-<h2 id="cementation-et-soudage">Cémentation et soudage</h2>
-<ul><li>Le 1018 est un acier de <strong>cémentation</strong> classique (carburation) : cœur tenace, surface dure.</li><li>Il se <strong>soude bien</strong> ; les aciers au plomb ou resulfurés, eux, se soudent mal.</li></ul>
-<h2 id="liste-de-verification-de-commande">Liste de vérification de commande</h2>
-<ul class="checklist"><li>Nuance et état (1018 CD, 1018 HR, A36)</li><li>Forme et dimension (rond, carré, plat, hexagonal)</li><li>Tolérance requise (étiré vs rectifié/poli)</li><li>Longueur et coupe à longueur par le fournisseur</li><li>Comparer les prix publiés dans le <a href="/prix/">comparateur de prix</a></li></ul>
-<h2 id="erreurs-frequentes">Erreurs fréquentes</h2>
+<aside class="callout callout-note"><p class="callout-label">À savoir</p><p>Valeurs typiques publiées par Noramark, pas des minimums garantis (sauf le minimum de la norme A36). Le 1018 n’a pas de propriétés mécaniques garanties à moins qu’une spécification de produit ne les impose : vérifiez le certificat d’usine.</p></aside>
+<h2 id="module-2-le-piege-les-contraintes-de-l-etirage-a-froid" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Le piège : les contraintes de l’étirage à froid</h2>
+<p>L’étirage laisse des <strong>contraintes internes</strong>. Quand on enlève de la matière <strong>d’un seul côté</strong> (rainure de clavette, poche, surfaçage dissymétrique), l’équilibre se rompt et la barre se <strong>cintre</strong>.</p>
+<p>Solutions courantes :</p>
+<ol class="steps"><li>Ébaucher des deux côtés en alternance, desserrer, laisser la pièce se relâcher, puis finir.</li><li><strong>Détendre</strong> thermiquement après l’ébauche (Noramark indique 540 à 650 °C) si la pièce doit rester droite.</li><li>Usiner symétriquement quand c’est possible.</li><li>Choisir du <strong>laminé à chaud</strong>, de l’<strong>A36</strong> ou de la barre détendue ou rectifiée pour les pièces très évidées.</li></ol>
+<aside class="callout callout-tip"><p class="callout-label">Astuce d’atelier</p><p>Desserrer l’étau entre l’ébauche et la finition laisse la pièce prendre sa forme libre ; on la resserre ensuite légèrement pour finir.</p></aside>
+<h2 id="module-3-les-chiffres-qui-comptent" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Les chiffres qui comptent</h2>
+<aside class="callout callout-example"><p class="callout-label">Exemple résolu</p><p><strong>Poids d’une barre ronde de 1 po (25,4 mm) sur 1 m.</strong></p>
+<ul><li>Section : π × 12,7² ≈ <strong>506,7 mm²</strong>.</li><li>Volume : 506,7 × 1 000 ≈ 506 700 mm³ = <strong>506,7 cm³</strong>.</li><li>Masse : 506,7 × 7,87 g/cm³ ≈ <strong>3,99 kg/m</strong>.</li></ul></aside>
+<aside class="callout callout-example"><p class="callout-label">Exemple résolu</p><p><strong>Soudure sur du 1018 étiré.</strong> La zone affectée thermiquement revient à peu près aux valeurs du laminé à chaud : de ~370 à ~220 MPa de limite élastique, soit environ <strong>40 % de moins</strong> (220 ÷ 370 ≈ 0,59). Une pièce dimensionnée sur la résistance de l’étiré ne la garde pas près de la soudure.</p></aside>
+<h2 id="module-4-usinage" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Usinage</h2>
+<ul><li>Le 1018 s’usine correctement mais il est un peu <strong>collant</strong> : copeaux filants et fini moins beau qu’en 12L14 ou 1045. Outils affûtés, angle de coupe positif, brise-copeaux et avance suffisante aident. Le décolletage en série préfère les aciers resulfurés (voir <a href="/guides/acier-decolletage-12l14-1215/">12L14 et 1215 (décolletage)</a>).</li><li>Indices d’usinabilité publiés : environ 70 % sur la base 1212 = 100 (MSCI, AZoM) ; certains tableaux donnent 78 %, mais sur l’ancienne base B1112 = 100.</li><li>L’A36 usiné s’use plus vite les outils (calamine abrasive) et demande souvent une passe pour nettoyer la surface.</li></ul>
+<h2 id="module-5-soudage-et-cementation" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Soudage et cémentation</h2>
+<ul><li>Le 1018 et l’A36 se <strong>soudent très bien</strong>, sans préchauffage en épaisseurs courantes (ER70S-6, E7018). Les aciers au plomb ou resulfurés, eux, se soudent mal.</li><li>Le 1018 ne <strong>trempe pas à cœur</strong> : trop peu de carbone.</li><li>C’est un acier de <strong>cémentation</strong> classique : carburation vers 900–925 °C, trempe et revenu, pour une couche de 58–62 HRC sur 0,5 à 1,5 mm au-dessus d’un cœur tenace. Spécifiez la profondeur de couche et la dureté, pas « 1018 trempé ».</li></ul>
+<h2 id="liste-de-verification-de-commande" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Liste de vérification de commande</h2>
+<ul class="checklist"><li>Grade et état (1018 étiré, 1018 laminé à chaud, A36)</li><li>Forme et dimension (rond, carré, plat, hexagonal)</li><li>Tolérance requise (étiré, ou tourné, rectifié et poli)</li><li>Détente si la pièce sera très évidée</li><li>Longueur et coupe à longueur par le fournisseur</li><li>Certificat d’usine si la résistance compte</li><li>Comparer les prix publiés dans le <a href="/prix/">comparateur de prix</a></li></ul>
+<h2 id="erreurs-frequentes" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Erreurs fréquentes</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Erreur</th><th>Conséquence</th></tr></thead><tbody>
-<tr><td>Rainure profonde dans du 1018 étiré sans détente</td><td>Arbre cintré</td></tr>
-<tr><td>Prendre de l’A36 pour une pièce de précision tournée</td><td>Surépaisseur à enlever, calamine abrasive</td></tr>
-<tr><td>Supposer que A36 = 1018</td><td>Composition et propriétés non équivalentes</td></tr>
-<tr><td>Souder du 12L14 à la place du 1018</td><td>Porosités, fissures</td></tr>
+<thead><tr><th>Erreur</th><th>Conséquence</th><th>Correction</th></tr></thead><tbody>
+<tr><td>Rainure profonde dans du 1018 étiré sans détente</td><td>Arbre cintré</td><td>Ébauche symétrique, détente, ou laminé à chaud</td></tr>
+<tr><td>A36 pour une pièce de précision tournée</td><td>Surépaisseur, calamine abrasive</td><td>1018 étiré</td></tr>
+<tr><td>Supposer que A36 = 1018</td><td>Composition et propriétés non équivalentes</td><td>Spécifier le bon grade</td></tr>
+<tr><td>« 1018 trempé » sur le plan</td><td>Dureté non atteinte</td><td>Cémentation avec profondeur et dureté</td></tr>
+<tr><td>Souder du 12L14 à la place du 1018</td><td>Porosités, fissures</td><td>Identifier les barres</td></tr>
 </tbody></table></div>
-<h2 id="faq">FAQ</h2>
+<section class="c-key" aria-labelledby="a-retenir"><h2 id="a-retenir">À retenir</h2><ul><li>1018 CR : lisse, tolérances serrées, plus résistant, contraintes résiduelles élevées.</li><li>1018 HR et A36 : calamine, tolérances larges, contraintes faibles.</li><li>Usiner d’un seul côté une barre CR peut la faire gauchir.</li><li>1018 étiré ~370 MPa de limite élastique, laminé à chaud ~220 MPa ; la soudure ramène la zone affectée vers ~220.</li><li>Pas de trempe à cœur : cémentation (58–62 HRC sur 0,5 à 1,5 mm), avec profondeur et dureté spécifiées.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="verifiez-vos-acquis"><h2 id="verifiez-vos-acquis">Vérifiez vos acquis</h2><p class="c-quiz-d">4 questions · corrigé instantané, rien n’est envoyé</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Pourquoi une barre CRS gauchit-elle après une rainure d’un côté ?</legend><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q1" value="0" data-ok><span>Les contraintes résiduelles de l’étirage se libèrent</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q1" value="2"><span>La barre est trop douce</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q1" value="1"><span>La fraise est usée</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Les contraintes résiduelles de l’étirage se libèrent</strong> L’étirage à froid laisse des contraintes élevées.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Quel choix pour une pièce où l’on enlève beaucoup de matière ?</legend><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q2" value="1" data-ok><span>1018 HR</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q2" value="2"><span>Aucun</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q2" value="0"><span>1018 CR</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>1018 HR</strong> Le laminé à chaud a peu de contraintes.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Quel avantage du CR ?</legend><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q3" value="0" data-ok><span>Surface lisse et tolérances serrées, prêt à l’emploi</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q3" value="2"><span>Plus facile à souder</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q3" value="1"><span>Pas de contraintes</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Surface lisse et tolérances serrées, prêt à l’emploi</strong> C’est une barre prête à l’emploi, mais contrainte.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Barre ronde de 25,4 mm en acier, 1 m de long. Masse approximative ?</legend><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q4" value="2"><span>8 kg</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q4" value="0"><span>1 kg</span></label><label class="c-opt"><input type="radio" name="steel-1018-hr-cr-q4" value="1" data-ok><span>Environ 4 kg</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Environ 4 kg</strong> π × 12,7² × 1 000 mm³ ≈ 506,7 cm³ × 7,87 g/cm³ ≈ 3,99 kg.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Vérifier mes réponses</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Recommencer</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="pourquoi-le-1018-etire-est-il-plus-resistant-que-le-lamine-a">Pourquoi le 1018 étiré est-il plus résistant que le laminé à chaud ?</h3>
-<p>L’étirage à froid écrouit la barre ; la résistance augmente, la ductilité diminue un peu, et des contraintes internes apparaissent.</p>
+<p>L’étirage à froid écrouit la barre ; la résistance augmente, la ductilité diminue, et des contraintes internes apparaissent.</p>
 <h3 id="peut-on-tremper-le-1018-a-c-ur">Peut-on tremper le 1018 à cœur ?</h3>
-<p>Pas efficacement : trop peu de carbone. On le cémente pour durcir la surface, ou on choisit un acier allié (voir <a href="/guides/acier-4140-vs-4340/">4140 vs 4340</a>).</p>
+<p>Pas efficacement : trop peu de carbone. On le cémente pour durcir la surface, ou on choisit un acier plus chargé en carbone ou allié (1045, 4140 ; voir <a href="/guides/acier-4140-vs-4340/">4140 vs 4340</a>).</p>
+<h3 id="le-1018-est-il-de-l-acier-doux">Le 1018 est-il de l’« acier doux » ?</h3>
+<p>Oui, c’est l’un des aciers doux (moins d’environ 0,25 % de carbone). En tôle et en plaque, l’acier doux est plus souvent du 1008, du 1010 ou de l’A36 ; voir <a href="/guides/acier-doux-a36-44w-1018/">Acier doux : A36, 44W, 1018</a>.</p>
 <section class="review-box"><h2 id="a-valider-en-atelier-michael">À valider en atelier (Michaël)</h2>
-<ul><li>Vos cas de pièces cintrées et la méthode retenue.</li></ul>
+<ul><li>Vos cas de pièces cintrées et la méthode retenue.</li><li>Recours à la détente thermique chez nous (fournisseur, coût, délai).</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.noramark.com/resources/grades/a36-vs-1018/" class="ext" rel="noopener">Noramark — A36 vs 1018 steel</a>, consulté le 26 novembre 2026.</li><li><a href="https://www.noramark.com/resources/materials/1018-steel/" class="ext" rel="noopener">Noramark — 1018 steel: properties, machinability, uses</a>, consulté le 26 novembre 2026.</li><li><a href="https://www.msci.org/topic/machinability-ratings/" class="ext" rel="noopener">Metals Service Center Institute — Machinability ratings</a>, consulté le 26 novembre 2026.</li></ul></section>
+<ul><li><a href="https://www.noramark.com/resources/grades/a36-vs-1018/" class="ext" rel="noopener">Noramark — A36 vs 1018 steel</a> : définitions, propriétés comparées, choix. Consulté le 28 novembre 2026.</li><li><a href="https://www.noramark.com/resources/materials/1018-steel/" class="ext" rel="noopener">Noramark — 1018 steel: properties, machinability, uses</a> : propriétés étiré et laminé à chaud, détente, cémentation, soudage. Consulté le 28 novembre 2026.</li><li><a href="https://www.msci.org/topic/machinability-ratings/" class="ext" rel="noopener">Metals Service Center Institute — Machinability ratings</a> : base 1212 = 100.</li><li><a href="https://www.azom.com/article.aspx?ArticleID=6115" class="ext" rel="noopener">AZoM — AISI 1018 (propriétés étiré à froid, usinabilité)</a>, consulté le 28 novembre 2026.</li></ul></section>
 <aside class="price-cta"><div><p class="price-cta-k">Outil CoupeFab</p><p class="price-cta-t">Comparer le prix de la matière</p><p>Tôle, plaque, barre et tube : prix publiés chez les fournisseurs qui livrent au Québec, mis à jour chaque jour ouvrable.</p></div><a class="btn" href="/prix/">Ouvrir le comparateur</a></aside>
+<nav class="c-lessons" aria-label="Parcours"><a class="c-pn c-prev" href="/guides/acier-doux-a36-44w-1018/" rel="prev"><span>← Leçon précédente</span><strong>Acier doux : A36, 44W, 1018</strong></a><a class="c-pn c-next" href="/guides/acier-decolletage-12l14-1215/" rel="next"><span>Leçon suivante →</span><strong>12L14 et 1215 (décolletage)</strong></a></nav>
       <p class="report"><a href="/a-propos/#contact">Une erreur, un ajout ? Écrivez-nous →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Guides connexes</h2><div class="gcards"><a class="gcard" href="/guides/acier-doux-a36-44w-1018/" data-hub="materials"><span class="card-meta">Matériaux · acier au carbone · Débutant · 3 min de lecture</span><strong>Acier doux en atelier : A36, 44W, 1018, laminé à chaud ou à froid, et comment le couper</strong><span class="card-desc">L’acier le plus coupé au Québec : normes A36 et CSA G40.21 44W/50W, tôle laminée à chaud, décapée (HRPO) ou à froid, calamine, coupe plasma/laser/oxycoupage, pliage et soudage, avec lien vers les prix publiés.</span></a><a class="gcard" href="/guides/acier-decolletage-12l14-1215/" data-hub="materials"><span class="card-meta">Matériaux · aciers de décolletage · Intermédiaire · 3 min de lecture</span><strong>Aciers de décolletage 12L14 et 1215 : usinabilité, limites et quand les éviter</strong><span class="card-desc">Pourquoi le 12L14 (au plomb) et le 1215 (resulfuré) s’usinent beaucoup plus vite que le 1018, et pourquoi il ne faut pas les souder ni les utiliser n’importe où. Comparatif et choix.</span></a><a class="gcard" href="/guides/acier-4140-vs-4340/" data-hub="materials"><span class="card-meta">Matériaux · aciers alliés · Intermédiaire · 3 min de lecture</span><strong>Acier 4140 vs 4340 : différences, états (recuit, prétraité) et usinage</strong><span class="card-desc">Le 4140 (chrome-molybdène) et le 4340 (avec nickel) : trempabilité, ténacité, épaisseurs, états de livraison (recuit, prétraité 28–32 HRC), usinage, soudage avec préchauffage, et comment choisir.</span></a><a class="gcard" href="/guides/tolerances-cnc/" data-hub="fundamentals"><span class="card-meta">Fondamentaux · dessin · Intermédiaire · 3 min de lecture</span><strong>Tolérances en fabrication : ISO 2768, ajustements et ce que chaque procédé tient</strong><span class="card-desc">Tolérances générales ISO 2768-1, ajustements ISO 286, cotation fonctionnelle et tolérances réalistes selon le procédé (plasma, laser, pliage, usinage) — pour des dessins qui coûtent le juste prix.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Guides connexes</h2><div class="gcards" data-pager="24"><a class="gcard" href="/guides/acier-doux-a36-44w-1018/" data-hub="materials"><span class="card-meta">Matériaux · acier au carbone · Débutant · 5 min de lecture</span><strong>Acier doux en atelier : A36, 44W, 1018, laminé à chaud ou à froid, et comment le couper</strong><span class="card-desc">L’acier le plus coupé au Québec : normes A36 et CSA G40.21 44W/50W, tôle laminée à chaud, décapée (HRPO) ou à froid, calamine, coupe plasma/laser/oxycoupage, pliage et soudage, avec lien vers les prix publiés.</span></a><a class="gcard" href="/guides/acier-decolletage-12l14-1215/" data-hub="materials"><span class="card-meta">Matériaux · aciers de décolletage · Intermédiaire · 5 min de lecture</span><strong>Aciers de décolletage 12L14 et 1215 : usinabilité, limites et quand les éviter</strong><span class="card-desc">Pourquoi le 12L14 (au plomb) et le 1215 (resulfuré) s’usinent beaucoup plus vite que le 1018, et pourquoi il ne faut pas les souder ni les utiliser n’importe où. Comparatif et choix.</span></a><a class="gcard" href="/guides/acier-4140-vs-4340/" data-hub="materials"><span class="card-meta">Matériaux · aciers alliés · Intermédiaire · 5 min de lecture</span><strong>Acier 4140 vs 4340 : différences, états (recuit, prétraité) et usinage</strong><span class="card-desc">Le 4140 (chrome-molybdène) et le 4340 (avec nickel) : trempabilité, ténacité, épaisseurs, états de livraison (recuit, prétraité 28–32 HRC), usinage, soudage avec préchauffage, et comment choisir.</span></a><a class="gcard" href="/guides/tolerances-cnc/" data-hub="fundamentals"><span class="card-meta">Fondamentaux · dessin · Intermédiaire · 5 min de lecture</span><strong>Tolérances en fabrication : ISO 2768, ajustements et ce que chaque procédé tient</strong><span class="card-desc">Tolérances générales ISO 2768-1, ajustements ISO 286, cotation fonctionnelle et tolérances réalistes selon le procédé (plasma, laser, pliage, usinage) — pour des dessins qui coûtent le juste prix.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">Un guide par semaine, en français d’abord</p><p>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="fr" novalidate>
-  <div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Prénom ou atelier (facultatif)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Courriel
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="oui">
-    <span>J’accepte de recevoir l’infolettre de CoupeFab (guides, digest d’occasions et suivi des prix des tôles). Je peux me désabonner en tout temps. Voir la <a href="/confidentialite/">politique de confidentialité</a>.</span>
-  </label>
-  <button type="submit">S’inscrire</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">Conformité CASL : la case n’est pas précochée. Aucun envoi sans ce consentement exprès.</p>
-
+    <p><a class="btn" href="/infolettre/">Infolettre →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Acier 1018 étiré à froid vs laminé à chaud (et A36) : tolérances, contraintes et usinage", "description": "Barre 1018 étirée à froid (CRS) ou laminée à chaud (HRS), ou A36 : fini, tolérances, résistance, contraintes résiduelles qui font gauchir les pièces usinées d’un seul côté, cémentation et soudage.", "inLanguage": "fr-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/guides/acier-1018-etire-froid-vs-lamine-chaud/", "mainEntityOfPage": "https://coupefab.vercel.app/guides/acier-1018-etire-froid-vs-lamine-chaud/", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["1018", "1020", "a36", "cold drawn", "cold finished", "hot rolled", "crs", "hrs", "residual stress", "distortion", "keyway", "carburizing", "case hardening", "machining", "bar stock"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pourquoi le 1018 étiré est-il plus résistant que le laminé à chaud ?", "acceptedAnswer": {"@type": "Answer", "text": "L’étirage à froid écrouit la barre ; la résistance augmente, la ductilité diminue un peu, et des contraintes internes apparaissent."}}, {"@type": "Question", "name": "Peut-on tremper le 1018 à cœur ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas efficacement : trop peu de carbone. On le cémente pour durcir la surface, ou on choisit un acier allié (voir 4140 vs 4340 )."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Acier 1018 étiré à froid vs laminé à chaud (et A36) : tolérances, contraintes et usinage", "description": "Barre 1018 étirée à froid (CRS) ou laminée à chaud (HRS), ou A36 : fini, tolérances, résistance, contraintes résiduelles qui font gauchir les pièces usinées d’un seul côté, cémentation et soudage.", "inLanguage": "fr-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/guides/acier-1018-etire-froid-vs-lamine-chaud/", "mainEntityOfPage": "https://coupefab.ca/guides/acier-1018-etire-froid-vs-lamine-chaud/", "proficiencyLevel": "Beginner", "educationalLevel": "Débutant", "learningResourceType": "Lesson", "timeRequired": "PT7M", "teaches": ["Module 1 — Comparatif", "Module 2 — Le piège : les contraintes de l’étirage à froid", "Module 3 — Les chiffres qui comptent", "Module 4 — Usinage", "Module 5 — Soudage et cémentation"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["1018", "1020", "a36", "cold drawn", "cold finished", "hot rolled", "crs", "hrs", "residual stress", "distortion", "keyway", "carburizing", "case hardening", "machining", "bar stock"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pourquoi le 1018 étiré est-il plus résistant que le laminé à chaud ?", "acceptedAnswer": {"@type": "Answer", "text": "L’étirage à froid écrouit la barre ; la résistance augmente, la ductilité diminue, et des contraintes internes apparaissent."}}, {"@type": "Question", "name": "Peut-on tremper le 1018 à cœur ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas efficacement : trop peu de carbone. On le cémente pour durcir la surface, ou on choisit un acier plus chargé en carbone ou allié (1045, 4140 ; voir 4140 vs 4340 )."}}, {"@type": "Question", "name": "Le 1018 est-il de l’« acier doux » ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, c’est l’un des aciers doux (moins d’environ 0,25 % de carbone). En tôle et en plaque, l’acier doux est plus souvent du 1008, du 1010 ou de l’A36 ; voir Acier doux : A36, 44W, 1018 ."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>La référence francophone de la découpe CNC et de la fabrication métallique : guides vérifiés, prix des tôles comparés, occasions au Québec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -183,30 +229,84 @@
         <li><a href="/guides/logiciels/">Logiciels CAO / FAO et commandes</a></li>
         <li><a href="/guides/procedes/">Procédés de coupe et d’usinage</a></li>
         <li><a href="/guides/fondamentaux/">Fondamentaux CNC</a></li>
-        <li><a href="/guides/materiaux/">Matériaux et nuances</a></li>
+        <li><a href="/guides/materiaux/">Matériaux, grades et alliages</a></li>
         <li><a href="/guides/depannage/">Dépannage</a></li>
         <li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li>
+        <li><a href="/codes-erreur/">Codes d’erreur</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explorer</p>
       <ul>
-        <li><a href="/prix/">Prix des tôles</a></li>
+        <li><a href="/prix/">Prix des métaux</a></li>
         <li><a href="/occasions/">Occasions</a></li>
+        <li><a href="/pieces/">Pièces</a></li>
+        <li><a href="/outillage/">Outillage</a></li>
+        <li><a href="/outils/calculateur-liquide-de-coupe/">Calculateur de liquide de coupe</a></li>
+        <li><a href="/fournisseurs/">Fournisseurs</a></li>
+        <li><a href="/outils/">Outils</a></li>
+        <li><a href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        <li><a href="/nouvelles/">Nouvelles</a></li>
         <li><a href="/infolettre/">Infolettre</a></li>
+        <li><a href="/annoncer/">Annoncer</a></li>
         <li><a href="/a-propos/">À propos</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Mentions</p>
       <ul>
-        <li><a href="/divulgation/">Divulgation (affiliations)</a></li>
-        <li><a href="/confidentialite/">Confidentialité et LCAP</a></li>
+        <li><a href="/divulgation/">Divulgation (aucune affiliation)</a></li>
+        <li><a href="/confidentialite/">Confidentialité (Loi 25)</a></li>
+        <li><a href="/conditions/">Conditions d’utilisation</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Québec, Canada. Aucun lien d’affiliation. Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre descriptif.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Québec, Canada. Aucun lien d’affiliation ni publicité payante. Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre descriptif. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="Navigation de l’app"><a class="cf-tab" href="/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Accueil</span></a><a class="cf-tab" href="/fournisseurs/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Fournisseurs</span></a><a class="cf-tab" href="/prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Prix des métaux</span></a><a class="cf-tab" href="/outils/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Outils</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">Plus</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">Plus</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/ajouter-vos-prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Ajouter vos prix</b><small>Fournisseurs : publiez vos prix gratuitement</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAO/FAO, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/occasions/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Occasions<small>Machines au Québec</small></span></a></li><li><a class="cf-tile" href="/pieces/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Pièces<small>Consommables, pièces</small></span></a></li><li><a class="cf-tile" href="/outillage/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Outillage<small>Fraises, forets, inserts</small></span></a></li><li><a class="cf-tile" href="/nouvelles/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>Nouvelles<small>CNC dans le monde</small></span></a></li><li><a class="cf-tile" href="/codes-erreur/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Codes d’erreur<small>Alarmes Fanuc, Haas…</small></span></a></li><li><a class="cf-tile" href="/outils/calculateur-liquide-de-coupe/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Liquide de coupe<small>Calculateur</small></span></a></li><li><a class="cf-tile" href="/annoncer/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Annoncer<small>Visibilité fournisseurs</small></span></a></li><li><a class="cf-tile" href="/a-propos/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>À propos<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Rechercher<small>Guides et machines</small></span></button></li></ul>
+    <a class="cf-news" href="/infolettre/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Infolettre</b><small>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Langue"><a href="/guides/acier-1018-etire-froid-vs-lamine-chaud/" hreflang="fr-CA" lang="fr-CA" aria-current="true">Français</a><a href="/en/guides/1018-cold-drawn-vs-hot-rolled/" hreflang="en-CA" lang="en-CA">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Installer l’app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Installer l’app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Installer l’app</b><span>Plein écran, depuis l’écran d’accueil</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Installer</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Plus tard"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Ajouter CoupeFab à l’écran d’accueil</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Touchez <b>Partager</b> dans la barre de Safari.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choisissez <b>Sur l’écran d’accueil</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Touchez <b>Ajouter</b> : CoupeFab s’ouvre ensuite en plein écran, comme une app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

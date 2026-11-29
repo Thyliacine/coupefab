@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Work offsets (G54–G59) and tool lengths, without mistakes — CoupeFab</title>
 <meta name="description" content="Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/work-offsets-g54/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/work-offsets-g54/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/decalages-origine-g54/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/decalages-origine-g54/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/work-offsets-g54/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/work-offsets-g54/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/decalages-origine-g54/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/decalages-origine-g54/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Work offsets (G54–G59) and tool lengths, without mistakes — CoupeFab">
 <meta property="og:description" content="Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/work-offsets-g54/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/work-offsets-g54/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/decalages-origine-g54/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/work-offsets-g54/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,91 +126,112 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">Work offsets (G54)</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.vercel.app/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "Work offsets (G54)"}]}</script>
-<article class="guide" data-guide="work-offsets">
-  <header class="guide-head">
-    <p class="kicker">Fundamentals · machining</p>
-    <h1>Work offsets (G54–G59) and tool lengths, without mistakes</h1>
-    <p class="guide-lede">Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Beginner</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="work-offsets" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li><li aria-current="page">Work offsets (G54)</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CNC fundamentals", "item": "https://coupefab.ca/en/guides/fundamentals/"}, {"@type": "ListItem", "position": 4, "name": "Work offsets (G54)"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/machinist-fundamentals/">Path · Machinist fundamentals</a><span class="c-lesson-n">Lesson 10 of 10</span></p>
+        <p class="kicker">Fundamentals · machining</p>
+        <h1>Work offsets (G54–G59) and tool lengths, without mistakes</h1>
+        <p class="guide-lede">Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Beginner</li><li>8 min</li><li>8 modules</li><li>Quiz · 4</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — What adds up</li><li>Module 2 — Set a work zero (mill or router)</li><li>Module 3 — Tool lengths: two methods, not three</li><li>Module 4 — Several setups: G54, G55, G56…</li><li>Module 5 — Check a zero before running</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>g54</li><li>work offset</li><li>wcs</li><li>tool length</li><li>probing</li><li>mill</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#what-stacks-up">What stacks up</a></li><li><a href="#setting-a-work-zero-mill-or-router">Setting a work zero (mill or router)</a></li><li><a href="#tool-lengths-two-philosophies">Tool lengths: two philosophies</a></li><li><a href="#several-parts-g54-g55-g56">Several parts: G54, G55, G56…</a></li><li><a href="#lathe-and-plasma">Lathe and plasma</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#pre-cycle-checklist">Pre-cycle checklist</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 8 modules</p><ol class="c-toc-mods"><li><a href="#module-1-what-adds-up" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — What adds up</span></a></li><li><a href="#module-2-set-a-work-zero-mill-or-router" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Set a work zero (mill or router)</span></a></li><li><a href="#module-3-tool-lengths-two-methods-not-three" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Tool lengths: two methods, not three</span></a></li><li><a href="#module-4-several-setups-g54-g55-g56" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Several setups: G54, G55, G56…</span></a></li><li><a href="#module-5-check-a-zero-before-running" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Check a zero before running</span></a></li><li><a href="#module-6-lathe-and-plasma" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Module 6 — Lathe and plasma</span></a></li><li><a href="#common-mistakes" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist-before-cycle-start" data-toc-mod="8"><span class="c-tn">8</span><span class="c-tt">Checklist before cycle start</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>A CNC machine knows its own position (<strong>machine coordinates</strong>, set by homing). Your program is written from a point on the part (<strong>work zero</strong>). The <strong>work offset</strong> links the two. Understanding how offsets stack up prevents most crashes.</p>
-<h2 id="what-stacks-up">What stacks up</h2>
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">Many crashes come from a number in the wrong place: a Z entered in G55 instead of G54, a forgotten tool length. Always check a new offset in MDI, slowly, before trusting the program.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Write the offset used (G54, G55…) on the setup sheet and on the fixture.</li><li>Compensate the probe or tool radius in the right direction: sketch it on scrap paper if in doubt.</li></ul></div></section>
+<p>A CNC machine knows its own position: the <strong>machine coordinates</strong>, set by homing. The program is written from a point on the part: the <strong>work zero</strong>. The <strong>work offset</strong> links the two, and the <strong>tool length</strong> stacks on top. One number in the wrong place in that stack and the tool goes where it shouldn’t. This guide shows how the layers add up, how to set a work zero properly, and how to check it before trusting the program.</p>
+<h2 id="module-1-what-adds-up" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — What adds up</h2>
 <div class="table-wrap" tabindex="0"><table>
 <thead><tr><th>Layer</th><th>Code</th><th>Who sets it</th></tr></thead><tbody>
 <tr><td>Machine coordinates</td><td><code>G53</code></td><td>Homing (switches or index)</td></tr>
-<tr><td>Work offset</td><td><code>G54</code>…<code>G59</code> (more on some controls)</td><td>The operator, by probe or edge</td></tr>
+<tr><td>Work offset</td><td><code>G54</code> to <code>G59</code> (extended on some controls)</td><td>The operator, with a probe or edge finder</td></tr>
+<tr><td>Local offset</td><td><code>G52</code> (control-dependent)</td><td>The program</td></tr>
 <tr><td>Tool length</td><td><code>G43 H…</code></td><td>Presetter, tool setter or operator</td></tr>
-<tr><td>Tool radius (if compensating)</td><td><code>G41/G42 D…</code></td><td>Tool table</td></tr>
+<tr><td>Tool radius (if compensating)</td><td><code>G41</code>/<code>G42 D…</code></td><td>Tool table</td></tr>
 <tr><td>Temporary offset</td><td><code>G92</code></td><td>Avoid, or cancel explicitly</td></tr>
 </tbody></table></div>
-<p>Actual tool position = programmed position + work offset + tool length (and radius). LinuxCNC documents this stack precisely on its <em>Coordinate systems</em> page.</p>
-<h2 id="setting-a-work-zero-mill-or-router">Setting a work zero (mill or router)</h2>
-<ol class="steps"><li><strong>Home</strong> the machine at power-up, before any offset.</li><li><strong>Pick the zero point</strong> the programmer chose in CAM (corner, centre, top of part). It must be on the setup sheet.</li><li><strong>X and Y</strong>: 3D probe, edge finder or tool-and-paper on two faces; account for the probe or tool radius.</li><li><strong>Z</strong>: on top of the part (or the table, per convention), with a probe, gauge block or touch plate of known height.</li><li><strong>Store</strong> in the right offset (<code>G54</code> for example) — not in another register by mistake.</li><li><strong>Verify</strong>: in MDI, <code>G54 G0 X0 Y0</code>, then step Z down slowly with feed override to a safe height above zero.</li></ol>
-<h2 id="tool-lengths-two-philosophies">Tool lengths: two philosophies</h2>
-<ul><li><strong>True length</strong> measured from the spindle face (presetter or tool setter): the <code>G54</code> Z is measured once, tools are interchangeable.</li><li><strong>Length relative</strong> to a master tool: simpler without a presetter, but everything depends on the master tool.</li></ul>
-<p>Do not mix both on the same machine without documenting it.</p>
-<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>A forgotten <code>G43</code>, or an <code>H</code> that does not match the <code>T</code> (for example <code>T3 M6</code> then <code>G43 H1</code>), plunges the tool by the length difference. Display the active offsets before the first pass.</p></aside>
-<h2 id="several-parts-g54-g55-g56">Several parts: G54, G55, G56…</h2>
-<p>One vise per offset lets you run the same program on several stations. CAM assigns one offset per setup; the control stores them. On a router, <code>G54</code> often refers to the top of the sheet and <code>G55</code> to the spoilboard top (for through cuts) — document it.</p>
-<h2 id="lathe-and-plasma">Lathe and plasma</h2>
-<ul><li><strong>Lathe</strong>: Z zero is usually the finished face; X is spindle centre (diameter). Tool offsets carry both.</li><li><strong>Plasma</strong>: Z is generally handled by initial height sensing (IHS) at each pierce; X/Y zero is often a sheet corner set by jogging.</li></ul>
-<h2 id="common-mistakes">Common mistakes</h2>
-<ul><li>Setting zero before homing: the offset has no reliable reference.</li><li>Storing zero in <code>G55</code> while the program calls <code>G54</code>.</li><li>Forgetting the probe or cutter radius when picking up X/Y.</li><li>Leaving a <code>G92</code> active from a previous session.</li></ul>
-<h2 id="pre-cycle-checklist">Pre-cycle checklist</h2>
-<ul class="checklist"><li>Machine homed</li><li>Offset called by the program = offset set</li><li>Tool lengths current, <code>H</code> = <code>T</code></li><li>No <code>G92</code> active</li><li>First move checked slowly at a safe height</li></ul>
-<h2 id="faq">FAQ</h2>
-<h3 id="what-is-the-difference-between-g53-and-g28">What is the difference between G53 and G28?</h3>
-<p><code>G53</code> moves in absolute machine coordinates for one line. <code>G28</code> goes through an intermediate point then to a stored reference position; order and <code>G90/G91</code> mode matter.</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>Actual tool tip position = programmed position + work offset (+ local offset) + tool length (+ radius if compensating).</p></aside>
+<p><code>G53</code> is <strong>non-modal</strong>: it only applies to the line it’s on. <code>G53 G0 Z0</code> sends Z to the top in machine coordinates whatever offset is active; on many machines that’s the safe way to clear for a tool change.</p>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>When you walk up to an unfamiliar machine, open the offsets page and the tool offsets page <strong>before</strong> touching anything. Write down what’s there. At least you’ll be able to get back.</p></aside>
+<h2 id="module-2-set-a-work-zero-mill-or-router" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Set a work zero (mill or router)</h2>
+<ol class="steps"><li><strong>Home</strong> at power-up, before any offset. Without homing, the offset has no reliable reference.</li><li><strong>Pick the zero point</strong> the programmer chose in CAM (corner, centre, top of part). It should be on the setup sheet.</li><li><strong>X and Y</strong>: 3D probe, edge finder or tool on paper on two faces. <strong>Compensate the radius</strong> of the probe or tool.</li><li><strong>Z</strong>: on top of the part (or on the table, per shop convention), with a probe, gauge block or touch plate of known thickness.</li><li><strong>Store</strong> it in the right register (<code>G54</code> for example), not the one next to it.</li><li><strong>Check</strong> it (module 5).</li></ol>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Compensating the probe radius.</strong> Ø 4.000 mm probe ball, touching the <strong>left</strong> face of the part coming from the left. At contact, the screen shows machine X = −312.450.</p>
+<ul><li>The ball centre is 2.000 mm to the left of the face.</li><li>Part face = −312.450 + 2.000 = <strong>−310.450</strong> machine X.</li><li>Touching the <strong>right</strong> face coming from the right, you’d <strong>subtract</strong> 2.000.</li></ul>
+<p>Same reasoning for an edge finder (tip radius) or an end mill on paper (cutter radius + paper thickness).</p></aside>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>If you’re unsure of the sign, draw it on scrap paper: the part, the ball, the direction of travel. Ten seconds of sketching saves a zero that’s off by a full diameter.</p></aside>
+<p><code>G10 L2 P1</code> writes the <code>G54</code> offset values directly (LinuxCNC, grbl, Haas and Fanuc-style controls). On LinuxCNC and grbl, <code>G10 L20 P1 X0</code> stores in <code>G54</code> the value that makes the current position X0; on Haas and Fanuc-style controls, <code>L20</code> addresses the auxiliary offsets instead (<code>G110</code>–<code>G129</code>, <code>G154 P…</code> or <code>G54.1 P…</code>). Check the syntax in <strong>your</strong> control’s manual before using it in a program.</p>
+<h2 id="module-3-tool-lengths-two-methods-not-three" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Tool lengths: two methods, not three</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Method</th><th>How</th><th>Advantage</th><th>Trap</th></tr></thead><tbody>
+<tr><td><strong>True length</strong></td><td>Measured from the spindle face (presetter or table tool setter)</td><td><code>G54</code> Z is measured once; tools become interchangeable</td><td>Needs a reliable instrument</td></tr>
+<tr><td><strong>Relative length</strong></td><td>Difference from a master tool</td><td>Simple without a presetter</td><td>Everything hangs on the master tool: if it breaks, redo it all</td></tr>
+</tbody></table></div>
+<p>Don’t mix the two methods on one machine without writing it up where everyone can see it.</p>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>A missing <code>G43</code>, or an <code>H</code> that doesn’t match the <code>T</code>, drops the tool by the length difference. Example: <code>T3 M6</code> then <code>G43 H1</code>, with T3 40 mm longer than T1. The control thinks the tool is 40 mm shorter: the tip arrives <strong>40 mm lower</strong> than planned. Display the active offsets before the first pass.</p></aside>
+<h2 id="module-4-several-setups-g54-g55-g56" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Several setups: G54, G55, G56…</h2>
+<ul><li>One vise, one offset: the same program runs on several stations, and CAM assigns one offset per setup.</li><li>On a router, <code>G54</code> is often the top of the sheet and <code>G55</code> the top of the spoilboard (for through cuts). It’s a convention: write it down.</li><li>Extended offsets exist on many controls: <code>G59.1</code> to <code>G59.3</code> on LinuxCNC, <code>G54.1 P…</code> on Fanuc-style controls.</li></ul>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Label each vise or fixture with its offset (“G55”). The night-shift operator shouldn’t have to guess.</p></aside>
+<h2 id="module-5-check-a-zero-before-running" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Check a zero before running</h2>
+<ol class="steps"><li>In MDI: <code>G54 G0 X0 Y0</code> at a safe height. Watch where the tool stops.</li><li>Rapid override at 25% or less.</li><li>Step Z down until a few millimetres above the expected zero. Check with a gauge block.</li><li>Run the program with low override and a hand near feed hold, at least until first contact.</li></ol>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p>On controls that show it, “distance to go” during the first rapid is the operator’s best friend: if the remaining Z distance doesn’t match what you see, stop.</p></aside>
+<h2 id="module-6-lathe-and-plasma" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Module 6 — Lathe and plasma</h2>
+<ul><li><strong>Lathe</strong>: Z zero is usually the finished face of the part; X is the spindle centreline and is often programmed in <strong>diameter</strong>. Tool offsets carry X and Z. See <a href="/en/guides/cnc-lathe/">CNC lathe</a>.</li><li><strong>Plasma</strong>: Z is handled by plate sensing (IHS) at every pierce; X/Y zero is often a sheet corner, set by jogging or with a laser pointer. See <a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a>.</li></ul>
+<h2 id="common-mistakes" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Zero set before homing</td><td>Offset with no reference</td><td>Home first</td></tr>
+<tr><td>Zero stored in <code>G55</code>, program in <code>G54</code></td><td>Program offset or crash</td><td>Read the offset called in the header</td></tr>
+<tr><td>Probe radius forgotten or wrong sign</td><td>Part off by the radius or diameter</td><td>Sketch, then check with a gauge</td></tr>
+<tr><td><code>H</code> different from <code>T</code></td><td>Tool too low</td><td>Display active offsets</td></tr>
+<tr><td><code>G92</code> left active</td><td>Whole program shifted</td><td>Cancel it, avoid <code>G92</code></td></tr>
+</tbody></table></div>
+<h2 id="checklist-before-cycle-start" class="c-mod" data-mod="8"><span class="c-mod-n">Module 8</span>Checklist before cycle start</h2>
+<ul class="checklist"><li>Machine homed</li><li>Offset called by the program = offset set</li><li>Probe radius compensated in the right direction</li><li>Tool lengths current, <code>H</code> = <code>T</code></li><li>No <code>G92</code> active</li><li>First move checked slowly, at a safe height</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Position = machine coordinates + work offset + tool length (+ radius when compensating).</li><li>Home the machine before setting any offset.</li><li>Check: G54 G0 X0 Y0, then a slow Z move with feed override down to a safe height.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">4 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>What do you do before setting a work offset?</legend><label class="c-opt"><input type="radio" name="work-offsets-q1" value="1" data-ok><span>Home the machine</span></label><label class="c-opt"><input type="radio" name="work-offsets-q1" value="2"><span>Measure the part</span></label><label class="c-opt"><input type="radio" name="work-offsets-q1" value="0"><span>Run the program</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Home the machine</strong> Offsets refer to machine coordinates, which homing establishes.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Why avoid G92?</legend><label class="c-opt"><input type="radio" name="work-offsets-q2" value="0" data-ok><span>It creates a temporary offset that’s easy to forget to cancel</span></label><label class="c-opt"><input type="radio" name="work-offsets-q2" value="1"><span>It’s too slow</span></label><label class="c-opt"><input type="radio" name="work-offsets-q2" value="2"><span>It only exists on lathes</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>It creates a temporary offset that’s easy to forget to cancel</strong> An active G92 shifts the whole following program if not cancelled.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>With true tool lengths from a presetter, how many times do you set G54 Z?</legend><label class="c-opt"><input type="radio" name="work-offsets-q3" value="0" data-ok><span>Once, the tools become interchangeable</span></label><label class="c-opt"><input type="radio" name="work-offsets-q3" value="2"><span>Every part</span></label><label class="c-opt"><input type="radio" name="work-offsets-q3" value="1"><span>Once per tool</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Once, the tools become interchangeable</strong> That’s the benefit of true lengths measured from the spindle face.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Ø 4 mm ball, touching the left face from the left, machine X = −312.450. Where is the face?</legend><label class="c-opt"><input type="radio" name="work-offsets-q4" value="1" data-ok><span>−310.450</span></label><label class="c-opt"><input type="radio" name="work-offsets-q4" value="0"><span>−312.450</span></label><label class="c-opt"><input type="radio" name="work-offsets-q4" value="2"><span>−314.450</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>−310.450</strong> The ball centre is 2 mm left of the face: add the radius.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="what-s-the-difference-between-g53-and-g28">What’s the difference between G53 and G28?</h3>
+<p><code>G53</code> moves in absolute machine coordinates for one line. <code>G28</code> goes through an intermediate point and then to a stored reference position; order and <code>G90</code>/<code>G91</code> mode matter. Read your control’s manual before using <code>G28</code>.</p>
 <h3 id="how-many-offsets-are-there">How many offsets are there?</h3>
-<p><code>G54</code> to <code>G59</code> everywhere; many controls add extended offsets (<code>G59.1</code>–<code>G59.3</code> on LinuxCNC, <code>G54.1 P…</code> on Fanuc-style controls).</p>
+<p><code>G54</code> to <code>G59</code> everywhere; many controls add extended offsets.</p>
+<h3 id="why-avoid-g92">Why avoid G92?</h3>
+<p>It creates a temporary offset that stays active until cancelled and is hard to see on screen. <code>G54</code>… offsets are clearer and can be checked on one page.</p>
 <section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
 <ul><li>Your zero convention on plasma tables (sheet corner, stops, laser pointer).</li><li>The tool length method used in your shops.</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://linuxcnc.org/docs/stable/html/gcode/coordinates.html" class="ext" rel="noopener">LinuxCNC — Coordinate systems</a>, consulted November 26, 2026.</li><li><a href="https://linuxcnc.org/docs/stable/html/gcode/tool-compensation.html" class="ext" rel="noopener">LinuxCNC — Tool compensation</a>.</li><li><a href="https://linuxcnc.org/docs/stable/html/gcode/g-code.html" class="ext" rel="noopener">LinuxCNC — G-codes (G43, G53, G54–G59, G92)</a>.</li></ul></section>
+<ul><li><a href="https://linuxcnc.org/docs/stable/html/gcode/coordinates.html" class="ext" rel="noopener">LinuxCNC — Coordinate systems</a>, accessed November 28, 2026.</li><li><a href="https://linuxcnc.org/docs/stable/html/gcode/tool-compensation.html" class="ext" rel="noopener">LinuxCNC — Tool compensation</a>, accessed November 28, 2026.</li><li><a href="https://linuxcnc.org/docs/stable/html/gcode/g-code.html" class="ext" rel="noopener">LinuxCNC — G-codes (G10, G43, G53, G54–G59, G92)</a>, accessed November 28, 2026.</li><li><a href="https://www.haascnc.com/service/codes-settings.type=gcode.machine=mill.value=G10.html" class="ext" rel="noopener">Haas — G10 Set Offsets</a>: L2 = G54–G59, L20 = auxiliary offsets G110–G129 and G154 P1–P99. Accessed November 28, 2026.</li><li><a href="https://github.com/gnea/grbl" class="ext" rel="noopener">grbl — README, supported G-codes (G10 L2, G10 L20, G53, G54–G59, G92)</a>. Accessed November 28, 2026.</li><li><a href="https://haascnc.com/content/dam/haascnc/en/service/reference/programming-workbooks/mill---programming-workbook.pdf" class="ext" rel="noopener">Haas — Mill Programming Workbook (PDF)</a>: G53 non-modal, G43, G54–G59. Accessed November 28, 2026.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/g-code-m-code-reference/" rel="prev"><span>← Previous lesson</span><strong>G-code &amp; M-code</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/g-code-m-code-reference/" data-hub="fundamentals"><span class="card-meta">Fundamentals · reference · Beginner · 4 min read</span><strong>G-code and M-code reference: the codes to know by heart</strong><span class="card-desc">Common G and M codes (motion, planes, units, compensation, canned cycles, spindle, coolant) with their meaning, an annotated example and the traps between controls.</span></a><a class="gcard" href="/en/guides/cnc-mill/" data-hub="process"><span class="card-meta">Process · machining · Intermediate · 3 min read</span><strong>CNC mill: from setup sheet to the first good part</strong><span class="card-desc">The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.</span></a><a class="gcard" href="/en/guides/cnc-router/" data-hub="process"><span class="card-meta">Process · machining · Beginner · 3 min read</span><strong>CNC router: wood, plastics and aluminum, from workholding to the first file</strong><span class="card-desc">How a CNC router works, choosing bits, holding the work (vacuum table, spoilboard, clamps), setting zero, computing chip load and avoiding burns and moving parts.</span></a><a class="gcard" href="/en/guides/post-processors/" data-hub="fundamentals"><span class="card-meta">Fundamentals · CAM · Intermediate · 3 min read</span><strong>Post processors: choose, test and edit without crashing the machine</strong><span class="card-desc">What a post processor does, where to find the right one for your control (Fusion, Mastercam, SheetCam…), how to dry-run it and which edits are safe.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/g-code-m-code-reference/" data-hub="fundamentals"><span class="card-meta">Fundamentals · reference · Beginner · 5 min read</span><strong>G-code and M-code reference: the codes to know by heart</strong><span class="card-desc">Common G and M codes (motion, planes, units, compensation, canned cycles, spindle, coolant) with their meaning, an annotated example and the traps between controls.</span></a><a class="gcard" href="/en/guides/cnc-mill/" data-hub="process"><span class="card-meta">Process · machining · Intermediate · 5 min read</span><strong>CNC mill: from setup sheet to the first good part</strong><span class="card-desc">The complete flow of a first program on a machining centre: CAM, setup sheet, vise setup, tools, offsets, dry run, first article and inspection.</span></a><a class="gcard" href="/en/guides/cnc-router/" data-hub="process"><span class="card-meta">Process · machining · Beginner · 5 min read</span><strong>CNC router: wood, plastics and aluminum, from workholding to the first file</strong><span class="card-desc">How a CNC router works, choosing bits, holding the work (vacuum table, spoilboard, clamps), setting zero, computing chip load and avoiding burns and moving parts.</span></a><a class="gcard" href="/en/guides/post-processors/" data-hub="fundamentals"><span class="card-meta">Fundamentals · CAM · Intermediate · 5 min read</span><strong>Post processors: choose, test and edit without crashing the machine</strong><span class="card-desc">What a post processor does, where to find the right one for your control (Fusion, Mastercam, SheetCam…), how to dry-run it and which edits are safe.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Work offsets (G54–G59) and tool lengths, without mistakes", "description": "Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/work-offsets-g54/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/work-offsets-g54/", "proficiencyLevel": "Beginner", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["g54", "work offset", "wcs", "tool length", "probing", "mill", "router", "lathe"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Work offsets (G54–G59) and tool lengths, without mistakes", "description": "Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Home the machine at power-up, before any offset", "text": "Home the machine at power-up, before any offset."}, {"@type": "HowToStep", "name": "Pick the zero point the programmer chose in CAM (corner, centre, top of part)", "text": "Pick the zero point the programmer chose in CAM (corner, centre, top of part). It must be on the setup sheet."}, {"@type": "HowToStep", "name": "X and Y ", "text": "X and Y : 3D probe, edge finder or tool-and-paper on two faces; account for the probe or tool radius."}, {"@type": "HowToStep", "name": "Z ", "text": "Z : on top of the part (or the table, per convention), with a probe, gauge block or touch plate of known height."}, {"@type": "HowToStep", "name": "Store in the right offset ( G54 for example) — not in another register by mistake", "text": "Store in the right offset ( G54 for example) — not in another register by mistake."}, {"@type": "HowToStep", "name": "Verify ", "text": "Verify : in MDI, G54 G0 X0 Y0 , then step Z down slowly with feed override to a safe height above zero."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between G53 and G28?", "acceptedAnswer": {"@type": "Answer", "text": "G53 moves in absolute machine coordinates for one line. G28 goes through an intermediate point then to a stored reference position; order and G90/G91 mode matter."}}, {"@type": "Question", "name": "How many offsets are there?", "acceptedAnswer": {"@type": "Answer", "text": "G54 to G59 everywhere; many controls add extended offsets ( G59.1 – G59.3 on LinuxCNC, G54.1 P… on Fanuc-style controls)."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Work offsets (G54–G59) and tool lengths, without mistakes", "description": "Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/work-offsets-g54/", "mainEntityOfPage": "https://coupefab.ca/en/guides/work-offsets-g54/", "proficiencyLevel": "Beginner", "educationalLevel": "Beginner", "learningResourceType": "Lesson", "timeRequired": "PT8M", "teaches": ["Module 1 — What adds up", "Module 2 — Set a work zero (mill or router)", "Module 3 — Tool lengths: two methods, not three", "Module 4 — Several setups: G54, G55, G56…", "Module 5 — Check a zero before running"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["g54", "work offset", "wcs", "tool length", "probing", "mill", "router", "lathe"], "isPartOf": {"@type": "Course", "name": "Machinist fundamentals", "url": "https://coupefab.ca/en/guides/paths/machinist-fundamentals/", "description": "Safety, shop math, print reading, measuring, materials, drilling and tapping, then your first CNC programs with the right offsets.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Work offsets (G54–G59) and tool lengths, without mistakes", "description": "Machine coordinates, work zero, G54–G59, G43 tool length: how they stack up, how to set a work zero, and the mistakes that break tools.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Home at power-up, before any offset", "text": "Home at power-up, before any offset. Without homing, the offset has no reliable reference."}, {"@type": "HowToStep", "name": "Pick the zero point the programmer chose in CAM (corner, centre, top of part)", "text": "Pick the zero point the programmer chose in CAM (corner, centre, top of part). It should be on the setup sheet."}, {"@type": "HowToStep", "name": "X and Y ", "text": "X and Y : 3D probe, edge finder or tool on paper on two faces. Compensate the radius of the probe or tool."}, {"@type": "HowToStep", "name": "Z ", "text": "Z : on top of the part (or on the table, per shop convention), with a probe, gauge block or touch plate of known thickness."}, {"@type": "HowToStep", "name": "Store it in the right register ( G54 for example), not the one next to it", "text": "Store it in the right register ( G54 for example), not the one next to it."}, {"@type": "HowToStep", "name": "Check it (module 5)", "text": "Check it (module 5)."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What’s the difference between G53 and G28?", "acceptedAnswer": {"@type": "Answer", "text": "G53 moves in absolute machine coordinates for one line. G28 goes through an intermediate point and then to a stored reference position; order and G90 / G91 mode matter. Read your control’s manual before using G28 ."}}, {"@type": "Question", "name": "How many offsets are there?", "acceptedAnswer": {"@type": "Answer", "text": "G54 to G59 everywhere; many controls add extended offsets."}}, {"@type": "Question", "name": "Why avoid G92?", "acceptedAnswer": {"@type": "Answer", "text": "It creates a temporary offset that stays active until cancelled and is hard to see on screen. G54 … offsets are clearer and can be checked on one page."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -183,27 +242,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/decalages-origine-g54/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/work-offsets-g54/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
