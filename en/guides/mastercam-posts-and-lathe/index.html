@@ -2,36 +2,53 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mastercam: machine definition, post processor and first steps in turning — CoupeFab</title>
 <meta name="description" content="How Mastercam links machine definition, control definition and post processor, what to ask your reseller, and the basic turning workflow: stock, chuck, roughing, finishing, grooving, threading.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#15191c">
-<link rel="canonical" href="https://coupefab.vercel.app/en/guides/mastercam-posts-and-lathe/">
-<link rel="alternate" hreflang="en-CA" href="https://coupefab.vercel.app/en/guides/mastercam-posts-and-lathe/">
-<link rel="alternate" hreflang="fr-CA" href="https://coupefab.vercel.app/guides/mastercam-post-tour/">
-<link rel="alternate" hreflang="x-default" href="https://coupefab.vercel.app/guides/mastercam-post-tour/">
+<link rel="canonical" href="https://coupefab.ca/en/guides/mastercam-posts-and-lathe/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/mastercam-posts-and-lathe/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/mastercam-post-tour/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/mastercam-post-tour/">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mastercam: machine definition, post processor and first steps in turning — CoupeFab">
 <meta property="og:description" content="How Mastercam links machine definition, control definition and post processor, what to ask your reseller, and the basic turning workflow: stock, chuck, roughing, finishing, grooving, threading.">
-<meta property="og:url" content="https://coupefab.vercel.app/en/guides/mastercam-posts-and-lathe/">
+<meta property="og:url" content="https://coupefab.ca/en/guides/mastercam-posts-and-lathe/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261126c">
-<link rel="stylesheet" href="/css/site.css?v=20261126c">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
 
 </head>
-<body data-lang="en">
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 <header class="hdr">
   <div class="hdr-inner">
-    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
     
 <nav class="mainnav" id="mainnav" aria-label="Main navigation">
   <ul class="nav-top">
@@ -46,11 +63,11 @@
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
           </div>
           <div class="mega-col">
             <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
-            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li></ul>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
           </div>
           <div class="mega-col mega-feature">
             <a class="feature-card" href="/en/sheet-prices/">
@@ -58,22 +75,43 @@
               <strong>Sheet prices</strong>
               <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
             </a>
-            <a class="mega-allguides" href="/en/guides/">All guides (71) →</a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
           </div>
         </div>
       </div>
     </li>
-    <li><a class="nav-link nav-prices" href="/en/sheet-prices/">Sheet prices</a></li>
-    <li><a class="nav-link" href="/en/used-equipment/">Used equipment</a></li>
-    <li><a class="nav-link" href="/en/newsletter/">Newsletter</a></li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
   </ul>
 </nav>
     <div class="hdr-tools">
       <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
         <a href="/guides/mastercam-post-tour/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/mastercam-posts-and-lathe/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
       </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
     </div>
   </div>
 </header>
@@ -88,87 +126,122 @@
 <main id="contenu">
 
 
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/software/">CAD/CAM software and controls</a></li><li aria-current="page">Mastercam posts and lathe</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.vercel.app/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.vercel.app/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CAD/CAM software and controls", "item": "https://coupefab.vercel.app/en/guides/software/"}, {"@type": "ListItem", "position": 4, "name": "Mastercam posts and lathe"}]}</script>
-<article class="guide" data-guide="mastercam-posts-lathe">
-  <header class="guide-head">
-    <p class="kicker">Software · CAM</p>
-    <h1>Mastercam: machine definition, post processor and first steps in turning</h1>
-    <p class="guide-lede">How Mastercam links machine definition, control definition and post processor, what to ask your reseller, and the basic turning workflow: stock, chuck, roughing, finishing, grooving, threading.</p>
-    <p class="guide-meta">
-      <span>Reviewed <time datetime="2026-11-26">November 26, 2026</time></span>
-      <span>3 min read</span>
-      <span>Level : Advanced</span>
-      <span class="pill pill-draft" tabindex="0" title="Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.">Draft<span class="pill-tip" role="tooltip">Written by CoupeFab from the official documents cited. Technical review by Michaël Brassard pending.</span></span>
-    </p>
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="mastercam-posts-lathe" data-course data-level="avance">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/software/">CAD/CAM software and controls</a></li><li aria-current="page">Mastercam posts and lathe</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "CAD/CAM software and controls", "item": "https://coupefab.ca/en/guides/software/"}, {"@type": "ListItem", "position": 4, "name": "Mastercam posts and lathe"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/production-and-tough-materials/">Path · Production and tough materials</a><span class="c-lesson-n">Lesson 4 of 11</span></p>
+        <p class="kicker">Software · CAM</p>
+        <h1>Mastercam: machine definition, post processor and first steps in turning</h1>
+        <p class="guide-lede">How Mastercam links machine definition, control definition and post processor, what to ask your reseller, and the basic turning workflow: stock, chuck, roughing, finishing, grooving, threading.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-avance">Advanced</li><li>9 min</li><li>7 modules</li><li>Quiz · 4</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — The post-processing chain</li><li>Module 2 — What to ask the reseller</li><li>Module 3 — Turning workflow</li><li>Module 4 — Constant surface speed and the speed limit</li><li>Module 5 — Nose radius and diameter</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>mastercam</li><li>post processor</li><li>machine definition</li><li>control definition</li><li>pst</li><li>lathe</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li><a href="/en/guides/post-processors/">Post processors</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li></ul>
+      </aside>
+    </div>
   </header>
-  <div class="guide-grid">
-    <aside class="guide-side"><details class="toc" open><summary>On this page</summary><ol><li><a href="#the-posting-chain">The posting chain</a></li><li><a href="#what-to-ask-your-reseller">What to ask your reseller</a></li><li><a href="#turning-workflow">Turning workflow</a></li><li><a href="#watch-outs-on-the-lathe">Watch-outs on the lathe</a></li><li><a href="#faq">FAQ</a></li><li><a href="#for-michael-to-review">For Michaël to review</a></li><li><a href="#sources">Sources</a></li></ol></details></aside>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-the-post-processing-chain" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — The post-processing chain</span></a></li><li><a href="#module-2-what-to-ask-the-reseller" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — What to ask the reseller</span></a></li><li><a href="#module-3-turning-workflow" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Turning workflow</span></a></li><li><a href="#module-4-constant-surface-speed-and-the-speed-limit" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Constant surface speed and the speed limit</span></a></li><li><a href="#module-5-nose-radius-and-diameter" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Module 5 — Nose radius and diameter</span></a></li><li><a href="#common-mistakes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist-before-the-first-part" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Checklist before the first part</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
     <div class="prose guide-body">
-<p>In Mastercam, G-code does not come “from the toolpath”: it goes through a chain of three elements. Understanding that chain avoids most first-program surprises.</p>
-<h2 id="the-posting-chain">The posting chain</h2>
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">In Mastercam, G-code goes through three pieces: machine definition, control definition, post. The post comes from the reseller, for your exact model and control, and is proven on a simple part. On the lathe, three settings decide whether parts come out right or get thrown: X as diameter, a speed limit before G96, one nose compensation only.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Define stock, chuck and jaws: lathe simulation depends on them.</li><li>Keep a lathe test program for each new post version.</li></ul></div></section>
+<p>In Mastercam, G-code does not come straight out of the toolpath. It goes through a chain: <strong>machine definition</strong>, <strong>control definition</strong>, <strong>post processor</strong>. When a first lathe program comes out with doubled diameters, a spindle that runs away or a nose radius compensated twice, the cause is almost always in that chain or in an operation setting. This guide explains the chain, what to demand from the reseller, then the turning workflow in Mastercam Lathe (2027 at the time of writing) with the points that make dimensions come out right.</p>
+<h2 id="module-1-the-post-processing-chain" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — The post-processing chain</h2>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Element</th><th>Role</th></tr></thead><tbody>
-<tr><td><strong>Machine definition</strong></td><td>Axes, travel, components (turret, spindle, tailstock)</td></tr>
-<tr><td><strong>Control definition</strong></td><td>Control behaviour: arcs, compensation, cycles, formats</td></tr>
-<tr><td><strong>Post processor</strong></td><td>Translates the intermediate file (NCI) into G-code for your control</td></tr>
+<thead><tr><th>Item</th><th>Job</th><th>Who supplies it</th></tr></thead><tbody>
+<tr><td><strong>Machine definition</strong> (.mcam-lmd for a lathe)</td><td>Axes, travels, components: turret, spindle, sub-spindle, tailstock</td><td>Reseller, from the real machine</td></tr>
+<tr><td><strong>Control definition</strong> (.mcam-control)</td><td>Control behaviour: arcs, compensation, cycles, number formats</td><td>Reseller</td></tr>
+<tr><td><strong>Post processor</strong> (.pst)</td><td>Translates the intermediate file into G-code for your control</td><td>Reseller</td></tr>
 </tbody></table></div>
-<p>The toolpath produces an <strong>NCI</strong> (neutral intermediate data); the post turns it into a program. Changing machines means changing the group’s machine definition.</p>
-<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Mastercam posts are usually supplied and maintained by the <strong>reseller</strong>. Ask for a post for your exact model and control (for example Haas, Fanuc 0i-TF, Okuma), and prove it on a simple first part. See <a href="/en/guides/post-processors/">Post processors</a>.</p></aside>
-<h2 id="what-to-ask-your-reseller">What to ask your reseller</h2>
-<ul class="checklist"><li>Machine model, control and options (subprograms, canned cycles, C axis, live tooling)</li><li>Expected header format (program name, comments, tools)</li><li>Supported drilling and turning canned cycles (G71, G76…)</li><li>Handling of constant surface speed (G96) and spindle speed limit (G50 or G92 depending on control)</li><li>A test program supplied with the post</li></ul>
-<h2 id="turning-workflow">Turning workflow</h2>
-<ol class="steps"><li><strong>Lathe</strong> machine group with the right definition.</li><li><strong>Stock properties</strong>: diameter, length, face; <strong>chuck</strong> and jaws; tailstock if needed.</li><li>Geometry: half-profile in the turning plane (Z along the part, X on diameter or radius depending on setup).</li><li>Operations in the usual order: <strong>Face</strong>, <strong>roughing</strong> (Rough or Dynamic Rough), <strong>Finish</strong>, <strong>Groove</strong>, <strong>Thread</strong>, <strong>Cutoff</strong>.</li><li>Verify in simulation, then post.</li></ol>
-<h2 id="watch-outs-on-the-lathe">Watch-outs on the lathe</h2>
+<p>Each toolpath produces neutral intermediate data (<strong>NCI</strong>); the post turns it into a program. Changing machines in a file means changing the machine group’s machine definition, and therefore the post.</p>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Mastercam posts are supplied and maintained by the <strong>reseller</strong>. A “generic Fanuc” post on a real lathe can output a cycle or speed-limit format that does not match your control. Ask for a post built for your model and control, and prove it on a simple part. See <a href="/en/guides/post-processors/">Post processors</a>.</p></aside>
+<h2 id="module-2-what-to-ask-the-reseller" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — What to ask the reseller</h2>
+<ul class="checklist"><li>Exact machine model, control and options (C axis, Y axis, live tools, sub-spindle, bar feeder)</li><li>Expected header format: program number, comments, tool list</li><li>Supported canned cycles (<code>G71</code>, <code>G70</code>, <code>G72</code>, <code>G74</code>, <code>G75</code>, <code>G76</code> depending on the control) and preferred output: cycle or long-hand</li><li>Constant surface speed (<code>G96</code>) and speed limit (<code>G50 S…</code> in Fanuc system A and on Haas, <code>G92 S…</code> in systems B and C)</li><li><strong>Diameter</strong> or radius programming for X</li><li>Nose radius compensation output (<code>G41</code>/<code>G42</code>)</li><li>A test program supplied with the post, and the name of the person who fixes it when needed</li></ul>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Keep the original post in a read-only folder and number every change (“post-haas-st20_v3”). When a program comes out wrong, you will know which post produced it.</p></aside>
+<h2 id="module-3-turning-workflow" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Turning workflow</h2>
+<ol class="steps"><li>Create a <strong>Lathe</strong> machine group with the right machine definition.</li><li><strong>Stock properties</strong>: diameter, length, face position; <strong>chuck</strong> and jaws; tailstock if needed. Without them, simulation cannot see what the turret might hit.</li><li><strong>Geometry</strong>: half profile in the turning plane (Z along the axis, X as diameter).</li><li><strong>Operations</strong>, in the usual order:</li></ol>
 <div class="table-wrap" tabindex="0"><table>
-<thead><tr><th>Point</th><th>Why</th></tr></thead><tbody>
-<tr><td>Diameter or radius in X</td><td>A mistake doubles dimensions</td></tr>
-<tr><td>Speed limit with G96</td><td>Without a limit, the spindle speeds up dangerously near centre</td></tr>
-<tr><td>Tool nose radius</td><td>Compensation (G41/G42) or compensated path, not both</td></tr>
-<tr><td>Clearance at the end of a groove</td><td>Avoid rubbing on exit</td></tr>
+<thead><tr><th>Operation</th><th>Job</th><th>Key point</th></tr></thead><tbody>
+<tr><td>Face</td><td>Sets Z0 of the finished part</td><td>Known face stock</td></tr>
+<tr><td>Rough (Rough, Dynamic Rough)</td><td>Removes material</td><td>X and Z stock for finishing</td></tr>
+<tr><td>Finish</td><td>Final profile</td><td>Nose compensation</td></tr>
+<tr><td>Groove</td><td>Grooves, reliefs</td><td>Insert width, clearance on exit</td></tr>
+<tr><td>Thread</td><td>Threads</td><td>Pitch, number of passes, lead-in and lead-out</td></tr>
+<tr><td>Drill, bore</td><td>Axial holes</td><td>Peck</td></tr>
+<tr><td>Cutoff</td><td>Parts off</td><td>Speed reduction near centre, part catcher</td></tr>
 </tbody></table></div>
-<p>See also <a href="/en/guides/cnc-lathe/">CNC lathe</a> for the basics.</p>
-<h2 id="faq">FAQ</h2>
+<ol class="steps"><li><strong>Simulate</strong> (Verify and Simulation), then <strong>post</strong> and read the program.</li></ol>
+<p>Mastercam Lathe also offers <strong>Dynamic Motion</strong> turning, <strong>PrimeTurning</strong> (for Sandvik Coromant CoroTurn Prime tools), <strong>Accelerated Finishing</strong>, and C- and Y-axis live-tool milling when Mastercam Mill is present.</p>
+<h2 id="module-4-constant-surface-speed-and-the-speed-limit" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Constant surface speed and the speed limit</h2>
+<p>With <code>G96</code>, the control holds surface speed constant: RPM rises as diameter drops.</p>
+<aside class="callout callout-formula"><p class="callout-label">Formula</p><p>RPM = (1,000 × Vc) ÷ (π × D), with Vc in m/min and D in mm</p></aside>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Vc = 200 m/min.</strong></p>
+<ul><li>Ø 100 mm: <strong>637 RPM</strong>. Ø 50: 1,273. Ø 10: 6,366.</li><li>Ø 2 mm (approaching centre when facing or parting): <strong>31,831 RPM</strong>, far beyond what the chuck and part can take.</li><li>Hence the limit: <code>G50 S3000</code> (on many Fanuc-type controls) caps the spindle at 3,000 RPM whatever the diameter.</li></ul>
+<p>The limit value depends on chuck, jaws, part and gripping: it is a shop decision, not a post default.</p></aside>
+<aside class="callout callout-warn"><p class="callout-label">Caution</p><p>Check in the posted program that the speed limit comes <strong>before</strong> <code>G96</code> and with the right value. A post that leaves it out, or outputs <code>G92 S…</code> on a control where <code>G92</code> means something else (a threading cycle on Haas and in Fanuc system A, where the limit is <code>G50 S…</code>), is dangerous.</p></aside>
+<h2 id="module-5-nose-radius-and-diameter" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Module 5 — Nose radius and diameter</h2>
+<p><strong>Nose radius.</strong> An insert has a tip radius (0.4 or 0.8 mm are common). Without compensation, tapers and radii come out wrong. Mastercam offers several compensation types in the operation:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Type</th><th>What comes out</th><th>When</th></tr></thead><tbody>
+<tr><td>Computer</td><td>Path already offset, no <code>G41</code>/<code>G42</code></td><td>Simple, but the operator can only adjust wear</td></tr>
+<tr><td>Control</td><td>Programmed profile + <code>G41</code>/<code>G42</code></td><td>The control compensates with the radius and tip orientation in its table</td></tr>
+<tr><td>Wear</td><td>Offset path <strong>and</strong> <code>G41</code>/<code>G42</code></td><td>The control offset only holds wear</td></tr>
+<tr><td>Off</td><td>Raw profile</td><td>Straight faces and diameters only</td></tr>
+</tbody></table></div>
+<aside class="callout callout-key"><p class="callout-label">Key takeaway</p><p>One compensation at a time. If Mastercam already offsets the path (“Computer”) and the operator also enters the full radius in the control with <code>G41</code>/<code>G42</code> active, the radius is compensated twice.</p></aside>
+<p><strong>Diameter or radius.</strong> On a lathe, X is almost always programmed as <strong>diameter</strong>: <code>X50.</code> means Ø 50. If the control definition and the machine disagree, every radial dimension comes out doubled or halved.</p>
+<p>See <a href="/en/guides/cnc-lathe/">CNC lathe</a> for lathe basics.</p>
+<h2 id="common-mistakes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Generic post on a real machine</td><td>Wrong formats and cycles</td><td>Reseller post for the model and control</td></tr>
+<tr><td>X as radius on one side, diameter on the other</td><td>Dimensions doubled or halved</td><td>Align control definition and machine</td></tr>
+<tr><td>No speed limit with <code>G96</code></td><td>Spindle runs away near centre</td><td><code>G50 S…</code> before <code>G96</code>, shop value</td></tr>
+<tr><td>Nose compensation doubled</td><td>Profile offset by the radius</td><td>One compensation type</td></tr>
+<tr><td>Chuck and jaws missing in simulation</td><td>Collision not seen</td><td>Define chuck, jaws, tailstock</td></tr>
+<tr><td>Post edited without a dry run</td><td>Error on the first chip</td><td>Keep the original, dry run</td></tr>
+</tbody></table></div>
+<h2 id="checklist-before-the-first-part" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Checklist before the first part</h2>
+<ul class="checklist"><li>Reseller machine definition and post for this lathe</li><li>Stock, chuck, jaws and tailstock defined</li><li>X as diameter confirmed</li><li>Speed limit before <code>G96</code>, value set by the shop</li><li>One nose compensation type</li><li>Full simulation, program read</li><li>Dry run or first part in single block</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Machine definition (axes, travels, components) + control definition (behaviour) + post (NCI to G-code).</li><li>Mastercam posts are supplied and maintained by the reseller.</li><li>Check G71/G76 cycles, G96 and the spindle limit (G50 or G92 depending on control).</li><li>G96: RPM = 1,000 × Vc ÷ (π × D); at Ø 2 mm and 200 m/min, over 31,000 RPM without a limit.</li><li>Nose compensation: Computer, Control, Wear or Off — only one at a time.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">4 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Who usually supplies the Mastercam post?</legend><label class="c-opt"><input type="radio" name="mastercam-posts-lathe-q1" value="1"><span>The insert maker</span></label><label class="c-opt"><input type="radio" name="mastercam-posts-lathe-q1" value="0" data-ok><span>The reseller</span></label><label class="c-opt"><input type="radio" name="mastercam-posts-lathe-q1" value="2"><span>The customer</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>The reseller</strong> The reseller delivers and maintains the post with the definitions.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>What does the post-processor translate?</legend><label class="c-opt"><input type="radio" name="mastercam-posts-lathe-q2" value="1" data-ok><span>The intermediate NCI file into G-code</span></label><label class="c-opt"><input type="radio" name="mastercam-posts-lathe-q2" value="0"><span>DXF to 3D model</span></label><label class="c-opt"><input type="radio" name="mastercam-posts-lathe-q2" value="2"><span>G-code into a drawing</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>The intermediate NCI file into G-code</strong> NCI becomes your control’s G-code.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Why define chuck and jaws in Mastercam?</legend><label class="c-opt"><input type="radio" name="mastercam-posts-lathe-q3" value="1"><span>To compute the price</span></label><label class="c-opt"><input type="radio" name="mastercam-posts-lathe-q3" value="0" data-ok><span>To simulate collisions and approaches correctly</span></label><label class="c-opt"><input type="radio" name="mastercam-posts-lathe-q3" value="2"><span>It’s pointless</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>To simulate collisions and approaches correctly</strong> Without them, the simulation can’t see what might get hit.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>Vc = 200 m/min, Ø 10 mm. Approximate RPM?</legend><label class="c-opt"><input type="radio" name="mastercam-posts-lathe-q4" value="2"><span>31,831 RPM</span></label><label class="c-opt"><input type="radio" name="mastercam-posts-lathe-q4" value="1" data-ok><span>6,366 RPM</span></label><label class="c-opt"><input type="radio" name="mastercam-posts-lathe-q4" value="0"><span>637 RPM</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>6,366 RPM</strong> 1,000 × 200 ÷ (π × 10) ≈ 6,366 RPM.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
 <h3 id="can-i-edit-a-post-myself">Can I edit a post myself?</h3>
-<p>Technically yes (.pst files), but an uncontrolled post edit can produce a dangerous program. Keep the original, version your changes and dry-run.</p>
+<p>Technically yes (MP language in the .pst files), but an unchecked post edit can produce a dangerous program. Keep the original, version your changes, have the reseller validate if possible, and dry run.</p>
+<h3 id="g71-cycle-or-long-hand-toolpath"><code>G71</code> cycle or long-hand toolpath?</h3>
+<p>The cycle gives a short program the operator can adjust at the machine. Long-hand gives the CAM full control (Dynamic Motion, for example). Many shops use cycles for simple parts and long-hand for difficult ones.</p>
+<h3 id="who-owns-mastercam">Who owns Mastercam?</h3>
+<p>CNC Software, the Mastercam publisher, was acquired by Sandvik in 2021.</p>
 <section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
-<ul><li>Post and control for your machines; a proven example program.</li></ul>
+<ul><li>The post and control on your lathes, with a proven sample program.</li><li>The default speed limit you use by chuck.</li></ul>
 </section><section class="sources"><h2 id="sources">Sources</h2>
-<ul><li><a href="https://www.mastercam.com/support/post-processors/" class="ext" rel="noopener">Mastercam — Post processors</a>, consulted November 26, 2026.</li><li><a href="https://www.mastercam.com/solutions/products/lathe/" class="ext" rel="noopener">Mastercam — Lathe</a>.</li><li><a href="https://www.mastercam.com/solutions/products/dynamic-motion/" class="ext" rel="noopener">Mastercam — Dynamic Motion (dynamic turning)</a>.</li></ul></section>
+<ul><li><a href="https://www.mastercam.com/solutions/post-processors/" class="ext" rel="noopener">Mastercam — Post Processors</a>, consulted November 28, 2026.</li><li><a href="https://www.mastercam.com/solutions/products/lathe-programming-software/" class="ext" rel="noopener">Mastercam — Lathe (Dynamic Motion, PrimeTurning, C and Y axis)</a>, consulted November 28, 2026.</li><li><a href="https://www.mastercam.com/solutions/products/dynamic-motion/" class="ext" rel="noopener">Mastercam — Dynamic Motion</a>, consulted November 28, 2026.</li><li><a href="https://www.annualreport.sandvik/en/2021/financial-information/group-notes/g31-business-combinations.html" class="ext" rel="noopener">Sandvik — 2021 Annual Report, business combinations (CNC Software Inc.)</a>, consulted November 28, 2026.</li><li><a href="https://www.home.sandvik/en/news-and-media/news/2021/09/sandvik-completes-the-acquisition-of-leading-cam-software-company-cnc-software-inc.-creators-of-mastercam" class="ext" rel="noopener">Sandvik — Acquisition of CNC Software (Mastercam) completed, 2021</a>. Consulted November 28, 2026.</li><li><a href="https://business-news-today.com/sandvik-wraps-up-acquisition-of-mastercam-developer-cnc-software/" class="ext" rel="noopener">Business News Today — Sandvik completes acquisition of Mastercam developer CNC Software</a>: press, October 2021. Consulted November 28, 2026.</li><li><a href="https://www.haascnc.com/service/online-operator-s-manuals/lathe-operator-s-manual/lathe---g-codes.html" class="ext" rel="noopener">Haas — Lathe Operator’s Manual: G-codes</a>: G50 spindle speed limit, G92 threading cycle. Consulted November 28, 2026.</li><li><a href="https://zappettiniconsulting.com/wiki/fanuc-turning-programming" class="ext" rel="noopener">Zappettini Consulting — Fanuc Turning Programming</a>: G50 S in system A, G92 S in systems B/C, before G96. Consulted November 28, 2026.</li></ul></section>
 
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/post-processors/" rel="prev"><span>← Previous lesson</span><strong>Post processors</strong></a><a class="c-pn c-next" href="/en/guides/heat-treatment-hardness/" rel="next"><span>Next lesson →</span><strong>Heat treatment and hardness</strong></a></nav>
       <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
     </div>
   </div>
-  <section class="related"><h2>Related guides</h2><div class="gcards"><a class="gcard" href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/" data-hub="software"><span class="card-meta">Software · CAM · Intermediate · 3 min read</span><strong>Mastercam: 2D toolpaths and dynamic milling (Dynamic Motion) done right</strong><span class="card-desc">Machine definition, stock, chaining, Dynamic Mill, Peel Mill, Dynamic Contour, Face and verification: the Mastercam 2D workflow, licence levels and the most common chaining pitfalls.</span></a><a class="gcard" href="/en/guides/post-processors/" data-hub="fundamentals"><span class="card-meta">Fundamentals · CAM · Intermediate · 3 min read</span><strong>Post processors: choose, test and edit without crashing the machine</strong><span class="card-desc">What a post processor does, where to find the right one for your control (Fusion, Mastercam, SheetCam…), how to dry-run it and which edits are safe.</span></a><a class="gcard" href="/en/guides/cnc-lathe/" data-hub="process"><span class="card-meta">Process · machining · Intermediate · 3 min read</span><strong>CNC lathe: constant surface speed, inserts, offsets and threading</strong><span class="card-desc">CNC turning basics: G96/G97 and spindle limit, diameter mode, tool offsets, nose radius, insert choice, jaws and threading, with the costly traps.</span></a><a class="gcard" href="/en/guides/g-code-m-code-reference/" data-hub="fundamentals"><span class="card-meta">Fundamentals · reference · Beginner · 4 min read</span><strong>G-code and M-code reference: the codes to know by heart</strong><span class="card-desc">Common G and M codes (motion, planes, units, compensation, canned cycles, spindle, coolant) with their meaning, an annotated example and the traps between controls.</span></a></div></section>
-  <section class="news-band">
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/" data-hub="software"><span class="card-meta">Software · CAM · Intermediate · 4 min read</span><strong>Mastercam: 2D toolpaths and dynamic milling (Dynamic Motion) done right</strong><span class="card-desc">Machine definition, stock, chaining, Dynamic Mill, Peel Mill, Dynamic Contour, Face and verification: the Mastercam 2D workflow, licence levels and the most common chaining pitfalls.</span></a><a class="gcard" href="/en/guides/post-processors/" data-hub="fundamentals"><span class="card-meta">Fundamentals · CAM · Intermediate · 5 min read</span><strong>Post processors: choose, test and edit without crashing the machine</strong><span class="card-desc">What a post processor does, where to find the right one for your control (Fusion, Mastercam, SheetCam…), how to dry-run it and which edits are safe.</span></a><a class="gcard" href="/en/guides/cnc-lathe/" data-hub="process"><span class="card-meta">Process · machining · Intermediate · 5 min read</span><strong>CNC lathe: constant surface speed, inserts, offsets and threading</strong><span class="card-desc">CNC turning basics: G96/G97 and spindle limit, diameter mode, tool offsets, nose radius, insert choice, jaws and threading, with the costly traps.</span></a><a class="gcard" href="/en/guides/g-code-m-code-reference/" data-hub="fundamentals"><span class="card-meta">Fundamentals · reference · Beginner · 5 min read</span><strong>G-code and M-code reference: the codes to know by heart</strong><span class="card-desc">Common G and M codes (motion, planes, units, compensation, canned cycles, spindle, coolant) with their meaning, an annotated example and the traps between controls.</span></a></div></section>
+  <section class="news-band news-band-slim">
     <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
-    
-<form class="stack" data-form="newsletter" data-lang="en" novalidate>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Name or shop (optional)
-    <input type="text" name="name" autocomplete="name">
-  </label>
-  <label>Email
-    <input type="email" name="email" required autocomplete="email" inputmode="email">
-  </label>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="yes">
-    <span>I agree to receive the CoupeFab newsletter (guides, used-equipment digest, and sheet-price updates). I may unsubscribe at any time. See the <a href="/en/privacy/">privacy policy</a>.</span>
-  </label>
-  <button type="submit">Subscribe</button>
-  <p class="form-status" role="status" aria-live="polite"></p>
-</form>
-<p class="meta">CASL compliance: the box is not pre-checked. Nothing is sent without this express consent.</p>
-
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
   </section>
 </article>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mastercam: machine definition, post processor and first steps in turning", "description": "How Mastercam links machine definition, control definition and post processor, what to ask your reseller, and the basic turning workflow: stock, chuck, roughing, finishing, grooving, threading.", "inLanguage": "en-CA", "dateModified": "2026-11-26", "datePublished": "2026-11-26", "url": "https://coupefab.vercel.app/en/guides/mastercam-posts-and-lathe/", "mainEntityOfPage": "https://coupefab.vercel.app/en/guides/mastercam-posts-and-lathe/", "proficiencyLevel": "Expert", "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.vercel.app/", "logo": {"@type": "ImageObject", "url": "https://coupefab.vercel.app/favicon.svg"}}, "about": ["mastercam", "post processor", "machine definition", "control definition", "pst", "lathe", "turning", "groove", "thread", "nci"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I edit a post myself?", "acceptedAnswer": {"@type": "Answer", "text": "Technically yes (.pst files), but an uncontrolled post edit can produce a dangerous program. Keep the original, version your changes and dry-run."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mastercam: machine definition, post processor and first steps in turning", "description": "How Mastercam links machine definition, control definition and post processor, what to ask your reseller, and the basic turning workflow: stock, chuck, roughing, finishing, grooving, threading.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/mastercam-posts-and-lathe/", "mainEntityOfPage": "https://coupefab.ca/en/guides/mastercam-posts-and-lathe/", "proficiencyLevel": "Expert", "educationalLevel": "Advanced", "learningResourceType": "Lesson", "timeRequired": "PT9M", "teaches": ["Module 1 — The post-processing chain", "Module 2 — What to ask the reseller", "Module 3 — Turning workflow", "Module 4 — Constant surface speed and the speed limit", "Module 5 — Nose radius and diameter"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["mastercam", "post processor", "machine definition", "control definition", "pst", "lathe", "turning", "groove", "thread", "nci"], "isPartOf": {"@type": "Course", "name": "Production and tough materials", "url": "https://coupefab.ca/en/guides/paths/production-and-tough-materials/", "description": "5-axis, Swiss-type turning, post processors, heat treatment, stainless, Inconel, 17-4 PH, EDM and quoting.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I edit a post myself?", "acceptedAnswer": {"@type": "Answer", "text": "Technically yes (MP language in the .pst files), but an unchecked post edit can produce a dangerous program. Keep the original, version your changes, have the reseller validate if possible, and dry run."}}, {"@type": "Question", "name": "G71 cycle or long-hand toolpath?", "acceptedAnswer": {"@type": "Answer", "text": "The cycle gives a short program the operator can adjust at the machine. Long-hand gives the CAM full control (Dynamic Motion, for example). Many shops use cycles for simple parts and long-hand for difficult ones."}}, {"@type": "Question", "name": "Who owns Mastercam?", "acceptedAnswer": {"@type": "Answer", "text": "CNC Software, the Mastercam publisher, was acquired by Sandvik in 2021."}}]}</script>
 
 </main>
 <footer class="ftr">
   <div class="ftr-inner">
     <div class="ftr-brand">
-      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#15191c"/><path d="M6 11h20M6 21h20M6 16h8.4M17.6 16H26" stroke="#eef0ee" stroke-width="2"/><rect x="13.4" y="14" width="5.2" height="4" rx="1" fill="#e4572e"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
       <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
     </div>
     <div>
       <p class="ftr-h">Guides</p>
@@ -179,27 +252,81 @@
         <li><a href="/en/guides/materials/">Materials and grades</a></li>
         <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
         <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Explore</p>
       <ul>
-        <li><a href="/en/sheet-prices/">Sheet prices</a></li>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
         <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
         <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
         <li><a href="/en/about/">About</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr-h">Legal</p>
       <ul>
-        <li><a href="/en/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/en/privacy/">Privacy and CASL</a></li>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
       </ul>
     </div>
   </div>
-  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links. Trademarks belong to their owners and are used descriptively.</p>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
 </footer>
-<script src="/js/site.js?v=20261126c" defer></script>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/mastercam-post-tour/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/mastercam-posts-and-lathe/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

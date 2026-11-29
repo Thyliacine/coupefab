@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop measuring and inspection: calipers, micrometers and the errors to avoid — CoupeFab</title>
+<meta name="description" content="Choosing the instrument for the tolerance, understanding Abbe’s principle, avoiding force, parallax and temperature errors, and organizing first-article inspection.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/en/guides/measuring-inspection-caliper-micrometer/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/measuring-inspection-caliper-micrometer/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/mesure-controle-pied-a-coulisse-micrometre/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/mesure-controle-pied-a-coulisse-micrometre/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shop measuring and inspection: calipers, micrometers and the errors to avoid — CoupeFab">
+<meta property="og:description" content="Choosing the instrument for the tolerance, understanding Abbe’s principle, avoiding force, parallax and temperature errors, and organizing first-article inspection.">
+<meta property="og:url" content="https://coupefab.ca/en/guides/measuring-inspection-caliper-micrometer/">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — CNC guides and sheet prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-en.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="en" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/en/" aria-label="CoupeFab — Home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Main navigation">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/en/guides/software/">By software</a></p>
+            <ul class="mega-list two"><li><a href="/en/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/en/guides/getting-started-sheetcam/">SheetCam</a></li><li><a href="/en/guides/solidworks-sheet-metal-flat-pattern-dxf/">SOLIDWORKS sheet metal</a></li><li><a href="/en/guides/autocad-dxf-cleanup/">AutoCAD (DXF)</a></li><li><a href="/en/guides/fusion-cam-getting-started/">Fusion CAM</a></li><li><a href="/en/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/en/guides/bricscad-to-clean-dxf/">BricsCAD → DXF</a></li><li><a href="/en/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/en/guides/inventor-sheet-metal-and-cam/">Inventor</a></li><li><a href="/en/guides/mastercam-2d-toolpaths-dynamic-milling/">Mastercam 2D</a></li><li><a href="/en/guides/mastercam-posts-and-lathe/">Mastercam posts and lathe</a></li><li><a href="/en/guides/camworks-cam-solidworks/">CAMWorks</a></li><li><a href="/en/guides/fusion-plasma-posts-per-table/">Fusion plasma: posts per table</a></li><li><a href="/en/guides/esprit-cam-multitasking/">ESPRIT CAM</a></li><li><a href="/en/guides/onshape-sheet-metal-cam/">Onshape</a></li><li><a href="/en/guides/solidworks-drawings-and-cam/">SOLIDWORKS CAM and drawings</a></li><li><a href="/en/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/en/guides/gibbscam-cam/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/en/guides/software/">All software →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/processes/">By process</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/cnc-plasma-cutting/">CNC plasma</a></li><li><a href="/en/guides/fiber-laser-cutting/">Fiber laser</a></li><li><a href="/en/guides/waterjet-cutting/">Waterjet</a></li><li><a href="/en/guides/cnc-router/">CNC router</a></li><li><a href="/en/guides/cnc-mill/">CNC mill</a></li><li><a href="/en/guides/cnc-lathe/">CNC lathe</a></li><li><a href="/en/guides/press-brake-bending/">Press brake</a></li><li><a href="/en/guides/manual-mill-and-lathe/">Manual mill and lathe</a></li><li><a href="/en/guides/plasma-bevel-cutting/">Plasma bevel cutting</a></li><li><a href="/en/guides/oxyfuel-cutting/">Oxyfuel cutting</a></li><li><a href="/en/guides/edm-wire-sinker/">EDM (wire and sinker)</a></li><li><a href="/en/guides/five-axis-machining/">5-axis machining</a></li><li><a href="/en/guides/turn-mill-swiss-type-lathes/">Turn-mill and Swiss-type</a></li><li><a href="/en/guides/weld-preparation-bevels/">Weld preparation</a></li><li><a href="/en/guides/deburring-finishing/">Deburring and finishing</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/en/guides/fundamentals/">By topic</a></p>
+            <ul class="mega-list"><li><a href="/en/guides/g-code-m-code-reference/">G-code &amp; M-code</a></li><li><a href="/en/guides/feeds-and-speeds/">Feeds and speeds</a></li><li><a href="/en/guides/kerf-and-cut-quality/">Kerf and cut quality</a></li><li><a href="/en/guides/bend-allowance-k-factor/">Bending: K-factor and deduction</a></li><li><a href="/en/guides/metal-grades/">Metal grades</a></li><li><a href="/en/guides/dxf-best-practices/">DXF best practices</a></li><li class="more"><a href="/en/guides/fundamentals/">CNC fundamentals →</a></li><li class="more"><a href="/en/guides/materials/">Materials and grades →</a></li><li class="more"><a href="/en/guides/troubleshooting/">Troubleshooting →</a></li><li class="more"><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training →</a></li><li class="more"><a href="/en/error-codes/">Error codes and alarms →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/en/sheet-prices/">
+              <span class="feature-k">Tool</span>
+              <strong>Sheet prices</strong>
+              <span>Sheet, plate, bar and tube: published prices from suppliers serving Quebec, refreshed every business day.</span>
+            </a>
+            <a class="feature-card" href="/en/tools/coolant-calculator/">
+              <span class="feature-k">Tool</span>
+              <strong>Coolant calculator</strong>
+              <span>Concentrate, water and refractometer for your machine</span>
+            </a>
+            <a class="mega-allguides" href="/en/guides/">All guides (98) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/en/sheet-prices/"><span class="nav-short">Metal prices</span><span class="nav-full">Metal prices</span></a></li>
+    <li><a class="nav-link" href="/en/used-equipment/"><span class="nav-short">Used</span><span class="nav-full">Used equipment</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/parts/">Parts</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tooling/">Tooling</a></li>
+    <li><a class="nav-link" href="/en/suppliers/">Suppliers</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/en/tools/">Tools</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">More<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/en/parts/">Parts</a></li>
+          <li><a href="/en/tooling/">Tooling</a></li>
+          <li><a href="/en/tools/">Tools</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/en/add-your-prices/">Add your prices</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="/guides/mesure-controle-pied-a-coulisse-micrometre/" hreflang="fr-CA" lang="fr-CA">FR</a><a href="/en/guides/measuring-inspection-caliper-micrometer/" hreflang="en-CA" lang="en-CA" aria-current="true">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/en/newsletter/">Newsletter</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Search guides (e.g. SheetCam, K-factor, dross)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Close</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>No guide found. Try another word (software, process, material).</p>
+  </div>
+</div>
+
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="measuring-inspection" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li><li aria-current="page">Measuring and inspection</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://coupefab.ca/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/en/guides/"}, {"@type": "ListItem", "position": 3, "name": "Shop: safety, quoting, inspection, training", "item": "https://coupefab.ca/en/guides/shop/"}, {"@type": "ListItem", "position": 4, "name": "Measuring and inspection"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/en/guides/paths/machinist-fundamentals/">Path · Machinist fundamentals</a><span class="c-lesson-n">Lesson 4 of 10</span></p>
+        <p class="kicker">Shop · inspection</p>
+        <h1>Shop measuring and inspection: calipers, micrometers and the errors to avoid</h1>
+        <p class="guide-lede">Choosing the instrument for the tolerance, understanding Abbe’s principle, avoiding force, parallax and temperature errors, and organizing first-article inspection.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Beginner</li><li>8 min</li><li>6 modules</li><li>Quiz · 4</li><li>Perspective : machinist</li></ul>
+        <p class="c-rev">Reviewed <time datetime="2026-11-28">November 28, 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="What you’ll learn">
+        <p class="c-card-h">What you’ll learn</p>
+        <ul class="c-learn"><li>Module 1 — Choosing the instrument</li><li>Module 2 — Abbe’s principle</li><li>Module 3 — Error sources</li><li>Module 4 — First-article inspection</li><li>Common mistakes</li></ul>
+        <p class="c-card-h">Skills</p>
+        <ul class="c-skills"><li>measuring</li><li>mesure</li><li>inspection</li><li>contrôle</li><li>métrologie</li><li>caliper</li></ul>
+        <p class="c-card-h">Prerequisites</p>
+        <ul class="c-pre"><li>None: we start from scratch.</li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="On this page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">On this page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % read · 6 modules</p><ol class="c-toc-mods"><li><a href="#module-1-choosing-the-instrument" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Choosing the instrument</span></a></li><li><a href="#module-2-abbe-s-principle" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Abbe’s principle</span></a></li><li><a href="#module-3-error-sources" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Error sources</span></a></li><li><a href="#module-4-first-article-inspection" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — First-article inspection</span></a></li><li><a href="#common-mistakes" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Common mistakes</span></a></li><li><a href="#checklist" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Checklist</span></a></li></ol><p class="c-toc-app">Appendix</p><ol class="c-toc-apps"><li><a href="#key-takeaways"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Key takeaways</span></a></li><li><a href="#check-your-understanding"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Check your understanding</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#for-michael-to-review"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">For Michaël to review</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="From the machinist"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l-1 2v6l-2 3-2-3V8L9 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 10l4-1.5M10 13l4-1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>From the machinist</p><p class="c-voice-t">A part isn’t good because you machined it, it’s good because you measured it. The caliper is handy, but you need to know when to switch to a micrometer, and to measure the part cooled, with a steady force.</p><div class="c-floor"><p class="c-floor-h">On the floor</p><ul><li>Measure with the base of the caliper jaws, close to the beam, never with the tips.</li><li>Let a hot part come back to shop temperature before signing off a tight dimension.</li></ul></div></section>
+<p>A part is only good if you can <strong>prove it by measurement</strong>. The caliper is handy, but it is not the instrument for every tolerance, and a measurement depends as much on method (force, position, temperature) as on the instrument. This guide sums up the basics from Mitutoyo’s guides: choosing the instrument, understanding Abbe’s principle, avoiding the main error sources and organising first-article inspection.</p>
+<h2 id="module-1-choosing-the-instrument" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Choosing the instrument</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Instrument</th><th>Strengths</th><th>Limits</th></tr></thead><tbody>
+<tr><td><strong>Caliper</strong></td><td>Versatile: outside, inside, depth, step</td><td>Doesn’t follow Abbe’s principle; sensitive to force and jaw tilt</td></tr>
+<tr><td><strong>Micrometer</strong></td><td>Scale in line with the measurement (Abbe’s principle), ratchet for force</td><td>One 25 mm range per instrument; sensitive to hand heat</td></tr>
+<tr><td><strong>Dial indicator</strong></td><td>Deviations, runout, alignment, relative flatness</td><td>Relative measurement, needs a reference</td></tr>
+<tr><td><strong>Go / no-go gauges</strong></td><td>Fast and unambiguous in production</td><td>No numeric value</td></tr>
+<tr><td><strong>Gauge blocks, rings</strong></td><td>Reference to set and check instruments</td><td>Careful handling, gloves</td></tr>
+</tbody></table></div>
+<aside class="callout callout-note"><p class="callout-label">Good to know</p><p><strong>Resolution ≠ accuracy.</strong> Mitutoyo stresses it: resolution is constant, achievable accuracy varies a lot with method. A 0.01 mm display doesn’t guarantee a measurement accurate to 0.01 mm.</p></aside>
+<h3 id="the-rule-of-ten">The rule of ten</h3>
+<p>A common shop rule: the instrument should be about <strong>ten times more accurate</strong> than the tolerance being checked. A ± 0.01 mm tolerance (0.02 mm band) therefore needs an instrument good to about 0.002 mm: a micrometer, not a caliper. Adjust to the customer’s quality requirements: the rule dates back to MIL-STD-120 (1950), and many current calibration requirements use 4:1 instead (Mitutoyo).</p>
+<h2 id="module-2-abbe-s-principle" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Abbe’s principle</h2>
+<p>“Maximum accuracy is obtained when the scale and the measurement axis are on the same line.” The micrometer follows this principle; the caliper does not. If the moving jaw tilts (excess force, worn guide), the error grows with the distance between the scale and the contact point.</p>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>Jaw tilt (Mitutoyo’s example).</strong> A tilt of 0.01 mm over 50 mm, with 40 mm jaws: error at the jaw tip = 40 × 0.01 ÷ 50 = <strong>0.008 mm</strong>. Measuring close to the beam reduces it.</p></aside>
+<h2 id="module-3-error-sources" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Error sources</h2>
+<ol class="steps"><li><strong>Measuring force</strong>: the caliper has no constant-force device; measure with a light, steady force. Read the micrometer with the ratchet.</li><li><strong>Jaw tips</strong>: measure as close to the beam as possible, not with the tips.</li><li><strong>Parallax</strong> (vernier): read straight on.</li><li><strong>Small bores</strong>: inside-jaw thickness skews the reading; push the jaws in fully, or use a gauge or inside micrometer.</li><li><strong>Temperature</strong>: instrument vs part difference, hot part fresh off the machine, hand heat on the micrometer.</li></ol>
+<h3 id="temperature-by-the-numbers">Temperature by the numbers</h3>
+<p>The reference for dimensional measurement is <strong>20 °C</strong>. Steel expands about 10.2 µm per metre per degree (the value Mitutoyo cites for stainless scales and steel), aluminium about 23 µm per metre per degree (21 to 24 depending on alloy). Common steels range from about 10.8 to 12.5 µm.</p>
+<aside class="callout callout-example"><p class="callout-label">Worked example</p><p><strong>100 mm aluminium part, measured at 35 °C straight off the machine.</strong></p>
+<ul><li>Expansion: 100 × 15 × 0.000023 ≈ <strong>0.035 mm</strong>.</li><li>The steel instrument at 20 °C does not compensate: the part reads 0.035 mm large.</li><li>A 100.00 ± 0.02 dimension that reads “good” at 100.02 will be about 99.99 once cool: still good, but one read at 99.99 hot will be out of tolerance cold (≈ 99.955).</li></ul>
+<p>Hence the rule: approve tight dimensions on a <strong>cooled part</strong>.</p></aside>
+<aside class="callout callout-tip"><p class="callout-label">Shop tip</p><p>Mitutoyo shows that hand heat expands a micrometer frame and a setting standard. Hold the micrometer by its insulators, or wear gloves when setting on a block.</p></aside>
+<h2 id="module-4-first-article-inspection" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — First-article inspection</h2>
+<ol class="steps"><li>Instruments calibrated, clean and zeroed.</li><li>Part and instrument at the same temperature.</li><li>Critical dimensions measured with the right instrument (micrometer, gauge, CMM).</li><li>Results recorded with the drawing number and <strong>revision</strong>.</li><li>Wear offsets adjusted before the run; inspection frequency set for the rest.</li></ol>
+<p>To read the print’s tolerances and GD&amp;T: <a href="/en/guides/cnc-tolerances/">Tolerances</a> and <a href="/en/guides/reading-drawings-gdt/">Reading drawings and GD&amp;T</a>. To measure on the machine: <a href="/en/guides/on-machine-probing/">On-machine probing</a>.</p>
+<h2 id="common-mistakes" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Common mistakes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Approving ± 0.01 mm with a caliper</td><td>Doubtful parts accepted</td><td>Micrometer or gauge</td></tr>
+<tr><td>Measuring a hot part</td><td>Out of size once cool</td><td>Wait for shop temperature</td></tr>
+<tr><td>Squeezing the caliper hard</td><td>Tilt, error</td><td>Light, steady force</td></tr>
+<tr><td>Measuring with the jaw tips</td><td>Maximum Abbe error</td><td>Close to the beam</td></tr>
+<tr><td>Setting the micrometer bare-handed</td><td>Expansion</td><td>Insulators or gloves</td></tr>
+<tr><td>No drawing revision recorded</td><td>Wrong version inspected</td><td>Revision on the report</td></tr>
+</tbody></table></div>
+<h2 id="checklist" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Checklist</h2>
+<ul class="checklist"><li>Instruments calibrated and zeroed</li><li>Instrument at least ~10 times more accurate than the tolerance</li><li>Part and instrument at the same temperature</li><li>Critical dimensions measured with the right instrument</li><li>Results recorded with drawing number and revision</li><li>Wear offsets adjusted before the run</li></ul>
+<section class="c-key" aria-labelledby="key-takeaways"><h2 id="key-takeaways">Key takeaways</h2><ul><li>Resolution is not accuracy: a 0.01 mm display doesn’t guarantee a 0.01 mm-accurate reading.</li><li>A micrometer follows Abbe’s principle; calipers don’t. For a tight tolerance, use the mic.</li><li>Force, position on the jaws, parallax and temperature are the big error sources.</li><li>Rule of ten: an instrument about ten times more accurate than the tolerance.</li><li>Reference at 20 °C; aluminium expands about 23 µm per metre per degree.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="check-your-understanding"><h2 id="check-your-understanding">Check your understanding</h2><p class="c-quiz-d">4 questions · instant feedback, nothing is sent</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>±0.01 mm on an outside diameter. Which instrument?</legend><label class="c-opt"><input type="radio" name="measuring-inspection-q1" value="0"><span>Digital calipers</span></label><label class="c-opt"><input type="radio" name="measuring-inspection-q1" value="2"><span>Rule</span></label><label class="c-opt"><input type="radio" name="measuring-inspection-q1" value="1" data-ok><span>Micrometer</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>Micrometer</strong> The micrometer follows Abbe’s principle and has a ratchet; calipers are too uncertain at that level.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>What is Abbe’s principle?</legend><label class="c-opt"><input type="radio" name="measuring-inspection-q2" value="2"><span>Measure three times</span></label><label class="c-opt"><input type="radio" name="measuring-inspection-q2" value="1"><span>The part should be warm</span></label><label class="c-opt"><input type="radio" name="measuring-inspection-q2" value="0" data-ok><span>The scale should be in line with the measurement axis</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>The scale should be in line with the measurement axis</strong> The further the scale is offset from the measured axis, the more any tilt adds error.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Your calipers read to 0.01 mm. So they’re accurate to 0.01 mm?</legend><label class="c-opt"><input type="radio" name="measuring-inspection-q3" value="0"><span>Yes</span></label><label class="c-opt"><input type="radio" name="measuring-inspection-q3" value="1" data-ok><span>No, resolution isn’t accuracy</span></label><label class="c-opt"><input type="radio" name="measuring-inspection-q3" value="2"><span>Only in inches</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>No, resolution isn’t accuracy</strong> The display gives resolution; accuracy depends on the instrument and the user.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">4</span>100 mm aluminium part measured at 35 °C. How much too large does it read?</legend><label class="c-opt"><input type="radio" name="measuring-inspection-q4" value="2"><span>0.35 mm</span></label><label class="c-opt"><input type="radio" name="measuring-inspection-q4" value="1" data-ok><span>About 0.035 mm</span></label><label class="c-opt"><input type="radio" name="measuring-inspection-q4" value="0"><span>0.003 mm</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Show the answer</summary><p><strong>About 0.035 mm</strong> 100 × 15 × 0.000023 ≈ 0.035 mm.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Check my answers</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Try again</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="when-should-i-switch-to-a-micrometer">When should I switch to a micrometer?</h3>
+<p>When the tolerance gets tight relative to the caliper’s accuracy; the rule of ten gives an order of magnitude (validate against your quality requirements).</p>
+<h3 id="why-do-readings-change-from-one-operator-to-another">Why do readings change from one operator to another?</h3>
+<p>Measuring force, position on the jaws and reading: standardise the method and favour constant-force instruments.</p>
+<h3 id="does-a-new-instrument-need-calibration">Does a new instrument need calibration?</h3>
+<p>It ships with a certificate, but then joins the shop’s calibration programme like the others.</p>
+<section class="review-box"><h2 id="for-michael-to-review">For Michaël to review</h2>
+<ul><li>Our instrument selection rule.</li><li>Instrument calibration frequency.</li><li>Waiting time before measuring hot parts.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://www2.mitutoyo.co.jp/eng/support/service/catalog/08/E11003.pdf" class="ext" rel="noopener">Mitutoyo — Quick Guide to Precision Measuring Instruments (PDF)</a>: Abbe’s principle, caliper error sources, tilt example, hand-held micrometer expansion, coefficient (10.2 ± 1) × 10⁻⁶ /K. Consulted November 28, 2026.</li><li><a href="https://www2.mitutoyo.co.jp/eng/products/menu/QuickGuide_Calipers.pdf" class="ext" rel="noopener">Mitutoyo — Calipers, quick guide (PDF)</a>: resolution and accuracy, measuring force. Consulted November 28, 2026.</li><li><a href="https://www.mmsonline.com/articles/the-rule-of-thumb-part-1" class="ext" rel="noopener">Modern Machine Shop — The rule of thumb (part 1)</a>: 10-to-1 rule, resolution ≈ 1/10 of the tolerance spread. Consulted November 28, 2026.</li><li><a href="https://www.mitutoyo.com/webfoo/wp-content/uploads/15005A.pdf" class="ext" rel="noopener">Mitutoyo America — Decision rules, TAR and TUR (PDF)</a>: MIL-STD-120 (1950), 10:1 now often stated as 4:1. Consulted November 28, 2026.</li><li><a href="https://www.iso.org/standard/80702.html" class="ext" rel="noopener">ISO 1:2022 — Standard reference temperature for geometrical product specification</a>: 20 °C. Consulted November 28, 2026.</li><li><a href="https://www.engineeringtoolbox.com/linear-expansion-coefficients-d_95.html" class="ext" rel="noopener">Engineering ToolBox — Linear thermal expansion coefficients</a>: aluminium 23 (alloys 21–24), steel 10.8–12.5 µm/(m·K). Consulted November 28, 2026.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Path"><a class="c-pn c-prev" href="/en/guides/reading-drawings-gdt/" rel="prev"><span>← Previous lesson</span><strong>Reading drawings and GD&amp;T</strong></a><a class="c-pn c-next" href="/en/guides/metal-grades/" rel="next"><span>Next lesson →</span><strong>Metal grades</strong></a></nav>
+      <p class="report"><a href="/en/about/#contact">Spotted an error or want something added? Tell us →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Related guides</h2><div class="gcards" data-pager="24"><a class="gcard" href="/en/guides/cnc-tolerances/" data-hub="fundamentals"><span class="card-meta">Fundamentals · drawings · Intermediate · 5 min read</span><strong>Tolerances in fabrication: ISO 2768, fits and what each process can hold</strong><span class="card-desc">ISO 2768-1 general tolerances, ISO 286 fits, functional dimensioning and realistic tolerances by process (plasma, laser, bending, machining) — for drawings that cost the right price.</span></a><a class="gcard" href="/en/guides/on-machine-probing/" data-hub="shop"><span class="card-meta">Shop · probing · Intermediate · 5 min read</span><strong>On-machine probing: setting parts and tools automatically and catching breakage</strong><span class="card-desc">What a part probe and a tool setter do, Renishaw’s four layers of process control, and a routine to bring probing into a shop.</span></a><a class="gcard" href="/en/guides/fixturing-workholding-vise-soft-jaws/" data-hub="shop"><span class="card-meta">Shop · workholding · Intermediate · 5 min read</span><strong>Fixturing and workholding: vises, soft jaws and stops for repeatable parts</strong><span class="card-desc">Clamping correctly in a vise (centering, height, dummy part), using parallels and soft jaws, adding stops for repeatability, and preparing a fixture for 5-axis work.</span></a><a class="gcard" href="/en/guides/turning-surface-finish-chatter/" data-hub="shop"><span class="card-meta">Shop · turning · Intermediate · 5 min read</span><strong>Turning: getting a good surface finish and eliminating chatter</strong><span class="card-desc">Nose radius, feed and wiper inserts for finish; entering angle, depth of cut, overhang and centre height against chatter; a diagnosis table based on Sandvik Coromant’s recommendations.</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">One guide a week, French-first</p><p>New guides, used equipment in Quebec and price moves. No third-party ads.</p></div>
+    <p><a class="btn" href="/en/newsletter/">Newsletter →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Shop measuring and inspection: calipers, micrometers and the errors to avoid", "description": "Choosing the instrument for the tolerance, understanding Abbe’s principle, avoiding force, parallax and temperature errors, and organizing first-article inspection.", "inLanguage": "en-CA", "dateModified": "2026-11-28", "datePublished": "2026-11-26", "url": "https://coupefab.ca/en/guides/measuring-inspection-caliper-micrometer/", "mainEntityOfPage": "https://coupefab.ca/en/guides/measuring-inspection-caliper-micrometer/", "proficiencyLevel": "Beginner", "educationalLevel": "Beginner", "learningResourceType": "Lesson", "timeRequired": "PT8M", "teaches": ["Module 1 — Choosing the instrument", "Module 2 — Abbe’s principle", "Module 3 — Error sources", "Module 4 — First-article inspection", "Common mistakes"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["measuring", "mesure", "inspection", "contrôle", "métrologie", "caliper", "pied à coulisse", "micrometer", "micromètre", "abbe", "parallax", "parallaxe", "thermal expansion", "dilatation", "first article", "première pièce", "gauge", "jauge"], "isPartOf": {"@type": "Course", "name": "Machinist fundamentals", "url": "https://coupefab.ca/en/guides/paths/machinist-fundamentals/", "description": "Safety, shop math, print reading, measuring, materials, drilling and tapping, then your first CNC programs with the right offsets.", "provider": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Shop measuring and inspection: calipers, micrometers and the errors to avoid", "description": "Choosing the instrument for the tolerance, understanding Abbe’s principle, avoiding force, parallax and temperature errors, and organizing first-article inspection.", "inLanguage": "en-CA", "step": [{"@type": "HowToStep", "name": "Measuring force ", "text": "Measuring force : the caliper has no constant-force device; measure with a light, steady force. Read the micrometer with the ratchet."}, {"@type": "HowToStep", "name": "Jaw tips ", "text": "Jaw tips : measure as close to the beam as possible, not with the tips."}, {"@type": "HowToStep", "name": "Parallax (vernier)", "text": "Parallax (vernier): read straight on."}, {"@type": "HowToStep", "name": "Small bores ", "text": "Small bores : inside-jaw thickness skews the reading; push the jaws in fully, or use a gauge or inside micrometer."}, {"@type": "HowToStep", "name": "Temperature ", "text": "Temperature : instrument vs part difference, hot part fresh off the machine, hand heat on the micrometer."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should I switch to a micrometer?", "acceptedAnswer": {"@type": "Answer", "text": "When the tolerance gets tight relative to the caliper’s accuracy; the rule of ten gives an order of magnitude (validate against your quality requirements)."}}, {"@type": "Question", "name": "Why do readings change from one operator to another?", "acceptedAnswer": {"@type": "Answer", "text": "Measuring force, position on the jaws and reading: standardise the method and favour constant-force instruments."}}, {"@type": "Question", "name": "Does a new instrument need calibration?", "acceptedAnswer": {"@type": "Answer", "text": "It ships with a certificate, but then joins the shop’s calibration programme like the others."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/en/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>A French-first reference for CNC cutting and metal fabrication: sourced guides, compared sheet prices, used equipment in Quebec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/en/guides/software/">CAD/CAM software and controls</a></li>
+        <li><a href="/en/guides/processes/">Cutting and machining processes</a></li>
+        <li><a href="/en/guides/fundamentals/">CNC fundamentals</a></li>
+        <li><a href="/en/guides/materials/">Materials and grades</a></li>
+        <li><a href="/en/guides/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="/en/guides/shop/">Shop: safety, quoting, inspection, training</a></li>
+        <li><a href="/en/error-codes/">Error codes</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explore</p>
+      <ul>
+        <li><a href="/en/sheet-prices/">Metal prices</a></li>
+        <li><a href="/en/used-equipment/">Used equipment</a></li>
+        <li><a href="/en/parts/">Parts</a></li>
+        <li><a href="/en/tooling/">Tooling</a></li>
+        <li><a href="/en/tools/coolant-calculator/">Coolant calculator</a></li>
+        <li><a href="/en/suppliers/">Suppliers</a></li>
+        <li><a href="/en/tools/">Tools</a></li>
+        <li><a href="/en/add-your-prices/">Add your prices</a></li>
+        <li><a href="/en/news/">News</a></li>
+        <li><a href="/en/newsletter/">Newsletter</a></li>
+        <li><a href="/en/advertise/">Advertise</a></li>
+        <li><a href="/en/about/">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Legal</p>
+      <ul>
+        <li><a href="/en/affiliate-disclosure/">Disclosure (no affiliates)</a></li>
+        <li><a href="/en/privacy/">Privacy (Law 25)</a></li>
+        <li><a href="/en/terms/">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Quebec, Canada. No affiliate links or paid ads. Trademarks belong to their owners and are used descriptively. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="App navigation"><a class="cf-tab" href="/en/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Home</span></a><a class="cf-tab" href="/en/suppliers/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Suppliers</span></a><a class="cf-tab" href="/en/sheet-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Metal prices</span></a><a class="cf-tab" href="/en/tools/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Tools</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">More</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">More</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/en/add-your-prices/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Add your prices</b><small>Suppliers: list your prices for free</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/en/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAD/CAM, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/en/used-equipment/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Used equipment<small>Machines in Quebec</small></span></a></li><li><a class="cf-tile" href="/en/parts/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Parts<small>Consumables, spares</small></span></a></li><li><a class="cf-tile" href="/en/tooling/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Tooling<small>End mills, drills, inserts</small></span></a></li><li><a class="cf-tile" href="/en/news/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>News<small>CNC around the world</small></span></a></li><li><a class="cf-tile" href="/en/error-codes/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Error codes<small>Fanuc, Haas alarms…</small></span></a></li><li><a class="cf-tile" href="/en/tools/coolant-calculator/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Coolant calculator<small>Mix and refractometer</small></span></a></li><li><a class="cf-tile" href="/en/advertise/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Advertise<small>Supplier visibility</small></span></a></li><li><a class="cf-tile" href="/en/about/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>About<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Search<small>Guides and machines</small></span></button></li></ul>
+    <a class="cf-news" href="/en/newsletter/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Newsletter</b><small>New guides, used equipment in Quebec and price moves. No third-party ads.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Language"><a href="/guides/mesure-controle-pied-a-coulisse-micrometre/" hreflang="fr-CA" lang="fr-CA">Français</a><a href="/en/guides/measuring-inspection-caliper-micrometer/" hreflang="en-CA" lang="en-CA" aria-current="true">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Install the app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Install the app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Install the app</b><span>Full screen, from your home screen</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Install</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Not now"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Add CoupeFab to your Home Screen</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Close"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Tap <b>Share</b> in the Safari toolbar.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Tap <b>Add</b>: CoupeFab then opens full screen, like an app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
