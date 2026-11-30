@@ -6,6 +6,9 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SITE = "https://coupefab.ca"
 DATE_ISO = "2026-11-26"
+# Sitemap lastmod for this regeneration (titles, hreflang alternates, guide tabs).
+# DATE_ISO stays the "sources consulted" date printed in the footer.
+SITEMAP_LASTMOD = "2026-11-30"
 DATE_FR = "26 novembre 2026"
 DATE_EN = "November 26, 2026"
 ZONE = "America/Toronto (UTC−5)"
@@ -1550,17 +1553,22 @@ def path_to_file(path: str) -> Path:
 
 
 def write_sitemap():
+    from sitekit.guides import registry
+    reviewed = {g.url(lang): g.reviewed for g in registry() for lang in ("fr", "en")}
     urls = []
     for path, alt, lang, *_rest in PAGES:
         if path in HIDDEN:
             continue
+        # French URL of this page is the language fallback, same as the HTML x-default.
+        fr_href = path if lang == "fr" else alt
+        lastmod = max(reviewed.get(path, DATE_ISO), SITEMAP_LASTMOD)
         urls.append(
             f"""  <url>
     <loc>{SITE}{path}</loc>
-    <lastmod>{DATE_ISO}</lastmod>
-    <xhtml:link rel="alternate" hreflang="{'fr-CA' if lang == 'fr' else 'en-CA'}" href="{SITE}{path}"/>
-    <xhtml:link rel="alternate" hreflang="{'en-CA' if lang == 'fr' else 'fr-CA'}" href="{SITE}{alt}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>
+    <lastmod>{lastmod}</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="{SITE}{fr_href}"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="{SITE}{alt if lang == 'fr' else path}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{fr_href}"/>
   </url>"""
         )
     xml = (

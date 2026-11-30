@@ -78,14 +78,14 @@ Pour garder l’épaisseur de copeau visée, on **augmente fz** en conséquence.
 
 > [!TIP] Un copeau trop mince frotte au lieu de couper : chaleur, usure rapide, écrouissage de l’inox. Si un outil chauffe sans raison, vérifiez d’abord l’épaisseur réelle du copeau avant de toucher au régime.
 
-## La méthode, pas à pas
+## Liste de vérification : calculer une avance
 
-1. **Trouver la fiche** du fabricant de l’outil pour la matière (groupe ISO P acier, M inox, K fonte, N aluminium, S superalliages, H matières trempées) : elle donne Vc et fz de départ selon le diamètre et l’engagement.
-2. **Calculer n** avec la formule ; plafonner au maximum de la broche. Si n est plafonné, recalculer Vc réelle et garder le fz.
-3. **Calculer vf** = n × z × fz, corrigé pour l’amincissement si ae < D/2.
-4. **Vérifier la machine** : puissance et couple de broche à ce régime, avance maximale, rigidité. Sur une petite machine, réduisez l’**engagement** (ap, ae), pas le fz à l’aveugle.
-5. **Commencer prudemment**, par exemple avec la correction d’avance (override) réduite au premier passage, puis monter en écoutant et en regardant les copeaux.
-6. **Lire les copeaux** et noter ce qui marche dans la bibliothèque d’outils de la FAO, avec la machine et le montage. C’est cette fiche-là qui vaut de l’or la prochaine fois.
+- [ ] **Trouver la fiche** du fabricant de l’outil pour la matière (groupe ISO P acier, M inox, K fonte, N aluminium, S superalliages, H matières trempées) : elle donne Vc et fz de départ selon le diamètre et l’engagement.
+- [ ] **Calculer n** avec la formule ; plafonner au maximum de la broche. Si n est plafonné, recalculer la Vc réelle et garder le fz.
+- [ ] **Calculer vf** = n × z × fz, corrigé pour l’amincissement si ae < D/2.
+- [ ] **Vérifier la machine** : puissance et couple de broche à ce régime, avance maximale, rigidité. Sur une petite machine, réduisez l’**engagement** (ap, ae), pas le fz à l’aveugle.
+- [ ] **Commencer prudemment**, par exemple avec le bouton d’avance (override) réduit au premier passage, puis monter en écoutant et en regardant les copeaux.
+- [ ] **Lire les copeaux** et noter ce qui marche dans la bibliothèque d’outils de la FAO, avec la machine et le montage. C’est cette fiche-là qui vaut de l’or la prochaine fois.
 
 ## Lire la coupe : copeaux, son et fini
 
@@ -196,14 +196,14 @@ To keep the target chip thickness, **increase fz** accordingly. That is the prin
 
 > [!TIP] A chip that is too thin rubs instead of cutting: heat, fast wear, work-hardened stainless. When a tool runs hot for no reason, check the real chip thickness before touching the rpm.
 
-## The method, step by step
+## Checklist: working out a feed
 
-1. **Find the tool maker’s data** for the material (ISO group P steel, M stainless, K cast iron, N aluminum, S superalloys, H hardened): it gives starting Vc and fz by diameter and engagement.
-2. **Compute n** with the formula; cap at spindle max. If n is capped, recompute the real Vc and keep the fz.
-3. **Compute vf** = n × z × fz, corrected for chip thinning when ae < D/2.
-4. **Check the machine**: spindle power and torque at that speed, max feed, rigidity. On a small machine, reduce **engagement** (ap, ae), not fz blindly.
-5. **Start conservatively**, for example with the feed override turned down on the first pass, then step up while listening and watching the chips.
-6. **Read the chips** and save what works in the CAM tool library, with the machine and setup. That note is worth gold next time.
+- [ ] **Find the tool maker’s data** for the material (ISO group P steel, M stainless, K cast iron, N aluminum, S superalloys, H hardened): it gives starting Vc and fz by diameter and engagement.
+- [ ] **Compute n** with the formula; cap at spindle max. If n is capped, recompute the real Vc and keep the fz.
+- [ ] **Compute vf** = n × z × fz, corrected for chip thinning when ae < D/2.
+- [ ] **Check the machine**: spindle power and torque at that speed, max feed, rigidity. On a small machine, reduce **engagement** (ap, ae), not fz blindly.
+- [ ] **Start conservatively**, for example with the feed override turned down on the first pass, then step up while listening and watching the chips.
+- [ ] **Read the chips** and save what works in the CAM tool library, with the machine and setup. That note is worth gold next time.
 
 ## Reading the cut: chips, sound and finish
 

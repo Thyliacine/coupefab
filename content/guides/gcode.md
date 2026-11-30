@@ -7,14 +7,15 @@ kicker: Fondamentaux · référence | Fundamentals · reference
 level: debutant
 schema: Article
 tags: g-code, m-code, cnc, mill, router, plasma, lathe, linuxcnc, fanuc
-related: work-offsets, post-processors, feeds-speeds, linuxcnc
+related: canned-cycles, work-offsets, post-processors, feeds-speeds, linuxcnc, haas
+status: brouillon
 fr_slug: reference-g-code-m-code
 en_slug: g-code-m-code-reference
 fr_title: Référence G-code et M-code : les codes à connaître par cœur
 en_title: G-code and M-code reference: the codes to know by heart
 fr_desc: Les codes G et M courants (mouvements, plans, unités, compensation, cycles, broche, arrosage) avec leur sens, un exemple commenté et les pièges entre commandes.
 en_desc: Common G and M codes (motion, planes, units, compensation, canned cycles, spindle, coolant) with their meaning, an annotated example and the traps between controls.
-reviewed: 2026-11-28
+reviewed: 2026-11-30
 ---
 === fr
 Le G-code (normalisé à l’origine par l’EIA RS-274 et l’ISO 6983) est la langue des machines CNC. Les **codes G** décrivent la géométrie et les modes ; les **codes M** pilotent les fonctions machine (broche, arrosage, fin de programme). Chaque commande a son dialecte : ce tableau suit la documentation **LinuxCNC**, très proche des conventions de type Fanuc, et signale les écarts courants. Le manuel de la commande a toujours le dernier mot. Ce guide se termine par un exemple chiffré qui lit un programme comme la machine.
@@ -66,17 +67,19 @@ La plupart des codes sont **modaux** : ils restent actifs jusqu’à ce qu’un 
 |---|---|
 | `G81` | Perçage simple |
 | `G82` | Perçage avec temporisation au fond |
-| `G83` | Perçage par débourrage (peck) |
+| `G83` | Perçage par débourrage (peck : le foret sort pour casser le copeau) |
 | `G73` | Débourrage court / brise-copeaux (selon commande) |
 | `G84` | Taraudage (rigide ou flottant selon la machine) |
 | `G80` | Annule le cycle fixe |
-| `G98` / `G99` | Retour au plan initial / au plan R |
+| `G98` / `G99` | Retour au plan initial / au plan de retrait R |
+
+Le détail des cycles (répétition, profondeur, taraudage) est dans [[canned-cycles]].
 
 ## Module 7 — Tour
 
 | Code | Sens |
 |---|---|
-| `G96` | Vitesse de coupe constante (CSS) |
+| `G96` | Vitesse de coupe constante (CSS, constant surface speed : le régime change pour garder la même vitesse d’arête) |
 | `G97` | Vitesse de broche constante en tr/min |
 | `G7` / `G8` | Mode diamètre / rayon (LinuxCNC) |
 | `G76` | Cycle de filetage (paramètres très différents selon la commande) |
@@ -90,9 +93,9 @@ La plupart des codes sont **modaux** : ils restent actifs jusqu’à ce qu’un 
 | `M3` / `M4` / `M5` | Broche horaire / antihoraire / arrêt — en plasma, souvent torche ON / OFF |
 | `M6` | Changement d’outil (avec `T…`) |
 | `M7` / `M8` / `M9` | Brouillard / arrosage / arrêt arrosage |
-| `M62`–`M65` | Sorties numériques synchronisées ou immédiates (LinuxCNC), utilisées notamment pour le THC plasma |
+| `M62`–`M65` | Sorties numériques synchronisées ou immédiates (LinuxCNC), utilisées notamment pour le contrôle de hauteur de torche plasma (THC) |
 
-> [!WARN] En plasma, chaque commande a ses propres codes pour la torche, le palpage de hauteur (IHS) et le THC : FireControl utilise par exemple `H0`/`H1` selon la documentation Langmuir. Le post-processeur du fabricant s’impose — voir [[post-processors]].
+> [!WARN] En plasma, chaque commande a ses propres codes pour la torche, le palpage de hauteur initial (IHS, initial height sense) et le contrôle de hauteur (THC) : FireControl utilise par exemple `H0`/`H1` selon la documentation Langmuir. Le post-processeur du fabricant s’impose — voir [[post-processors]].
 
 ## Module 9 — Exemple commenté (fraisage, mm)
 
@@ -144,6 +147,16 @@ Chaque programme commence par une ligne qui remet les modes dans un état connu,
 | Centres `I J` incrémentaux alors que la commande attend de l’absolu (`G90.1`), ou l’inverse | Arc refusé (« arc radius error ») ou arc faux | Régler le mode d’arc dans le post |
 | `G4 P1` interprété selon un autre dialecte | Attente de 1 ms au lieu de 1 s, ou l’inverse | Vérifier l’unité de `P` dans le manuel |
 | `G41` activé sur un mouvement trop court | Alarme ou entaille à l’entrée | Mouvement d’entrée plus long que le rayon d’outil |
+
+## Liste de vérification
+
+Avant de lancer un programme, à partir des pièges déjà décrits plus haut :
+
+- [ ] Une ligne de sécurité en tête remet des modes connus : unités (`G20` ou `G21`), plan (`G17` au fraisage), annulation de compensation (`G40`, `G49`), annulation de cycle (`G80`), absolu (`G90`).
+- [ ] Après un `G28 G91 Z0`, un `G90` rétablit l’absolu.
+- [ ] L’unité de `G4 P` est celle du manuel de **cette** commande (secondes ou millisecondes).
+- [ ] En plasma, le post-processeur est celui du fabricant de la commande (torche, palpage, contrôle de hauteur) — pas un post générique.
+- [ ] Les cycles de perçage (`G81`, `G83`, `G84`, `G98`/`G99`) sont ceux documentés pour la commande. Le détail est dans [[canned-cycles]].
 
 ## FAQ
 
@@ -217,17 +230,19 @@ Most codes are **modal**: they stay active until another code from the same grou
 |---|---|
 | `G81` | Simple drilling |
 | `G82` | Drilling with dwell at bottom |
-| `G83` | Peck drilling |
+| `G83` | Peck drilling (the drill pulls out to break the chip) |
 | `G73` | Chip-break peck (control-dependent) |
 | `G84` | Tapping (rigid or floating depending on machine) |
 | `G80` | Cancel canned cycle |
-| `G98` / `G99` | Retract to initial plane / R plane |
+| `G98` / `G99` | Retract to the initial plane / to the R retract plane |
+
+Cycle details (repeat, depth, tapping) are in [[canned-cycles]].
 
 ## Module 7 — Lathe
 
 | Code | Meaning |
 |---|---|
-| `G96` | Constant surface speed (CSS) |
+| `G96` | Constant surface speed (CSS: rpm changes to keep the same edge speed) |
 | `G97` | Constant spindle RPM |
 | `G7` / `G8` | Diameter / radius mode (LinuxCNC) |
 | `G76` | Threading cycle (parameters differ a lot between controls) |
@@ -241,9 +256,9 @@ Most codes are **modal**: they stay active until another code from the same grou
 | `M3` / `M4` / `M5` | Spindle CW / CCW / stop — in plasma, often torch ON / OFF |
 | `M6` | Tool change (with `T…`) |
 | `M7` / `M8` / `M9` | Mist / flood / coolant off |
-| `M62`–`M65` | Synchronized or immediate digital outputs (LinuxCNC), used for plasma THC among others |
+| `M62`–`M65` | Synchronized or immediate digital outputs (LinuxCNC), used among other things for plasma torch height control (THC) |
 
-> [!WARN] In plasma, each control has its own codes for torch, initial height sensing (IHS) and THC: FireControl, for example, uses `H0`/`H1` per Langmuir’s documentation. Use the manufacturer’s post processor — see [[post-processors]].
+> [!WARN] In plasma, each control has its own codes for the torch, initial height sensing (IHS) and torch height control (THC): FireControl, for example, uses `H0`/`H1` per Langmuir’s documentation. Use the manufacturer’s post processor — see [[post-processors]].
 
 ## Module 9 — Annotated example (milling, mm)
 
@@ -295,6 +310,16 @@ Start every program with a line that resets modes to a known state, for example 
 | Incremental `I J` centres while the control expects absolute (`G90.1`), or vice versa | Arc rejected (“arc radius error”) or wrong arc | Set the arc mode in the post |
 | `G4 P1` read in another dialect | Waits 1 ms instead of 1 s, or the reverse | Check the unit of `P` in the manual |
 | `G41` activated on a move that’s too short | Alarm or gouge at the entry | Entry move longer than the tool radius |
+
+## Checklist
+
+Before running a program, from the traps already described above:
+
+- [ ] A safety line at the top sets known modes: units (`G20` or `G21`), plane (`G17` on a mill), cancel compensation (`G40`, `G49`), cancel the cycle (`G80`), absolute (`G90`).
+- [ ] After `G28 G91 Z0`, a `G90` puts the program back in absolute.
+- [ ] The unit of `G4 P` is the one in **this** control’s manual (seconds or milliseconds).
+- [ ] On plasma, the post processor is the control builder’s (torch, height sense, torch height control) — not a generic post.
+- [ ] Drilling cycles (`G81`, `G83`, `G84`, `G98`/`G99`) are the ones documented for the control. Details are in [[canned-cycles]].
 
 ## FAQ
 

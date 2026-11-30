@@ -7,7 +7,7 @@ kicker: Procédé · découpe thermique | Process · thermal cutting
 level: debutant
 schema: Article
 tags: fiber laser, laser cutting, assist gas, nitrogen, oxygen, lightburn, safety, class 4
-related: plasma-cutting, lightburn, nesting, safety
+related: plasma-cutting, laser-troubleshooting, lightburn, safety, nesting, cut-charts
 prices: yes
 fr_slug: laser-fibre
 en_slug: fiber-laser-cutting

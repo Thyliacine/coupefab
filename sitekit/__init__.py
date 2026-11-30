@@ -41,7 +41,7 @@ def extend_pages(pages, form_newsletter, prix_meta=None):
         for lang in ("fr", "en"):
             other = "en" if lang == "fr" else "fr"
             gen.append((g.url(lang), g.url(other), lang, f"{g.title(lang)} — CoupeFab", g.desc(lang),
-                        _cp.guide_page(g, lang, form_newsletter), False, False))
+                        _cp.guide_page(g, lang, form_newsletter), g.draft, False))
     gen.extend(_cp.path_entries())
     from . import errorcodes as _ec
     if _ec.data()["codes"]:

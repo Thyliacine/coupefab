@@ -7,7 +7,7 @@ kicker: Atelier · sécurité | Shop · safety
 level: debutant
 schema: Article
 tags: safety, ppe, fumes, ventilation, cnesst, rsst, plasma, laser, noise, uv, hexavalent chromium, combustible dust
-related: plasma-cutting, fiber-laser, press-brake, buying-cnc-canada
+related: lockout-cadenassage, plasma-cutting, fiber-laser, press-brake, buying-cnc-canada, consumables
 fr_slug: securite-cnc-cnesst
 en_slug: cnc-shop-safety
 fr_title: Sécurité en atelier CNC : EPI, fumées, bruit, rayonnement et repères CNESST

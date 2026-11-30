@@ -1,5 +1,6 @@
 """Shared page shell: head, mega-nav header, footer. Signature matches build.py's layout()."""
 import json
+import re
 
 from .taxonomy import T, PATHS, HUBS, HUB_ORDER, hub_path
 from . import donate
@@ -12,6 +13,54 @@ ASSET_V = "20261127app1"  # bump to bust CSS/JS caches
 
 def esc(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def seo_title(title: str, limit: int = 60) -> str:
+    """SERP title: keep the query words, stay near 60 characters, brand when it fits.
+
+    The H1 on the page stays the full title. This only shortens <title> and og:title.
+    """
+    brand = " — CoupeFab"
+    raw = re.sub(r"\s+[—–-]\s+CoupeFab\s*$", "", title).strip()
+    if "CoupeFab" in raw:
+        # Already branded (home, legal). Keep it unless it is far past the snippet width.
+        if len(title) <= 70:
+            return title
+        return title[:70].rsplit(" ", 1)[0].rstrip(" ,;:—-")
+    if len(raw) + len(brand) <= limit:
+        return raw + brand
+    parts = re.split(r"\s+[—:]\s+", raw, maxsplit=1)
+    head, rest = (parts[0].strip(), parts[1].strip()) if len(parts) == 2 else (raw, "")
+    if 18 <= len(head) <= 45 and len(head) + len(brand) <= limit:
+        extra = ""
+        for word in rest.split():
+            trial = (extra + " " + word).strip()
+            if len(f"{head} : {trial}") + len(brand) <= limit:
+                extra = trial
+            else:
+                break
+        extra = re.sub(r"(?:\s+(?:à|de|et|ou|des|du|en|les|la|le|the|a|an|of|and|to|for))+$", "", extra, flags=re.I)
+        extra = extra.rstrip(" ,;:—-(")
+        candidate = f"{head} : {extra}" if extra else head
+        if len(candidate) + len(brand) <= limit:
+            return candidate + brand
+    room = limit - len(brand)
+    cut = raw[:room].rsplit(" ", 1)[0].rstrip(" ,;:—-(")
+    if len(cut) < 18:
+        cut = raw[:room].rstrip()
+    return cut + brand
+
+
+def meta_description(text: str, limit: int = 158) -> str:
+    """Meta / Open Graph description. The on-page lede keeps the full text."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    first = re.split(r"(?<=[.!?])\s+", text, maxsplit=1)[0]
+    if 80 <= len(first) <= limit:
+        return first
+    cut = text[: limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:—-(")
+    return cut + "…"
 
 
 def _icon(name):
@@ -114,6 +163,8 @@ def layout(*, lang, title, description, path, alt, body, draft=False, article=Fa
     canonical = SITE + path
     alt_url = SITE + alt
     fr_url = canonical if fr else alt_url
+    title_tag = seo_title(title)
+    desc_tag = meta_description(description)
     schema = ""
     if article:
         schema = '<script type="application/ld+json">' + json.dumps({
@@ -148,8 +199,8 @@ def layout(*, lang, title, description, path, alt, body, draft=False, article=Fa
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{esc(title)}</title>
-<meta name="description" content="{esc(description)}">
+<title>{esc(title_tag)}</title>
+<meta name="description" content="{esc(desc_tag)}">
 <meta name="robots" content="{'noindex' if noindex else 'index,follow,max-image-preview:large'}">
 <meta name="theme-color" content="#15191c">
 <link rel="canonical" href="{canonical}">
@@ -158,8 +209,8 @@ def layout(*, lang, title, description, path, alt, body, draft=False, article=Fa
 <link rel="alternate" hreflang="x-default" href="{fr_url}">
 <meta property="og:site_name" content="CoupeFab">
 <meta property="og:type" content="{'article' if article else 'website'}">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(description)}">
+<meta property="og:title" content="{esc(title_tag)}">
+<meta property="og:description" content="{esc(desc_tag)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="{'fr_CA' if fr else 'en_CA'}">
 <meta property="og:locale:alternate" content="{'en_CA' if fr else 'fr_CA'}">

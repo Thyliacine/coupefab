@@ -173,6 +173,10 @@ def guide_page(g, lang, form_newsletter):
             return f'<h2 id="{hid}" class="c-mod" data-mod="{num[hid]}"><span class="c-mod-n">{l["module"]} {num[hid]}</span>'
         return m.group(0)
     body_html = re.sub(r'<h2 id="([^"]+)">', number, body_html)
+    overrides = dict(x.split(":", 1) for x in (y.strip() for y in g.m.get("tabs", "").split(",")) if ":" in x)
+    tab_list = []
+    if g.m.get("tabs", "").strip() != "off":
+        body_html, tab_list = G._apply_tabs(g, lang, body_html, {k.strip(): v.strip() for k, v in overrides.items()})
     # voice block
     voice_html = ""
     vkey = c["voice"] if c else ("mechanic" if g.hub in ("process", "troubleshooting") and g.id not in ("cnc-mill", "cnc-lathe", "edm", "five-axis", "swiss-turn-mill", "milling-troubleshooting") else "machinist")
@@ -242,14 +246,15 @@ def guide_page(g, lang, form_newsletter):
     ld = "".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
     from .layout import ASSET_V
     assets = (f'<link rel="stylesheet" href="/css/guides2.css?v={ASSET_V}"><link rel="stylesheet" href="/css/course.css?v={ASSET_V}">'
-              f'<script src="/js/course.js?v={ASSET_V}" defer></script>')
+              f'<script src="/js/course.js?v={ASSET_V}" defer></script>'
+              + (f'<script src="/js/tabs.js?v={ASSET_V}" defer></script>' if tab_list else ""))
     meta_bits = [f'<li class="c-lvl c-lvl-{g.level}">{lv}</li>', f'<li>{_fmt_dur(mins, lang)}</li>', f'<li>{len(mods)} {l["modules"]}</li>']
     if quiz_n:
         meta_bits.append(f'<li>{l["quiz_short"]} · {quiz_n}</li>')
     meta_bits.append(f'<li>{l["voice"]} : {vlabel}</li>')
     return f"""
 {assets}
-<article class="guide" data-guide="{g.id}" data-course data-level="{g.level}">
+<article class="guide{' has-tabs' if tab_list else ''}" data-guide="{g.id}" data-course data-level="{g.level}">
   <header class="c-hero">
     <div class="c-hero-in">
       <div class="c-hero-main">

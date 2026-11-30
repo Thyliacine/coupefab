@@ -53,7 +53,7 @@ Autodesk Fusion réunit CAO et FAO dans un même fichier : la pièce modélisée
 Fusion traite ces procédés comme du profilage 2D :
 
 - Outil de type plasma, laser ou jet d’eau, avec **largeur de saignée** (kerf), hauteurs de perçage et de coupe, délai de perçage.
-- Opération **Profil 2D** de découpe : sélection des contours, côté de compensation, entrées et sorties, mode de compensation (dans l’ordinateur ou dans la commande).
+- Opération **Profil 2D** de découpe : sélection des contours, côté de compensation, entrées et sorties, mode de compensation (dans l’ordinateur : Fusion décale le parcours ; dans la commande : G41/G42 sur la machine).
 - Pour les tables Langmuir, utilisez les posts publiés par le fabricant afin que le contrôle de hauteur fonctionne (voir [[firecontrol]]).
 
 > [!EXAMPLE] **Carré de 100 mm, kerf de 1,5 mm** (valeurs d’illustration).
@@ -140,7 +140,7 @@ Autodesk Fusion combines CAD and CAM in one file: the modelled part is machined 
 Fusion treats these processes as 2D profiling:
 
 - Plasma, laser or waterjet tool type, with **kerf width**, pierce and cut heights, pierce delay.
-- **2D Profile** cutting operation: contour selection, compensation side, lead-ins and lead-outs, compensation mode (in computer or in control).
+- **2D Profile** cutting operation: contour selection, compensation side, lead-ins and lead-outs, compensation mode (in computer: Fusion offsets the path; in control: G41/G42 on the machine).
 - For Langmuir tables, use the builder’s published posts so torch height control works (see [[firecontrol]]).
 
 > [!EXAMPLE] **100 mm square, 1.5 mm kerf** (illustrative values).
