@@ -34,14 +34,14 @@ Le DXF (Drawing Exchange Format, défini par Autodesk) reste le format d’écha
 | 9 | Textes convertis en géométrie si on doit les couper | Une police absente chez le découpeur change tout |
 | 10 | Détails réalisables par le procédé | Un trou plus petit que l’épaisseur ne sort pas propre au plasma |
 
-## Module 2 — Démarche de contrôle
+## Module 2 — Liste de vérification du DXF
 
-1. **Rouvrir le DXF exporté** (pas le fichier source) dans un visualiseur ou le FAO.
-2. **Mesurer** une cote connue : la pièce est-elle à la bonne taille ?
-3. **Sélectionner tout** et compter les entités : un nombre anormal trahit des segments ou des doublons.
-4. **Vérifier la fermeture** : la plupart des FAO signalent les contours ouverts à l’import (SheetCam les affiche différemment).
-5. **Vérifier les calques** et leur nom.
-6. **Contrôler les petits détails** par rapport au procédé et à l’épaisseur.
+- [ ] **Rouvrir le DXF exporté** (pas le fichier source) dans un visualiseur ou le FAO.
+- [ ] **Mesurer** une cote connue : la pièce est-elle à la bonne taille ?
+- [ ] **Sélectionner tout** et compter les entités : un nombre anormal trahit des segments ou des doublons.
+- [ ] **Vérifier la fermeture** : la plupart des FAO signalent les contours ouverts à l’import (SheetCam les affiche différemment).
+- [ ] **Vérifier les calques** et leur nom.
+- [ ] **Contrôler les petits détails** par rapport au procédé et à l’épaisseur.
 
 ## Module 3 — Ce que coûtent les erreurs
 
@@ -124,14 +124,14 @@ DXF (Drawing Exchange Format, defined by Autodesk) is still the universal exchan
 | 9 | Text exploded to geometry if it must be cut | A missing font at the job shop changes everything |
 | 10 | Features the process can make | A hole smaller than the thickness will not come out clean on plasma |
 
-## Module 2 — Check procedure
+## Module 2 — DXF checklist
 
-1. **Reopen the exported DXF** (not the source file) in a viewer or CAM.
-2. **Measure** a known dimension: is the part the right size?
-3. **Select all** and count entities: an odd count reveals segments or duplicates.
-4. **Check closure**: most CAM flags open contours on import (SheetCam displays them differently).
-5. **Check layers** and their names.
-6. **Check small features** against the process and thickness.
+- [ ] **Reopen the exported DXF** (not the source file) in a viewer or CAM.
+- [ ] **Measure** a known dimension: is the part the right size?
+- [ ] **Select all** and count entities: an odd count reveals segments or duplicates.
+- [ ] **Check closure**: most CAM flags open contours on import (SheetCam displays them differently).
+- [ ] **Check layers** and their names.
+- [ ] **Check small features** against the process and thickness.
 
 ## Module 3 — What mistakes cost
 

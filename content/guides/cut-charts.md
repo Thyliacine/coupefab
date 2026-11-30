@@ -58,7 +58,7 @@ Une charte de coupe (*cut chart*) est le point de départ officiel du fabricant 
 - **Fusion** : la bibliothèque d’outils de coupe stocke kerf et avance ; les hauteurs et le THC sont souvent des propriétés du post. Voir [[fusion-plasma-posts]].
 - **FireControl, LinuxCNC/QtPlasmaC, Phoenix** : tables de matériaux dans la commande. Voir [[firecontrol]], [[linuxcnc]] et [[hypertherm-edge-phoenix]].
 
-## Module 5 — Étape 5 : valider sur une chute
+## Module 5 — Liste de vérification sur une chute
 
 - [ ] Consommables neufs ou en bon état, du bon type
 - [ ] Pression/débit conformes à la charte, air propre et sec
@@ -141,7 +141,7 @@ A cut chart is the manufacturer’s official starting point for one exact combin
 - **Fusion**: the cutting tool library stores kerf and feed; heights and THC are often post properties. See [[fusion-plasma-posts]].
 - **FireControl, LinuxCNC/QtPlasmaC, Phoenix**: material tables in the control. See [[firecontrol]], [[linuxcnc]] and [[hypertherm-edge-phoenix]].
 
-## Module 5 — Step 5: validate on a drop
+## Module 5 — Checklist on a drop
 
 - [ ] New or good consumables, the right type
 - [ ] Pressure/flow per the chart, clean and dry air

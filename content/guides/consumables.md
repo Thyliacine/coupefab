@@ -40,15 +40,15 @@ Dans son matériel d’entretien préventif Powermax et son guide d’entretien 
 
 La durée d’arc varie beaucoup selon l’épaisseur, la longueur des coupes, le nombre de perçages et la qualité de l’air. Hypertherm indique, pour les systèmes plasma à l’air et à l’oxygène, une durée normale de 1 à 2 heures d’arc et de quelques centaines de perçages par jeu de pièces — un ordre de grandeur, pas une prévision pour une source donnée.
 
-## Module 3 — Routine d’inspection
+## Module 3 — Liste de vérification de la torche
 
-1. **Couper l’alimentation** et laisser refroidir la torche, selon le manuel.
-2. **Démonter dans l’ordre** : bouclier, buse, électrode, anneau. Poser les pièces sur un chiffon propre.
-3. **Électrode** : mesurer la profondeur du cratère (jauge de profondeur ou estimation visuelle). 1,6 mm ou plus : on change électrode **et** buse.
-4. **Buse** : regarder l’orifice à contre-jour. Ovale, entaillé, arrondi : on change.
-5. **Anneau** : chercher fissures et trous bouchés.
-6. **Torche** : joints toriques propres et légèrement lubrifiés selon le manuel ; filets sans dommage.
-7. **Remonter** à la main, sans outil sauf indication contraire, et noter la date, le nombre d’heures d’arc et le nombre de perçages.
+- [ ] **Couper l’alimentation** et laisser refroidir la torche, selon le manuel.
+- [ ] **Démonter dans l’ordre** : bouclier, buse, électrode, anneau de turbulence (*swirl ring*). Poser les pièces sur un chiffon propre.
+- [ ] **Électrode** : mesurer la profondeur du cratère (jauge de profondeur ou estimation visuelle). 1,6 mm ou plus : on change électrode **et** buse.
+- [ ] **Buse** : regarder l’orifice à contre-jour. Ovale, entaillé, arrondi : on change.
+- [ ] **Anneau de turbulence** : chercher fissures et trous bouchés.
+- [ ] **Torche** : joints toriques propres et légèrement lubrifiés selon le manuel ; filets sans dommage.
+- [ ] **Remonter** à la main, sans outil sauf indication contraire, et noter la date, le nombre d’heures d’arc et le nombre de perçages.
 
 > [!TIP] Garder la dernière électrode et la dernière buse retirées dans un sac identifié. Comparer une pièce usée à une pièce neuve est la façon la plus rapide d’apprendre à lire l’usure.
 
@@ -131,15 +131,15 @@ In its Powermax preventive-maintenance material and consumable care guide, Hyper
 
 Arc-on life varies widely with thickness, cut length, number of pierces and air quality. Hypertherm gives, for air and oxygen plasma systems, a normal parts life of 1–2 hours of arc-on time and several hundred pierces — an order of magnitude, not a forecast for a given source.
 
-## Module 3 — Inspection routine
+## Module 3 — Torch checklist
 
-1. **Shut off power** and let the torch cool, per the manual.
-2. **Disassemble in order**: shield, nozzle, electrode, swirl ring. Lay parts on a clean rag.
-3. **Electrode**: measure pit depth (depth gauge or visual estimate). 1.6 mm or more: replace electrode **and** nozzle.
-4. **Nozzle**: look at the orifice against the light. Oval, nicked, rounded: replace.
-5. **Swirl ring**: look for cracks and blocked holes.
-6. **Torch**: O-rings clean and lightly lubricated per the manual; threads undamaged.
-7. **Reassemble** hand-tight, no tools unless stated, and log the date, arc hours and pierce count.
+- [ ] **Shut off power** and let the torch cool, per the manual.
+- [ ] **Disassemble in order**: shield, nozzle, electrode, swirl ring. Lay parts on a clean rag.
+- [ ] **Electrode**: measure pit depth (depth gauge or visual estimate). 1.6 mm or more: replace electrode **and** nozzle.
+- [ ] **Nozzle**: look at the orifice against the light. Oval, nicked, rounded: replace.
+- [ ] **Swirl ring**: look for cracks and blocked holes.
+- [ ] **Torch**: O-rings clean and lightly lubricated per the manual; threads undamaged.
+- [ ] **Reassemble** hand-tight, no tools unless stated, and log the date, arc hours and pierce count.
 
 > [!TIP] Keep the last electrode and nozzle removed in a labelled bag. Comparing a worn part with a new one is the fastest way to learn to read wear.
 

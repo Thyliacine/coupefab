@@ -7,15 +7,16 @@ kicker: Fondamentaux · plasma | Fundamentals · plasma
 level: debutant
 schema: HowTo
 tags: kerf, plasma, cut chart, hypertherm, quality, compensation
-related: lead-ins-pierce, plasma-troubleshooting, sheetcam, plasma-cutting
+related: cut-charts, lead-ins-pierce, plasma-troubleshooting, sheetcam, plasma-cutting, gcode
 prices: no
+status: brouillon
 fr_slug: kerf-qualite-coupe
 en_slug: kerf-and-cut-quality
 fr_title: Kerf et qualité de coupe : lire une charte, mesurer, compenser
 en_title: Kerf and cut quality: read a chart, measure, compensate
 fr_desc: Ce qu’est le kerf, comment lire une charte de coupe de fabricant sans mélanger les manuels, et comment mesurer puis compenser le kerf réel de votre table.
 en_desc: What kerf is, how to read a manufacturer cut chart without mixing manuals, and how to measure and compensate your table’s real kerf.
-reviewed: 2026-11-28
+reviewed: 2026-11-30
 ---
 === fr
 Le **kerf** est la largeur de matière enlevée par le jet (plasma, laser, jet d’eau) ou par l’outil. Si le parcours ne le compense pas, les contours extérieurs sortent trop petits et les trous trop grands — d’environ un kerf au diamètre. La qualité de coupe (scories, biseau, fini) dépend de la vitesse, de la hauteur, de l’usure des consommables et de l’état de la table. Ce guide montre comment lire une charte, un exemple de kerfs publiés, la mesure du kerf réel avec un coupon chiffré et la compensation.
@@ -33,7 +34,7 @@ Hypertherm, dans ses chartes et dans « How to use the cut charts », présente 
 | Production | Plus rapide, pas forcément le meilleur fini |
 | Kerf | Largeur de saignée de référence |
 
-La tension d’arc monte à mesure que les consommables s’usent ; certaines commandes ajustent la hauteur automatiquement (THC). Hypertherm précise aussi que les largeurs de kerf publiées sont **de référence**, mesurées aux réglages « best quality », et que l’installation et la composition de la matière changent le résultat réel.
+La tension d’arc monte à mesure que les consommables s’usent ; certaines commandes ajustent la hauteur automatiquement (contrôle de hauteur de torche, THC). Hypertherm précise aussi que les largeurs de kerf publiées sont **de référence**, mesurées aux réglages « best quality », et que l’installation et la composition de la matière changent le résultat réel. La lecture colonne par colonne est dans [[cut-charts]].
 
 > [!WARN] **Ne mélangez pas les manuels.** Deux documents officiels pour la même famille de source peuvent donner des kerfs différents, parce que la torche, le jeu de consommables ou la révision du manuel diffèrent. La bonne charte est celle de la source, de la torche et des consommables réellement installés.
 
@@ -83,6 +84,16 @@ Deux façons de compenser : le **FAO** décale le parcours d’un demi-kerf (le 
 | Même valeur après un changement de consommables ou d’ampérage | Dérive des cotes | Nouveau coupon à chaque changement |
 | Compensation dans le FAO **et** dans la commande | Pièces trop grandes, trous trop petits d’environ un kerf | Un seul endroit |
 
+## Liste de vérification
+
+- [ ] La charte ouverte est celle de **cette** source, **cette** torche et **ces** consommables — pas un autre manuel de la même famille.
+- [ ] Le coupon (carré et trou) est coupé **sans** compensation, aux réglages de la charte pour cette épaisseur.
+- [ ] Le kerf calculé sur le carré et celui calculé sur le trou concordent à peu près.
+- [ ] La compensation est saisie **soit** dans le FAO, **soit** dans la commande (G41/G42), jamais les deux.
+- [ ] La valeur est notée avec l’épaisseur, l’ampérage, les consommables et la date.
+
+Aucun chiffre de cette liste n’est nouveau : il reprend la charte du fabricant et la mesure sur coupon décrites plus haut.
+
 ## FAQ
 
 ### Le kerf change-t-il avec l’usure ?
@@ -120,7 +131,7 @@ Hypertherm, in its charts and in “How to use the cut charts,” presents the v
 | Production | Faster, not necessarily the best finish |
 | Kerf | Reference kerf width |
 
-Arc voltage rises as consumables wear; some controls adjust height automatically (THC). Hypertherm also states published kerf widths are **for reference**, taken at Best Quality settings, and that installation and material composition change the real result.
+Arc voltage rises as consumables wear; some controls adjust height automatically (torch height control, THC). Hypertherm also states published kerf widths are **for reference**, taken at Best Quality settings, and that installation and material composition change the real result. Column-by-column reading is in [[cut-charts]].
 
 > [!WARN] **Do not mix manuals.** Two official documents for the same source family can list different kerfs, because the torch, consumable set or manual revision differs. The right chart is the one for the power supply, torch and consumables actually installed.
 
@@ -169,6 +180,16 @@ Two ways to compensate: the **CAM** offsets the path by half a kerf (most common
 | Computing kerf from a coupon cut with compensation | You measure the residual error, not the kerf | Uncompensated coupon for the measurement |
 | Same value after changing consumables or amperage | Size drift | New coupon at each change |
 | Compensation in CAM **and** in the control | Parts too big, holes too small by about one kerf | One place only |
+
+## Checklist
+
+- [ ] The open chart is for **this** power supply, **this** torch and **these** consumables — not another manual from the same family.
+- [ ] The coupon (square and hole) is cut **without** compensation, at the chart settings for that thickness.
+- [ ] Kerf computed from the square and kerf computed from the hole roughly agree.
+- [ ] Compensation is entered **either** in CAM **or** in the control (G41/G42), never both.
+- [ ] The value is written down with thickness, amperage, consumables and the date.
+
+Nothing in this list is a new number: it restates the manufacturer chart and the coupon measurement described above.
 
 ## FAQ
 

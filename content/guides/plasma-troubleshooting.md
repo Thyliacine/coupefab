@@ -20,12 +20,12 @@ reviewed: 2026-11-28
 === fr
 La plupart des défauts de coupe plasma viennent de trois variables : **vitesse**, **hauteur** (tension d’arc) et **courant** — plus l’état des consommables. Hypertherm le dit clairement dans ses guides de qualité de coupe. Ce guide suit leur logique : identifier le symptôme, puis corriger une variable à la fois, par petits pas.
 
-## Module 1 — Avant tout : les quatre vérifications de base
+## Module 1 — Liste de vérification avant de couper
 
-1. **Sens de coupe** correct (profils en horaire, trous en antihoraire avec un anneau standard) — voir [[lead-ins-pierce]].
-2. **Bon procédé** pour la matière et l’épaisseur : ligne exacte de la charte, bons gaz, bons numéros de consommables.
-3. **Consommables en bon état** — voir [[consumables]].
-4. **Torche d’équerre** avec la tôle, tôle à plat et bien mise à la masse.
+- [ ] **Sens de coupe** correct (profils en horaire, trous en antihoraire avec un anneau de turbulence standard, le *swirl ring*) — voir [[lead-ins-pierce]].
+- [ ] **Bon procédé** pour la matière et l’épaisseur : ligne exacte de la charte, bons gaz, bons numéros de consommables.
+- [ ] **Consommables en bon état** — voir [[consumables]].
+- [ ] **Torche d’équerre** avec la tôle, tôle à plat et bien mise à la masse.
 
 ## Module 2 — Lire les scories
 
@@ -106,12 +106,12 @@ Oui : composition chimique, état de surface et planéité changent la fenêtre 
 === en
 Most plasma cut defects come from three variables: **speed**, **height** (arc voltage) and **current** — plus consumable condition. Hypertherm says so clearly in its cut-quality guides. This guide follows their logic: identify the symptom, then correct one variable at a time, in small steps.
 
-## Module 1 — First: the four basic checks
+## Module 1 — Checklist before cutting
 
-1. **Correct cut direction** (profiles clockwise, holes counter-clockwise with a standard swirl ring) — see [[lead-ins-pierce]].
-2. **Right process** for material and thickness: exact chart row, right gases, right consumable part numbers.
-3. **Consumables in good shape** — see [[consumables]].
-4. **Torch square** to the plate, plate flat and well grounded.
+- [ ] **Correct cut direction** (profiles clockwise, holes counter-clockwise with a standard swirl ring) — see [[lead-ins-pierce]].
+- [ ] **Right process** for material and thickness: exact chart row, right gases, right consumable part numbers.
+- [ ] **Consumables in good shape** — see [[consumables]].
+- [ ] **Torch square** to the plate, plate flat and well grounded.
 
 ## Module 2 — Reading dross
 

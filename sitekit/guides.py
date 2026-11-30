@@ -32,6 +32,7 @@ class Guide:
         self.tags = [x.strip() for x in meta.get("tags", "").split(",") if x.strip()]
         self.prices = meta.get("prices", "no").lower() in ("yes", "oui", "true", "1")
         self.reviewed = meta.get("reviewed", "2026-11-26")
+        self.draft = meta.get("status", "").strip().lower() in ("brouillon", "draft")
         self.body = {"fr": body_fr, "en": body_en}
         self.featured = meta.get("featured", "no") == "yes"
 
@@ -126,7 +127,7 @@ def by_id():
     return {g.id: g for g in registry()}
 
 
-def related(g, n=4):
+def related(g, n=6):
     idx = by_id()
     out = [idx[i] for i in g.related_ids if i in idx and i != g.id]
     for other in registry():
@@ -259,29 +260,37 @@ TAB_LABELS = {
     "securite": ("Sécurité", "Safety"), "verif": ("Liste de vérification", "Checklist"), "faq": ("FAQ et sources", "FAQ & sources"),
 }
 _TAB_RULES = [
-    ("faq", r"^(faq|sources|a-valider|for-michael)"),
+    ("faq", r"^(faq|sources|a-valider|for-michael|verifiez-vos-acquis|check-your-understanding|a-retenir|key-takeaways|ateliers-quebec|quebec-shops)"),
     ("codes", r"^(codes-d-erreur|error-codes|codes-erreur|alarmes|alarms|messages-d-erreur|error-messages)"),
     ("verif", r"^(liste-de-verification|checklist|controle-avant|pre-cycle|ordering-checklist|commissioning-checklist|.*-checklist$)"),
-    ("securite", r"^(securite|safety|sante-securite|health-and-safety|epi|ppe|cadenassage|lockout|risques|hazards)"),
+    # "safety-line" is a G-code block, not the safety tab. Match a safety section in either language.
+    ("securite", r"^(securite|sante-securite|health-and-safety|epi$|ppe$|cadenassage|lockout|risques|hazards)|(?:^|-)safety$|^safety-(?!line)"),
     ("depannage", r"^(erreurs-frequentes|common-mistakes|depannage|troubleshoot|symptome|symptom|diagnostic|quick-diagnosis|problemes|problems|demarche-de-depannage)"),
-    ("procedure", r"^(demarche|step-by-step|workflow|procedure|etapes|steps|routine|mise-en-service|commissioning|typical-workflow|le-deroule|the-full-run)"),
-    ("parametres", r"^(parametres|reglages|settings|parameters|fiche-rapide|quick-facts|tableaux?-de|charts?|plages|ranges)"),
 ]
+_MODULE_PREFIX = re.compile(r"^module-\d+-")
 
 
 def _classify(hid, hub):
+    bare = _MODULE_PREFIX.sub("", hid)
     for key, rx in _TAB_RULES:
-        if re.search(rx, hid):
+        if re.search(rx, bare):
             return key
+    if re.search(r"liste-de-verification|checklist", bare):
+        return "verif"
+    if re.search(r"demarche-de-depannage", bare):
+        return "depannage"
     return "apercu"
 
 
 def _apply_tabs(g, lang, body_html, overrides):
     """Group the guide's H2 sections into tabs. Returns (html, tabs list) or (body_html, [])."""
-    parts = re.split(r'(?=<section class="(?:sources|review-box|shops|ec-guide)">)|(?<!">)(?=<h2 id=")', body_html)
+    parts = re.split(
+        r'(?=<section class="(?:sources|review-box|shops|ec-guide|c-quiz|c-key)")|(?<!">)(?=<h2 id=")',
+        body_html,
+    )
     pre, secs = "", []
     for part in parts:
-        m = re.match(r'(?:<section class="[a-z-]+">)?<h2 id="([^"]+)"', part)
+        m = re.match(r'(?:<section\b[^>]*>)?<h2 id="([^"]+)"', part)
         if not m:
             if secs:
                 secs[-1][1] += part

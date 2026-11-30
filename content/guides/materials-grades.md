@@ -7,7 +7,7 @@ kicker: Fondamentaux · matériaux | Fundamentals · materials
 level: debutant
 schema: Article
 tags: materials, grades, a36, 44w, 1018, 4140, 304, 316, 5052, 6061, c110, c360, c932, stainless, aluminum, steel
-related: feeds-speeds, plasma-cutting, bend-allowance, nesting
+related: mild-steel, aluminum, stainless-steel, sheet-gauges, feeds-speeds, plasma-cutting
 prices: yes
 fr_slug: nuances-metaux
 en_slug: metal-grades
