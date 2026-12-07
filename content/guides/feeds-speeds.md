@@ -7,9 +7,10 @@ kicker: Fondamentaux · usinage | Fundamentals · machining
 level: intermediaire
 schema: HowTo
 tags: feeds, speeds, rpm, chip load, sfm, chip thinning, mill, router, lathe, aluminum, steel, stainless
-related: cnc-mill, cnc-router, milling-troubleshooting, materials-grades
+related: cutting-tools, tool-life, milling-troubleshooting, materials-grades, drilling-reaming, cnc-mill
 prices: yes
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 fr_slug: avances-vitesses
 en_slug: feeds-and-speeds
 fr_title: Avances et vitesses : les formules, la méthode, et d’où viennent les chiffres
@@ -112,6 +113,15 @@ Sur un routeur, la broche tourne vite et la machine est moins rigide : on raison
 - Appliquer une Vc d’outil carbure à un outil HSS (ou l’inverse).
 - Copier les paramètres d’une machine rigide sur une petite fraiseuse sans réduire l’engagement.
 
+## Liste de vérification
+
+- [ ] Fiche du fabricant de **cet** outil, pour le groupe ISO de la matière, pas un chiffre copié d’une autre job
+- [ ] n calculé, puis plafonné au maximum de la broche ; si plafonné, Vc réelle recalculée et fz conservé
+- [ ] vf = n × z × fz, corrigé pour l’amincissement quand ae < D/2
+- [ ] Puissance, couple et rigidité vérifiés ; sur une petite machine, réduire l’engagement (ap, ae) avant de baisser fz à l’aveugle
+- [ ] Premier passage avec la correction d’avance réduite, main près de l’arrêt d’avance, portes fermées
+- [ ] Ce qui marche noté dans la bibliothèque d’outils, avec la machine et le montage
+
 ## FAQ
 
 ### Où trouver des données fiables gratuitement ?
@@ -121,7 +131,7 @@ Les catalogues et calculateurs des fabricants d’outils (Sandvik Coromant, Kenn
 Sur une machine légère ou un montage en porte-à-faux, partez du bas de la plage et montez. Sur une machine rigide avec un montage court, le milieu de la plage est un bon départ. Dans les deux cas, c’est la coupe qui tranche.
 
 ### Et pour le plasma ou le laser ?
-Ce ne sont pas des « avances et vitesses » d’outil coupant : la vitesse de coupe vient de la charte du fabricant de la source. Voir [Kerf et qualité de coupe](/guides/kerf-qualite-coupe/).
+Ce ne sont pas des « avances et vitesses » d’outil coupant : la vitesse de coupe vient de la charte du fabricant de la source. Voir [[kerf]].
 
 ## À valider en atelier (Michaël)
 
@@ -230,6 +240,15 @@ On a router the spindle is fast and the machine less rigid: think mainly in **ch
 - Applying a carbide Vc to an HSS tool (or vice versa).
 - Copying parameters from a rigid machine onto a small mill without reducing engagement.
 
+## Checklist
+
+- [ ] Data sheet for **this** tool, for the material’s ISO group, not a number copied from another job
+- [ ] n calculated, then capped at spindle max; if capped, real Vc recomputed and fz kept
+- [ ] vf = n × z × fz, corrected for chip thinning when ae < D/2
+- [ ] Power, torque and rigidity checked; on a small machine, reduce engagement (ap, ae) before dropping fz blindly
+- [ ] First pass with feed override down, a hand near feed hold, doors closed
+- [ ] What works saved in the tool library, with the machine and the setup
+
 ## FAQ
 
 ### Where can I find reliable data for free?
@@ -239,7 +258,7 @@ Tool makers’ catalogues and calculators (Sandvik Coromant, Kennametal, Harvey 
 On a light machine or a long-stick-out setup, start at the bottom of the range and work up. On a rigid machine with a short setup, the middle of the range is a good start. Either way, the cut has the final say.
 
 ### What about plasma or laser?
-Those are not cutting-tool feeds and speeds: cut speed comes from the power source maker’s chart. See [Kerf and cut quality](/en/guides/kerf-and-cut-quality/).
+Those are not cutting-tool feeds and speeds: cut speed comes from the power source maker’s chart. See [[kerf]].
 
 ## For Michaël to review
 

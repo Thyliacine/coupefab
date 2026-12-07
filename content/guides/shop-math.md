@@ -8,7 +8,8 @@ level: debutant
 schema: Article
 tags: maths d’atelier, conversions, trigonométrie, cercle de perçage, chanfrein, barre sinus, conicité, shop math
 related: feeds-speeds, reading-drawings-gdt, drilling-reaming, efficient-machinist
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 published: 2026-11-28
 fr_slug: maths-atelier-trigonometrie
 en_slug: shop-math-trigonometry
@@ -119,6 +120,15 @@ Les détails sont dans [[feeds-speeds]], mais deux raccourcis valent la peine d�
 - Oublier que l’angle d’une fraisure est l’angle **inclus** : on divise par deux pour la tangente.
 - Arrondir trop tôt : gardez quatre décimales jusqu’au résultat final, puis arrondissez à la résolution de la machine.
 - Confondre la conicité sur le diamètre et sur le rayon.
+
+## Liste de vérification
+
+- [ ] Calculatrice en degrés (DEG), pas en radians
+- [ ] Une seule unité dans le calcul, et `G20` ou `G21` vérifié avant le cycle
+- [ ] Cercle de perçage : le **rayon** dans X = R cos θ et Y = R sin θ, pas le diamètre
+- [ ] Distance entre deux trous voisins revérifiée : 2 × R × sin(180° / n)
+- [ ] Barre sinus : H = L × sin θ, L mesuré entre les centres des rouleaux
+- [ ] Conicité : demi-angle = arctan( (D − d) / (2 × L) ), pas l’angle plein
 
 ## FAQ
 
@@ -242,6 +252,15 @@ Details are in [[feeds-speeds]], but two shortcuts are worth memorising:
 - Forgetting that a countersink angle is the **included** angle: halve it for the tangent.
 - Rounding too early: keep four decimals to the final result, then round to the machine’s resolution.
 - Mixing up taper on the diameter and taper on the radius.
+
+## Checklist
+
+- [ ] Calculator in degrees (DEG), not radians
+- [ ] One unit system in the calculation, and `G20` or `G21` checked before the cycle
+- [ ] Bolt circle: the **radius** in X = R cos θ and Y = R sin θ, not the diameter
+- [ ] Distance between neighbouring holes rechecked: 2 × R × sin(180° / n)
+- [ ] Sine bar: H = L × sin θ, L measured between roller centres
+- [ ] Taper: half-angle = arctan( (D − d) / (2 × L) ), not the full angle
 
 ## FAQ
 

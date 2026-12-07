@@ -14,7 +14,8 @@ fr_title: Post-processeurs : choisir, tester et modifier sans casser la machine
 en_title: Post processors: choose, test and edit without crashing the machine
 fr_desc: Ce que fait un post-processeur, où trouver le bon pour votre commande (Fusion, Mastercam, SheetCam…), comment le valider à blanc et quelles modifications sont sûres.
 en_desc: What a post processor does, where to find the right one for your control (Fusion, Mastercam, SheetCam…), how to dry-run it and which edits are safe.
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 ---
 === fr
 La FAO calcule des trajectoires dans un format neutre. Le **post-processeur** (ou « post ») les traduit dans le dialecte exact de **votre** commande : en-tête, unités, format des arcs, changements d’outil, codes de torche ou de broche, fin de programme. Un bon parcours avec un mauvais post donne un mauvais programme. Ce guide explique ce que décide le post, où trouver le bon, comment lire un arc pour diagnostiquer un post, et comment valider et modifier un post sans risque.
@@ -85,6 +86,15 @@ Autodesk documente que Fusion pour usage personnel retire les **rapides** (les m
 | Modifier un post sans garder l’original | Impossible de revenir en arrière | Copie versionnée, modification notée |
 | Corriger les arcs à la main dans chaque programme | Erreur répétée à chaque post | Corriger le post |
 | FAO mis à jour sans revalider le post | Incompatibilité | Programme de test après chaque mise à jour |
+
+## Liste de vérification
+
+- [ ] Post de la commande exacte, pas un « Fanuc générique » sur une autre commande
+- [ ] Programme de test court : carré, cercle, trou, et un changement d’outil si la machine en a un
+- [ ] En-tête relu : unités, G90, format des arcs, bon décalage, codes broche ou torche
+- [ ] Simulation, puis essai à blanc (Z remonté, ou dry run sans arc en plasma)
+- [ ] Première vraie coupe à avance réduite, main sur l’arrêt d’urgence
+- [ ] Post validé archivé avec sa date et la version du FAO
 
 ## FAQ
 
@@ -180,6 +190,15 @@ Autodesk documents that Fusion for personal use removes **rapids** (linking move
 | Editing a post without keeping the original | No way back | Versioned copy, change noted |
 | Hand-fixing arcs in every program | Same error at every post | Fix the post |
 | CAM updated without revalidating the post | Incompatibility | Test program after every update |
+
+## Checklist
+
+- [ ] Post for the exact control, not a “generic Fanuc” on a different control
+- [ ] Short test program: square, circle, hole, and a tool change if the machine has one
+- [ ] Header reread: units, G90, arc format, correct offset, spindle or torch codes
+- [ ] Simulation, then a dry run (Z raised, or plasma dry run with no arc)
+- [ ] First real cut at reduced feed, hand on the e-stop
+- [ ] Validated post archived with its date and the CAM version
 
 ## FAQ
 

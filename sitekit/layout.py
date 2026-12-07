@@ -1,5 +1,6 @@
 """Shared page shell: head, mega-nav header, footer. Signature matches build.py's layout()."""
 import json
+import re
 
 from .taxonomy import T, PATHS, HUBS, HUB_ORDER, hub_path
 from . import donate
@@ -12,6 +13,50 @@ ASSET_V = "20261127app1"  # bump to bust CSS/JS caches
 
 def esc(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def fit_title(title: str, limit: int = 60) -> str:
+    """Document title for the <title> tag.
+
+    The visible H1 stays the full headline. When the tag would be longer than
+    `limit` only because of a trailing brand, drop the brand: it is already in
+    og:site_name and the header. Topical titles that are themselves long are
+    left whole so we do not cut a grade or a model number in half.
+    """
+    title = re.sub(r"\s+", " ", title).strip()
+    if len(title) <= limit:
+        return title
+    for suffix in (" — CoupeFab", " - CoupeFab"):
+        if title.endswith(suffix):
+            base = title[: -len(suffix)].strip()
+            if len(base) >= 25:
+                return base
+    return title
+
+
+def fit_description(desc: str, limit: int = 158) -> str:
+    """Meta description clipped on a sentence or clause boundary.
+
+    The on-page lede keeps the full text. Snippets past ~160 characters are
+    cut by Google mid-phrase; a finished clause is a stronger snippet.
+    """
+    desc = re.sub(r"\s+", " ", desc).strip()
+    if len(desc) <= limit:
+        return desc
+    window = desc[: limit + 1]
+    for i in range(len(window) - 1, 99, -1):
+        if window[i] in ".!?…" and (i + 1 == len(window) or window[i + 1].isspace()):
+            return window[: i + 1].strip()
+    for sep in (", ", " ; ", " — ", " – "):
+        i = window.rfind(sep)
+        if i >= 110:
+            out = window[:i].rstrip(" ,;:—–")
+            return out if out.endswith((".", "!", "?")) else out + "."
+    i = window.rfind(" ")
+    if i >= 110:
+        out = window[:i].rstrip(" ,;:—–")
+        return out if out.endswith((".", "!", "?")) else out + "."
+    return desc[:limit].rstrip(" ,;:—–") + "."
 
 
 def _icon(name):
@@ -109,6 +154,8 @@ def mega_nav(lang: str, path: str) -> str:
 def layout(*, lang, title, description, path, alt, body, draft=False, article=False, crumbs="", noindex=False, **_):
     fr = lang == "fr"
     t, p = T[lang], PATHS[lang]
+    title = fit_title(title)
+    description = fit_description(description)
     in_lang = "fr-CA" if fr else "en-CA"
     alt_lang = "en-CA" if fr else "fr-CA"
     canonical = SITE + path

@@ -15,7 +15,8 @@ fr_title: Consommables plasma : inspection, remplacement et achat au Canada
 en_title: Plasma consumables: inspection, replacement and buying in Canada
 fr_desc: Électrode, buse, anneau de turbulence, bouclier ou cartouche : quand remplacer selon Hypertherm, comment inspecter, et où acheter au Canada — sans prix inventés ni liens d’affiliation.
 en_desc: Electrode, nozzle, swirl ring, shield or cartridge: when to replace per Hypertherm, how to inspect, and where to buy in Canada — no invented prices, no affiliate links.
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 ---
 === fr
 Les consommables (électrode, buse, anneau de turbulence, bouclier, ou cartouche complète sur les systèmes SYNC) comptent autant pour la qualité de coupe que la source elle-même. Une électrode usée, c’est du biseau, des scories, des arcs perdus et, au pire, une torche endommagée. Ce guide décrit les pièces, les critères de remplacement d’Hypertherm, une routine d’inspection, un exemple de planification et des pistes d’achat au Canada.
@@ -86,6 +87,16 @@ Au Québec, les fournisseurs de gaz, les quincailleries de soudage et les fabric
 | Attendre que la coupe se dégrade | Pièces à reprendre, risque pour la torche | Inspection quotidienne, changement planifié |
 | Air humide ou huileux | Usure prématurée de toutes les pièces | Sécheur, purges et filtres vérifiés |
 | Numéro de pièce d’une autre famille ou d’un autre mode | Arc instable, torche abîmée | Numéro de pièce du manuel de la torche |
+
+## Liste de vérification avant de couper
+
+- [ ] Alimentation coupée et torche refroidie avant de l’ouvrir, selon le manuel
+- [ ] Électrode : cratère sous 1,6 mm (1/16 po), sinon changer électrode **et** buse ensemble (critère Hypertherm)
+- [ ] Buse : orifice encore rond, sans entaille ni arête arrondie
+- [ ] Anneau de turbulence : pas de fissure, trous de gaz ouverts
+- [ ] Bouclier sans projections collées ni déformation
+- [ ] Air sec, filtré, sans huile, à la pression du manuel
+- [ ] Numéros de pièce de la famille de torche installée (Duramax, FineCut, cartouche SYNC…)
 
 ## FAQ
 
@@ -177,6 +188,16 @@ In Quebec, gas suppliers, welding retailers and table builders also sell consuma
 | Waiting for the cut to degrade | Parts to rework, risk to the torch | Daily inspection, planned change |
 | Wet or oily air | Early wear on every part | Dryer, drains and filters checked |
 | Part number from another family or mode | Unstable arc, damaged torch | The torch manual’s part number |
+
+## Pre-cut checklist
+
+- [ ] Power off and torch cool before opening it, per the manual
+- [ ] Electrode pit under 1.6 mm (1/16 in); otherwise replace electrode **and** nozzle together (Hypertherm’s criterion)
+- [ ] Nozzle orifice still round, not nicked, edges not rounded
+- [ ] Swirl ring: no crack, gas holes open
+- [ ] Shield free of stuck spatter and distortion
+- [ ] Air dry, filtered, oil-free, at the manual’s pressure
+- [ ] Part numbers for the torch family actually installed (Duramax, FineCut, SYNC cartridge…)
 
 ## FAQ
 

@@ -5,9 +5,9 @@ order: 1
 nav: Plasma CNC | CNC plasma
 kicker: Procédé · découpe thermique | Process · thermal cutting
 level: debutant
-schema: Article
+schema: HowTo
 tags: plasma, cnc, thc, air plasma, high definition, hypertherm, table, water table, downdraft
-related: kerf, lead-ins-pierce, sheetcam, plasma-troubleshooting
+related: kerf, plasma-troubleshooting, lead-ins-pierce, consumables, thc-hunting, sheetcam
 prices: yes
 fr_slug: decoupe-plasma-cnc
 en_slug: cnc-plasma-cutting
@@ -15,7 +15,8 @@ fr_title: Découpe plasma CNC : comment ça marche et comment bien démarrer
 en_title: CNC plasma cutting: how it works and how to start right
 fr_desc: Principe de l’arc plasma, plasma à l’air ou haute définition, contrôle de hauteur (THC), table à eau ou aspirante, chaîne logicielle et réglages : la vue d’ensemble pour choisir et réussir ses premières coupes.
 en_desc: How the plasma arc works, air versus high-definition plasma, torch height control (THC), water or downdraft table, software chain and settings: the overview to choose well and nail your first cuts.
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 ---
 === fr
 La découpe plasma fait fondre le métal avec un arc électrique concentré dans un gaz ionisé, et le jet chasse le métal fondu. Elle coupe tous les métaux conducteurs (acier, inox, aluminium) vite, pour un coût de machine bien plus bas qu’un laser. Ses points faibles : une saignée plus large et un léger biseau. Une table plasma, c’est une chaîne de maillons ; quand une coupe est mauvaise, on remonte la chaîne au lieu de tourner les boutons au hasard. Ce guide donne la vue d’ensemble et la méthode pour réussir les premières coupes.
@@ -113,6 +114,19 @@ Le piège : la tension **monte aussi quand la machine ralentit**, dans les coins
 - Incendie : pas de matières inflammables à portée des étincelles, extincteur près de la table.
 
 Voir [[safety]].
+
+## Dépannage rapide
+
+Une mauvaise coupe se corrige une variable à la fois. Les signes du module 5, avec le détail dans [[plasma-troubleshooting]] :
+
+| Ce que vous voyez | Piste |
+|---|---|
+| Scories en bas, « boulettes », saignée large | Vitesse trop lente |
+| Arc qui traîne vers l’arrière, scories dures, biseau | Vitesse trop rapide |
+| Hauteur qui varie, torche qui plonge dans un coin | Contrôle de hauteur : [[thc-hunting]] |
+| Buse ovalisée, pertes d’arc, usure très rapide | Consommables et air : [[consumables]] |
+
+Sens de coupe, ligne de charte et consommables d’abord ; ensuite seulement la vitesse, la hauteur, puis le courant.
 
 ## Liste de vérification
 
@@ -247,6 +261,19 @@ The trap: voltage **also rises when the machine slows**, in corners and small ho
 - Fire: nothing flammable within reach of sparks, extinguisher by the table.
 
 See [[safety]].
+
+## Quick troubleshooting
+
+A bad cut is fixed one variable at a time. The signs from module 5, with the detail in [[plasma-troubleshooting]]:
+
+| What you see | Where to look |
+|---|---|
+| Dross on the bottom, “balls”, wide kerf | Speed too slow |
+| Arc lagging back, hard dross, bevel | Speed too fast |
+| Height wandering, torch diving in a corner | Height control: [[thc-hunting]] |
+| Oval nozzle, lost arcs, very fast wear | Consumables and air: [[consumables]] |
+
+Cut direction, the chart row and the consumables first; only then speed, height, then current.
 
 ## Checklist
 

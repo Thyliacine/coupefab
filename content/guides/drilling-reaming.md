@@ -8,7 +8,8 @@ level: debutant
 schema: HowTo
 tags: perçage, foret, pointage, alésoir, foret de taraudage, G81, G83, débourrage, drilling, reaming, tap drill
 related: canned-cycles, threading, shop-math, feeds-speeds
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 published: 2026-11-28
 fr_slug: percage-alesoir-foret-taraudage
 en_slug: drilling-reaming-tap-drills
@@ -106,6 +107,15 @@ Un foret ne fait pas un trou précis : il coupe généralement un peu plus grand
 - Percer « à la cote » un trou tolérancé au lieu de l’aléser.
 - Prendre la table de forets de taraudage d’un taraud à coupe pour un taraud à refouler.
 - Laisser trop peu de matière à l’alésoir.
+
+## Liste de vérification
+
+- [ ] Trou pointé (angle adapté au foret) avant de percer, surtout sur une face inclinée ou brute
+- [ ] Profondeur au plein diamètre + longueur de pointe, et une marge de sortie sur un trou débouchant
+- [ ] Cycle selon les copeaux et la fiche du foret : G81 peu profond, G82 fond à nettoyer, G73 longs copeaux, G83 trou profond
+- [ ] Vc et avance **par tour** prises sur la fiche du foret, pas copiées d’une fraise
+- [ ] Foret de taraudage : nominal − pas pour un métrique à coupe, ou la table du fabricant ; taraud à refouler = foret plus gros
+- [ ] Alésage : surépaisseur demandée par l’alésoir, sortie à l’avance (pas en rapide), jamais en marche arrière dans le trou
 
 ## FAQ
 
@@ -219,6 +229,15 @@ A drill doesn’t make a precise hole: it usually cuts slightly oversize and can
 - Drilling a toleranced hole “to size” instead of reaming it.
 - Using a cutting-tap drill chart for a form tap.
 - Leaving too little stock for the reamer.
+
+## Checklist
+
+- [ ] Hole spotted (angle suited to the drill) before drilling, especially on an angled or rough face
+- [ ] Full-diameter depth plus point length, and a breakthrough allowance on a through hole
+- [ ] Cycle matched to the chips and the drill’s data sheet: G81 shallow, G82 to clean a bottom, G73 stringy chips, G83 deep
+- [ ] Vc and feed **per revolution** from the drill’s data sheet, not copied from an end mill
+- [ ] Tap drill: nominal minus pitch for a metric cutting tap, or the maker’s chart; a forming tap needs a larger drill
+- [ ] Reaming: stock allowance the reamer asks for, retract at feed (not rapid), never run the reamer backwards in the hole
 
 ## FAQ
 

@@ -5,7 +5,7 @@ order: 40
 nav: Grades de métaux | Metal grades
 kicker: Fondamentaux · matériaux | Fundamentals · materials
 level: debutant
-schema: Article
+schema: HowTo
 tags: materials, grades, a36, 44w, 1018, 4140, 304, 316, 5052, 6061, c110, c360, c932, stainless, aluminum, steel
 related: feeds-speeds, plasma-cutting, bend-allowance, nesting
 prices: yes
@@ -15,7 +15,8 @@ fr_title: Grades et alliages de métaux en atelier : acier, inox, aluminium, cui
 en_title: Metal grades in the shop: steel, stainless, aluminum, copper, brass, bronze
 fr_desc: A36, 44W, 1018, 4140, A500, 304, 316, 17-4PH, 5052, 6061, C110, C360, C932 : à quoi sert chaque grade, comment il se coupe, se plie, se soude et s’usine, avec lien vers les prix publiés.
 en_desc: A36, 44W, 1018, 4140, A500, 304, 316, 17-4PH, 5052, 6061, C110, C360, C932: what each grade is for, how it cuts, bends, welds and machines, linked to published prices.
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 ---
 === fr
 Ce guide suit le catalogue d’un atelier québécois réel (celui que suit le [comparateur de prix](/prix/) du site) : aciers au carbone et alliés, aciers de construction, inox, aluminium et alliages cuivreux. Les propriétés mécaniques exactes viennent des normes (ASTM, CSA, AA) et des certificats d’usine (*mill certs*) ; ici, il est question d’usage et de comportement en atelier, avec un exemple de lecture de grade CSA.
@@ -101,6 +102,15 @@ Au plasma, l’inox se coupe idéalement avec les gaz et consommables prévus pa
 | Plier du 6061-T6 à petit rayon | Fissure sur l’extérieur du pli | 5052-H32 pour les pièces pliées, ou rayon plus grand |
 | Souder du 303 ou du 12L14 | Soudure fragile ou fissurée | 304L, ou acier soudable |
 | Chute sans grade marqué | Mauvais métal dans une pièce | Marquer le grade sur chaque chute |
+
+## Liste de vérification
+
+- [ ] Fonction de la pièce notée (charge, corrosion, température, conductivité) avant le grade
+- [ ] Procédé compatible : 5052 plutôt que 6061-T6 pour plier, 304L plutôt que 303 pour souder, 12L14 ou C360 pour usiner
+- [ ] Prix comparés dans le comparateur pour la forme réelle (tôle, plaque, barre, tube)
+- [ ] Certificat d’usine demandé si la pièce est structurale ou réglementée
+- [ ] Aucune substitution vers une limite élastique plus basse sans accord écrit
+- [ ] Grade marqué sur chaque chute avant qu’elle retourne au râtelier
 
 ## FAQ
 
@@ -205,6 +215,15 @@ On plasma, stainless is best cut with the gases and consumables the power source
 | Bending 6061-T6 at a tight radius | Crack on the outside of the bend | 5052-H32 for bent parts, or a larger radius |
 | Welding 303 or 12L14 | Brittle or cracked weld | 304L, or a weldable steel |
 | Offcut with no grade marked | Wrong metal in a part | Mark the grade on every offcut |
+
+## Checklist
+
+- [ ] What the part has to do (load, corrosion, temperature, conductivity) written down before the grade
+- [ ] Process compatible: 5052 rather than 6061-T6 to bend, 304L rather than 303 to weld, 12L14 or C360 to machine
+- [ ] Prices compared in the comparison tool for the real shape (sheet, plate, bar, tube)
+- [ ] Mill certificate requested if the part is structural or regulated
+- [ ] No substitution to a lower yield strength without written approval
+- [ ] Grade marked on every offcut before it goes back on the rack
 
 ## FAQ
 

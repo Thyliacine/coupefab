@@ -1550,17 +1550,26 @@ def path_to_file(path: str) -> Path:
 
 
 def write_sitemap():
+    # French-first: x-default is the French URL of *this* page, matching the
+    # hreflang in the HTML. Pointing every URL at the homepage sent unmatched
+    # languages to / instead of the page they asked for.
+    reviewed = {}
+    for g in sitekit.guides.registry():
+        reviewed[g.url("fr")] = g.reviewed
+        reviewed[g.url("en")] = g.reviewed
     urls = []
     for path, alt, lang, *_rest in PAGES:
         if path in HIDDEN:
             continue
+        fr_path = path if lang == "fr" else alt
+        lastmod = reviewed.get(path, DATE_ISO)
         urls.append(
             f"""  <url>
     <loc>{SITE}{path}</loc>
-    <lastmod>{DATE_ISO}</lastmod>
+    <lastmod>{lastmod}</lastmod>
     <xhtml:link rel="alternate" hreflang="{'fr-CA' if lang == 'fr' else 'en-CA'}" href="{SITE}{path}"/>
     <xhtml:link rel="alternate" hreflang="{'en-CA' if lang == 'fr' else 'fr-CA'}" href="{SITE}{alt}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{fr_path}"/>
   </url>"""
         )
     xml = (

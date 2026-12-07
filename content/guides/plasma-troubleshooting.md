@@ -15,7 +15,8 @@ en_title: Plasma troubleshooting: dross, bevel, top spatter, arc loss
 fr_desc: Identifier le type de scories (basse vitesse, haute vitesse, projections), lire l’angle de coupe, corriger hauteur, vitesse et courant par petits pas, et régler les pertes d’arc et l’usure rapide — d’après les guides Hypertherm.
 en_desc: Identify the dross type (low speed, high speed, top spatter), read the cut angle, correct height, speed and current in small steps, and fix arc loss and fast wear — based on Hypertherm’s guides.
 codes: pmx-sync, pmx, xpr, esab, lincoln
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 ---
 === fr
 La plupart des défauts de coupe plasma viennent de trois variables : **vitesse**, **hauteur** (tension d’arc) et **courant** — plus l’état des consommables. Hypertherm le dit clairement dans ses guides de qualité de coupe. Ce guide suit leur logique : identifier le symptôme, puis corriger une variable à la fois, par petits pas.
@@ -82,6 +83,14 @@ Hypertherm rappelle que la tension d’arc doit être réajustée à mesure que 
 4. Si sans effet, corriger la hauteur, puis le courant.
 5. Si toujours sans effet, remplacer électrode et buse, vérifier l’air.
 6. Noter la combinaison qui marche dans la bibliothèque d’outils du FAO.
+
+## Liste de vérification
+
+- [ ] Sens de coupe, ligne de charte, consommables et torche d’équerre vérifiés avant de toucher à la vitesse
+- [ ] Type de scories ou angle lu sur une coupe d’essai droite, pas au milieu d’une pièce
+- [ ] Une seule variable à la fois, par petits pas : d’abord la vitesse, puis la hauteur, puis le courant
+- [ ] Si rien ne change : électrode et buse neuves, air sec et filtré
+- [ ] Combinaison qui marche notée dans la bibliothèque d’outils du FAO, avec l’épaisseur et l’ampérage
 
 ## FAQ
 
@@ -168,6 +177,14 @@ Hypertherm notes that arc voltage must be readjusted as consumables wear to keep
 4. If no effect, correct height, then current.
 5. Still no effect: replace electrode and nozzle, check the air.
 6. Save the working combination in the CAM tool library.
+
+## Checklist
+
+- [ ] Cut direction, chart row, consumables and square torch checked before touching speed
+- [ ] Dross type or angle read on a straight test cut, not in the middle of a part
+- [ ] One variable at a time, in small steps: speed first, then height, then current
+- [ ] If nothing changes: new electrode and nozzle, dry filtered air
+- [ ] Combination that works saved in the CAM tool library, with thickness and amperage
 
 ## FAQ
 

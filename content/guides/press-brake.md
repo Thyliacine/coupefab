@@ -11,14 +11,15 @@ related: bend-allowance, solidworks-sheet-metal, tolerances, materials-grades
 prices: yes
 fr_slug: presse-plieuse
 en_slug: press-brake-bending
-fr_title: Presse plieuse : choisir le V, calculer le tonnage, prévoir le rayon
-en_title: Press brake: choose the V-die, compute tonnage, predict the radius
-fr_desc: Pliage en l’air, règle des 8 fois l’épaisseur, règle des 20 % pour le rayon intérieur, formule de tonnage par pied, retour élastique et séquence de pliage — avec les formules de Steve Benson (The Fabricator).
-en_desc: Air bending, the 8× thickness rule, the 20 percent rule for inside radius, tonnage per foot formula, springback and bend sequence — with Steve Benson’s formulas (The Fabricator).
-reviewed: 2026-11-28
+fr_title: Presse plieuse : abaque de pliage, tonnage et choix du V
+en_title: Press brake: bend chart, tonnage and choosing the V
+fr_desc: Abaque de pliage et tonnage de presse plieuse : règle des 8 fois l’épaisseur, rayon intérieur, tonnes par pied et retour élastique, d’après Steve Benson (The Fabricator).
+en_desc: Press-brake bend chart and tonnage: the 8× thickness rule, inside radius, tons per foot and springback, from Steve Benson (The Fabricator).
+reviewed: 2026-12-07
+status: brouillon
 ---
 === fr
-La presse plieuse forme la tôle entre un poinçon et une matrice en V. En **pliage en l’air** (le plus courant), l’angle dépend de la profondeur de pénétration du poinçon et le rayon intérieur dépend surtout de l’**ouverture du V**. Bien choisir le V, c’est donc choisir le rayon, le tonnage et la stabilité de l’angle. Ce guide couvre les règles de Benson, deux exemples chiffrés, le retour élastique, la sécurité et les erreurs courantes.
+La presse plieuse forme la tôle entre un poinçon et une matrice en V. En **pliage en l’air** (le plus courant), l’angle dépend de la profondeur de pénétration du poinçon et le rayon intérieur dépend surtout de l’**ouverture du V**. Bien choisir le V, c’est donc choisir le rayon, le tonnage et la stabilité de l’angle. Ce guide couvre les règles de Benson, deux exemples chiffrés, le retour élastique, la sécurité et les erreurs courantes. En atelier au Québec, le tableau qui relie l’épaisseur, l’ouverture du V, le rayon et le tonnage s’appelle souvent un **abaque de pliage**. Ce guide n’en publie pas un universel : les règles ci-dessous servent à calculer la ligne qui correspond à votre outillage.
 
 ## Module 1 — Trois règles et une formule
 
@@ -106,7 +107,7 @@ En l’air : un jeu d’outils pour plusieurs angles, peu de tonnage, angle sens
 - [KD Machinery — Press brakes buying guide (formule 575 × T² ÷ V)](https://www.kdmachinery.com/buying-guide/fabrication-buying-guide/press-brakes/), consulté le 28 novembre 2026.
 - [CNESST — Règlement sur la santé et la sécurité du travail (RSST)](https://www.legisquebec.gouv.qc.ca/fr/document/rc/S-2.1,%20r.%2013), consulté le 28 novembre 2026.
 === en
-A press brake forms sheet between a punch and a V-die. In **air bending** (the most common), the angle depends on punch penetration depth and the inside radius depends mostly on the **V opening**. Choosing the V means choosing the radius, the tonnage and angle stability. This guide covers Benson’s rules, two worked examples, springback, safety and common mistakes.
+A press brake forms sheet between a punch and a V-die. In **air bending** (the most common), the angle depends on punch penetration depth and the inside radius depends mostly on the **V opening**. Choosing the V means choosing the radius, the tonnage and angle stability. This guide covers Benson’s rules, two worked examples, springback, safety and common mistakes. On the shop floor, the table that ties thickness, V opening, radius and tonnage together is usually called a **bend chart**. This guide does not publish a universal one: the rules below are how you calculate the row that matches your tooling.
 
 ## Module 1 — Three rules and a formula
 
