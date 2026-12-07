@@ -15,7 +15,8 @@ fr_title: Kerf et qualité de coupe : lire une charte, mesurer, compenser
 en_title: Kerf and cut quality: read a chart, measure, compensate
 fr_desc: Ce qu’est le kerf, comment lire une charte de coupe de fabricant sans mélanger les manuels, et comment mesurer puis compenser le kerf réel de votre table.
 en_desc: What kerf is, how to read a manufacturer cut chart without mixing manuals, and how to measure and compensate your table’s real kerf.
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 ---
 === fr
 Le **kerf** est la largeur de matière enlevée par le jet (plasma, laser, jet d’eau) ou par l’outil. Si le parcours ne le compense pas, les contours extérieurs sortent trop petits et les trous trop grands — d’environ un kerf au diamètre. La qualité de coupe (scories, biseau, fini) dépend de la vitesse, de la hauteur, de l’usure des consommables et de l’état de la table. Ce guide montre comment lire une charte, un exemple de kerfs publiés, la mesure du kerf réel avec un coupon chiffré et la compensation.
@@ -82,6 +83,14 @@ Deux façons de compenser : le **FAO** décale le parcours d’un demi-kerf (le 
 | Calculer le kerf sur un coupon coupé avec compensation | On mesure l’erreur résiduelle, pas le kerf | Coupon sans compensation pour la mesure |
 | Même valeur après un changement de consommables ou d’ampérage | Dérive des cotes | Nouveau coupon à chaque changement |
 | Compensation dans le FAO **et** dans la commande | Pièces trop grandes, trous trop petits d’environ un kerf | Un seul endroit |
+
+## Liste de vérification
+
+- [ ] Charte de **cette** torche et de **ces** consommables, pas un kerf « standard » trouvé en ligne
+- [ ] Coupon (carré et trou) coupé **sans** compensation, parcours sur la ligne
+- [ ] Carré et trou mesurés sur la face supérieure ; les deux calculs de kerf concordent
+- [ ] Compensation dans le FAO **ou** dans la commande (G41/G42), jamais les deux
+- [ ] Nouveau coupon après un changement de consommables, d’ampérage, d’air ou de grade
 
 ## FAQ
 
@@ -169,6 +178,14 @@ Two ways to compensate: the **CAM** offsets the path by half a kerf (most common
 | Computing kerf from a coupon cut with compensation | You measure the residual error, not the kerf | Uncompensated coupon for the measurement |
 | Same value after changing consumables or amperage | Size drift | New coupon at each change |
 | Compensation in CAM **and** in the control | Parts too big, holes too small by about one kerf | One place only |
+
+## Checklist
+
+- [ ] Chart for **this** torch and **these** consumables, not a “standard” kerf found online
+- [ ] Coupon (square and hole) cut with **no** compensation, path on the line
+- [ ] Square and hole measured on the top face; both kerf calculations agree
+- [ ] Compensation in the CAM **or** in the control (G41/G42), never both
+- [ ] New coupon after a change of consumables, amperage, air or grade
 
 ## FAQ
 

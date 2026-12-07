@@ -14,7 +14,8 @@ fr_title: Entrées, sorties, hauteur et délai de perçage en découpe plasma
 en_title: Lead-ins, lead-outs, pierce height and pierce delay in plasma cutting
 fr_desc: Où placer l’entrée, quelle forme lui donner, pourquoi percer plus haut que la hauteur de coupe, comment régler le délai, et les trous propres — avec les valeurs qui viennent de votre charte.
 en_desc: Where to place the lead-in, what shape to give it, why pierce higher than cut height, how to set the delay, and clean holes — with the values that come from your chart.
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 ---
 === fr
 Le perçage est le moment le plus dur pour les consommables : le métal en fusion est projeté vers la torche avant que l’arc ne traverse. L’entrée (lead-in) emmène ensuite l’arc stabilisé jusqu’au contour, et la sortie (lead-out) le termine sans marquer la pièce. Bien réglés, ils font la différence entre une pièce propre et une pièce à meuler. Ce guide montre d’où viennent les réglages, comment lire une charte, où placer et comment former l’entrée, le sens de coupe, les trous et le perçage des tôles épaisses.
@@ -81,6 +82,15 @@ Au-delà de la capacité de perçage indiquée par le fabricant, on perce « en 
 | Entrée trop courte ou mal placée | Cratère qui mord la pièce | Allonger l’entrée, perçage entièrement dans la chute |
 | Surcoupe trop longue, sortie mal orientée | Encoche au point de fermeture | Réduire la surcoupe par petits pas |
 | THC actif à basse vitesse | Torche qui plonge dans les trous | Verrouiller le THC dans les trous et les coins |
+
+## Liste de vérification
+
+- [ ] Hauteur et délai de perçage lus sur la ligne de charte de l’épaisseur réelle
+- [ ] Perçage entièrement dans la chute, jamais sur le bord de la pièce
+- [ ] Sens de coupe choisi pour que le bon côté de la saignée soit sur la pièce (manuel de la torche)
+- [ ] THC verrouillé dans les trous et les coins
+- [ ] Petits trous : THC coupé ou verrouillé, et vitesse réduite, comme le recommandent les fabricants pour le système installé
+- [ ] Au-delà de la capacité de perçage : perçage en mouvement ou départ du bord, pas un perçage à l’arrêt
 
 ## FAQ
 
@@ -168,6 +178,15 @@ Beyond the maker’s stated pierce capacity, use a moving pierce or an edge star
 | Lead-in too short or badly placed | Crater bites into the part | Lengthen the lead-in, pierce fully in the scrap |
 | Overcut too long, lead-out badly oriented | Nick at the closing point | Reduce the overcut in small steps |
 | THC active at low speed | Torch dives in holes | Lock the THC in holes and corners |
+
+## Checklist
+
+- [ ] Pierce height and delay read from the chart row for the real thickness
+- [ ] Pierce entirely in the scrap, never on the part edge
+- [ ] Cut direction chosen so the good side of the kerf is on the part (torch manual)
+- [ ] THC locked in holes and corners
+- [ ] Small holes: THC off or locked, and speed reduced, as the makers recommend for the installed system
+- [ ] Past pierce capacity: moving pierce or edge start, not a stationary pierce
 
 ## FAQ
 

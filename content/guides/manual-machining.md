@@ -8,7 +8,8 @@ level: debutant
 schema: HowTo
 tags: tour conventionnel, fraiseuse conventionnelle, Bridgeport, DRO, alignement de la tête, étau, chercheur d’arête, mandrin 4 mors, filetage au tour, manual lathe, manual mill
 related: safety, measuring-inspection, shop-math, cnc-mill, cnc-lathe
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 published: 2026-11-28
 fr_slug: fraiseuse-tour-conventionnels
 en_slug: manual-mill-and-lathe
@@ -99,6 +100,17 @@ Pour un filet à 60° (métrique ou unifié), la méthode classique consiste à 
 - Surfacer avec une tête mal alignée : surface en marches.
 - Oublier le jeu des vis en revenant sur une cote.
 - Confondre graduation au diamètre et au rayon.
+
+## Liste de vérification
+
+- [ ] Pas de gants, de manches amples, de bijoux ni de cheveux libres ; lunettes ; clé de mandrin retirée
+- [ ] Protecteur de mandrin en place ; arrêt d’urgence à portée
+- [ ] Tête de fraiseuse d’équerre au comparateur, revérifiée après serrage
+- [ ] Étau aligné au comparateur avant un montage important
+- [ ] Chercheur d’arête : décalage du **rayon** (pas du diamètre), dans le bon sens
+- [ ] Contre-poupée vérifiée sur une barre d’essai avant de tourner entre pointes
+- [ ] Filetage : pas de la boîte, outil à 60° à la jauge, filet d’essai sur une chute
+- [ ] Cadran lu au diamètre ou au rayon selon la machine, jeu des vis repris dans le même sens
 
 ## FAQ
 
@@ -197,6 +209,17 @@ For a 60° thread (metric or unified), the classic method is to set the compound
 - Facing with an out-of-tram head: stepped surface.
 - Forgetting screw backlash when coming back to a dimension.
 - Mixing up diameter and radius dial readings.
+
+## Checklist
+
+- [ ] No gloves, loose sleeves, jewellery or loose hair; safety glasses; chuck key out
+- [ ] Chuck guard in place; e-stop within reach
+- [ ] Mill head square on an indicator, rechecked after clamping
+- [ ] Vise indicated in before an important setup
+- [ ] Edge finder: offset by the **radius** (not the diameter), in the right direction
+- [ ] Tailstock checked on a test bar before turning between centres
+- [ ] Threading: gearbox pitch, tool at 60° on a gauge, test thread on a scrap
+- [ ] Dials read as diameter or radius for that machine, backlash taken up in the same direction
 
 ## FAQ
 

@@ -5,16 +5,17 @@ order: 1
 nav: G-code et M-code | G-code & M-code
 kicker: Fondamentaux · référence | Fundamentals · reference
 level: debutant
-schema: Article
+schema: HowTo
 tags: g-code, m-code, cnc, mill, router, plasma, lathe, linuxcnc, fanuc
-related: work-offsets, post-processors, feeds-speeds, linuxcnc
+related: work-offsets, post-processors, feeds-speeds, canned-cycles, linuxcnc, haas
 fr_slug: reference-g-code-m-code
 en_slug: g-code-m-code-reference
 fr_title: Référence G-code et M-code : les codes à connaître par cœur
 en_title: G-code and M-code reference: the codes to know by heart
 fr_desc: Les codes G et M courants (mouvements, plans, unités, compensation, cycles, broche, arrosage) avec leur sens, un exemple commenté et les pièges entre commandes.
 en_desc: Common G and M codes (motion, planes, units, compensation, canned cycles, spindle, coolant) with their meaning, an annotated example and the traps between controls.
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 ---
 === fr
 Le G-code (normalisé à l’origine par l’EIA RS-274 et l’ISO 6983) est la langue des machines CNC. Les **codes G** décrivent la géométrie et les modes ; les **codes M** pilotent les fonctions machine (broche, arrosage, fin de programme). Chaque commande a son dialecte : ce tableau suit la documentation **LinuxCNC**, très proche des conventions de type Fanuc, et signale les écarts courants. Le manuel de la commande a toujours le dernier mot. Ce guide se termine par un exemple chiffré qui lit un programme comme la machine.
@@ -144,6 +145,15 @@ Chaque programme commence par une ligne qui remet les modes dans un état connu,
 | Centres `I J` incrémentaux alors que la commande attend de l’absolu (`G90.1`), ou l’inverse | Arc refusé (« arc radius error ») ou arc faux | Régler le mode d’arc dans le post |
 | `G4 P1` interprété selon un autre dialecte | Attente de 1 ms au lieu de 1 s, ou l’inverse | Vérifier l’unité de `P` dans le manuel |
 | `G41` activé sur un mouvement trop court | Alarme ou entaille à l’entrée | Mouvement d’entrée plus long que le rayon d’outil |
+
+## Liste de vérification avant un cycle
+
+- [ ] Ligne de sécurité en tête, par exemple `G21 G17 G40 G49 G80 G90` (ou `G20` si le dessin est en pouces)
+- [ ] `G90` rétabli tout de suite après un `G28 G91`
+- [ ] Unités du programme = unités du dessin et de la commande
+- [ ] Mode des centres d’arc (`G90.1` / `G91.1`) identique à ce que le post écrit
+- [ ] Unité de `G4 P` vérifiée dans le manuel (secondes sur LinuxCNC, parfois des millisecondes ailleurs)
+- [ ] `G41` / `G42` activé sur un mouvement plus long que le rayon d’outil
 
 ## FAQ
 
@@ -295,6 +305,15 @@ Start every program with a line that resets modes to a known state, for example 
 | Incremental `I J` centres while the control expects absolute (`G90.1`), or vice versa | Arc rejected (“arc radius error”) or wrong arc | Set the arc mode in the post |
 | `G4 P1` read in another dialect | Waits 1 ms instead of 1 s, or the reverse | Check the unit of `P` in the manual |
 | `G41` activated on a move that’s too short | Alarm or gouge at the entry | Entry move longer than the tool radius |
+
+## Pre-cycle checklist
+
+- [ ] Safety line at the top, for example `G21 G17 G40 G49 G80 G90` (or `G20` if the drawing is in inches)
+- [ ] `G90` restored immediately after a `G28 G91`
+- [ ] Program units = drawing units = control units
+- [ ] Arc-centre mode (`G90.1` / `G91.1`) the same as what the post writes
+- [ ] `G4 P` units checked in the manual (seconds on LinuxCNC, sometimes milliseconds elsewhere)
+- [ ] `G41` / `G42` turned on along a move longer than the tool radius
 
 ## FAQ
 

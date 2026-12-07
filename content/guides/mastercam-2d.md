@@ -16,7 +16,8 @@ fr_title: Mastercam : parcours 2D et fraisage dynamique (Dynamic Motion) sans se
 en_title: Mastercam: 2D toolpaths and dynamic milling (Dynamic Motion) done right
 fr_desc: Définition machine, brut, chaînage, Dynamic Mill, Peel Mill, Dynamic Contour, Face et vérification : la démarche Mastercam en 2D, les niveaux de licence et les pièges de chaînage les plus courants.
 en_desc: Machine definition, stock, chaining, Dynamic Mill, Peel Mill, Dynamic Contour, Face and verification: the Mastercam 2D workflow, licence levels and the most common chaining pitfalls.
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 ---
 === fr
 Mastercam est l’un des logiciels de FAO les plus répandus en atelier d’usinage. Sa force en 2D est la technologie **Dynamic Motion** : des parcours qui tiennent compte de la matière restante pour garder une charge de copeau constante, ce qui permet de petits pas latéraux, de grandes profondeurs et l’usage de toute la longueur de coupe de l’outil. Ce guide couvre les niveaux de licence, la démarche, le choix du parcours dynamique, le chaînage, et le calcul d’avance corrigée pour l’amincissement du copeau.
@@ -87,6 +88,16 @@ Dynamic Mill accepte plusieurs types de chaînes dans une même opération :
 | Parcours dynamique sur une machine qui ne suit pas | Avance réelle bien plus faible que programmée | Lisser, réduire l’avance de raccordement, tester |
 | Pas latéral trop grand | Surcharge, casse | Petit pas, grande profondeur |
 | Avance non corrigée pour l’amincissement | Frottement, usure rapide | Appliquer le facteur |
+
+## Liste de vérification
+
+- [ ] Définition machine (et donc le post) choisie avant de programmer
+- [ ] Brut et origine du plan de travail alignés sur le G54 de la machine
+- [ ] Plans d’outil et de construction (WCS) vérifiés
+- [ ] Outils avec les vraies longueurs de sortie, pas des longueurs de bibliothèque génériques
+- [ ] Géométrie fermée, sans doublon, avant le chaînage
+- [ ] Backplot puis Verify avant le post
+- [ ] Programme relu après le post (unités, origine, changement d’outil)
 
 ## FAQ
 
@@ -178,6 +189,16 @@ Dynamic Mill accepts several chain types in one operation:
 | Dynamic toolpath on a machine that can’t keep up | Actual feed far below programmed | Smooth, reduce linking feed, test |
 | Stepover too large | Overload, breakage | Small stepover, deep cut |
 | Feed not corrected for chip thinning | Rubbing, fast wear | Apply the factor |
+
+## Checklist
+
+- [ ] Machine definition (and therefore the post) chosen before programming
+- [ ] Stock and work-plane origin lined up with the machine’s G54
+- [ ] Tool and construction planes (WCS) checked
+- [ ] Tools with the real stick-out, not generic library lengths
+- [ ] Geometry closed, no duplicates, before chaining
+- [ ] Backplot then Verify before posting
+- [ ] Program reread after the post (units, origin, tool change)
 
 ## FAQ
 

@@ -8,7 +8,8 @@ level: intermediaire
 schema: Article
 tags: état de surface, rugosité, Ra, Rz, classes N, rugosimètre, rayon de bec, avance, surface finish, roughness
 related: lathe-finish-chatter, reading-drawings-gdt, cutting-tools, measuring-inspection
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 published: 2026-11-28
 fr_slug: etat-de-surface-rugosite-ra
 en_slug: surface-finish-roughness-ra
@@ -90,6 +91,15 @@ En fraisage, le fini dépend surtout de :
 - Augmenter le rayon de bec sans vérifier que la pièce et la machine supportent l’effort radial plus élevé.
 - Chercher le fini dans l’avance alors que le problème vient des vibrations.
 - Mesurer dans le sens des stries.
+
+## Liste de vérification
+
+- [ ] Unité du dessin identifiée : Ra en µm ou en µpo (le facteur est d’environ 40)
+- [ ] Le symbole demande Ra ou Rz, pas « un beau fini »
+- [ ] Fini théorique recalculé avec l’avance et le rayon de bec réellement utilisés
+- [ ] Vibrations écartées avant de chercher le problème dans l’avance
+- [ ] Mesure **perpendiculaire** aux stries, avec la longueur de mesure et le filtre demandés
+- [ ] Échantillons viso-tactiles pour un contrôle rapide au poste seulement, pas pour accepter une cote serrée
 
 ## FAQ
 
@@ -180,6 +190,15 @@ In milling, finish depends mostly on:
 - Increasing nose radius without checking the part and machine can take the higher radial force.
 - Chasing finish with feed when the problem is chatter.
 - Measuring along the lay.
+
+## Checklist
+
+- [ ] Drawing unit identified: Ra in µm or in µin (the factor is about 40)
+- [ ] The symbol asks for Ra or Rz, not “a nice finish”
+- [ ] Theoretical finish recomputed with the feed and nose radius actually used
+- [ ] Vibration ruled out before hunting the problem in the feed
+- [ ] Measurement **across** the lay, with the traverse length and filter the callout asks for
+- [ ] Visual-tactile comparison samples for a quick check at the machine only, not to accept a tight part
 
 ## FAQ
 

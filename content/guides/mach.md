@@ -12,12 +12,12 @@ tags: mach3, mach4, machpro, machlabs, newfangled, control software, motion cont
 related: linuxcnc, post-processors, gcode, ugs-grbl
 fr_slug: mach3-mach4
 en_slug: mach3-mach4
-fr_title: Mach3, Mach4 et MachPro : où en est le logiciel de commande CNC sur PC
-en_title: Mach3, Mach4 and MachPro: where the PC CNC control software stands
-fr_desc: Statut actuel de Mach3 (plus mis à jour), Mach4 Hobby et Industrial (maintenance) et MachPro, rôle du contrôleur de mouvement, et ce qu’il faut vérifier avant de moderniser une vieille machine sous Mach3.
-en_desc: Current status of Mach3 (no longer updated), Mach4 Hobby and Industrial (maintenance) and MachPro, the role of the motion controller, and what to check before upgrading an old Mach3 machine.
+fr_title: Mach3 vs Mach4 et MachPro : statut du logiciel et quoi vérifier
+en_title: Mach3 vs Mach4 and MachPro: software status and what to check
+fr_desc: Mach3 et Mach4 sont classés Legacy chez MachLabs (Mach3 n’est plus développé). MachPro est le produit recommandé. Quoi vérifier avant de migrer une machine.
+en_desc: Mach3 and Mach4 are Legacy at MachLabs (Mach3 is no longer developed). MachPro is the recommended product. What to check before migrating a machine.
 codes: mach
-reviewed: 2026-11-28
+reviewed: 2026-12-07
 ---
 === fr
 La famille **Mach** pilote depuis longtemps des tables plasma, des routeurs et des fraiseuses converties, à partir d’un PC Windows. Beaucoup de machines usagées tournent encore sous Mach3, et elles coupent très bien. Avant de toucher à une de ces machines, faites l’inventaire et la sauvegarde ; ensuite seulement, décidez de garder, de migrer ou de changer de commande. Ce guide donne la marche à suivre.

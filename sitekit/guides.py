@@ -126,7 +126,7 @@ def by_id():
     return {g.id: g for g in registry()}
 
 
-def related(g, n=4):
+def related(g, n=6):
     idx = by_id()
     out = [idx[i] for i in g.related_ids if i in idx and i != g.id]
     for other in registry():
@@ -177,18 +177,40 @@ def _faq_schema(body_html):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": ents}
 
 
+def _step_items(fragment):
+    """Top-level <li> texts. A nested list would confuse the step count, so skip those fragments."""
+    if fragment.count("<li") != fragment.count("</li>") or fragment.count("<ol") or fragment.count("<ul"):
+        return []
+    return [_strip(s) for s in re.findall(r"<li>(.*?)</li>", fragment, re.S) if _strip(s)]
+
+
 def _howto_schema(g, lang, body_html, url):
-    m = re.search(r'<ol class="steps">(.*?)</ol>', body_html, re.S)
-    if not m:
+    """HowTo from the longest real procedure.
+
+    Prefer a numbered procedure (`ol.steps`). If the guide has none with at
+    least three steps, use the longest checklist: several HowTo guides are
+    written as a pre-job checklist rather than a 1. 2. 3. list.
+    """
+    ordered = []
+    for frag in re.findall(r'<ol class="steps">(.*?)</ol>', body_html, re.S):
+        items = _step_items(frag)
+        if len(items) >= 3:
+            ordered.append(items)
+    steps = max(ordered, key=len) if ordered else []
+    if len(steps) < 3:
+        checks = []
+        for frag in re.findall(r'<ul class="checklist">(.*?)</ul>', body_html, re.S):
+            items = _step_items(frag)
+            if len(items) >= 3:
+                checks.append(items)
+        steps = max(checks, key=len) if checks else []
+    if len(steps) < 3:
         return None
-    steps = re.findall(r"<li>(.*?)</li>", m.group(1), re.S)
     out = []
-    for s in steps:
-        txt = _strip(s)
-        name = re.split(r"[.:]", txt, 1)[0][:110]
+    for txt in steps:
+        # Split on a real sentence or a colon, not on 1.6 mm or G90.1.
+        name = re.split(r"\.\s+|:\s+", txt, maxsplit=1)[0][:110]
         out.append({"@type": "HowToStep", "name": name, "text": txt})
-    if len(out) < 3:
-        return None
     return {"@context": "https://schema.org", "@type": "HowTo", "name": g.title(lang), "description": g.desc(lang),
             "inLanguage": "fr-CA" if lang == "fr" else "en-CA", "step": out}
 

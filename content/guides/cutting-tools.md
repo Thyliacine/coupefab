@@ -5,10 +5,11 @@ order: 5
 nav: Outils de coupe et plaquettes ISO | Cutting tools and ISO inserts
 kicker: Fondamentaux · outillage | Fundamentals · tooling
 level: intermediaire
-schema: Article
+schema: HowTo
 tags: plaquettes, ISO 1832, CNMG, carbure, HSS, revêtement, fraise, porte-outil, faux-rond, groupes ISO P M K N S H, inserts
 related: feeds-speeds, tool-life, cnc-lathe, cnc-mill
-reviewed: 2026-11-28
+reviewed: 2026-12-07
+status: brouillon
 published: 2026-11-28
 fr_slug: outils-coupe-plaquettes-iso
 en_slug: cutting-tools-iso-inserts
@@ -100,6 +101,16 @@ Le meilleur outil du monde travaille mal dans un mauvais porte-outil.
 - Une fraise 4 dents en pleine rainure dans l’aluminium : copeaux bourrés.
 - Remettre une plaquette dans un logement sale ou abîmé.
 - Mélanger plaquettes positives et porte-outils négatifs (ils ne sont pas compatibles).
+
+## Liste de vérification
+
+- [ ] Groupe ISO de la matière identifié avant le grade de plaquette
+- [ ] Code de plaquette lu au complet (forme, dépouille, tolérance, rayon de bec), pas seulement la forme
+- [ ] Fraise : 2 ou 3 dents dans l’aluminium, 4 et plus dans l’acier et l’inox ; hélice qui va avec
+- [ ] Longueur sortie la plus courte qui passe encore (la flèche suit le cube de la sortie)
+- [ ] Revêtement selon la fiche : AlTiN ou TiAlN pour l’acier ; poli, ZrN ou DLC pour l’aluminium
+- [ ] Cône de broche, cône du porte-outil et pince propres avant le serrage
+- [ ] Logement de plaquette propre ; géométrie positive ou négative compatible avec le porte-outil
 
 ## FAQ
 
@@ -209,6 +220,16 @@ The best tool in the world works badly in a bad holder.
 - A 4-flute end mill full-slotting aluminum: packed chips.
 - Putting an insert back in a dirty or damaged pocket.
 - Mixing positive inserts with negative holders (they don’t fit).
+
+## Checklist
+
+- [ ] ISO material group identified before the insert grade
+- [ ] Insert code read in full (shape, clearance, tolerance, nose radius), not just the shape
+- [ ] End mill: 2 or 3 flutes in aluminum, 4 or more in steel and stainless; helix to match
+- [ ] Stick-out as short as will still clear (deflection follows the cube of stick-out)
+- [ ] Coating from the data sheet: AlTiN or TiAlN for steel; polished, ZrN or DLC for aluminum
+- [ ] Spindle taper, holder taper and collet clean before clamping
+- [ ] Insert pocket clean; positive or negative geometry compatible with the holder
 
 ## FAQ
 
