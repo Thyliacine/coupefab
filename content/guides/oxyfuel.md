@@ -10,14 +10,14 @@ tags: oxyfuel, oxy-acetylene, oxy-propane, cutting torch, preheat, tip, drag lin
 related: plasma-cutting, safety, weld-prep, kerf
 fr_slug: oxycoupage
 en_slug: oxyfuel-cutting
-fr_title: Oxycoupage : principe, réglage de la flamme, qualité de coupe et sécurité
-en_title: Oxyfuel cutting: how it works, flame setup, cut quality and safety
-fr_desc: Quand l’oxycoupage bat le plasma (acier au carbone épais), choix de la buse selon l’épaisseur, réglage de la flamme de préchauffage, lecture des stries et des scories, et règles de sécurité des gaz.
-en_desc: When oxyfuel beats plasma (thick carbon steel), choosing the tip by thickness, setting the preheat flame, reading drag lines and slag, and gas safety rules.
+fr_title: Coupe à la flamme (oxycoupage) : réglage, qualité et sécurité
+en_title: Flame cutting (oxyfuel): setup, cut quality and safety
+fr_desc: Coupe à la flamme (oxycoupage) : quand elle bat le plasma sur l’acier au carbone épais, choix de buse, flamme de préchauffage, stries, scories et sécurité des gaz.
+en_desc: Flame cutting (oxyfuel): when it beats plasma on thick carbon steel, choosing the tip, setting the preheat flame, reading drag lines and slag, and gas safety.
 reviewed: 2026-11-28
 ---
 === fr
-L’oxycoupage ne « fond » pas l’acier : la flamme de **préchauffage** (acétylène, propane, gaz naturel ou autre gaz combustible, avec oxygène) porte l’acier à sa température d’inflammation, puis un jet d’**oxygène pur** l’oxyde et chasse l’oxyde fondu. C’est pourquoi le procédé marche très bien sur l’**acier au carbone et faiblement allié**, mais pas sur l’inox ni l’aluminium, dont les oxydes protègent le métal. Ce guide compare l’oxycoupage au plasma, décrit l’équipement et la démarche, lit une charte de buse avec un exemple chiffré et aide à diagnostiquer la coupe.
+L’oxycoupage — en atelier, la **coupe à la flamme** — ne « fond » pas l’acier : la flamme de **préchauffage** (acétylène, propane, gaz naturel ou autre gaz combustible, avec oxygène) porte l’acier à sa température d’inflammation, puis un jet d’**oxygène pur** l’oxyde et chasse l’oxyde fondu. C’est pourquoi le procédé marche très bien sur l’**acier au carbone et faiblement allié**, mais pas sur l’inox ni l’aluminium, dont les oxydes protègent le métal. Ce guide compare l’oxycoupage au plasma, décrit l’équipement et la démarche, lit une charte de buse avec un exemple chiffré et aide à diagnostiquer la coupe.
 
 ## Module 1 — Oxycoupage ou plasma ?
 
@@ -106,7 +106,7 @@ Pas avec un chalumeau standard : utilisez le plasma, le laser ou le jet d’eau.
 - [Compressed Gas Association — CGA G-1, Acetylene (édition 2009, reproduction Public.Resource.Org)](https://law.resource.org/pub/us/cfr/ibr/003/cga.g-1.2009.pdf), consulté le 28 novembre 2026.
 - [CNESST — Prévention et sécurité](https://www.cnesst.gouv.qc.ca/fr/prevention-securite), consulté le 28 novembre 2026.
 === en
-Oxyfuel cutting doesn’t “melt” steel: the **preheat** flame (acetylene, propane, natural gas or another fuel gas, with oxygen) brings the steel to its ignition temperature, then a jet of **pure oxygen** oxidizes it and blows the molten oxide away. That’s why the process works very well on **carbon and low-alloy steel**, but not on stainless or aluminum, whose oxides protect the metal. This guide compares oxyfuel with plasma, covers equipment and workflow, reads a tip chart with a worked example and helps diagnose the cut.
+Oxyfuel cutting — shops also call it **flame cutting** — doesn’t “melt” steel: the **preheat** flame (acetylene, propane, natural gas or another fuel gas, with oxygen) brings the steel to its ignition temperature, then a jet of **pure oxygen** oxidizes it and blows the molten oxide away. That’s why the process works very well on **carbon and low-alloy steel**, but not on stainless or aluminum, whose oxides protect the metal. This guide compares oxyfuel with plasma, covers equipment and workflow, reads a tip chart with a worked example and helps diagnose the cut.
 
 ## Module 1 — Oxyfuel or plasma?
 

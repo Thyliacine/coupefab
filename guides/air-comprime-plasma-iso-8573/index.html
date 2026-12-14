@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Air comprimé pour le plasma : eau, huile et ISO 8573 — CoupeFab</title>
+<meta name="description" content="La classe d’air ISO 8573 n’est pas la même d’un manuel Hypertherm à l’autre. Ce que le Powermax45 SYNC et le Powermax65/85 publient, et quoi vérifier avant de changer les consommables.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#15191c">
+<link rel="canonical" href="https://coupefab.ca/guides/air-comprime-plasma-iso-8573/">
+<link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/air-comprime-plasma-iso-8573/">
+<link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/plasma-compressed-air-iso-8573/">
+<link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/air-comprime-plasma-iso-8573/">
+<meta property="og:site_name" content="CoupeFab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Air comprimé pour le plasma : eau, huile et ISO 8573 — CoupeFab">
+<meta property="og:description" content="La classe d’air ISO 8573 n’est pas la même d’un manuel Hypertherm à l’autre. Ce que le Powermax45 SYNC et le Powermax65/85 publient, et quoi vérifier avant de changer les consommables.">
+<meta property="og:url" content="https://coupefab.ca/guides/air-comprime-plasma-iso-8573/">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:image" content="https://coupefab.ca/og/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CoupeFab — guides CNC et prix des tôles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://coupefab.ca/og/og-fr.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoupeFab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="CoupeFab">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/admin/*","/*.json","/*.csv"]}}]},"eagerness":"moderate"}]}</script>
+<link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261127app1">
+<link rel="stylesheet" href="/css/site.css?v=20261127app1">
+<link rel="stylesheet" href="/css/ux.css?v=20261127app1">
+<link rel="stylesheet" href="/css/app.css?v=20261127app1">
+<script src="/js/pager.js?v=20261127app1" defer></script>
+
+</head>
+<body data-lang="fr" class="is-guide">
+<div class="readbar" aria-hidden="true"><span></span></div>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="hdr">
+  <div class="hdr-inner">
+    <a class="brand" href="/" aria-label="CoupeFab — Accueil"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+    
+<nav class="mainnav" id="mainnav" aria-label="Navigation principale">
+  <ul class="nav-top">
+    <li class="has-mega">
+      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="mega-guides" data-active="1">Guides<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="mega-guides">
+        <div class="mega-inner">
+          <div class="mega-col mega-sw">
+            <p class="mega-h"><a href="/guides/logiciels/">Par logiciel</a></p>
+            <ul class="mega-list two"><li><a href="/guides/mach3-mach4/">Mach3 / Mach4</a></li><li><a href="/guides/debuter-sheetcam/">SheetCam</a></li><li><a href="/guides/solidworks-tolerie-dxf/">SOLIDWORKS tôlerie</a></li><li><a href="/guides/autocad-nettoyer-dxf/">AutoCAD (DXF)</a></li><li><a href="/guides/fusion-fao-debuter/">Fusion (FAO)</a></li><li><a href="/guides/linuxcnc-qtplasmac/">LinuxCNC / QtPlasmaC</a></li><li><a href="/guides/bricscad-dxf/">BricsCAD → DXF</a></li><li><a href="/guides/firecontrol-langmuir/">FireControl (Langmuir)</a></li><li><a href="/guides/inventor-tolerie-cam/">Inventor</a></li><li><a href="/guides/mastercam-parcours-2d-dynamic/">Mastercam 2D</a></li><li><a href="/guides/mastercam-post-tour/">Mastercam post et tour</a></li><li><a href="/guides/camworks-fao-solidworks/">CAMWorks</a></li><li><a href="/guides/fusion-plasma-post-par-table/">Fusion plasma : posts par table</a></li><li><a href="/guides/esprit-cam-multitache/">ESPRIT CAM</a></li><li><a href="/guides/onshape-tolerie-cam/">Onshape</a></li><li><a href="/guides/solidworks-mises-en-plan-cam/">SOLIDWORKS CAM et mises en plan</a></li><li><a href="/guides/ugs-grbl/">UGS / grbl</a></li><li><a href="/guides/gibbscam-fao/">GibbsCAM</a></li></ul>
+            <p class="mega-all"><a href="/guides/logiciels/">Tous les logiciels →</a></p>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/guides/procedes/">Par procédé</a></p>
+            <ul class="mega-list"><li><a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a></li><li><a href="/guides/laser-fibre/">Laser fibre</a></li><li><a href="/guides/jet-d-eau/">Jet d’eau</a></li><li><a href="/guides/routeur-cnc/">Routeur CNC</a></li><li><a href="/guides/fraiseuse-cnc/">Fraiseuse CNC</a></li><li><a href="/guides/tour-cnc/">Tour CNC</a></li><li><a href="/guides/presse-plieuse/">Presse plieuse</a></li><li><a href="/guides/fraiseuse-tour-conventionnels/">Fraiseuse et tour conventionnels</a></li><li><a href="/guides/plasma-biseau-chanfrein/">Plasma biseau (chanfrein)</a></li><li><a href="/guides/oxycoupage/">Oxycoupage</a></li><li><a href="/guides/electroerosion-fil-enfoncage/">Électroérosion (fil et enfonçage)</a></li><li><a href="/guides/usinage-5-axes/">Usinage 5 axes</a></li><li><a href="/guides/tour-fraiseur-decolleteuse-suisse/">Tour-fraiseur et décolleteuse suisse</a></li><li><a href="/guides/preparation-soudure-chanfrein/">Préparation de soudure</a></li><li><a href="/guides/ebavurage-finition/">Ébavurage et finition</a></li></ul>
+          </div>
+          <div class="mega-col">
+            <p class="mega-h"><a href="/guides/fondamentaux/">Par sujet</a></p>
+            <ul class="mega-list"><li><a href="/guides/reference-g-code-m-code/">G-code et M-code</a></li><li><a href="/guides/avances-vitesses/">Avances et vitesses</a></li><li><a href="/guides/kerf-qualite-coupe/">Kerf et qualité de coupe</a></li><li><a href="/guides/pliage-k-factor/">Pliage : K-factor et déduction</a></li><li><a href="/guides/nuances-metaux/">Grades de métaux</a></li><li><a href="/guides/dxf-bonnes-pratiques/">DXF : bonnes pratiques</a></li><li class="more"><a href="/guides/fondamentaux/">Fondamentaux CNC →</a></li><li class="more"><a href="/guides/materiaux/">Matériaux, grades et alliages →</a></li><li class="more"><a href="/guides/depannage/">Dépannage →</a></li><li class="more"><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation →</a></li><li class="more"><a href="/codes-erreur/">Codes d’erreur et alarmes →</a></li></ul>
+          </div>
+          <div class="mega-col mega-feature">
+            <a class="feature-card" href="/prix/">
+              <span class="feature-k">Outil</span>
+              <strong>Prix des tôles</strong>
+              <span>Tôle, plaque, barre et tube : prix publiés chez les fournisseurs qui livrent au Québec, mis à jour chaque jour ouvrable.</span>
+            </a>
+            <a class="feature-card" href="/outils/calculateur-liquide-de-coupe/">
+              <span class="feature-k">Outil</span>
+              <strong>Calculateur de liquide de coupe</strong>
+              <span>Concentré, eau et réfractomètre pour votre machine</span>
+            </a>
+            <a class="mega-allguides" href="/guides/">Tous les guides (100) →</a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a class="nav-link nav-prices" href="/prix/"><span class="nav-short">Prix des métaux</span><span class="nav-full">Prix des métaux</span></a></li>
+    <li><a class="nav-link" href="/occasions/"><span class="nav-short">Occasions</span><span class="nav-full">Occasions</span></a></li>
+    <li class="nav-fold"><a class="nav-link" href="/pieces/">Pièces</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outillage/">Outillage</a></li>
+    <li><a class="nav-link" href="/fournisseurs/">Fournisseurs</a></li>
+    <li class="nav-fold"><a class="nav-link" href="/outils/">Outils</a></li>
+    <li class="nav-more">
+      <details class="nav-more-box">
+        <summary class="nav-btn">Plus<svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="nav-more-menu">
+          <li><a href="/pieces/">Pièces</a></li>
+          <li><a href="/outillage/">Outillage</a></li>
+          <li><a href="/outils/">Outils</a></li>
+          <li class="nav-more-cta"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        </ul>
+      </details>
+    </li>
+    <li class="nav-cta-item"><a class="nav-cta" href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+  </ul>
+</nav>
+    <div class="hdr-tools">
+      <button class="search-btn" type="button" data-search-open aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-btn-label">Rechercher</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lang" role="group" aria-label="Langue">
+        <a href="/guides/air-comprime-plasma-iso-8573/" hreflang="fr-CA" lang="fr-CA" aria-current="true">FR</a><a href="/en/guides/plasma-compressed-air-iso-8573/" hreflang="en-CA" lang="en-CA">EN</a>
+      </div>
+      <a class="hdr-newsletter" href="/infolettre/">Infolettre</a>
+    </div>
+  </div>
+</header>
+<div class="search-dlg" id="search-dlg" hidden role="dialog" aria-modal="true" aria-label="Rechercher">
+  <div class="search-panel">
+    <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="search-input" placeholder="Rechercher un guide (ex. SheetCam, K-factor, scories)…" autocomplete="off" spellcheck="false" aria-controls="search-results"><button type="button" class="search-close" data-search-close>Fermer</button></div>
+    <ul class="search-results" id="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>Aucun guide trouvé. Essayez un autre mot (logiciel, procédé, matériau).</p>
+  </div>
+</div>
+<div class="draft-strip" role="note"><span class="pill pill-draft">Brouillon</span> Page en révision par Michaël. Les chiffres viennent des sources citées.</div>
+<main id="contenu">
+
+
+<link rel="stylesheet" href="/css/guides2.css?v=20261127app1"><link rel="stylesheet" href="/css/course.css?v=20261127app1"><script src="/js/course.js?v=20261127app1" defer></script>
+<article class="guide" data-guide="qualite-air-plasma" data-course data-level="debutant">
+  <header class="c-hero">
+    <div class="c-hero-in">
+      <div class="c-hero-main">
+        <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/guides/">Guides</a></li><li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li><li aria-current="page">Air du plasma</li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://coupefab.ca/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://coupefab.ca/guides/"}, {"@type": "ListItem", "position": 3, "name": "Atelier : sécurité, soumissions, métrologie, formation", "item": "https://coupefab.ca/guides/atelier/"}, {"@type": "ListItem", "position": 4, "name": "Air du plasma"}]}</script>
+        <p class="c-hero-path"><a class="c-pathlink" href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></p>
+        <p class="kicker">Atelier · air comprimé</p>
+        <h1>Air comprimé pour le plasma : eau, huile et ISO 8573</h1>
+        <p class="guide-lede">La classe d’air ISO 8573 n’est pas la même d’un manuel Hypertherm à l’autre. Ce que le Powermax45 SYNC et le Powermax65/85 publient, et quoi vérifier avant de changer les consommables.</p>
+        <ul class="c-meta"><li class="c-lvl c-lvl-debutant">Débutant</li><li>12 min</li><li>7 modules</li><li>Quiz · 3</li><li>Point de vue : mécanicien d’atelier</li></ul>
+        <p class="c-rev">Révisé le <time datetime="2026-12-14">14 décembre 2026</time></p>
+      </div>
+      <aside class="c-hero-card" aria-label="Ce que vous allez apprendre">
+        <p class="c-card-h">Ce que vous allez apprendre</p>
+        <ul class="c-learn"><li>Module 1 — Ce que l’air sale fait, selon Hypertherm</li><li>Module 2 — Deux classes, pas une</li><li>Module 3 — Le filtre du bol ne suffit pas</li><li>Module 4 — Boyau et ruban, sur le Powermax45 SYNC seulement</li><li>Démarche</li></ul>
+        <p class="c-card-h">Compétences</p>
+        <ul class="c-skills"><li>plasma</li><li>air comprime</li><li>compressed air</li><li>iso 8573</li><li>hypertherm</li><li>powermax</li></ul>
+        <p class="c-card-h">Préalables</p>
+        <ul class="c-pre"><li><a href="/guides/decoupe-plasma-cnc/">Plasma CNC</a></li><li><a href="/guides/consommables-plasma-canada/">Consommables plasma</a></li></ul>
+      </aside>
+    </div>
+  </header>
+  <div class="c-grid">
+    <aside class="c-side"><nav class="c-toc" aria-label="Sur cette page" data-ctoc><details class="c-toc-d" open><summary><span class="c-toc-k">Sur cette page</span><span class="c-toc-cur" aria-hidden="true"></span><span class="c-bar" aria-hidden="true"><span></span></span></summary><p class="c-toc-p"><span data-pct>0</span> % lu · 7 modules</p><ol class="c-toc-mods"><li><a href="#module-1-ce-que-l-air-sale-fait-selon-hypertherm" data-toc-mod="1"><span class="c-tn">1</span><span class="c-tt">Module 1 — Ce que l’air sale fait, selon Hypertherm</span></a></li><li><a href="#module-2-deux-classes-pas-une" data-toc-mod="2"><span class="c-tn">2</span><span class="c-tt">Module 2 — Deux classes, pas une</span></a></li><li><a href="#module-3-le-filtre-du-bol-ne-suffit-pas" data-toc-mod="3"><span class="c-tn">3</span><span class="c-tt">Module 3 — Le filtre du bol ne suffit pas</span></a></li><li><a href="#module-4-boyau-et-ruban-sur-le-powermax45-sync-seulement" data-toc-mod="4"><span class="c-tn">4</span><span class="c-tt">Module 4 — Boyau et ruban, sur le Powermax45 SYNC seulement</span></a></li><li><a href="#demarche" data-toc-mod="5"><span class="c-tn">5</span><span class="c-tt">Démarche</span></a></li><li><a href="#erreurs-frequentes" data-toc-mod="6"><span class="c-tn">6</span><span class="c-tt">Erreurs fréquentes</span></a></li><li><a href="#liste-de-verification" data-toc-mod="7"><span class="c-tn">7</span><span class="c-tt">Liste de vérification</span></a></li></ol><p class="c-toc-app">Annexes</p><ol class="c-toc-apps"><li><a href="#a-retenir"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À retenir</span></a></li><li><a href="#verifiez-vos-acquis"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Vérifiez vos acquis</span></a></li><li><a href="#faq"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">FAQ</span></a></li><li><a href="#a-valider-en-atelier-michael"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">À valider en atelier (Michaël)</span></a></li><li><a href="#sources"><span class="c-tn" aria-hidden="true">·</span><span class="c-tt">Sources</span></a></li></ol></details></nav></aside>
+    <div class="prose guide-body">
+<section class="c-voice" aria-label="Le mot du mécanicien"><p class="c-voice-h"><span class="c-voice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>Le mot du mécanicien</p><p class="c-voice-t">Avant de jeter un jeu de consommables, on regarde l’air. Hypertherm écrit que l’huile et l’eau baissent la qualité, la vitesse, l’épaisseur et la vie des pièces. La classe ISO 8573 se lit dans le manuel de la source : deux Powermax publiés ne donnent pas le même point de rosée.</p><div class="c-floor"><p class="c-floor-h">Sur le plancher</p><ul><li>Un garage non chauffé sous 3 °C, c’est le cas où la section 1.4.2 du 45 SYNC dit de parler au fabricant du compresseur.</li><li>Pas de ruban PTFE sur les joints du Powermax45 SYNC : le manuel dit qu’il bouche valves et torches.</li></ul></div></section>
+<p>Une coupe plasma moche, des consommables qui meurent vite, une épaisseur qui ne passe plus : Hypertherm écrit que l’air sale fait exactement ça. Ce guide ne donne pas une classe unique « pour tout le plasma ». Il recopie ce que deux manuels Powermax et le manuel d’installation du XPR460 impriment, et il dit comment les lire. Le manuel de <strong>votre</strong> source, à <strong>sa</strong> révision, reste le document qui compte. Les autres marques ont le leur ; il n’est pas recopié ici.</p>
+<aside class="callout callout-warn"><p class="callout-label">Attention</p><p><strong>Brouillon — à réviser par Michaël.</strong> Les classes et les points de rosée viennent des manuels cités. Deux endroits du manuel Powermax45 SYNC ne donnent pas la même classe : les deux phrases sont rapportées, aucune n’est « corrigée ».</p></aside>
+<h2 id="module-1-ce-que-l-air-sale-fait-selon-hypertherm" class="c-mod" data-mod="1"><span class="c-mod-n">Module 1</span>Module 1 — Ce que l’air sale fait, selon Hypertherm</h2>
+<p>Le manuel de l’opérateur Powermax65/85 (806650, révision 4) dit que si la qualité de l’alimentation est mauvaise, les vitesses de coupe baissent, la qualité se dégrade, la capacité d’épaisseur diminue et la vie des consommables raccourcit. Le correctif qu’il nomme est une filtration d’air optionnelle, pas un nouveau jeu de consommables en premier.</p>
+<p>La section alimentation en gaz du <a href="https://xnet.hypertherm.com/docs/en/Powermax45_SYNC_OM/eel1722548629387.html" class="ext" rel="noopener">Powermax45 SYNC</a> dit la même chose : l’huile, l’eau, la vapeur et les autres contaminants finissent par endommager les composants internes. Une mauvaise qualité de gaz diminue la qualité et les vitesses de coupe, la capacité d’épaisseur et la vie des consommables. Elle ajoute un avis : certains compresseurs utilisent des lubrifiants synthétiques qui contiennent des esters, et les esters peuvent attaquer le polycarbonate du bol de filtre.</p>
+<p>Voir <a href="/guides/consommables-plasma-canada/">Consommables plasma</a>, <a href="/guides/depannage-plasma-scories-biseau/">Dépannage plasma</a> et <a href="/guides/entretien-preventif-cnc-plasma-laser/">Entretien préventif</a>.</p>
+<h2 id="module-2-deux-classes-pas-une" class="c-mod" data-mod="2"><span class="c-mod-n">Module 2</span>Module 2 — Deux classes, pas une</h2>
+<p>ISO 8573-1 est la norme que ces manuels citent pour l’air comprimé. Hypertherm imprime la classe <strong>et</strong> les chiffres. On s’en tient aux chiffres imprimés.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Document ouvert</th><th>Classe écrite</th><th>Point de rosée écrit</th><th>Huile écrite</th></tr></thead><tbody>
+<tr><td>Powermax65/85, manuel 806650 rév. 4, préparation du gaz</td><td>ISO 8573-1:2010 classe 1.2.2</td><td>Inférieur à −40 °C (−40 °F)</td><td>Moins de 0,1 mg/m³ (aérosol, liquide et vapeur)</td></tr>
+<tr><td>Powermax45 SYNC, tableau des caractéristiques, qualité du gaz air (fichier bibliothèque HYP290334)</td><td>ISO 8573-1 classe 1.2.2</td><td>Pas répété sur cette ligne</td><td>« Clean, dry, oil free » sur la même ligne</td></tr>
+<tr><td>Powermax45 SYNC, section alimentation en gaz (page en ligne et le même manuel)</td><td>ISO 8573-1:2010 classe 1.4.2</td><td>3 °C (37 °F)</td><td>0,1 mg/m³ (aérosol, liquide et vapeur)</td></tr>
+<tr><td>XPR460, manuel d’installation, ligne Air</td><td>Conforme à 8573-1:2010 classe 1.4.2</td><td>Le tableau de classe 1.4.2 de cette page donne 3 °C (37 °F)</td><td>0,1 mg/m³</td></tr>
+</tbody></table></div>
+<p>Les comptes de particules que le Powermax65/85 et la section 1.4.2 du Powermax45 SYNC impriment sont les mêmes : dans 1 m³, au plus 20 000 particules de 0,1 à 0,5 µm, 400 de 0,5 à 1,0 µm, et 10 de 1,0 à 5,0 µm.</p>
+<p>L’écart utile sur le plancher est l’eau. −40 °C et +3 °C ne sont pas le même air. Un compresseur qui « sort sec » au toucher peut quand même être au-dessus du point de rosée écrit dans le manuel.</p>
+<aside class="callout callout-note"><p class="callout-label">À savoir</p><p>Le Powermax45 SYNC porte donc <strong>deux</strong> classes dans le même manuel : 1.2.2 dans le tableau des caractéristiques, 1.4.2 dans la section alimentation, avec un point de rosée de 3 °C. Ce guide ne choisit pas laquelle est « la bonne ». La note de cette section dit de parler au fabricant du compresseur si vous coupez sous 3 °C, ou si vous n’êtes pas sûr que le compresseur respecte la norme. Au Québec, un atelier non chauffé en janvier est exactement ce cas.</p></aside>
+<p>Le manuel d’installation du XPR460 demande aussi la classe 1.4.2 pour l’air, et il écrit que les compresseurs doivent enlever l’huile avant d’alimenter le système. Encore une fois : c’est ce système-là, pas une règle pour la table d’à côté.</p>
+<h2 id="module-3-le-filtre-du-bol-ne-suffit-pas" class="c-mod" data-mod="3"><span class="c-mod-n">Module 3</span>Module 3 — Le filtre du bol ne suffit pas</h2>
+<p>La page <a href="https://xnet.hypertherm.com/docs/en/Powermax45_SYNC_OM/shq1722548629802.html" class="ext" rel="noopener">Add more gas filtration</a> du Powermax45 SYNC dit que la source a un filtre interne, qu’il faut inspecter l’élément du bol et le remplacer au besoin, et que <strong>ce filtre interne ne remplace pas une filtration externe suffisante</strong>. Elle demande une filtration externe si le milieu est très chaud et humide, ou si le site amène de l’huile, des vapeurs ou d’autres contaminants dans la conduite. Elle ajoute que l’air sale et huileux est la cause de beaucoup de problèmes courants, et que dans certaines conditions il peut annuler la garantie de la source et de la torche.</p>
+<p>Le montage qu’elle décrit, et que le manuel Powermax65/85 reprend, est une filtration coalescente en trois étages, <strong>entre</strong> le compresseur et la source :</p>
+<ol class="steps"><li>filtre eau et particules ;</li><li>filtre à huile ;</li><li>filtre à vapeur d’huile.</li></ol>
+<p>Le manuel 65/85 dit d’installer les deux kits externes dans cet ordre pour ne pas endommager la conduite, et qu’une filtration ajoutée peut augmenter la pression minimale d’entrée. Les numéros de kits optionnels imprimés dans ces deux documents : 128647 (élimination d’eau et de saleté, « Eliminizer ») et 428719 (élimination d’huile, d’aérosols d’huile et de saleté). Ce sont des numéros de pièces Hypertherm, pas des prix.</p>
+<p>Tout compresseur qui alimente le système doit avoir une filtration qui enlève l’huile. C’est écrit dans la section alimentation du Powermax45 SYNC et dans le tableau d’air du XPR460.</p>
+<h2 id="module-4-boyau-et-ruban-sur-le-powermax45-sync-seulement" class="c-mod" data-mod="4"><span class="c-mod-n">Module 4</span>Module 4 — Boyau et ruban, sur le Powermax45 SYNC seulement</h2>
+<p>Le manuel Powermax45 SYNC (HYP290334) donne ces règles de boyau pour <strong>cette</strong> source :</p>
+<ul><li>moins de 15 m (50 pi) : diamètre intérieur d’au moins 10 mm (3/8 po) ;</li><li>de 15 m à 30 m (50 à 100 pi) : diamètre intérieur d’au moins 13 mm (1/2 po) ;</li><li>pas de boyau sous 10 mm (3/8 po) : un boyau trop petit nuit à la qualité et au rendement de coupe.</li></ul>
+<p>Le même manuel interdit le ruban PTFE sur les joints : il peut boucher valves, régulateurs et torches. Il demande un scellant liquide ou en pâte sur les filets mâles seulement. Ne reportez pas ces diamètres sur une autre source sans ouvrir son manuel.</p>
+<h2 id="demarche" class="c-mod" data-mod="5"><span class="c-mod-n">Module 5</span>Démarche</h2>
+<ol class="steps"><li>Sortez le manuel de la source qui est sur la table, à la révision que vous avez, et notez la classe ISO 8573 et le point de rosée <strong>imprimés</strong>.</li><li>Vérifiez que le compresseur enlève l’huile avant la source, pas seulement qu’il « a un filtre ».</li><li>Si l’atelier est chaud et humide, ou si le bol montre de l’huile, ajoutez la filtration externe dans l’ordre eau, huile, vapeur d’huile.</li><li>Ensuite seulement, regardez les consommables. L’air sale raccourcit leur vie ; les changer sans sécher l’air recommence le même cycle.</li></ol>
+<h2 id="erreurs-frequentes" class="c-mod" data-mod="6"><span class="c-mod-n">Module 6</span>Erreurs fréquentes</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead><tr><th>Ce qu’on voit</th><th>Ce que le manuel relie à l’air</th><th>Premier geste</th></tr></thead><tbody>
+<tr><td>Consommables courts, coupe moins belle, grosse épaisseur qui ne passe plus</td><td>Powermax65/85 : qualité d’alimentation mauvaise</td><td>Filtration, pas un troisième jeu de buses dans la même heure</td></tr>
+<tr><td>Bol interne tout seul en juillet humide</td><td>Powermax45 SYNC : le filtre interne ne remplace pas l’externe</td><td>Filtration entre le compresseur et la source</td></tr>
+<tr><td>Couper dans un garage non chauffé sous 3 °C</td><td>Section 1.4.2 du 45 SYNC : parler au fabricant du compresseur</td><td>Ne pas supposer que l’été et janvier sont le même air</td></tr>
+<tr><td>Ruban PTFE sur le raccord d’air</td><td>Avis du manuel 45 SYNC : le ruban bouche valves et torches</td><td>Scellant liquide ou en pâte, filets mâles</td></tr>
+<tr><td>Appliquer la classe du XPR à un Powermax, ou l’inverse</td><td>Les deux documents ne donnent pas la même classe</td><td>Le manuel de la machine qui coupe</td></tr>
+</tbody></table></div>
+<h2 id="liste-de-verification" class="c-mod" data-mod="7"><span class="c-mod-n">Module 7</span>Liste de vérification</h2>
+<ul class="checklist"><li>Manuel de <strong>cette</strong> source ouvert : classe ISO 8573 et point de rosée notés</li><li>Le compresseur enlève l’huile avant d’alimenter le plasma</li><li>Filtration externe si le local est chaud et humide, ou si la conduite apporte de l’huile</li><li>Ordre des étages : eau et particules, puis huile, puis vapeur d’huile</li><li>Élément du bol interne inspecté ; il ne compte pas comme seule filtration</li><li>Boyau : le diamètre intérieur du manuel de cette source, pas celui du voisin</li><li>Pas de ruban PTFE sur les joints si le manuel de la source l’interdit</li></ul>
+<section class="c-key" aria-labelledby="a-retenir"><h2 id="a-retenir">À retenir</h2><ul><li>Powermax65/85, manuel 806650 rév. 4 : classe 1.2.2, point de rosée sous −40 °C, huile sous 0,1 mg/m³.</li><li>Powermax45 SYNC : classe 1.2.2 dans le tableau des caractéristiques, classe 1.4.2 et 3 °C dans la section alimentation.</li><li>Le filtre du bol ne remplace pas une filtration externe.</li><li>Ordre des étages : eau et particules, puis huile, puis vapeur d’huile.</li></ul></section><section class="c-quiz" data-quiz aria-labelledby="verifiez-vos-acquis"><h2 id="verifiez-vos-acquis">Vérifiez vos acquis</h2><p class="c-quiz-d">3 questions · corrigé instantané, rien n’est envoyé</p><ol class="c-qs"><li class="c-q"><fieldset><legend><span class="c-qn">1</span>Le Powermax65/85 (806650 rév. 4) et la section alimentation du Powermax45 SYNC donnent-ils la même classe ?</legend><label class="c-opt"><input type="radio" name="qualite-air-plasma-q1" value="2"><span>La norme ne s’applique pas au plasma</span></label><label class="c-opt"><input type="radio" name="qualite-air-plasma-q1" value="1" data-ok><span>Non : 1.2.2 avec un point de rosée sous −40 °C d’un côté, 1.4.2 et 3 °C de l’autre</span></label><label class="c-opt"><input type="radio" name="qualite-air-plasma-q1" value="0"><span>Oui, toujours 1.4.2</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Non : 1.2.2 avec un point de rosée sous −40 °C d’un côté, 1.4.2 et 3 °C de l’autre</strong> La classe se lit dans le manuel de la source, pas sur un tableau unique.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">2</span>Le filtre interne du bol suffit-il ?</legend><label class="c-opt"><input type="radio" name="qualite-air-plasma-q2" value="0"><span>Oui, c’est pour ça qu’il est dans la machine</span></label><label class="c-opt"><input type="radio" name="qualite-air-plasma-q2" value="1" data-ok><span>Non : le manuel du Powermax45 SYNC dit qu’il ne remplace pas une filtration externe suffisante</span></label><label class="c-opt"><input type="radio" name="qualite-air-plasma-q2" value="2"><span>Seulement l’hiver</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Non : le manuel du Powermax45 SYNC dit qu’il ne remplace pas une filtration externe suffisante</strong> En local chaud et humide, ou si la conduite apporte de l’huile, le manuel demande l’externe.</p></details></li><li class="c-q"><fieldset><legend><span class="c-qn">3</span>Dans quel ordre installer les étages externes ?</legend><label class="c-opt"><input type="radio" name="qualite-air-plasma-q3" value="1" data-ok><span>Eau et particules, puis huile, puis vapeur d’huile</span></label><label class="c-opt"><input type="radio" name="qualite-air-plasma-q3" value="0"><span>Huile, puis eau</span></label><label class="c-opt"><input type="radio" name="qualite-air-plasma-q3" value="2"><span>L’ordre n’a pas d’importance</span></label></fieldset><p class="c-fb" aria-live="polite" hidden></p><details class="c-why"><summary>Voir la réponse</summary><p><strong>Eau et particules, puis huile, puis vapeur d’huile</strong> Le manuel Powermax65/85 montre cet ordre pour ne pas endommager la conduite.</p></details></li></ol><div class="c-quiz-bar"><button type="button" class="btn" data-quiz-check hidden>Vérifier mes réponses</button><button type="button" class="btn-ghost" data-quiz-reset hidden>Recommencer</button><p class="c-quiz-score" aria-live="polite"></p></div></section><h2 id="faq">FAQ</h2>
+<h3 id="pourquoi-deux-classes-dans-le-powermax45-sync">Pourquoi deux classes dans le Powermax45 SYNC ?</h3>
+<p>Le tableau des caractéristiques (manuel, fichier HYP290334) écrit « ISO 8573-1 Class 1.2.2 » pour l’air. La section alimentation en gaz du même manuel recommande la classe 1.4.2 de l’ISO 8573-1:2010, avec un point de rosée de 3 °C. Les deux phrases sont dans le document. La révision que vous avez en main tranche, pas ce guide.</p>
+<h3 id="1-2-2-et-1-4-2-ca-change-quoi">1.2.2 et 1.4.2, ça change quoi ?</h3>
+<p>Sur l’huile, les passages ouverts donnent le même 0,1 mg/m³. Sur l’eau, le Powermax65/85 (classe 1.2.2) écrit un point de rosée sous −40 °C, et la section alimentation du Powermax45 SYNC (classe 1.4.2) écrit 3 °C. Ce n’est pas un détail de norme : c’est la différence entre un sécheur et un compresseur qui laisse passer l’humidité d’un été québécois.</p>
+<h3 id="le-filtre-dans-la-source-suffit-il">Le filtre dans la source suffit-il ?</h3>
+<p>Non. La page de filtration du Powermax45 SYNC dit que le filtre interne ne remplace pas une filtration externe suffisante, et elle demande l’externe dans un local très chaud et humide ou quand la conduite apporte de l’huile.</p>
+<h3 id="et-les-autres-marques">Et les autres marques ?</h3>
+<p>Ce guide ne recopie que des manuels Hypertherm ouverts (Powermax45 SYNC, Powermax65/85 révision 4, installation XPR460). Une source Thermal Dynamics, ESAB ou une table maison a son propre texte. Sans ce texte ouvert, pas de classe ici.</p>
+<section class="review-box"><h2 id="a-valider-en-atelier-michael">À valider en atelier (Michaël)</h2>
+<ul><li>La révision exacte du manuel Powermax45 SYNC que l’atelier garde : les deux classes viennent du fichier HYP290334 et de la page en ligne consultée le 14 décembre 2026.</li><li>Si un compresseur d’atelier québécois tient vraiment −40 °C en janvier, ou seulement le 3 °C de la classe 1.4.2.</li></ul>
+</section><section class="sources"><h2 id="sources">Sources</h2>
+<ul><li><a href="https://xnet.hypertherm.com/docs/en/Powermax45_SYNC_OM/eel1722548629387.html" class="ext" rel="noopener">Hypertherm — Powermax45 SYNC, Gas supply source</a>, consulté le 14 décembre 2026.</li><li><a href="https://xnet.hypertherm.com/docs/en/Powermax45_SYNC_OM/shq1722548629802.html" class="ext" rel="noopener">Hypertherm — Powermax45 SYNC, Add more gas filtration</a>, consulté le 14 décembre 2026.</li><li><a href="https://xnet.hypertherm.com/Xnet/library/download/?file=HYP290334&amp;format=pdf" class="ext" rel="noopener">Hypertherm — Powermax45 SYNC Operator Manual, fichier bibliothèque HYP290334 (PDF)</a> : ligne « Gas quality » classe 1.2.2, section alimentation classe 1.4.2, boyaux et avis PTFE. Consulté le 14 décembre 2026.</li><li><a href="https://xnet.hypertherm.com/Xnet/library/download/?file=HYP115403" class="ext" rel="noopener">Hypertherm — Powermax65/85 Operator Manual, 806650 révision 4, fichier HYP115403</a> : classe 1.2.2, point de rosée sous −40 °C, kits 128647 et 428719. Consulté le 14 décembre 2026.</li><li><a href="https://xnet.hypertherm.com/docs/en/XPR460_IM/skk1711044262292.html" class="ext" rel="noopener">Hypertherm — XPR460, Process-gas requirements</a> : air conforme à la classe 1.4.2, compresseurs qui enlèvent l’huile. Consulté le 14 décembre 2026.</li></ul></section>
+
+<nav class="c-lessons" aria-label="Parcours"><a class="c-pn c-prev" href="/guides/gabarits-montages-imprimes-3d/" rel="prev"><span>← Leçon précédente</span><strong>Gabarits imprimés 3D</strong></a><a class="c-pn c-next" href="/guides/palpage-machine-palpeur-outil/" rel="next"><span>Leçon suivante →</span><strong>Palpage sur machine</strong></a></nav>
+      <p class="report"><a href="/a-propos/#contact">Une erreur, un ajout ? Écrivez-nous →</a></p>
+    </div>
+  </div>
+  <section class="related"><h2>Guides connexes</h2><div class="gcards" data-pager="24"><a class="gcard" href="/guides/consommables-plasma-canada/" data-hub="shop"><span class="card-meta">Atelier · plasma · Débutant · 5 min de lecture</span><strong>Consommables plasma : inspection, remplacement et achat au Canada</strong><span class="card-desc">Électrode, buse, anneau de turbulence, bouclier ou cartouche : quand remplacer selon Hypertherm, comment inspecter, et où acheter au Canada — sans prix inventés ni liens d’affiliation.</span></a><a class="gcard" href="/guides/depannage-plasma-scories-biseau/" data-hub="troubleshooting"><span class="card-meta">Dépannage · plasma · Intermédiaire · 5 min de lecture</span><strong>Dépannage plasma : scories, biseau, projections, perte d’arc</strong><span class="card-desc">Identifier le type de scories (basse vitesse, haute vitesse, projections), lire l’angle de coupe, corriger hauteur, vitesse et courant par petits pas, et régler les pertes d’arc et l’usure rapide — d’après les guides Hypertherm.</span></a><a class="gcard" href="/guides/entretien-preventif-cnc-plasma-laser/" data-hub="shop"><span class="card-meta">Atelier · entretien · Débutant · 6 min de lecture</span><strong>Entretien préventif : calendrier pour centre d’usinage, plasma et laser fibre</strong><span class="card-desc">Quoi vérifier chaque jour, chaque semaine, chaque mois, aux six mois et chaque année sur un centre d’usinage Haas, une source plasma Powermax et une tête laser fibre, d’après les calendriers publiés par les fabricants.</span></a><a class="gcard" href="/guides/decoupe-plasma-cnc/" data-hub="process"><span class="card-meta">Procédé · découpe thermique · Débutant · 8 min de lecture</span><strong>Découpe plasma CNC : comment ça marche et comment bien démarrer</strong><span class="card-desc">Principe de l’arc plasma, plasma à l’air ou haute définition, contrôle de hauteur (THC), table à eau ou aspirante, chaîne logicielle et réglages : la vue d’ensemble pour choisir et réussir ses premières coupes.</span></a></div></section>
+  <section class="news-band news-band-slim">
+    <div><p class="news-band-t">Un guide par semaine, en français d’abord</p><p>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</p></div>
+    <p><a class="btn" href="/infolettre/">Infolettre →</a></p>
+  </section>
+</article>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Air comprimé pour le plasma : eau, huile et ISO 8573", "description": "La classe d’air ISO 8573 n’est pas la même d’un manuel Hypertherm à l’autre. Ce que le Powermax45 SYNC et le Powermax65/85 publient, et quoi vérifier avant de changer les consommables.", "inLanguage": "fr-CA", "dateModified": "2026-12-14", "datePublished": "2026-11-26", "url": "https://coupefab.ca/guides/air-comprime-plasma-iso-8573/", "mainEntityOfPage": "https://coupefab.ca/guides/air-comprime-plasma-iso-8573/", "proficiencyLevel": "Beginner", "educationalLevel": "Débutant", "learningResourceType": "Lesson", "timeRequired": "PT12M", "teaches": ["Module 1 — Ce que l’air sale fait, selon Hypertherm", "Module 2 — Deux classes, pas une", "Module 3 — Le filtre du bol ne suffit pas", "Module 4 — Boyau et ruban, sur le Powermax45 SYNC seulement", "Démarche"], "author": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/"}, "publisher": {"@type": "Organization", "name": "CoupeFab", "url": "https://coupefab.ca/", "logo": {"@type": "ImageObject", "url": "https://coupefab.ca/favicon.svg"}}, "about": ["plasma", "air comprime", "compressed air", "iso 8573", "hypertherm", "powermax", "dew point", "point de rosee"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Air comprimé pour le plasma : eau, huile et ISO 8573", "description": "La classe d’air ISO 8573 n’est pas la même d’un manuel Hypertherm à l’autre. Ce que le Powermax45 SYNC et le Powermax65/85 publient, et quoi vérifier avant de changer les consommables.", "inLanguage": "fr-CA", "step": [{"@type": "HowToStep", "name": "filtre eau et particules ;", "text": "filtre eau et particules ;"}, {"@type": "HowToStep", "name": "filtre à huile ;", "text": "filtre à huile ;"}, {"@type": "HowToStep", "name": "filtre à vapeur d’huile", "text": "filtre à vapeur d’huile."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pourquoi deux classes dans le Powermax45 SYNC ?", "acceptedAnswer": {"@type": "Answer", "text": "Le tableau des caractéristiques (manuel, fichier HYP290334) écrit « ISO 8573-1 Class 1.2.2 » pour l’air. La section alimentation en gaz du même manuel recommande la classe 1.4.2 de l’ISO 8573-1:2010, avec un point de rosée de 3 °C. Les deux phrases sont dans le document. La révision que vous avez en main tranche, pas ce guide."}}, {"@type": "Question", "name": "1.2.2 et 1.4.2, ça change quoi ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur l’huile, les passages ouverts donnent le même 0,1 mg/m³. Sur l’eau, le Powermax65/85 (classe 1.2.2) écrit un point de rosée sous −40 °C, et la section alimentation du Powermax45 SYNC (classe 1.4.2) écrit 3 °C. Ce n’est pas un détail de norme : c’est la différence entre un sécheur et un compresseur qui laisse passer l’humidité d’un été québécois."}}, {"@type": "Question", "name": "Le filtre dans la source suffit-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. La page de filtration du Powermax45 SYNC dit que le filtre interne ne remplace pas une filtration externe suffisante, et elle demande l’externe dans un local très chaud et humide ou quand la conduite apporte de l’huile."}}, {"@type": "Question", "name": "Et les autres marques ?", "acceptedAnswer": {"@type": "Answer", "text": "Ce guide ne recopie que des manuels Hypertherm ouverts (Powermax45 SYNC, Powermax65/85 révision 4, installation XPR460). Une source Thermal Dynamics, ESAB ou une table maison a son propre texte. Sans ce texte ouvert, pas de classe ici."}}]}</script>
+
+</main>
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15191c"/><path d="M7 7h15.2L9.4 24.6H7z" fill="#f4f2ec"/><path d="M25 25H9.8L22.6 7.4H25z" fill="#f4f2ec" opacity=".55"/><path d="M23.4 6.2L8.6 26" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="26" r="2.1" fill="#ff5a1f"/></svg><span class="brand-word">Coupe<b>Fab</b></span></a>
+      <p>La référence francophone de la découpe CNC et de la fabrication métallique : guides vérifiés, prix des tôles comparés, occasions au Québec.</p>
+      <p class="ftr-support"></p>
+    </div>
+    <div>
+      <p class="ftr-h">Guides</p>
+      <ul>
+        <li><a href="/guides/logiciels/">Logiciels CAO / FAO et commandes</a></li>
+        <li><a href="/guides/procedes/">Procédés de coupe et d’usinage</a></li>
+        <li><a href="/guides/fondamentaux/">Fondamentaux CNC</a></li>
+        <li><a href="/guides/materiaux/">Matériaux, grades et alliages</a></li>
+        <li><a href="/guides/depannage/">Dépannage</a></li>
+        <li><a href="/guides/atelier/">Atelier : sécurité, soumissions, métrologie, formation</a></li>
+        <li><a href="/codes-erreur/">Codes d’erreur</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Explorer</p>
+      <ul>
+        <li><a href="/prix/">Prix des métaux</a></li>
+        <li><a href="/occasions/">Occasions</a></li>
+        <li><a href="/pieces/">Pièces</a></li>
+        <li><a href="/outillage/">Outillage</a></li>
+        <li><a href="/outils/calculateur-liquide-de-coupe/">Calculateur de liquide de coupe</a></li>
+        <li><a href="/fournisseurs/">Fournisseurs</a></li>
+        <li><a href="/outils/">Outils</a></li>
+        <li><a href="/ajouter-vos-prix/">Ajouter vos prix</a></li>
+        <li><a href="/nouvelles/">Nouvelles</a></li>
+        <li><a href="/infolettre/">Infolettre</a></li>
+        <li><a href="/annoncer/">Annoncer</a></li>
+        <li><a href="/a-propos/">À propos</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ftr-h">Mentions</p>
+      <ul>
+        <li><a href="/divulgation/">Divulgation (aucune affiliation)</a></li>
+        <li><a href="/confidentialite/">Confidentialité (Loi 25)</a></li>
+        <li><a href="/conditions/">Conditions d’utilisation</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ftr-legal">© 2026 CoupeFab · Québec, Canada. Aucun lien d’affiliation ni publicité payante. Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre descriptif. · <a class="ftr-admin" href="/admin/" rel="nofollow">Admin</a></p>
+</footer>
+
+<nav class="cf-tabbar" aria-label="Navigation de l’app"><a class="cf-tab" href="/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span class="cf-tab-l">Accueil</span></a><a class="cf-tab" href="/fournisseurs/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 20.5V8.6L12 3.5l9 5.1v11.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7 20.5v-7.3h10v7.3M7 16.8h10"/></svg><span class="cf-tab-l">Fournisseurs</span></a><a class="cf-tab" href="/prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.3 13.3 13.3 20.3a1.8 1.8 0 0 1-2.5 0L3.5 13V3.5H13l7.3 7.3a1.8 1.8 0 0 1 0 2.5z"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg><span class="cf-tab-l">Prix des métaux</span></a><a class="cf-tab" href="/outils/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.6-3.6a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg><span class="cf-tab-l">Outils</span></a><button class="cf-tab cf-tab-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cf-sheet" data-active="1"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span class="cf-tab-l">Plus</span></button></nav>
+<div class="cf-sheet" id="cf-sheet" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-sheet-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head">
+      <h2 id="cf-sheet-h">Plus</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <a class="cf-cta" href="/ajouter-vos-prix/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span><b>Ajouter vos prix</b><small>Fournisseurs : publiez vos prix gratuitement</small></span></a>
+    <ul class="cf-tiles"><li><a class="cf-tile" href="/guides/" aria-current="page"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides<small>CAO/FAO, plasma, laser</small></span></a></li><li><a class="cf-tile" href="/occasions/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="18" r="2"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="17.5" cy="18" r="2"/></svg><span>Occasions<small>Machines au Québec</small></span></a></li><li><a class="cf-tile" href="/pieces/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg><span>Pièces<small>Consommables, pièces</small></span></a></li><li><a class="cf-tile" href="/outillage/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4l-1.5 2v11.5L12 22l-1.5-1.5V9L9 7zM10.5 13h3M10.5 16.5h3"/></svg><span>Outillage<small>Fraises, forets, inserts</small></span></a></li><li><a class="cf-tile" href="/nouvelles/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 4.5h13v15H6a2 2 0 0 1-2-2zM17 8.5h3v9a2 2 0 0 1-2 2M7.5 8h6M7.5 11.5h6M7.5 15h4"/></svg><span>Nouvelles<small>CNC dans le monde</small></span></a></li><li><a class="cf-tile" href="/codes-erreur/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 21.5 20h-19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>Codes d’erreur<small>Alarmes Fanuc, Haas…</small></span></a></li><li><a class="cf-tile" href="/outils/calculateur-liquide-de-coupe/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Liquide de coupe<small>Calculateur</small></span></a></li><li><a class="cf-tile" href="/annoncer/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l6 4V6l-6 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Annoncer<small>Visibilité fournisseurs</small></span></a></li><li><a class="cf-tile" href="/a-propos/"><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>À propos<small>Contact</small></span></a></li><li><button class="cf-tile" type="button" data-search-open data-cf-close><svg class="cf-ico cf-tile-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="11" cy="11" r="7"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.6-3.6"/></svg><span>Rechercher<small>Guides et machines</small></span></button></li></ul>
+    <a class="cf-news" href="/infolettre/"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="14" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg><span><b>Infolettre</b><small>Nouveaux guides, occasions au Québec et mouvements de prix. Pas de pub tierce.</small></span><i aria-hidden="true">→</i></a>
+    <div class="cf-sheet-foot">
+      <div class="cf-lang" role="group" aria-label="Langue"><a href="/guides/air-comprime-plasma-iso-8573/" hreflang="fr-CA" lang="fr-CA" aria-current="true">Français</a><a href="/en/guides/plasma-compressed-air-iso-8573/" hreflang="en-CA" lang="en-CA">English</a></div>
+      <button class="cf-install-btn" type="button" data-cf-install hidden><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 16.5v2A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-2"/></svg><span>Installer l’app</span></button>
+    </div>
+  </div>
+</div>
+<div class="cf-install" id="cf-install" hidden role="region" aria-label="Installer l’app">
+  <img src="/icons/icon-192.png" alt="" width="40" height="40">
+  <p><b>Installer l’app</b><span>Plein écran, depuis l’écran d’accueil</span></p>
+  <button class="cf-install-go" type="button" data-cf-install>Installer</button>
+  <button class="cf-x" type="button" data-cf-dismiss aria-label="Plus tard"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="cf-sheet cf-ios" id="cf-ios" hidden>
+  <div class="cf-sheet-scrim" data-cf-close></div>
+  <div class="cf-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cf-ios-h" tabindex="-1">
+    <div class="cf-grab" data-cf-close aria-hidden="true"><span></span></div>
+    <div class="cf-sheet-head"><h2 id="cf-ios-h">Ajouter CoupeFab à l’écran d’accueil</h2>
+      <button class="cf-x" type="button" data-cf-close aria-label="Fermer"><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ol class="cf-steps">
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3.5M8 7.5l4-4 4 4M6 10.5H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 10.5h-1"/></svg><span>Touchez <b>Partager</b> dans la barre de Safari.</span></li>
+      <li><svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8"/></svg><span>Choisissez <b>Sur l’écran d’accueil</b>.</span></li>
+      <li><img src="/icons/icon-192.png" alt="" width="24" height="24"><span>Touchez <b>Ajouter</b> : CoupeFab s’ouvre ensuite en plein écran, comme une app.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="cf-navbar" aria-hidden="true"></div>
+<button class="totop" type="button" hidden aria-label="Retour en haut"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="/js/hot-news.js?v=20261127app1" defer></script>
+<script src="/js/site.js?v=20261127app1" defer></script>
+<script src="/js/app.js?v=20261127app1" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
