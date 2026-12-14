@@ -1304,6 +1304,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
   </url>
   <url>
+    <loc>https://coupefab.ca/guides/air-comprime-plasma-iso-8573/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/air-comprime-plasma-iso-8573/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/plasma-compressed-air-iso-8573/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/air-comprime-plasma-iso-8573/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/plasma-compressed-air-iso-8573/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/plasma-compressed-air-iso-8573/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/air-comprime-plasma-iso-8573/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/air-comprime-plasma-iso-8573/"/>
+  </url>
+  <url>
     <loc>https://coupefab.ca/guides/soumission-pieces-coupees/</loc>
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/soumission-pieces-coupees/"/>
@@ -1666,6 +1680,20 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/work-offsets-g54/"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/decalages-origine-g54/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/guides/acier-galvanise-fumees-zinc/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/acier-galvanise-fumees-zinc/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/galvanized-steel-zinc-fumes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/acier-galvanise-fumees-zinc/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/galvanized-steel-zinc-fumes/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/galvanized-steel-zinc-fumes/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/acier-galvanise-fumees-zinc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/acier-galvanise-fumees-zinc/"/>
   </url>
   <url>
     <loc>https://coupefab.ca/guides/parcours/machiniste-les-bases/</loc>

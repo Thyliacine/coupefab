@@ -49,7 +49,7 @@ Le manuel de l’opérateur des Powermax65/85/105 SYNC (810470) donne ces tâche
 | Aux trois mois | Examiner le cordon et la fiche d’alimentation ; les étiquettes ; la gâchette (torche manuelle) ; le corps de torche (fissures, fils exposés) ; le faisceau de torche |
 | Régulièrement | Bol et élément du **filtre à air** : sans huile ni saleté, joint torique en bon état ; remplacer l’élément quand il est sale, surtout en milieu poussiéreux, chaud ou humide |
 
-Hypertherm insiste sur un **air propre et sec** : l’huile, l’eau et la saleté endommagent les composants internes et réduisent la qualité de coupe et la durée des consommables. Une matière jaune dans le bol indique souvent de l’huile dans la conduite d’air.
+Hypertherm insiste sur un **air propre et sec** : l’huile, l’eau et la saleté endommagent les composants internes et réduisent la qualité de coupe et la durée des consommables. Une matière jaune dans le bol indique souvent de l’huile dans la conduite d’air. La classe d’air (ISO 8573) se lit dans le manuel de la source : voir [[qualite-air-plasma]].
 
 > [!WARN] Gants isolants pour changer les cartouches (chaudes, et risque de choc si la source est sous tension et la torche non verrouillée). Torches à allumage instantané : source hors tension **ou** commutateur en position verrouillée avant le changement.
 
@@ -153,7 +153,7 @@ The Powermax65/85/105 SYNC operator manual (810470) lists these regular tasks:
 | Every three months | Examine the power cord and plug; labels; trigger (hand torch); torch body (cracks, exposed wires); torch lead |
 | Regularly | **Air filter** bowl and element: no oil or dirt, O-ring in good shape; replace the element when dirty, especially in dusty, hot or humid shops |
 
-Hypertherm stresses **clean, dry air**: oil, water and dirt damage internal parts and cut both cut quality and consumable life. Yellow material in the bowl often means oil is getting into the air line.
+Hypertherm stresses **clean, dry air**: oil, water and dirt damage internal parts and cut both cut quality and consumable life. Yellow material in the bowl often means oil is getting into the air line. The air class (ISO 8573) is in that power source’s manual: see [[qualite-air-plasma]].
 
 > [!WARN] Insulated gloves to change cartridges (hot, and a shock risk if the system is on and the torch is not locked). Instant-on torches: power supply off **or** torch-lock switch in the locked position before changing.
 

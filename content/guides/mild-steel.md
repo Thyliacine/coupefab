@@ -74,7 +74,7 @@ Dans CSA G40.21, le nombre métrique (300, 350) est la limite élastique minimal
 | Erreur | Conséquence | Correction |
 |---|---|---|
 | Couper du HR avec calamine épaisse au laser sans essai | Qualité irrégulière | Essai, ou HRPO |
-| Oublier les fumées de zinc du galvanisé | Risque pour la santé (fièvre des fondeurs) | Captage à la source |
+| Oublier les fumées de zinc du galvanisé | Risque pour la santé (fièvre des fondeurs) | Captage à la source ([[zinc-fumees-galvanise]]) |
 | Commander « 1/4 A36 » sans format | Mauvais format, plus de chute | Préciser format et quantité |
 | Peindre sur la calamine | Écaillage | Grenailler ou HRPO |
 | Remplacer 350W par A36 « parce que c’est de l’acier doux » | Résistance 29 % plus faible | Demander l’accord de l’ingénieur |
@@ -165,7 +165,7 @@ In CSA G40.21 the metric number (300, 350) is minimum yield in MPa; the older na
 | Mistake | Consequence | Fix |
 |---|---|---|
 | Laser-cutting heavy-scale HR without a test | Inconsistent quality | Test, or HRPO |
-| Forgetting galvanized zinc fumes | Health risk (metal fume fever) | Capture at source |
+| Forgetting galvanized zinc fumes | Health risk (metal fume fever) | Capture at the source ([[zinc-fumees-galvanise]]) |
 | Ordering “1/4 A36” with no size | Wrong sheet size, more scrap | Give size and quantity |
 | Painting over mill scale | Flaking | Blast or HRPO |
 | Swapping 350W for A36 “because it’s mild steel” | 29% lower strength | Get the engineer’s approval |
