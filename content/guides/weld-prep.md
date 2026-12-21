@@ -58,6 +58,7 @@ Exemple tiré d’un guide Lincoln Electric pour le soudage de tuyaux : angle d�
 - **Aluminium** : brossage à la brosse inox dédiée et dégraissage juste avant de souder.
 - **Inox** : outils dédiés (brosses, disques) pour éviter la contamination au fer.
 - Retirer les **scories** et bavures (voir [[deburring]]).
+- **Plaque anti-abrasion (Hardox, AR400)** : l’écartement, l’hydrogène et le préchauffage suivent la brochure du fabricant, pas une habitude d’acier doux. Voir [[wear-plate]].
 
 ## Module 5 — Liste de vérification d’assemblage (*fit-up*)
 
@@ -139,6 +140,7 @@ Example from a Lincoln Electric pipe welding guide: 60° included angle (30° pe
 - **Aluminum**: dedicated stainless brush and degrease right before welding.
 - **Stainless**: dedicated tools (brushes, discs) to avoid iron contamination.
 - Remove **dross** and burrs (see [[deburring]]).
+- **Wear plate (Hardox, AR400)**: root opening, hydrogen and preheat follow the maker’s brochure, not a mild-steel habit. See [[wear-plate]].
 
 ## Module 5 — Fit-up checklist
 

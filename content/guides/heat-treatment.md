@@ -69,6 +69,8 @@ Les conversions entre échelles sont **approximatives** et dépendent de la mati
 
 > [!WARN] Usiner ou rectifier une pièce trempée génère de la chaleur : une brûlure de rectification peut adoucir ou fissurer la surface. Respectez les paramètres du fabricant de la meule ou de l’outil CBN.
 
+La plaque anti-abrasion (Hardox, AR400) est déjà livrée trempée à cœur. La chauffer comme un 4140 à traiter, c’est la revenir : les maximums sont ceux du fabricant. Voir [[wear-plate]].
+
 ## Ce qu’il faut sur le bon de commande au traiteur
 
 - [ ] Matière exacte et état de livraison (certificat d’usine joint si possible).
@@ -155,6 +157,8 @@ Conversions between scales are **approximate** and material-dependent: use a rec
 - **Check**: measure critical dimensions before and after treatment. The difference tells you the stock to leave next time.
 
 > [!WARN] Machining or grinding a hardened part generates heat: grinding burn can soften or crack the surface. Follow the wheel or CBN tool maker’s parameters.
+
+Wear plate (Hardox, AR400) is already delivered through-hardened. Heating it the way you would send 4140 for treatment tempers it: the ceilings are the maker’s. See [[wear-plate]].
 
 ## What goes on the heat-treat purchase order
 
