@@ -1640,6 +1640,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
   </url>
   <url>
+    <loc>https://coupefab.ca/guides/tole-anti-abrasion-hardox-ar400/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/tole-anti-abrasion-hardox-ar400/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/wear-plate-hardox-ar400/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/tole-anti-abrasion-hardox-ar400/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/wear-plate-hardox-ar400/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/wear-plate-hardox-ar400/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/tole-anti-abrasion-hardox-ar400/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/guides/tole-anti-abrasion-hardox-ar400/"/>
+  </url>
+  <url>
     <loc>https://coupefab.ca/guides/preparation-soudure-chanfrein/</loc>
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/preparation-soudure-chanfrein/"/>

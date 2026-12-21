@@ -101,7 +101,7 @@ Ralentir réduit les deux défauts, sans les supprimer. Flow indique qu’une t�
 | Pièce qui sera usinée ou taraudée ensuite | Bon : pas de bord dur | Bord dur à reprendre | Bord légèrement durci |
 | Empilage de feuilles minces | Possible, bien bridé | Non | Non |
 
-Voir aussi [[plasma-cutting]] et [[fiber-laser]].
+Voir aussi [[plasma-cutting]] et [[fiber-laser]]. Sur une plaque anti-abrasion (Hardox, AR400), le jet évite la zone affectée et l’adoucissement du bord : voir [[wear-plate]].
 
 ## Module 6 — Dessiner et commander une pièce au jet
 
@@ -246,7 +246,7 @@ Slowing down reduces both defects without eliminating them. Flow states that a c
 | Part to be machined or tapped afterward | Good: no hard edge | Hard edge to clean up | Slightly hardened edge |
 | Stacking thin sheets | Possible, well clamped | No | No |
 
-See also [[plasma-cutting]] and [[fiber-laser]].
+See also [[plasma-cutting]] and [[fiber-laser]]. On wear plate (Hardox, AR400), the jet avoids a heat-affected zone and a softened edge: see [[wear-plate]].
 
 ## Module 6 — Drawing and ordering a waterjet part
 
