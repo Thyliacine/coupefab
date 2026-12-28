@@ -1290,6 +1290,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
   </url>
   <url>
+    <loc>https://coupefab.ca/guides/plasma-laser-oxycoupage-jet-d-eau/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/plasma-laser-oxycoupage-jet-d-eau/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/plasma-laser-oxyfuel-waterjet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
+    <loc>https://coupefab.ca/en/guides/plasma-laser-oxyfuel-waterjet/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://coupefab.ca/en/guides/plasma-laser-oxyfuel-waterjet/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/plasma-laser-oxycoupage-jet-d-eau/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coupefab.ca/"/>
+  </url>
+  <url>
     <loc>https://coupefab.ca/guides/pronest-imbrication/</loc>
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://coupefab.ca/guides/pronest-imbrication/"/>
