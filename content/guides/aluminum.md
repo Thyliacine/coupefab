@@ -89,7 +89,7 @@ Voir [[weld-prep]].
 
 > [!TIP] Si les copeaux soudent sur l’outil (arête rapportée), Sandvik Coromant indique une zone de coupe trop froide : vitesse ou avance trop faibles, géométrie négative ou arête émoussée. On augmente la vitesse et l’avance, avec une arête vive et positive, et on évacue bien les copeaux.
 
-## Module 7 — Commander
+## Liste de vérification de commande
 
 - [ ] Alliage **et** état (ex. 5052-H32, 6061-T651 pour la plaque, 6061-T6511 pour la barre)
 - [ ] Épaisseur en décimale (les calibres d’aluminium ne suivent pas la table de l’acier ; voir [[sheet-gauges]])
@@ -208,7 +208,7 @@ See [[weld-prep]].
 
 > [!TIP] If chips weld to the tool (built-up edge), Sandvik Coromant points to a cutting zone that is too cold: speed or feed too low, negative geometry or a dull edge. Raise speed and feed, use a sharp positive edge, and clear chips well.
 
-## Module 7 — Ordering
+## Ordering checklist
 
 - [ ] Alloy **and** temper (e.g. 5052-H32, 6061-T651 for plate, 6061-T6511 for bar)
 - [ ] Thickness in decimals (aluminum gauges don’t follow the steel table; see [[sheet-gauges]])

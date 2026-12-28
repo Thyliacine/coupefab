@@ -56,7 +56,7 @@ Le tableau de poids de Continental Steel donne, pour le **14 ga** : acier 0,0747
 > - Erreur classique : commander de l’aluminium « 14 ga » en lisant la table acier (0,0747 po au lieu de 0,0641 po). La tôle est 0,0747 ÷ 0,0641 ≈ **16,5 % plus épaisse** que prévu : poids, prix, pliage et kerf sont tous faux.
 > - Les sources ne s’accordent pas toujours au dix-millième (galvanisé 14 ga : 0,0785 po chez Allied, 0,079 po chez Continental) : d’où l’intérêt d’écrire la décimale.
 
-## Commander sans se tromper
+## Liste de vérification de commande
 
 - [ ] Toujours écrire **calibre + décimale** sur le bon de commande (« 14 ga (0,0747 po) A1011 »)
 - [ ] Préciser la matière et le grade (laminé à chaud décapé, laminé à froid, galvanisé G90, 304 2B…)
@@ -130,7 +130,7 @@ Continental Steel’s weight chart gives, for **14 ga**: steel 0.0747 in and **3
 > - Classic mistake: ordering “14 ga” aluminum by reading the steel table (0.0747 in instead of 0.0641 in). The sheet is 0.0747 ÷ 0.0641 ≈ **16.5% thicker** than intended: weight, price, bending and kerf are all wrong.
 > - Sources don’t always agree to the ten-thousandth (14 ga galvanized: 0.0785 in at Allied, 0.079 in at Continental): another reason to write the decimal.
 
-## Ordering without mistakes
+## Ordering checklist
 
 - [ ] Always write **gauge + decimal** on the PO (“14 ga (0.0747 in) A1011”)
 - [ ] Specify material and grade (hot-rolled pickled, cold-rolled, G90 galvanized, 304 2B…)

@@ -12,11 +12,11 @@ tags: pronest, pronest lt, hypertherm, nesting, true hole, surecut, rapid part, 
 related: nesting, sheetcam, plasma-cutting, consumables
 fr_slug: pronest-imbrication
 en_slug: pronest-nesting
-fr_title: ProNest : imbrication de production pour plasma, laser, oxycoupage et jet d’eau
-en_title: ProNest: production nesting for plasma, laser, oxyfuel and waterjet
-fr_desc: Ce que fait un logiciel d’imbrication de production comme ProNest d’Hypertherm, la différence entre ProNest et ProNest LT, et quand il vaut mieux qu’un logiciel plus simple comme SheetCam.
-en_desc: What a production nesting package such as Hypertherm’s ProNest does, the difference between ProNest and ProNest LT, and when it beats a simpler package such as SheetCam.
-reviewed: 2026-11-28
+fr_title: ProNest : logiciel d’imbrication plasma et laser
+en_title: ProNest nesting software for plasma and laser
+fr_desc: ProNest et ProNest LT d’Hypertherm : imbrication de production, chutes, True Hole, et quand SheetCam suffit encore. Guide d’atelier sourcé.
+en_desc: Hypertherm ProNest and ProNest LT: production nesting, remnants, True Hole, and when SheetCam is still enough. Sourced shop guide.
+reviewed: 2026-12-28
 ---
 === fr
 **ProNest** est le logiciel de FAO et d’imbrication d’Hypertherm pour la découpe de tôle en production : plasma, laser, oxycoupage, jet d’eau. Là où [[sheetcam]] prépare surtout des parcours, ProNest gère aussi l’**utilisation des tôles**, les **chutes**, les **commandes** et les **coûts**. Il s’évalue comme une machine : il se justifie par ce qu’il fait gagner en tôle et en heures de programmation, pas par la liste de ses fonctions.
@@ -93,6 +93,14 @@ Voir aussi [[hypertherm-edge-phoenix]] pour la commande, et [[sheetcam]] pour l�
 2. **Base de matières** : matière, nuance, épaisseur. Les paramètres de procédé en dépendent ; une erreur de nuance donne de mauvais paramètres.
 3. **Chutes** : définissez-les dès le premier jour, sinon elles ne seront jamais utilisées.
 4. **Premiers travaux** : comparez la coupe aux tableaux de coupe ([[cut-charts]]) et mesurez les pièces.
+
+## Liste de vérification
+
+- [ ] Post et configuration machine identiques à la commande
+- [ ] Base de matières : matière, nuance et épaisseur justes
+- [ ] Chutes définies dès le premier travail
+- [ ] Première coupe comparée à la charte et mesurée
+- [ ] True Hole seulement si source, torche et commande le permettent
 
 ## Erreurs fréquentes
 
@@ -201,6 +209,14 @@ See also [[hypertherm-edge-phoenix]] for the control, and [[sheetcam]] for the s
 2. **Material database**: material, grade, thickness. Process parameters depend on it; a wrong grade gives wrong parameters.
 3. **Remnants**: define them from day one, or they’ll never be used.
 4. **First jobs**: compare the cut to the cut charts ([[cut-charts]]) and measure the parts.
+
+## Checklist
+
+- [ ] Post and machine configuration match the control
+- [ ] Material database: material, grade and thickness are right
+- [ ] Remnants defined from the first job
+- [ ] First cut compared with the cut chart and measured
+- [ ] True Hole only if source, torch and control allow it
 
 ## Common mistakes
 

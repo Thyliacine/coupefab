@@ -57,7 +57,7 @@ La **bibliothèque de posts** se trouve dans l’espace Fabrication : *Gérer > 
 > - Compensation comptée deux fois (Fusion **et** commande) : le parcours est décalé d’une saignée complète au lieu d’une demi-saignée, donc chaque arête finit une demi-saignée trop loin, côté chute → carré 100 + 1,5 = **101,5 mm**, trou 50 − 1,5 = **Ø48,5 mm**.
 > - Lecture : mesurer le carré et le trou au pied à coulisse dit tout de suite où se trouve l’erreur, avant de couper une vraie pièce.
 
-## Module 5 — Tester sans risque
+## Liste de vérification avant de couper
 
 - [ ] Ouvrir le fichier dans la commande et vérifier l’aperçu (pas d’erreur, bonne échelle)
 - [ ] Simulation à vide, torche **éteinte** ou levée selon la procédure de la machine
@@ -135,7 +135,7 @@ The **Post Library** lives in the Manufacture workspace: *Manage > Post Library*
 > - Compensation applied twice (Fusion **and** control): the path is offset a full kerf instead of half a kerf, so each edge ends up half a kerf too far, toward the scrap → square 4 + 0.06 = **4.06 in**, hole 2 − 0.06 = **Ø1.94 in**.
 > - Reading: measuring the square and the hole with calipers shows right away where the error is, before cutting a real part.
 
-## Module 5 — Test safely
+## Checklist before cutting
 
 - [ ] Open the file in the control and check the preview (no error, right scale)
 - [ ] Dry run, torch **off** or raised per the machine’s procedure

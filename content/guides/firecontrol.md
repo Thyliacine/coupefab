@@ -12,11 +12,11 @@ tags: firecontrol, langmuir, crossfire, crossfire pro, xr, thc, smart voltage, v
 related: plasma-cutting, fusion-cam, sheetcam, plasma-troubleshooting
 fr_slug: firecontrol-langmuir
 en_slug: firecontrol-langmuir
-fr_title: FireControl (Langmuir) : charger, ajuster et couper sur CrossFire, PRO et XR
-en_title: FireControl (Langmuir): load, adjust and cut on CrossFire, PRO and XR
-fr_desc: Le logiciel de commande gratuit des tables Langmuir : chargement du G-code, mise à l’échelle, essai à blanc, reprise de coupe, délai de perçage, et contrôle de hauteur (THC) avec SMART Voltage et coupure par vitesse.
-en_desc: The free control software for Langmuir tables: loading G-code, scaling, dry run, run-from-here, pierce delay, and torch height control (THC) with SMART Voltage and speed cutoff.
-reviewed: 2026-11-28
+fr_title: FireControl : logiciel plasma Langmuir CrossFire
+en_title: FireControl: Langmuir CrossFire control software
+fr_desc: Logiciel FireControl gratuit pour CrossFire, PRO et XR : charger le G-code, essai à blanc, reprise de coupe et THC. Guide d’atelier, d’après Langmuir.
+en_desc: Free FireControl software for CrossFire, PRO and XR: load G-code, dry run, run-from-here and THC. Shop guide based on Langmuir’s documentation.
+reviewed: 2026-12-28
 ---
 === fr
 **FireControl** est le logiciel de commande **gratuit** des tables plasma Langmuir Systems (CrossFire, CrossFire PRO, CrossFire XR). Il se branche en USB sur la boîte électronique de la table, lit le G-code produit par la FAO et pilote la table, la torche et le contrôle de hauteur (THC). Il est simple, mais il ne pardonne pas un programme fait avec le mauvais post. Voici comment l’utiliser, du chargement du fichier à la reprise après une perte d’arc.
@@ -48,7 +48,7 @@ Voir [[fusion-cam]], [[sheetcam]] et [[post-processors]].
 
 > [!TIP] Le déplacement manuel a quatre pas fixes (1/16, 1/8, 1/4 et 1 po). La touche **Tab** bascule entre déplacement continu et pas de 1/16 po : rapide pour arriver au coin, précis pour se placer.
 
-## Module 4 — Avant d’appuyer sur Démarrer
+## Liste de vérification avant de démarrer
 
 Langmuir donne cette liste dans son guide ; suivez-la à chaque tôle :
 
@@ -174,7 +174,7 @@ See [[fusion-cam]], [[sheetcam]] and [[post-processors]].
 
 > [!TIP] Step jogging has four fixed steps (1/16, 1/8, 1/4 and 1 in). The **Tab** key toggles between continuous jog and 1/16 in steps: fast to reach the corner, precise to position.
 
-## Module 4 — Before you hit Start
+## Checklist before you hit Start
 
 Langmuir gives this list in its guide; follow it on every sheet:
 
